@@ -1,8 +1,8 @@
 [
   {
     "id": 1823987,
-    "lat": 40.45433366,
-    "lng": -84.2507714160392,
+    "lat": 40.45347036,
+    "lng": -84.2519278600102,
     "customers_affected": 1,
     "county": "SHELBY",
     "indicator": "D",
@@ -11,12 +11,22 @@
   },
   {
     "id": 1823990,
-    "lat": 39.36161177,
-    "lng": -83.3683757805041,
+    "lat": 39.36074847,
+    "lng": -83.3695125173945,
     "customers_affected": 17,
     "county": "HIGHLAND",
     "indicator": "D",
     "outage_time": "2026-11-28T08:04:00",
     "estimate_time": "2026-11-28T10:00:00"
+  },
+  {
+    "id": 1824000,
+    "lat": 39.36074847,
+    "lng": -83.3695125173945,
+    "customers_affected": 2,
+    "county": "HIGHLAND",
+    "indicator": "D",
+    "outage_time": "2026-11-28T08:38:00",
+    "estimate_time": null
   }
 ]

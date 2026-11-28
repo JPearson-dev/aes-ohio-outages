@@ -1,24 +1,35 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.36161177</LAT>
-    <LNG>-83.3683757805041</LNG>
+    <LAT>39.36074847</LAT>
+    <LNG>-83.3695125173945</LNG>
     <TOTALCUSTS>17</TOTALCUSTS>
     <INCIDENTID>1823990</INCIDENTID>
     <IND>D</IND>
     <COUNTY>HIGHLAND</COUNTY>
-    <total>18</total>
+    <total>20</total>
     <OutageTime>11/28/2026 08:04 AM</OutageTime>
     <EstimateTime>11/28/2026 10:00 AM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>40.45433366</LAT>
-    <LNG>-84.2507714160392</LNG>
+    <LAT>39.36074847</LAT>
+    <LNG>-83.3695125173945</LNG>
+    <TOTALCUSTS>2</TOTALCUSTS>
+    <INCIDENTID>1824000</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>HIGHLAND</COUNTY>
+    <total>20</total>
+    <OutageTime>11/28/2026 08:38 AM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>40.45347036</LAT>
+    <LNG>-84.2519278600102</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1823987</INCIDENTID>
     <IND>D</IND>
     <COUNTY>SHELBY</COUNTY>
-    <total>18</total>
+    <total>20</total>
     <OutageTime>11/28/2026 07:52 AM</OutageTime>
     <EstimateTime>11/28/2026 10:00 AM</EstimateTime>
   </Markers>
@@ -68,7 +79,7 @@
   </Counties>
   <Counties>
     <County>HIGHLAND</County>
-    <TotOut>17</TotOut>
+    <TotOut>19</TotOut>
   </Counties>
   <Counties>
     <County>LOGAN</County>
@@ -121,7 +132,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>18</TotalOut>
-    <Outageat>11/28/2026 8:35:31 AM</Outageat>
+    <TotalOut>20</TotalOut>
+    <Outageat>11/28/2026 8:50:31 AM</Outageat>
   </Message>
 </Incidents>
