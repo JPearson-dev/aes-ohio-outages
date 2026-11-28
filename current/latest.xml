@@ -1,15 +1,26 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.72745867</LAT>
-    <LNG>-84.1234207957578</LNG>
+    <LAT>39.36296473</LAT>
+    <LNG>-83.3771629167516</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1824006</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>HIGHLAND</COUNTY>
+    <total>18</total>
+    <OutageTime>11/28/2026 09:21 AM</OutageTime>
+    <EstimateTime>11/28/2026 12:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.72954127</LAT>
+    <LNG>-84.1206629458157</LNG>
     <TOTALCUSTS>17</TOTALCUSTS>
     <INCIDENTID>1824005</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>17</total>
+    <total>18</total>
     <OutageTime>11/28/2026 09:02 AM</OutageTime>
-    <EstimateTime>11/28/2026 01:00 PM</EstimateTime>
+    <EstimateTime>11/28/2026 11:00 AM</EstimateTime>
   </Markers>
   <Counties>
     <County>AUGLAIZE</County>
@@ -57,7 +68,7 @@
   </Counties>
   <Counties>
     <County>HIGHLAND</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>LOGAN</County>
@@ -110,7 +121,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>17</TotalOut>
-    <Outageat>11/28/2026 9:20:31 AM</Outageat>
+    <TotalOut>18</TotalOut>
+    <Outageat>11/28/2026 9:35:31 AM</Outageat>
   </Message>
 </Incidents>
