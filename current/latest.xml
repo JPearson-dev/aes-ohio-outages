@@ -1,68 +1,46 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.66954385</LAT>
-    <LNG>-83.7219502960455</LNG>
+    <LAT>39.67028326</LAT>
+    <LNG>-83.7246484428478</LNG>
+    <TOTALCUSTS>55</TOTALCUSTS>
+    <INCIDENTID>1824112</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>GREENE</COUNTY>
+    <total>58</total>
+    <OutageTime>11/29/2026 09:07 AM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.67137725</LAT>
+    <LNG>-83.7195246572342</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824111</INCIDENTID>
     <IND>D</IND>
     <COUNTY>GREENE</COUNTY>
-    <total>164</total>
+    <total>58</total>
     <OutageTime>11/29/2026 09:11 AM</OutageTime>
     <EstimateTime>null</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.66984409</LAT>
-    <LNG>-83.7259533290133</LNG>
-    <TOTALCUSTS>57</TOTALCUSTS>
-    <INCIDENTID>1824113</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>GREENE</COUNTY>
-    <total>164</total>
-    <OutageTime>11/29/2026 09:07 AM</OutageTime>
-    <EstimateTime>null</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.66844986</LAT>
-    <LNG>-83.7270740402834</LNG>
-    <TOTALCUSTS>95</TOTALCUSTS>
-    <INCIDENTID>1824112</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>GREENE</COUNTY>
-    <total>164</total>
-    <OutageTime>11/29/2026 09:07 AM</OutageTime>
-    <EstimateTime>null</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>40.24395184</LAT>
-    <LNG>-84.4000101674759</LNG>
+    <LAT>40.24578524</LAT>
+    <LNG>-84.3975624753871</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824101</INCIDENTID>
     <IND>D</IND>
     <COUNTY>SHELBY</COUNTY>
-    <total>164</total>
+    <total>58</total>
     <OutageTime>11/29/2026 06:02 AM</OutageTime>
     <EstimateTime>null</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>40.24096397</LAT>
-    <LNG>-84.3969445647516</LNG>
-    <TOTALCUSTS>9</TOTALCUSTS>
-    <INCIDENTID>1824102</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>SHELBY</COUNTY>
-    <total>164</total>
-    <OutageTime>11/29/2026 05:10 AM</OutageTime>
-    <EstimateTime>null</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.57942294</LAT>
-    <LNG>-84.1718719194607</LNG>
+    <LAT>39.58125634</LAT>
+    <LNG>-84.1694496812444</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824098</INCIDENTID>
     <IND>D</IND>
     <COUNTY>WARREN</COUNTY>
-    <total>164</total>
+    <total>58</total>
     <OutageTime>11/29/2026 04:59 AM</OutageTime>
     <EstimateTime>null</EstimateTime>
   </Markers>
@@ -104,7 +82,7 @@
   </Counties>
   <Counties>
     <County>GREENE</County>
-    <TotOut>153</TotOut>
+    <TotOut>56</TotOut>
   </Counties>
   <Counties>
     <County>HARDIN</County>
@@ -148,7 +126,7 @@
   </Counties>
   <Counties>
     <County>SHELBY</County>
-    <TotOut>10</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>UNION</County>
@@ -165,7 +143,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>164</TotalOut>
-    <Outageat>11/29/2026 9:20:30 AM</Outageat>
+    <TotalOut>58</TotalOut>
+    <Outageat>11/29/2026 9:35:30 AM</Outageat>
   </Message>
 </Incidents>
