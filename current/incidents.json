@@ -1,8 +1,8 @@
 [
   {
     "id": 1824098,
-    "lat": 39.57788324,
-    "lng": -84.173906129225,
+    "lat": 39.57822144,
+    "lng": -84.1734593085831,
     "customers_affected": 1,
     "county": "WARREN",
     "indicator": "D",
@@ -11,8 +11,8 @@
   },
   {
     "id": 1824101,
-    "lat": 40.24241214,
-    "lng": -84.4020657535505,
+    "lat": 40.24275034,
+    "lng": -84.4016142375341,
     "customers_affected": 1,
     "county": "SHELBY",
     "indicator": "D",
@@ -21,12 +21,22 @@
   },
   {
     "id": 1824102,
-    "lat": 40.23942427,
-    "lng": -84.3990000530476,
+    "lat": 40.23976247,
+    "lng": -84.3985485585086,
     "customers_affected": 9,
     "county": "SHELBY",
     "indicator": "D",
     "outage_time": "2026-11-29T05:10:00",
+    "estimate_time": null
+  },
+  {
+    "id": 1824103,
+    "lat": 39.74873867,
+    "lng": -84.2097906837316,
+    "customers_affected": 1,
+    "county": "MONTGOMERY",
+    "indicator": "D",
+    "outage_time": "2026-11-29T07:06:00",
     "estimate_time": null
   }
 ]

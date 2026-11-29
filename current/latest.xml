@@ -1,35 +1,46 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>40.23942427</LAT>
-    <LNG>-84.3990000530476</LNG>
-    <TOTALCUSTS>9</TOTALCUSTS>
-    <INCIDENTID>1824102</INCIDENTID>
+    <LAT>39.74873867</LAT>
+    <LNG>-84.2097906837316</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1824103</INCIDENTID>
     <IND>D</IND>
-    <COUNTY>SHELBY</COUNTY>
-    <total>11</total>
-    <OutageTime>11/29/2026 05:10 AM</OutageTime>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>12</total>
+    <OutageTime>11/29/2026 07:06 AM</OutageTime>
     <EstimateTime>null</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>40.24241214</LAT>
-    <LNG>-84.4020657535505</LNG>
+    <LAT>40.24275034</LAT>
+    <LNG>-84.4016142375341</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824101</INCIDENTID>
     <IND>D</IND>
     <COUNTY>SHELBY</COUNTY>
-    <total>11</total>
+    <total>12</total>
     <OutageTime>11/29/2026 06:02 AM</OutageTime>
     <EstimateTime>null</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.57788324</LAT>
-    <LNG>-84.173906129225</LNG>
+    <LAT>40.23976247</LAT>
+    <LNG>-84.3985485585086</LNG>
+    <TOTALCUSTS>9</TOTALCUSTS>
+    <INCIDENTID>1824102</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>SHELBY</COUNTY>
+    <total>12</total>
+    <OutageTime>11/29/2026 05:10 AM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.57822144</LAT>
+    <LNG>-84.1734593085831</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824098</INCIDENTID>
     <IND>D</IND>
     <COUNTY>WARREN</COUNTY>
-    <total>11</total>
+    <total>12</total>
     <OutageTime>11/29/2026 04:59 AM</OutageTime>
     <EstimateTime>null</EstimateTime>
   </Markers>
@@ -99,7 +110,7 @@
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>PICKAWAY</County>
@@ -132,7 +143,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>11</TotalOut>
-    <Outageat>11/29/2026 7:05:31 AM</Outageat>
+    <TotalOut>12</TotalOut>
+    <Outageat>11/29/2026 7:20:31 AM</Outageat>
   </Message>
 </Incidents>
