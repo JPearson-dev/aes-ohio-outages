@@ -1,57 +1,68 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.73607295</LAT>
-    <LNG>-84.019701977181</LNG>
+    <LAT>39.73665145</LAT>
+    <LNG>-84.018935814525</LNG>
     <TOTALCUSTS>3</TOTALCUSTS>
     <INCIDENTID>1824105</INCIDENTID>
     <IND>D</IND>
     <COUNTY>GREENE</COUNTY>
-    <total>15</total>
+    <total>26</total>
     <OutageTime>11/29/2026 07:59 AM</OutageTime>
     <EstimateTime>null</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.75028727</LAT>
-    <LNG>-84.2077392694016</LNG>
+    <LAT>39.64758063</LAT>
+    <LNG>-84.2392569156214</LNG>
+    <TOTALCUSTS>11</TOTALCUSTS>
+    <INCIDENTID>1824106</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>26</total>
+    <OutageTime>11/29/2026 08:09 AM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.75086577</LAT>
+    <LNG>-84.2069729364622</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824103</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>15</total>
+    <total>26</total>
     <OutageTime>11/29/2026 07:06 AM</OutageTime>
     <EstimateTime>null</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>40.24429894</LAT>
-    <LNG>-84.3995467694591</LNG>
+    <LAT>40.24487744</LAT>
+    <LNG>-84.3987744394311</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824101</INCIDENTID>
     <IND>D</IND>
     <COUNTY>SHELBY</COUNTY>
-    <total>15</total>
+    <total>26</total>
     <OutageTime>11/29/2026 06:02 AM</OutageTime>
     <EstimateTime>null</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>40.24131107</LAT>
-    <LNG>-84.3964811887774</LNG>
+    <LAT>40.24188957</LAT>
+    <LNG>-84.395708895487</LNG>
     <TOTALCUSTS>9</TOTALCUSTS>
     <INCIDENTID>1824102</INCIDENTID>
     <IND>D</IND>
     <COUNTY>SHELBY</COUNTY>
-    <total>15</total>
+    <total>26</total>
     <OutageTime>11/29/2026 05:10 AM</OutageTime>
     <EstimateTime>null</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.57977004</LAT>
-    <LNG>-84.1714133403809</LNG>
+    <LAT>39.58034854</LAT>
+    <LNG>-84.1706490419146</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824098</INCIDENTID>
     <IND>D</IND>
     <COUNTY>WARREN</COUNTY>
-    <total>15</total>
+    <total>26</total>
     <OutageTime>11/29/2026 04:59 AM</OutageTime>
     <EstimateTime>null</EstimateTime>
   </Markers>
@@ -121,7 +132,7 @@
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
-    <TotOut>1</TotOut>
+    <TotOut>12</TotOut>
   </Counties>
   <Counties>
     <County>PICKAWAY</County>
@@ -154,7 +165,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>15</TotalOut>
-    <Outageat>11/29/2026 8:05:31 AM</Outageat>
+    <TotalOut>26</TotalOut>
+    <Outageat>11/29/2026 8:20:31 AM</Outageat>
   </Message>
 </Incidents>
