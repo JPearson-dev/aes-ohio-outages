@@ -1,24 +1,13 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.9010324467496</LAT>
-    <LNG>-84.1265457299988</LNG>
-    <TOTALCUSTS>752</TOTALCUSTS>
-    <INCIDENTID>299670</INCIDENTID>
-    <IND>T</IND>
-    <COUNTY>MIAMI</COUNTY>
-    <total>753</total>
-    <OutageTime>11/28/2026 09:46 PM</OutageTime>
-    <EstimateTime>11/29/2026 01:00 AM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.74807117</LAT>
-    <LNG>-84.2106749140462</LNG>
+    <LAT>39.75014487</LAT>
+    <LNG>-84.207927905202</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824066</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>753</total>
+    <total>1</total>
     <OutageTime>11/28/2026 10:39 PM</OutageTime>
     <EstimateTime>null</EstimateTime>
   </Markers>
@@ -84,7 +73,7 @@
   </Counties>
   <Counties>
     <County>MIAMI</County>
-    <TotOut>752</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
@@ -121,7 +110,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>753</TotalOut>
-    <Outageat>11/29/2026 12:20:31 AM</Outageat>
+    <TotalOut>1</TotalOut>
+    <Outageat>11/29/2026 12:35:31 AM</Outageat>
   </Message>
 </Incidents>
