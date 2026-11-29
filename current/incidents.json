@@ -1,8 +1,8 @@
 [
   {
     "id": 1824098,
-    "lat": 39.58044644,
-    "lng": -84.1705196990972,
+    "lat": 39.57942294,
+    "lng": -84.1718719194607,
     "customers_affected": 1,
     "county": "WARREN",
     "indicator": "D",
@@ -11,8 +11,8 @@
   },
   {
     "id": 1824101,
-    "lat": 40.24497534,
-    "lng": -84.3986437374264,
+    "lat": 40.24395184,
+    "lng": -84.4000101674759,
     "customers_affected": 1,
     "county": "SHELBY",
     "indicator": "D",
@@ -21,8 +21,8 @@
   },
   {
     "id": 1824102,
-    "lat": 40.24198747,
-    "lng": -84.3955781996994,
+    "lat": 40.24096397,
+    "lng": -84.3969445647516,
     "customers_affected": 9,
     "county": "SHELBY",
     "indicator": "D",
@@ -30,13 +30,33 @@
     "estimate_time": null
   },
   {
-    "id": 1824106,
-    "lat": 39.64767853,
-    "lng": -84.2391274374182,
-    "customers_affected": 11,
-    "county": "MONTGOMERY",
+    "id": 1824111,
+    "lat": 39.66954385,
+    "lng": -83.7219502960455,
+    "customers_affected": 1,
+    "county": "GREENE",
     "indicator": "D",
-    "outage_time": "2026-11-29T08:09:00",
+    "outage_time": "2026-11-29T09:11:00",
+    "estimate_time": null
+  },
+  {
+    "id": 1824112,
+    "lat": 39.66844986,
+    "lng": -83.7270740402834,
+    "customers_affected": 95,
+    "county": "GREENE",
+    "indicator": "D",
+    "outage_time": "2026-11-29T09:07:00",
+    "estimate_time": null
+  },
+  {
+    "id": 1824113,
+    "lat": 39.66984409,
+    "lng": -83.7259533290133,
+    "customers_affected": 57,
+    "county": "GREENE",
+    "indicator": "D",
+    "outage_time": "2026-11-29T09:07:00",
     "estimate_time": null
   }
 ]
