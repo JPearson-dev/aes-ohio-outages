@@ -1,46 +1,57 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.75004697</LAT>
-    <LNG>-84.2080575923149</LNG>
+    <LAT>39.73607295</LAT>
+    <LNG>-84.019701977181</LNG>
+    <TOTALCUSTS>3</TOTALCUSTS>
+    <INCIDENTID>1824105</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>GREENE</COUNTY>
+    <total>15</total>
+    <OutageTime>11/29/2026 07:59 AM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.75028727</LAT>
+    <LNG>-84.2077392694016</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824103</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>12</total>
+    <total>15</total>
     <OutageTime>11/29/2026 07:06 AM</OutageTime>
     <EstimateTime>null</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>40.24405864</LAT>
-    <LNG>-84.3998675834707</LNG>
+    <LAT>40.24429894</LAT>
+    <LNG>-84.3995467694591</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824101</INCIDENTID>
     <IND>D</IND>
     <COUNTY>SHELBY</COUNTY>
-    <total>12</total>
+    <total>15</total>
     <OutageTime>11/29/2026 06:02 AM</OutageTime>
     <EstimateTime>null</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>40.24107077</LAT>
-    <LNG>-84.3968019875288</LNG>
+    <LAT>40.24131107</LAT>
+    <LNG>-84.3964811887774</LNG>
     <TOTALCUSTS>9</TOTALCUSTS>
     <INCIDENTID>1824102</INCIDENTID>
     <IND>D</IND>
     <COUNTY>SHELBY</COUNTY>
-    <total>12</total>
+    <total>15</total>
     <OutageTime>11/29/2026 05:10 AM</OutageTime>
     <EstimateTime>null</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.57952974</LAT>
-    <LNG>-84.1717308182054</LNG>
+    <LAT>39.57977004</LAT>
+    <LNG>-84.1714133403809</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824098</INCIDENTID>
     <IND>D</IND>
     <COUNTY>WARREN</COUNTY>
-    <total>12</total>
+    <total>15</total>
     <OutageTime>11/29/2026 04:59 AM</OutageTime>
     <EstimateTime>null</EstimateTime>
   </Markers>
@@ -82,7 +93,7 @@
   </Counties>
   <Counties>
     <County>GREENE</County>
-    <TotOut>0</TotOut>
+    <TotOut>3</TotOut>
   </Counties>
   <Counties>
     <County>HARDIN</County>
@@ -143,7 +154,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>12</TotalOut>
-    <Outageat>11/29/2026 7:50:31 AM</Outageat>
+    <TotalOut>15</TotalOut>
+    <Outageat>11/29/2026 8:05:31 AM</Outageat>
   </Message>
 </Incidents>
