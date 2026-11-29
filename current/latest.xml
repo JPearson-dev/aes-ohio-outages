@@ -1,13 +1,35 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.57833714</LAT>
-    <LNG>-84.1733064488898</LNG>
+    <LAT>40.24062577</LAT>
+    <LNG>-84.3973960592906</LNG>
+    <TOTALCUSTS>4</TOTALCUSTS>
+    <INCIDENTID>1824099</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>SHELBY</COUNTY>
+    <total>7</total>
+    <OutageTime>11/29/2026 05:10 AM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>40.24171398</LAT>
+    <LNG>-84.3960854568127</LNG>
+    <TOTALCUSTS>2</TOTALCUSTS>
+    <INCIDENTID>1824100</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>SHELBY</COUNTY>
+    <total>7</total>
+    <OutageTime>11/29/2026 05:10 AM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.57908474</LAT>
+    <LNG>-84.1723187401026</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824098</INCIDENTID>
     <IND>D</IND>
     <COUNTY>WARREN</COUNTY>
-    <total>1</total>
+    <total>7</total>
     <OutageTime>11/29/2026 04:59 AM</OutageTime>
     <EstimateTime>null</EstimateTime>
   </Markers>
@@ -93,7 +115,7 @@
   </Counties>
   <Counties>
     <County>SHELBY</County>
-    <TotOut>0</TotOut>
+    <TotOut>6</TotOut>
   </Counties>
   <Counties>
     <County>UNION</County>
@@ -110,7 +132,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>1</TotalOut>
-    <Outageat>11/29/2026 5:05:31 AM</Outageat>
+    <TotalOut>7</TotalOut>
+    <Outageat>11/29/2026 5:20:31 AM</Outageat>
   </Message>
 </Incidents>
