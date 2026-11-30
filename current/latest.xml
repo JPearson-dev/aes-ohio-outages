@@ -1,69 +1,36 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>40.00531719</LAT>
-    <LNG>-84.1962288361922</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1824357</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MIAMI</COUNTY>
-    <total>119</total>
-    <OutageTime>11/30/2026 03:30 PM</OutageTime>
-    <EstimateTime>null</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.6485931</LAT>
-    <LNG>-84.2111227983708</LNG>
+    <LAT>39.651539</LAT>
+    <LNG>-84.2072265093131</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824348</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>119</total>
+    <total>3</total>
     <OutageTime>11/30/2026 02:44 PM</OutageTime>
     <EstimateTime>null</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.81626392</LAT>
-    <LNG>-84.3127670392434</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1824356</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MONTGOMERY</COUNTY>
-    <total>119</total>
-    <OutageTime>11/30/2026 03:26 PM</OutageTime>
-    <EstimateTime>null</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>40.29522818</LAT>
-    <LNG>-84.1586380790408</LNG>
-    <TOTALCUSTS>114</TOTALCUSTS>
-    <INCIDENTID>1824319</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>SHELBY</COUNTY>
-    <total>119</total>
-    <OutageTime>11/30/2026 12:47 PM</OutageTime>
-    <EstimateTime>null</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.441808</LAT>
-    <LNG>-84.0091813104054</LNG>
+    <LAT>39.4447539</LAT>
+    <LNG>-84.0052975079249</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824343</INCIDENTID>
     <IND>D</IND>
     <COUNTY>WARREN</COUNTY>
-    <total>119</total>
+    <total>3</total>
     <OutageTime>11/30/2026 02:23 PM</OutageTime>
     <EstimateTime>null</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.4781425</LAT>
-    <LNG>-84.0455709722854</LNG>
+    <LAT>39.4810884</LAT>
+    <LNG>-84.0416849854661</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824355</INCIDENTID>
     <IND>D</IND>
     <COUNTY>WARREN</COUNTY>
-    <total>119</total>
-    <OutageTime>11/30/2026 03:18 PM</OutageTime>
+    <total>3</total>
+    <OutageTime>11/30/2026 03:16 PM</OutageTime>
     <EstimateTime>null</EstimateTime>
   </Markers>
   <Counties>
@@ -128,11 +95,11 @@
   </Counties>
   <Counties>
     <County>MIAMI</County>
-    <TotOut>1</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
-    <TotOut>2</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>PICKAWAY</County>
@@ -148,7 +115,7 @@
   </Counties>
   <Counties>
     <County>SHELBY</County>
-    <TotOut>114</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>UNION</County>
@@ -165,7 +132,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>119</TotalOut>
-    <Outageat>11/30/2026 3:35:31 PM</Outageat>
+    <TotalOut>3</TotalOut>
+    <Outageat>11/30/2026 3:50:31 PM</Outageat>
   </Message>
 </Incidents>
