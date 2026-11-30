@@ -1,25 +1,36 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.477564</LAT>
-    <LNG>-84.0463340814796</LNG>
+    <LAT>39.8709648</LAT>
+    <LNG>-84.7781102748554</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1824355</INCIDENTID>
+    <INCIDENTID>1824366</INCIDENTID>
     <IND>D</IND>
-    <COUNTY>WARREN</COUNTY>
-    <total>2</total>
-    <OutageTime>11/30/2026 03:16 PM</OutageTime>
+    <COUNTY>PREBLE</COUNTY>
+    <total>3</total>
+    <OutageTime>11/30/2026 04:55 PM</OutageTime>
     <EstimateTime>null</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.4412295</LAT>
-    <LNG>-84.0099439906508</LNG>
+    <LAT>39.4445047</LAT>
+    <LNG>-84.0056260471075</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824343</INCIDENTID>
     <IND>D</IND>
     <COUNTY>WARREN</COUNTY>
-    <total>2</total>
+    <total>3</total>
     <OutageTime>11/30/2026 02:23 PM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.4808392</LAT>
+    <LNG>-84.0420137094266</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1824355</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>WARREN</COUNTY>
+    <total>3</total>
+    <OutageTime>11/30/2026 03:16 PM</OutageTime>
     <EstimateTime>null</EstimateTime>
   </Markers>
   <Counties>
@@ -96,7 +107,7 @@
   </Counties>
   <Counties>
     <County>PREBLE</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>ROSS</County>
@@ -121,7 +132,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>2</TotalOut>
-    <Outageat>11/30/2026 4:50:31 PM</Outageat>
+    <TotalOut>3</TotalOut>
+    <Outageat>11/30/2026 5:05:32 PM</Outageat>
   </Message>
 </Incidents>
