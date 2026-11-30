@@ -1,14 +1,25 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.67156178</LAT>
-    <LNG>-84.2376808484192</LNG>
+    <LAT>39.67339518</LAT>
+    <LNG>-84.2352550804252</LNG>
     <TOTALCUSTS>2</TOTALCUSTS>
     <INCIDENTID>1824223</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>2</total>
+    <total>16</total>
     <OutageTime>11/30/2026 08:27 AM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>40.24573609</LAT>
+    <LNG>-84.3899550868182</LNG>
+    <TOTALCUSTS>14</TOTALCUSTS>
+    <INCIDENTID>1824292</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>SHELBY</COUNTY>
+    <total>16</total>
+    <OutageTime>11/30/2026 10:37 AM</OutageTime>
     <EstimateTime>null</EstimateTime>
   </Markers>
   <Counties>
@@ -93,7 +104,7 @@
   </Counties>
   <Counties>
     <County>SHELBY</County>
-    <TotOut>0</TotOut>
+    <TotOut>14</TotOut>
   </Counties>
   <Counties>
     <County>UNION</County>
@@ -110,7 +121,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>2</TotalOut>
-    <Outageat>11/30/2026 10:35:31 AM</Outageat>
+    <TotalOut>16</TotalOut>
+    <Outageat>11/30/2026 10:50:31 AM</Outageat>
   </Message>
 </Incidents>
