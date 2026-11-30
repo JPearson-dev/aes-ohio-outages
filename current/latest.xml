@@ -1,24 +1,35 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.6008709</LAT>
-    <LNG>-84.0395898713306</LNG>
+    <LAT>39.45854581</LAT>
+    <LNG>-83.8005791815033</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1824189</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>CLINTON</COUNTY>
+    <total>14</total>
+    <OutageTime>11/30/2026 12:29 AM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.6008976</LAT>
+    <LNG>-84.0395545850234</LNG>
     <TOTALCUSTS>10</TOTALCUSTS>
     <INCIDENTID>1824180</INCIDENTID>
     <IND>D</IND>
     <COUNTY>GREENE</COUNTY>
-    <total>13</total>
+    <total>14</total>
     <OutageTime>11/29/2026 07:56 PM</OutageTime>
     <EstimateTime>null</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.88228674</LAT>
-    <LNG>-84.371723136803</LNG>
+    <LAT>39.88231344</LAT>
+    <LNG>-84.3716876949183</LNG>
     <TOTALCUSTS>3</TOTALCUSTS>
     <INCIDENTID>1824150</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>13</total>
+    <total>14</total>
     <OutageTime>11/29/2026 05:23 PM</OutageTime>
     <EstimateTime>null</EstimateTime>
   </Markers>
@@ -44,7 +55,7 @@
   </Counties>
   <Counties>
     <County>CLINTON</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>DARKE</County>
@@ -121,7 +132,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>13</TotalOut>
-    <Outageat>11/30/2026 12:20:30 AM</Outageat>
+    <TotalOut>14</TotalOut>
+    <Outageat>11/30/2026 12:35:31 AM</Outageat>
   </Message>
 </Incidents>
