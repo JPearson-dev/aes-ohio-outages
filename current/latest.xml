@@ -1,8 +1,8 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.9336915</LAT>
-    <LNG>-84.1597976725106</LNG>
+    <LAT>39.9333177</LAT>
+    <LNG>-84.1602942698827</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824191</INCIDENTID>
     <IND>D</IND>
@@ -12,19 +12,8 @@
     <EstimateTime>null</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.78197956</LAT>
-    <LNG>-84.2544980913166</LNG>
-    <TOTALCUSTS>29</TOTALCUSTS>
-    <INCIDENTID>1824190</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MONTGOMERY</COUNTY>
-    <total>32</total>
-    <OutageTime>11/30/2026 12:41 AM</OutageTime>
-    <EstimateTime>null</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.7133792</LAT>
-    <LNG>-84.1576365195559</LNG>
+    <LAT>39.7130054</LAT>
+    <LNG>-84.1581314043807</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824200</INCIDENTID>
     <IND>D</IND>
@@ -34,14 +23,35 @@
     <EstimateTime>null</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.76920019</LAT>
-    <LNG>-84.2447304150189</LNG>
+    <LAT>39.76882639</LAT>
+    <LNG>-84.2452257319008</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824196</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
     <total>32</total>
     <OutageTime>11/30/2026 02:54 AM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.78160576</LAT>
+    <LNG>-84.254993507288</LNG>
+    <TOTALCUSTS>11</TOTALCUSTS>
+    <INCIDENTID>1824190</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>32</total>
+    <OutageTime>11/30/2026 12:41 AM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.7777177</LAT>
+    <LNG>-84.254728683818</LNG>
+    <TOTALCUSTS>18</TOTALCUSTS>
+    <INCIDENTID>1824209</INCIDENTID>
+    <IND>D</IND>
+    <total>32</total>
+    <OutageTime>11/30/2026 05:23 AM</OutageTime>
     <EstimateTime>null</EstimateTime>
   </Markers>
   <Counties>
@@ -110,7 +120,7 @@
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
-    <TotOut>31</TotOut>
+    <TotOut>13</TotOut>
   </Counties>
   <Counties>
     <County>PICKAWAY</County>
@@ -143,7 +153,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>32</TotalOut>
-    <Outageat>11/30/2026 7:05:31 AM</Outageat>
+    <TotalOut>14</TotalOut>
+    <Outageat>11/30/2026 7:20:31 AM</Outageat>
   </Message>
 </Incidents>
