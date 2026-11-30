@@ -1,8 +1,8 @@
 [
   {
     "id": 1824150,
-    "lat": 39.87910054,
-    "lng": -84.375952535045,
+    "lat": 39.88006174,
+    "lng": -84.3746766271954,
     "customers_affected": 5,
     "county": "MONTGOMERY",
     "indicator": "D",
@@ -11,8 +11,8 @@
   },
   {
     "id": 1824162,
-    "lat": 39.84974774,
-    "lng": -84.2020970868024,
+    "lat": 39.85070894,
+    "lng": -84.2008217669743,
     "customers_affected": 73,
     "county": "MONTGOMERY",
     "indicator": "D",
@@ -21,12 +21,32 @@
   },
   {
     "id": 1824175,
-    "lat": 39.80402818,
-    "lng": -84.2416044961889,
+    "lat": 39.80498938,
+    "lng": -84.2403300904689,
     "customers_affected": 1,
     "county": "MONTGOMERY",
     "indicator": "D",
     "outage_time": "2026-11-29T18:19:00",
+    "estimate_time": null
+  },
+  {
+    "id": 1824177,
+    "lat": 40.13268309,
+    "lng": -83.4756251295589,
+    "customers_affected": 1,
+    "county": "UNION",
+    "indicator": "D",
+    "outage_time": "2026-11-29T19:17:00",
+    "estimate_time": null
+  },
+  {
+    "id": 1824178,
+    "lat": 39.45629411,
+    "lng": -83.8035484292808,
+    "customers_affected": 6,
+    "county": "CLINTON",
+    "indicator": "D",
+    "outage_time": "2026-11-29T19:21:00",
     "estimate_time": null
   }
 ]
