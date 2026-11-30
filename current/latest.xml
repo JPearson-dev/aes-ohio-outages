@@ -1,46 +1,68 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.6018766</LAT>
-    <LNG>-84.0382607537616</LNG>
+    <LAT>39.5999008</LAT>
+    <LNG>-84.0408719404899</LNG>
     <TOTALCUSTS>10</TOTALCUSTS>
     <INCIDENTID>1824180</INCIDENTID>
     <IND>D</IND>
     <COUNTY>GREENE</COUNTY>
-    <total>89</total>
+    <total>91</total>
     <OutageTime>11/29/2026 07:56 PM</OutageTime>
     <EstimateTime>null</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.85393964</LAT>
-    <LNG>-84.1965352753298</LNG>
+    <LAT>40.04374523</LAT>
+    <LNG>-84.1868304647756</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1824181</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MIAMI</COUNTY>
+    <total>91</total>
+    <OutageTime>11/29/2026 08:32 PM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>40.0464985</LAT>
+    <LNG>-84.1602663827034</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1824182</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MIAMI</COUNTY>
+    <total>91</total>
+    <OutageTime>11/29/2026 08:40 PM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.85196384</LAT>
+    <LNG>-84.1991567660876</LNG>
     <TOTALCUSTS>73</TOTALCUSTS>
     <INCIDENTID>1824162</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>89</total>
+    <total>91</total>
     <OutageTime>11/29/2026 05:34 PM</OutageTime>
     <EstimateTime>null</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.88329244</LAT>
-    <LNG>-84.3703881591456</LNG>
+    <LAT>39.88131664</LAT>
+    <LNG>-84.3730108586141</LNG>
     <TOTALCUSTS>5</TOTALCUSTS>
     <INCIDENTID>1824150</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>89</total>
+    <total>91</total>
     <OutageTime>11/29/2026 05:23 PM</OutageTime>
     <EstimateTime>null</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>40.13591379</LAT>
-    <LNG>-83.471319526347</LNG>
+    <LAT>40.13393799</LAT>
+    <LNG>-83.4739527051708</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824177</INCIDENTID>
     <IND>D</IND>
     <COUNTY>UNION</COUNTY>
-    <total>89</total>
+    <total>91</total>
     <OutageTime>11/29/2026 07:17 PM</OutageTime>
     <EstimateTime>null</EstimateTime>
   </Markers>
@@ -106,7 +128,7 @@
   </Counties>
   <Counties>
     <County>MIAMI</County>
-    <TotOut>0</TotOut>
+    <TotOut>2</TotOut>
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
@@ -143,7 +165,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>89</TotalOut>
-    <Outageat>11/29/2026 8:35:31 PM</Outageat>
+    <TotalOut>91</TotalOut>
+    <Outageat>11/29/2026 8:50:31 PM</Outageat>
   </Message>
 </Incidents>
