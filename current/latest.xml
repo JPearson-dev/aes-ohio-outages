@@ -1,47 +1,36 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.40721865</LAT>
-    <LNG>-83.7909135344976</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1824176</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>CLINTON</COUNTY>
-    <total>80</total>
-    <OutageTime>11/29/2026 06:44 PM</OutageTime>
-    <EstimateTime>null</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.85102044</LAT>
-    <LNG>-84.2004084688818</LNG>
-    <TOTALCUSTS>73</TOTALCUSTS>
-    <INCIDENTID>1824162</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MONTGOMERY</COUNTY>
-    <total>80</total>
-    <OutageTime>11/29/2026 05:34 PM</OutageTime>
-    <EstimateTime>null</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.88037324</LAT>
-    <LNG>-84.3742631385405</LNG>
-    <TOTALCUSTS>5</TOTALCUSTS>
-    <INCIDENTID>1824150</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MONTGOMERY</COUNTY>
-    <total>80</total>
-    <OutageTime>11/29/2026 05:23 PM</OutageTime>
-    <EstimateTime>null</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.80530088</LAT>
-    <LNG>-84.2399170886151</LNG>
+    <LAT>39.80402818</LAT>
+    <LNG>-84.2416044961889</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824175</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>80</total>
+    <total>79</total>
     <OutageTime>11/29/2026 06:19 PM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.87910054</LAT>
+    <LNG>-84.375952535045</LNG>
+    <TOTALCUSTS>5</TOTALCUSTS>
+    <INCIDENTID>1824150</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>79</total>
+    <OutageTime>11/29/2026 05:23 PM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.84974774</LAT>
+    <LNG>-84.2020970868024</LNG>
+    <TOTALCUSTS>73</TOTALCUSTS>
+    <INCIDENTID>1824162</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>79</total>
+    <OutageTime>11/29/2026 05:34 PM</OutageTime>
     <EstimateTime>null</EstimateTime>
   </Markers>
   <Counties>
@@ -66,7 +55,7 @@
   </Counties>
   <Counties>
     <County>CLINTON</County>
-    <TotOut>1</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>DARKE</County>
@@ -143,7 +132,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>80</TotalOut>
-    <Outageat>11/29/2026 7:05:32 PM</Outageat>
+    <TotalOut>79</TotalOut>
+    <Outageat>11/29/2026 7:20:31 PM</Outageat>
   </Message>
 </Incidents>
