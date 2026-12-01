@@ -1,25 +1,36 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.80189315</LAT>
-    <LNG>-84.2474327878335</LNG>
+    <LAT>40.0265329</LAT>
+    <LNG>-84.6504705306001</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1824493</INCIDENTID>
+    <INCIDENTID>1824499</INCIDENTID>
     <IND>D</IND>
-    <COUNTY>MONTGOMERY</COUNTY>
-    <total>2</total>
-    <OutageTime>12/01/2026 04:13 PM</OutageTime>
+    <COUNTY>DARKE</COUNTY>
+    <total>3</total>
+    <OutageTime>12/01/2026 05:14 PM</OutageTime>
     <EstimateTime>null</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.78019817</LAT>
-    <LNG>-84.2130087368574</LNG>
+    <LAT>39.77733237</LAT>
+    <LNG>-84.2168067687132</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824497</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>2</total>
+    <total>3</total>
     <OutageTime>12/01/2026 04:44 PM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.79902735</LAT>
+    <LNG>-84.2512321103542</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1824493</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>3</total>
+    <OutageTime>12/01/2026 04:13 PM</OutageTime>
     <EstimateTime>null</EstimateTime>
   </Markers>
   <Counties>
@@ -48,7 +59,7 @@
   </Counties>
   <Counties>
     <County>DARKE</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>DELAWARE</County>
@@ -121,7 +132,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>2</TotalOut>
-    <Outageat>12/1/2026 5:05:31 PM</Outageat>
+    <TotalOut>3</TotalOut>
+    <Outageat>12/1/2026 5:20:31 PM</Outageat>
   </Message>
 </Incidents>
