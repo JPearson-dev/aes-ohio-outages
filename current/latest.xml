@@ -1,13 +1,24 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.54361756</LAT>
-    <LNG>-83.435836551331</LNG>
+    <LAT>40.12193794</LAT>
+    <LNG>-84.481208634242</LNG>
+    <TOTALCUSTS>7</TOTALCUSTS>
+    <INCIDENTID>1824422</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>DARKE</COUNTY>
+    <total>8</total>
+    <OutageTime>12/01/2026 10:03 AM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.54419606</LAT>
+    <LNG>-83.4350726704997</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824420</INCIDENTID>
     <IND>D</IND>
     <COUNTY>FAYETTE</COUNTY>
-    <total>1</total>
+    <total>8</total>
     <OutageTime>12/01/2026 09:57 AM</OutageTime>
     <EstimateTime>null</EstimateTime>
   </Markers>
@@ -37,7 +48,7 @@
   </Counties>
   <Counties>
     <County>DARKE</County>
-    <TotOut>0</TotOut>
+    <TotOut>7</TotOut>
   </Counties>
   <Counties>
     <County>DELAWARE</County>
@@ -110,7 +121,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>1</TotalOut>
-    <Outageat>12/1/2026 10:05:31 AM</Outageat>
+    <TotalOut>8</TotalOut>
+    <Outageat>12/1/2026 10:20:31 AM</Outageat>
   </Message>
 </Incidents>
