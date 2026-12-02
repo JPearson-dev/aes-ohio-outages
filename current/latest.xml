@@ -1,57 +1,35 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>40.14000527</LAT>
-    <LNG>-83.9516975064415</LNG>
+    <LAT>40.14033457</LAT>
+    <LNG>-83.9512585949392</LNG>
     <TOTALCUSTS>5</TOTALCUSTS>
     <INCIDENTID>1824545</INCIDENTID>
     <IND>D</IND>
     <COUNTY>CHAMPAIGN</COUNTY>
-    <total>9</total>
+    <total>7</total>
     <OutageTime>12/02/2026 08:46 AM</OutageTime>
     <EstimateTime>null</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.62958665</LAT>
-    <LNG>-83.5891879734416</LNG>
+    <LAT>39.62991595</LAT>
+    <LNG>-83.5887525685936</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824560</INCIDENTID>
     <IND>D</IND>
     <COUNTY>FAYETTE</COUNTY>
-    <total>9</total>
+    <total>7</total>
     <OutageTime>12/02/2026 09:29 AM</OutageTime>
     <EstimateTime>null</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.29330208</LAT>
-    <LNG>-83.5803530443258</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1824540</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>HIGHLAND</COUNTY>
-    <total>9</total>
-    <OutageTime>12/02/2026 08:34 AM</OutageTime>
-    <EstimateTime>null</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.77877891</LAT>
-    <LNG>-84.1564762359174</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1824555</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MONTGOMERY</COUNTY>
-    <total>9</total>
-    <OutageTime>12/02/2026 09:14 AM</OutageTime>
-    <EstimateTime>null</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.76796556</LAT>
-    <LNG>-84.2328097734264</LNG>
+    <LAT>39.76829486</LAT>
+    <LNG>-84.2323734270771</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824558</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>9</total>
+    <total>7</total>
     <OutageTime>12/02/2026 09:24 AM</OutageTime>
     <EstimateTime>null</EstimateTime>
   </Markers>
@@ -101,7 +79,7 @@
   </Counties>
   <Counties>
     <County>HIGHLAND</County>
-    <TotOut>1</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>LOGAN</County>
@@ -121,7 +99,7 @@
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
-    <TotOut>2</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>PICKAWAY</County>
@@ -154,7 +132,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>9</TotalOut>
-    <Outageat>12/2/2026 9:35:31 AM</Outageat>
+    <TotalOut>7</TotalOut>
+    <Outageat>12/2/2026 9:50:31 AM</Outageat>
   </Message>
 </Incidents>
