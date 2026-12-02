@@ -1,12 +1,32 @@
 [
   {
     "id": 1824540,
-    "lat": 39.29190478,
-    "lng": -83.5821909832288,
+    "lat": 39.29248328,
+    "lng": -83.5814300531097,
     "customers_affected": 1,
     "county": "HIGHLAND",
     "indicator": "D",
     "outage_time": "2026-12-02T08:34:00",
+    "estimate_time": null
+  },
+  {
+    "id": 1824545,
+    "lat": 40.13918647,
+    "lng": -83.9527888539607,
+    "customers_affected": 5,
+    "county": "CHAMPAIGN",
+    "indicator": "D",
+    "outage_time": "2026-12-02T08:46:00",
+    "estimate_time": null
+  },
+  {
+    "id": 1824551,
+    "lat": 39.68989292,
+    "lng": -84.0003825641183,
+    "customers_affected": 1,
+    "county": "GREENE",
+    "indicator": "D",
+    "outage_time": "2026-12-02T08:55:00",
     "estimate_time": null
   }
 ]

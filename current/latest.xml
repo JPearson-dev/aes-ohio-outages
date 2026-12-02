@@ -1,13 +1,35 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.29190478</LAT>
-    <LNG>-83.5821909832288</LNG>
+    <LAT>40.13918647</LAT>
+    <LNG>-83.9527888539607</LNG>
+    <TOTALCUSTS>5</TOTALCUSTS>
+    <INCIDENTID>1824545</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>CHAMPAIGN</COUNTY>
+    <total>7</total>
+    <OutageTime>12/02/2026 08:46 AM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.68989292</LAT>
+    <LNG>-84.0003825641183</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1824551</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>GREENE</COUNTY>
+    <total>7</total>
+    <OutageTime>12/02/2026 08:55 AM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.29248328</LAT>
+    <LNG>-83.5814300531097</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824540</INCIDENTID>
     <IND>D</IND>
     <COUNTY>HIGHLAND</COUNTY>
-    <total>1</total>
+    <total>7</total>
     <OutageTime>12/02/2026 08:34 AM</OutageTime>
     <EstimateTime>null</EstimateTime>
   </Markers>
@@ -25,7 +47,7 @@
   </Counties>
   <Counties>
     <County>CHAMPAIGN</County>
-    <TotOut>0</TotOut>
+    <TotOut>5</TotOut>
   </Counties>
   <Counties>
     <County>CLARK</County>
@@ -49,7 +71,7 @@
   </Counties>
   <Counties>
     <County>GREENE</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>HARDIN</County>
@@ -110,7 +132,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>1</TotalOut>
-    <Outageat>12/2/2026 8:50:31 AM</Outageat>
+    <TotalOut>7</TotalOut>
+    <Outageat>12/2/2026 9:05:31 AM</Outageat>
   </Message>
 </Incidents>
