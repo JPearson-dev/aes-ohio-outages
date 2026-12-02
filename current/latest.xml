@@ -1,47 +1,58 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>40.13903517</LAT>
-    <LNG>-83.9529905160023</LNG>
+    <LAT>40.13975607</LAT>
+    <LNG>-83.9520296556864</LNG>
     <TOTALCUSTS>5</TOTALCUSTS>
     <INCIDENTID>1824545</INCIDENTID>
     <IND>D</IND>
     <COUNTY>CHAMPAIGN</COUNTY>
-    <total>24</total>
+    <total>9</total>
     <OutageTime>12/02/2026 08:46 AM</OutageTime>
     <EstimateTime>null</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.75106301</LAT>
-    <LNG>-84.0800146628047</LNG>
+    <LAT>39.83263328</LAT>
+    <LNG>-83.6192127548308</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1824579</INCIDENTID>
+    <INCIDENTID>1824584</INCIDENTID>
     <IND>D</IND>
-    <COUNTY>GREENE</COUNTY>
-    <total>24</total>
-    <OutageTime>12/02/2026 10:26 AM</OutageTime>
+    <COUNTY>CLARK</COUNTY>
+    <total>9</total>
+    <OutageTime>12/02/2026 10:43 AM</OutageTime>
     <EstimateTime>null</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.85632971</LAT>
-    <LNG>-84.2984777094068</LNG>
+    <LAT>39.68360961</LAT>
+    <LNG>-83.8598641966864</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1824581</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>GREENE</COUNTY>
+    <total>9</total>
+    <OutageTime>12/02/2026 10:31 AM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.36135367</LAT>
+    <LNG>-83.3687156296775</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1824582</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>HIGHLAND</COUNTY>
+    <total>9</total>
+    <OutageTime>12/02/2026 10:36 AM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.85705061</LAT>
+    <LNG>-84.2975211261826</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824565</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>24</total>
+    <total>9</total>
     <OutageTime>12/02/2026 09:50 AM</OutageTime>
-    <EstimateTime>null</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.72652417</LAT>
-    <LNG>-84.1246582925266</LNG>
-    <TOTALCUSTS>17</TOTALCUSTS>
-    <INCIDENTID>1824574</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MONTGOMERY</COUNTY>
-    <total>24</total>
-    <OutageTime>12/02/2026 10:03 AM</OutageTime>
     <EstimateTime>null</EstimateTime>
   </Markers>
   <Counties>
@@ -62,7 +73,7 @@
   </Counties>
   <Counties>
     <County>CLARK</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>CLINTON</County>
@@ -90,7 +101,7 @@
   </Counties>
   <Counties>
     <County>HIGHLAND</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>LOGAN</County>
@@ -110,7 +121,7 @@
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
-    <TotOut>18</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>PICKAWAY</County>
@@ -143,7 +154,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>24</TotalOut>
-    <Outageat>12/2/2026 10:35:31 AM</Outageat>
+    <TotalOut>9</TotalOut>
+    <Outageat>12/2/2026 10:50:31 AM</Outageat>
   </Message>
 </Incidents>
