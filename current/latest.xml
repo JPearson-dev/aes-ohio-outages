@@ -1,5 +1,16 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
+  <Markers>
+    <LAT>39.38494269</LAT>
+    <LNG>-83.8705124101918</LNG>
+    <TOTALCUSTS>4</TOTALCUSTS>
+    <INCIDENTID>1824528</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>CLINTON</COUNTY>
+    <total>4</total>
+    <OutageTime>12/02/2026 01:09 AM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
   <Counties>
     <County>AUGLAIZE</County>
     <TotOut>0</TotOut>
@@ -22,7 +33,7 @@
   </Counties>
   <Counties>
     <County>CLINTON</County>
-    <TotOut>0</TotOut>
+    <TotOut>4</TotOut>
   </Counties>
   <Counties>
     <County>DARKE</County>
@@ -99,7 +110,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>0</TotalOut>
-    <Outageat>12/2/2026 5:35:31 AM</Outageat>
+    <TotalOut>4</TotalOut>
+    <Outageat>12/2/2026 5:50:31 AM</Outageat>
   </Message>
 </Incidents>
