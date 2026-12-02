@@ -1,8 +1,8 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>40.14290667</LAT>
-    <LNG>-83.9478303402322</LNG>
+    <LAT>40.13903517</LAT>
+    <LNG>-83.9529905160023</LNG>
     <TOTALCUSTS>5</TOTALCUSTS>
     <INCIDENTID>1824545</INCIDENTID>
     <IND>D</IND>
@@ -12,19 +12,19 @@
     <EstimateTime>null</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.63248805</LAT>
-    <LNG>-83.5853517037005</LNG>
+    <LAT>39.75106301</LAT>
+    <LNG>-84.0800146628047</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1824560</INCIDENTID>
+    <INCIDENTID>1824579</INCIDENTID>
     <IND>D</IND>
-    <COUNTY>FAYETTE</COUNTY>
+    <COUNTY>GREENE</COUNTY>
     <total>24</total>
-    <OutageTime>12/02/2026 09:29 AM</OutageTime>
+    <OutageTime>12/02/2026 10:26 AM</OutageTime>
     <EstimateTime>null</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.86020121</LAT>
-    <LNG>-84.2933405032024</LNG>
+    <LAT>39.85632971</LAT>
+    <LNG>-84.2984777094068</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824565</INCIDENTID>
     <IND>D</IND>
@@ -34,8 +34,8 @@
     <EstimateTime>null</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.73039567</LAT>
-    <LNG>-84.1195315201984</LNG>
+    <LAT>39.72652417</LAT>
+    <LNG>-84.1246582925266</LNG>
     <TOTALCUSTS>17</TOTALCUSTS>
     <INCIDENTID>1824574</INCIDENTID>
     <IND>D</IND>
@@ -78,11 +78,11 @@
   </Counties>
   <Counties>
     <County>FAYETTE</County>
-    <TotOut>1</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>GREENE</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>HARDIN</County>
@@ -144,6 +144,6 @@
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
     <TotalOut>24</TotalOut>
-    <Outageat>12/2/2026 10:20:31 AM</Outageat>
+    <Outageat>12/2/2026 10:35:31 AM</Outageat>
   </Message>
 </Incidents>
