@@ -1,38 +1,5 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
-  <Markers>
-    <LAT>39.67198262</LAT>
-    <LNG>-83.9553288397963</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1824608</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>GREENE</COUNTY>
-    <total>5</total>
-    <OutageTime>12/02/2026 01:14 PM</OutageTime>
-    <EstimateTime>null</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.68397451</LAT>
-    <LNG>-83.8593813127621</LNG>
-    <TOTALCUSTS>3</TOTALCUSTS>
-    <INCIDENTID>1824594</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>GREENE</COUNTY>
-    <total>5</total>
-    <OutageTime>12/02/2026 10:30 AM</OutageTime>
-    <EstimateTime>12/02/2026 02:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>40.00357109</LAT>
-    <LNG>-84.3477541888454</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1824603</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MIAMI</COUNTY>
-    <total>5</total>
-    <OutageTime>12/02/2026 12:12 PM</OutageTime>
-    <EstimateTime>12/02/2026 03:00 PM</EstimateTime>
-  </Markers>
   <Counties>
     <County>AUGLAIZE</County>
     <TotOut>0</TotOut>
@@ -71,7 +38,7 @@
   </Counties>
   <Counties>
     <County>GREENE</County>
-    <TotOut>4</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>HARDIN</County>
@@ -95,7 +62,7 @@
   </Counties>
   <Counties>
     <County>MIAMI</County>
-    <TotOut>1</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
@@ -132,7 +99,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>5</TotalOut>
-    <Outageat>12/2/2026 1:35:31 PM</Outageat>
+    <TotalOut>0</TotalOut>
+    <Outageat>12/2/2026 2:05:31 PM</Outageat>
   </Message>
 </Incidents>
