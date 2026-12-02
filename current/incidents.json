@@ -1,8 +1,8 @@
 [
   {
     "id": 1824540,
-    "lat": 39.29248328,
-    "lng": -83.5814300531097,
+    "lat": 39.29518888,
+    "lng": -83.577871241476,
     "customers_affected": 1,
     "county": "HIGHLAND",
     "indicator": "D",
@@ -11,8 +11,8 @@
   },
   {
     "id": 1824545,
-    "lat": 40.13918647,
-    "lng": -83.9527888539607,
+    "lat": 40.14189207,
+    "lng": -83.9491826621581,
     "customers_affected": 5,
     "county": "CHAMPAIGN",
     "indicator": "D",
@@ -21,12 +21,32 @@
   },
   {
     "id": 1824551,
-    "lat": 39.68989292,
-    "lng": -84.0003825641183,
+    "lat": 39.69259852,
+    "lng": -83.9968017736267,
     "customers_affected": 1,
     "county": "GREENE",
     "indicator": "D",
     "outage_time": "2026-12-02T08:55:00",
+    "estimate_time": null
+  },
+  {
+    "id": 1824554,
+    "lat": 39.33278923,
+    "lng": -83.6763865730598,
+    "customers_affected": 1,
+    "county": "CLINTON",
+    "indicator": "D",
+    "outage_time": "2026-12-02T09:09:00",
+    "estimate_time": null
+  },
+  {
+    "id": 1824555,
+    "lat": 39.78066571,
+    "lng": -84.1539756660842,
+    "customers_affected": 1,
+    "county": "MONTGOMERY",
+    "indicator": "D",
+    "outage_time": "2026-12-02T09:14:00",
     "estimate_time": null
   }
 ]
