@@ -1,24 +1,46 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.66364896</LAT>
-    <LNG>-83.5604805246716</LNG>
+    <LAT>39.66080096</LAT>
+    <LNG>-83.5642480998442</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824634</INCIDENTID>
     <IND>D</IND>
     <COUNTY>FAYETTE</COUNTY>
-    <total>5</total>
+    <total>13</total>
     <OutageTime>12/02/2026 04:38 PM</OutageTime>
     <EstimateTime>12/02/2026 07:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>40.30971846</LAT>
-    <LNG>-84.1244567737988</LNG>
+    <LAT>39.70795727</LAT>
+    <LNG>-84.6141949116861</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1824637</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>PREBLE</COUNTY>
+    <total>13</total>
+    <OutageTime>12/02/2026 04:59 PM</OutageTime>
+    <EstimateTime>12/02/2026 07:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.70882266</LAT>
+    <LNG>-84.6167653803924</LNG>
+    <TOTALCUSTS>7</TOTALCUSTS>
+    <INCIDENTID>1824635</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>PREBLE</COUNTY>
+    <total>13</total>
+    <OutageTime>12/02/2026 04:53 PM</OutageTime>
+    <EstimateTime>12/02/2026 07:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>40.30687046</LAT>
+    <LNG>-84.1282629388283</LNG>
     <TOTALCUSTS>4</TOTALCUSTS>
     <INCIDENTID>1824633</INCIDENTID>
     <IND>D</IND>
     <COUNTY>SHELBY</COUNTY>
-    <total>5</total>
+    <total>13</total>
     <OutageTime>12/02/2026 04:30 PM</OutageTime>
     <EstimateTime>12/02/2026 06:00 PM</EstimateTime>
   </Markers>
@@ -96,7 +118,7 @@
   </Counties>
   <Counties>
     <County>PREBLE</County>
-    <TotOut>0</TotOut>
+    <TotOut>8</TotOut>
   </Counties>
   <Counties>
     <County>ROSS</County>
@@ -121,7 +143,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>5</TotalOut>
-    <Outageat>12/2/2026 4:50:31 PM</Outageat>
+    <TotalOut>13</TotalOut>
+    <Outageat>12/2/2026 5:05:31 PM</Outageat>
   </Message>
 </Incidents>
