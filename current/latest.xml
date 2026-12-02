@@ -1,25 +1,14 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.38428409</LAT>
-    <LNG>-83.8713799039096</LNG>
-    <TOTALCUSTS>4</TOTALCUSTS>
-    <INCIDENTID>1824528</INCIDENTID>
+    <LAT>39.29190478</LAT>
+    <LNG>-83.5821909832288</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1824540</INCIDENTID>
     <IND>D</IND>
-    <COUNTY>CLINTON</COUNTY>
-    <total>8</total>
-    <OutageTime>12/02/2026 01:09 AM</OutageTime>
-    <EstimateTime>null</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>40.30905986</LAT>
-    <LNG>-84.1253369494619</LNG>
-    <TOTALCUSTS>4</TOTALCUSTS>
-    <INCIDENTID>1824538</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>SHELBY</COUNTY>
-    <total>8</total>
-    <OutageTime>12/02/2026 08:30 AM</OutageTime>
+    <COUNTY>HIGHLAND</COUNTY>
+    <total>1</total>
+    <OutageTime>12/02/2026 08:34 AM</OutageTime>
     <EstimateTime>null</EstimateTime>
   </Markers>
   <Counties>
@@ -44,7 +33,7 @@
   </Counties>
   <Counties>
     <County>CLINTON</County>
-    <TotOut>4</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>DARKE</County>
@@ -68,7 +57,7 @@
   </Counties>
   <Counties>
     <County>HIGHLAND</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>LOGAN</County>
@@ -104,7 +93,7 @@
   </Counties>
   <Counties>
     <County>SHELBY</County>
-    <TotOut>4</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>UNION</County>
@@ -121,7 +110,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>8</TotalOut>
-    <Outageat>12/2/2026 8:35:31 AM</Outageat>
+    <TotalOut>1</TotalOut>
+    <Outageat>12/2/2026 8:50:31 AM</Outageat>
   </Message>
 </Incidents>
