@@ -1,35 +1,24 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.4513254</LAT>
-    <LNG>-83.8945622800259</LNG>
-    <TOTALCUSTS>4</TOTALCUSTS>
-    <INCIDENTID>1824743</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>CLINTON</COUNTY>
-    <total>14</total>
-    <OutageTime>12/03/2026 11:25 AM</OutageTime>
-    <EstimateTime>12/03/2026 03:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.61007352</LAT>
-    <LNG>-84.0856705047044</LNG>
+    <LAT>39.60967302</LAT>
+    <LNG>-84.0861998668769</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824736</INCIDENTID>
     <IND>D</IND>
     <COUNTY>GREENE</COUNTY>
-    <total>14</total>
+    <total>10</total>
     <OutageTime>12/03/2026 11:07 AM</OutageTime>
     <EstimateTime>12/03/2026 03:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>40.31108016</LAT>
-    <LNG>-84.122636951144</LNG>
+    <LAT>40.31067966</LAT>
+    <LNG>-84.1231721931013</LNG>
     <TOTALCUSTS>9</TOTALCUSTS>
     <INCIDENTID>1824696</INCIDENTID>
     <IND>D</IND>
     <COUNTY>SHELBY</COUNTY>
-    <total>14</total>
+    <total>10</total>
     <OutageTime>12/03/2026 08:27 AM</OutageTime>
     <EstimateTime>12/03/2026 02:00 PM</EstimateTime>
   </Markers>
@@ -55,7 +44,7 @@
   </Counties>
   <Counties>
     <County>CLINTON</County>
-    <TotOut>4</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>DARKE</County>
@@ -132,7 +121,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>14</TotalOut>
-    <Outageat>12/3/2026 1:20:31 PM</Outageat>
+    <TotalOut>10</TotalOut>
+    <Outageat>12/3/2026 1:35:31 PM</Outageat>
   </Message>
 </Incidents>
