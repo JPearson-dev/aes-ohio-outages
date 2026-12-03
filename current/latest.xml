@@ -1,24 +1,46 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.60967302</LAT>
-    <LNG>-84.0861998668769</LNG>
+    <LAT>39.60841812</LAT>
+    <LNG>-84.0878585350174</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824736</INCIDENTID>
     <IND>D</IND>
     <COUNTY>GREENE</COUNTY>
-    <total>10</total>
+    <total>12</total>
     <OutageTime>12/03/2026 11:07 AM</OutageTime>
     <EstimateTime>12/03/2026 03:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>40.31067966</LAT>
-    <LNG>-84.1231721931013</LNG>
+    <LAT>39.75794396</LAT>
+    <LNG>-84.1478982517015</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1824770</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>12</total>
+    <OutageTime>12/03/2026 01:40 PM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.77991337</LAT>
+    <LNG>-84.2133861810169</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1824769</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>12</total>
+    <OutageTime>12/03/2026 01:31 PM</OutageTime>
+    <EstimateTime>12/03/2026 04:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>40.30942476</LAT>
+    <LNG>-84.1248492845674</LNG>
     <TOTALCUSTS>9</TOTALCUSTS>
     <INCIDENTID>1824696</INCIDENTID>
     <IND>D</IND>
     <COUNTY>SHELBY</COUNTY>
-    <total>10</total>
+    <total>12</total>
     <OutageTime>12/03/2026 08:27 AM</OutageTime>
     <EstimateTime>12/03/2026 02:00 PM</EstimateTime>
   </Markers>
@@ -88,7 +110,7 @@
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
-    <TotOut>0</TotOut>
+    <TotOut>2</TotOut>
   </Counties>
   <Counties>
     <County>PICKAWAY</County>
@@ -121,7 +143,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>10</TotalOut>
-    <Outageat>12/3/2026 1:35:31 PM</Outageat>
+    <TotalOut>12</TotalOut>
+    <Outageat>12/3/2026 1:50:31 PM</Outageat>
   </Message>
 </Incidents>
