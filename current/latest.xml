@@ -1,26 +1,37 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.82713458</LAT>
-    <LNG>-84.2162280441896</LNG>
+    <LAT>39.66620541</LAT>
+    <LNG>-83.5454031891224</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1824717</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>FAYETTE</COUNTY>
+    <total>52</total>
+    <OutageTime>12/03/2026 10:03 AM</OutageTime>
+    <EstimateTime>12/03/2026 12:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.83050768</LAT>
+    <LNG>-84.2117542275747</LNG>
     <TOTALCUSTS>42</TOTALCUSTS>
     <INCIDENTID>1824700</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>51</total>
+    <total>52</total>
     <OutageTime>12/03/2026 09:25 AM</OutageTime>
     <EstimateTime>12/03/2026 11:00 AM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>40.30723536</LAT>
-    <LNG>-84.1277752739339</LNG>
+    <LAT>40.31060846</LAT>
+    <LNG>-84.123267347227</LNG>
     <TOTALCUSTS>9</TOTALCUSTS>
     <INCIDENTID>1824696</INCIDENTID>
     <IND>D</IND>
     <COUNTY>SHELBY</COUNTY>
-    <total>51</total>
+    <total>52</total>
     <OutageTime>12/03/2026 08:27 AM</OutageTime>
-    <EstimateTime>12/03/2026 10:00 AM</EstimateTime>
+    <EstimateTime>12/03/2026 12:00 PM</EstimateTime>
   </Markers>
   <Counties>
     <County>AUGLAIZE</County>
@@ -56,7 +67,7 @@
   </Counties>
   <Counties>
     <County>FAYETTE</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>GREENE</County>
@@ -121,7 +132,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>51</TotalOut>
-    <Outageat>12/3/2026 9:50:31 AM</Outageat>
+    <TotalOut>52</TotalOut>
+    <Outageat>12/3/2026 10:20:31 AM</Outageat>
   </Message>
 </Incidents>
