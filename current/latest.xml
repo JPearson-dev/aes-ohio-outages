@@ -1,70 +1,103 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.66600071</LAT>
-    <LNG>-83.5456739906229</LNG>
+    <LAT>40.11732063</LAT>
+    <LNG>-83.7570452922881</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1824735</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>CHAMPAIGN</COUNTY>
+    <total>58</total>
+    <OutageTime>12/03/2026 11:04 AM</OutageTime>
+    <EstimateTime>12/03/2026 01:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.66354431</LAT>
+    <LNG>-83.5489236086286</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824717</INCIDENTID>
     <IND>D</IND>
     <COUNTY>FAYETTE</COUNTY>
-    <total>55</total>
+    <total>58</total>
     <OutageTime>12/03/2026 10:03 AM</OutageTime>
     <EstimateTime>12/03/2026 12:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.70981691</LAT>
-    <LNG>-84.1060822676954</LNG>
+    <LAT>39.60694072</LAT>
+    <LNG>-84.0898112932536</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1824725</INCIDENTID>
+    <INCIDENTID>1824736</INCIDENTID>
     <IND>D</IND>
-    <COUNTY>MONTGOMERY</COUNTY>
-    <total>55</total>
-    <OutageTime>12/03/2026 10:41 AM</OutageTime>
+    <COUNTY>GREENE</COUNTY>
+    <total>58</total>
+    <OutageTime>12/03/2026 11:07 AM</OutageTime>
     <EstimateTime>12/03/2026 01:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.753749</LAT>
-    <LNG>-84.1270759287515</LNG>
+    <LAT>39.7512926</LAT>
+    <LNG>-84.1303300022724</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824724</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>55</total>
+    <total>58</total>
     <OutageTime>12/03/2026 10:40 AM</OutageTime>
     <EstimateTime>12/03/2026 01:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.83030298</LAT>
-    <LNG>-84.2120257256806</LNG>
+    <LAT>39.70736051</LAT>
+    <LNG>-84.1093341079762</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1824725</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>58</total>
+    <OutageTime>12/03/2026 10:41 AM</OutageTime>
+    <EstimateTime>12/03/2026 01:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.82784658</LAT>
+    <LNG>-84.2152837029516</LNG>
     <TOTALCUSTS>42</TOTALCUSTS>
     <INCIDENTID>1824700</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>55</total>
+    <total>58</total>
     <OutageTime>12/03/2026 09:25 AM</OutageTime>
-    <EstimateTime>12/03/2026 11:00 AM</EstimateTime>
+    <EstimateTime>12/03/2026 01:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.87352455</LAT>
-    <LNG>-84.5242128009049</LNG>
+    <LAT>39.87106815</LAT>
+    <LNG>-84.5274729890682</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824727</INCIDENTID>
     <IND>D</IND>
     <COUNTY>PREBLE</COUNTY>
-    <total>55</total>
+    <total>58</total>
     <OutageTime>12/03/2026 10:45 AM</OutageTime>
     <EstimateTime>12/03/2026 01:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>40.31040376</LAT>
-    <LNG>-84.1235409153385</LNG>
+    <LAT>40.30794736</LAT>
+    <LNG>-84.1268237326765</LNG>
     <TOTALCUSTS>9</TOTALCUSTS>
     <INCIDENTID>1824696</INCIDENTID>
     <IND>D</IND>
     <COUNTY>SHELBY</COUNTY>
-    <total>55</total>
+    <total>58</total>
     <OutageTime>12/03/2026 08:27 AM</OutageTime>
     <EstimateTime>12/03/2026 12:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>40.78868291</LAT>
+    <LNG>-84.5381166411244</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1824734</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>VAN WERT</COUNTY>
+    <total>58</total>
+    <OutageTime>12/03/2026 11:04 AM</OutageTime>
+    <EstimateTime>12/03/2026 01:00 PM</EstimateTime>
   </Markers>
   <Counties>
     <County>AUGLAIZE</County>
@@ -80,7 +113,7 @@
   </Counties>
   <Counties>
     <County>CHAMPAIGN</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>CLARK</County>
@@ -104,7 +137,7 @@
   </Counties>
   <Counties>
     <County>GREENE</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>HARDIN</County>
@@ -156,7 +189,7 @@
   </Counties>
   <Counties>
     <County>VAN WERT</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>WARREN</County>
@@ -165,7 +198,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>55</TotalOut>
-    <Outageat>12/3/2026 11:05:31 AM</Outageat>
+    <TotalOut>58</TotalOut>
+    <Outageat>12/3/2026 11:20:31 AM</Outageat>
   </Message>
 </Incidents>

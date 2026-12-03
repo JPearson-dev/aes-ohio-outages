@@ -1,8 +1,8 @@
 [
   {
     "id": 1824696,
-    "lat": 40.31040376,
-    "lng": -84.1235409153385,
+    "lat": 40.30794736,
+    "lng": -84.1268237326765,
     "customers_affected": 9,
     "county": "SHELBY",
     "indicator": "D",
@@ -11,18 +11,18 @@
   },
   {
     "id": 1824700,
-    "lat": 39.83030298,
-    "lng": -84.2120257256806,
+    "lat": 39.82784658,
+    "lng": -84.2152837029516,
     "customers_affected": 42,
     "county": "MONTGOMERY",
     "indicator": "D",
     "outage_time": "2026-12-03T09:25:00",
-    "estimate_time": "2026-12-03T11:00:00"
+    "estimate_time": "2026-12-03T13:00:00"
   },
   {
     "id": 1824717,
-    "lat": 39.66600071,
-    "lng": -83.5456739906229,
+    "lat": 39.66354431,
+    "lng": -83.5489236086286,
     "customers_affected": 1,
     "county": "FAYETTE",
     "indicator": "D",
@@ -31,8 +31,8 @@
   },
   {
     "id": 1824724,
-    "lat": 39.753749,
-    "lng": -84.1270759287515,
+    "lat": 39.7512926,
+    "lng": -84.1303300022724,
     "customers_affected": 1,
     "county": "MONTGOMERY",
     "indicator": "D",
@@ -41,8 +41,8 @@
   },
   {
     "id": 1824725,
-    "lat": 39.70981691,
-    "lng": -84.1060822676954,
+    "lat": 39.70736051,
+    "lng": -84.1093341079762,
     "customers_affected": 1,
     "county": "MONTGOMERY",
     "indicator": "D",
@@ -51,12 +51,42 @@
   },
   {
     "id": 1824727,
-    "lat": 39.87352455,
-    "lng": -84.5242128009049,
+    "lat": 39.87106815,
+    "lng": -84.5274729890682,
     "customers_affected": 1,
     "county": "PREBLE",
     "indicator": "D",
     "outage_time": "2026-12-03T10:45:00",
+    "estimate_time": "2026-12-03T13:00:00"
+  },
+  {
+    "id": 1824734,
+    "lat": 40.78868291,
+    "lng": -84.5381166411244,
+    "customers_affected": 1,
+    "county": "VAN WERT",
+    "indicator": "D",
+    "outage_time": "2026-12-03T11:04:00",
+    "estimate_time": "2026-12-03T13:00:00"
+  },
+  {
+    "id": 1824735,
+    "lat": 40.11732063,
+    "lng": -83.7570452922881,
+    "customers_affected": 1,
+    "county": "CHAMPAIGN",
+    "indicator": "D",
+    "outage_time": "2026-12-03T11:04:00",
+    "estimate_time": "2026-12-03T13:00:00"
+  },
+  {
+    "id": 1824736,
+    "lat": 39.60694072,
+    "lng": -84.0898112932536,
+    "customers_affected": 1,
+    "county": "GREENE",
+    "indicator": "D",
+    "outage_time": "2026-12-03T11:07:00",
     "estimate_time": "2026-12-03T13:00:00"
   }
 ]
