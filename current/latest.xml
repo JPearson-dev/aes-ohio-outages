@@ -1,27 +1,5 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
-  <Markers>
-    <LAT>40.51689521</LAT>
-    <LNG>-84.5163298134937</LNG>
-    <TOTALCUSTS>92</TOTALCUSTS>
-    <INCIDENTID>1824792</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MERCER</COUNTY>
-    <total>93</total>
-    <OutageTime>12/03/2026 03:14 PM</OutageTime>
-    <EstimateTime>null</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.60704909</LAT>
-    <LNG>-84.2283755697204</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1824795</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MONTGOMERY</COUNTY>
-    <total>93</total>
-    <OutageTime>12/03/2026 03:39 PM</OutageTime>
-    <EstimateTime>12/03/2026 06:00 PM</EstimateTime>
-  </Markers>
   <Counties>
     <County>AUGLAIZE</County>
     <TotOut>0</TotOut>
@@ -80,7 +58,7 @@
   </Counties>
   <Counties>
     <County>MERCER</County>
-    <TotOut>92</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>MIAMI</County>
@@ -88,7 +66,7 @@
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
-    <TotOut>1</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>PICKAWAY</County>
@@ -121,7 +99,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>93</TotalOut>
-    <Outageat>12/3/2026 4:20:31 PM</Outageat>
+    <TotalOut>0</TotalOut>
+    <Outageat>12/3/2026 4:35:31 PM</Outageat>
   </Message>
 </Incidents>
