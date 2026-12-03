@@ -1,26 +1,26 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.63568438</LAT>
-    <LNG>-83.9311393424725</LNG>
+    <LAT>39.63291648</LAT>
+    <LNG>-83.9347993047564</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824694</INCIDENTID>
     <IND>D</IND>
     <COUNTY>GREENE</COUNTY>
-    <total>5</total>
+    <total>10</total>
     <OutageTime>12/03/2026 08:08 AM</OutageTime>
     <EstimateTime>12/03/2026 11:00 AM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>40.31067966</LAT>
-    <LNG>-84.1231721931013</LNG>
-    <TOTALCUSTS>4</TOTALCUSTS>
+    <LAT>40.30791176</LAT>
+    <LNG>-84.1268713097394</LNG>
+    <TOTALCUSTS>9</TOTALCUSTS>
     <INCIDENTID>1824696</INCIDENTID>
     <IND>D</IND>
     <COUNTY>SHELBY</COUNTY>
-    <total>5</total>
+    <total>10</total>
     <OutageTime>12/03/2026 08:27 AM</OutageTime>
-    <EstimateTime>12/03/2026 12:00 PM</EstimateTime>
+    <EstimateTime>12/03/2026 10:00 AM</EstimateTime>
   </Markers>
   <Counties>
     <County>AUGLAIZE</County>
@@ -104,7 +104,7 @@
   </Counties>
   <Counties>
     <County>SHELBY</County>
-    <TotOut>4</TotOut>
+    <TotOut>9</TotOut>
   </Counties>
   <Counties>
     <County>UNION</County>
@@ -121,7 +121,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>5</TotalOut>
-    <Outageat>12/3/2026 8:35:31 AM</Outageat>
+    <TotalOut>10</TotalOut>
+    <Outageat>12/3/2026 8:50:31 AM</Outageat>
   </Message>
 </Incidents>
