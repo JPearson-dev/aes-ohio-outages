@@ -1,101 +1,68 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>40.11615473</LAT>
-    <LNG>-83.7585987244488</LNG>
+    <LAT>40.11894933</LAT>
+    <LNG>-83.7548752305674</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824735</INCIDENTID>
     <IND>D</IND>
     <COUNTY>CHAMPAIGN</COUNTY>
-    <total>61</total>
+    <total>58</total>
     <OutageTime>12/03/2026 11:04 AM</OutageTime>
     <EstimateTime>12/03/2026 01:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.4470267</LAT>
-    <LNG>-83.900230125751</LNG>
+    <LAT>39.4498213</LAT>
+    <LNG>-83.8965454392962</LNG>
     <TOTALCUSTS>4</TOTALCUSTS>
     <INCIDENTID>1824743</INCIDENTID>
     <IND>D</IND>
     <COUNTY>CLINTON</COUNTY>
-    <total>61</total>
+    <total>58</total>
     <OutageTime>12/03/2026 11:25 AM</OutageTime>
     <EstimateTime>12/03/2026 01:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.60577482</LAT>
-    <LNG>-84.0913523253557</LNG>
+    <LAT>39.60856942</LAT>
+    <LNG>-84.0876585537522</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824736</INCIDENTID>
     <IND>D</IND>
     <COUNTY>GREENE</COUNTY>
-    <total>61</total>
+    <total>58</total>
     <OutageTime>12/03/2026 11:07 AM</OutageTime>
     <EstimateTime>12/03/2026 01:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.70619461</LAT>
-    <LNG>-84.1108775539067</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1824725</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MONTGOMERY</COUNTY>
-    <total>61</total>
-    <OutageTime>12/03/2026 10:41 AM</OutageTime>
-    <EstimateTime>12/03/2026 01:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.6898926</LAT>
-    <LNG>-84.1130944107206</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1824748</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MONTGOMERY</COUNTY>
-    <total>61</total>
-    <OutageTime>12/03/2026 11:41 AM</OutageTime>
-    <EstimateTime>null</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.82668068</LAT>
-    <LNG>-84.2168300617288</LNG>
+    <LAT>39.82947528</LAT>
+    <LNG>-84.2131235223698</LNG>
     <TOTALCUSTS>42</TOTALCUSTS>
     <INCIDENTID>1824700</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>61</total>
+    <total>58</total>
     <OutageTime>12/03/2026 09:25 AM</OutageTime>
     <EstimateTime>12/03/2026 01:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.86990225</LAT>
-    <LNG>-84.5290203972181</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1824727</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>PREBLE</COUNTY>
-    <total>61</total>
-    <OutageTime>12/03/2026 10:45 AM</OutageTime>
-    <EstimateTime>12/03/2026 01:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>40.30678146</LAT>
-    <LNG>-84.1283818814855</LNG>
+    <LAT>40.30957606</LAT>
+    <LNG>-84.1246470820502</LNG>
     <TOTALCUSTS>9</TOTALCUSTS>
     <INCIDENTID>1824696</INCIDENTID>
     <IND>D</IND>
     <COUNTY>SHELBY</COUNTY>
-    <total>61</total>
+    <total>58</total>
     <OutageTime>12/03/2026 08:27 AM</OutageTime>
-    <EstimateTime>12/03/2026 12:00 PM</EstimateTime>
+    <EstimateTime>12/03/2026 02:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>40.78751701</LAT>
-    <LNG>-84.539686895483</LNG>
+    <LAT>40.79031161</LAT>
+    <LNG>-84.5359230796921</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824734</INCIDENTID>
     <IND>D</IND>
     <COUNTY>VAN WERT</COUNTY>
-    <total>61</total>
+    <total>58</total>
     <OutageTime>12/03/2026 11:04 AM</OutageTime>
     <EstimateTime>12/03/2026 02:00 PM</EstimateTime>
   </Markers>
@@ -165,7 +132,7 @@
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
-    <TotOut>44</TotOut>
+    <TotOut>42</TotOut>
   </Counties>
   <Counties>
     <County>PICKAWAY</County>
@@ -173,7 +140,7 @@
   </Counties>
   <Counties>
     <County>PREBLE</County>
-    <TotOut>1</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>ROSS</County>
@@ -198,7 +165,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>61</TotalOut>
-    <Outageat>12/3/2026 11:50:31 AM</Outageat>
+    <TotalOut>58</TotalOut>
+    <Outageat>12/3/2026 12:05:31 PM</Outageat>
   </Message>
 </Incidents>
