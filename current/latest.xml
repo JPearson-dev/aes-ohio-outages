@@ -1,19 +1,8 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>40.17595976</LAT>
-    <LNG>-84.5909610627066</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1824823</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>DARKE</COUNTY>
-    <total>4</total>
-    <OutageTime>12/04/2026 07:01 AM</OutageTime>
-    <EstimateTime>12/04/2026 02:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.54197999</LAT>
-    <LNG>-83.4343802161144</LNG>
+    <LAT>39.54270089</LAT>
+    <LNG>-83.4334283135979</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824829</INCIDENTID>
     <IND>D</IND>
@@ -23,8 +12,8 @@
     <EstimateTime>12/04/2026 11:00 AM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.58952034</LAT>
-    <LNG>-83.7076466604893</LNG>
+    <LAT>39.59024124</LAT>
+    <LNG>-83.7066940547075</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824848</INCIDENTID>
     <IND>D</IND>
@@ -34,8 +23,19 @@
     <EstimateTime>12/04/2026 01:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.86809667</LAT>
-    <LNG>-84.22691407447</LNG>
+    <LAT>39.74143595</LAT>
+    <LNG>-84.136478727375</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1824849</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>4</total>
+    <OutageTime>12/04/2026 10:30 AM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.86881757</LAT>
+    <LNG>-84.2259573126023</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824825</INCIDENTID>
     <IND>D</IND>
@@ -70,7 +70,7 @@
   </Counties>
   <Counties>
     <County>DARKE</County>
-    <TotOut>1</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>DELAWARE</County>
@@ -110,7 +110,7 @@
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
-    <TotOut>1</TotOut>
+    <TotOut>2</TotOut>
   </Counties>
   <Counties>
     <County>PICKAWAY</County>
@@ -144,6 +144,6 @@
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
     <TotalOut>4</TotalOut>
-    <Outageat>12/4/2026 10:20:31 AM</Outageat>
+    <Outageat>12/4/2026 10:35:31 AM</Outageat>
   </Message>
 </Incidents>
