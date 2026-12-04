@@ -1,59 +1,37 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>40.17887006</LAT>
-    <LNG>-84.5870797522608</LNG>
+    <LAT>40.17895016</LAT>
+    <LNG>-84.5869729272027</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824823</INCIDENTID>
     <IND>D</IND>
     <COUNTY>DARKE</COUNTY>
-    <total>5</total>
+    <total>3</total>
     <OutageTime>12/04/2026 07:01 AM</OutageTime>
     <EstimateTime>12/04/2026 10:00 AM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.54489029</LAT>
-    <LNG>-83.4305373503995</LNG>
+    <LAT>39.54497039</LAT>
+    <LNG>-83.4304315834532</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824829</INCIDENTID>
     <IND>D</IND>
     <COUNTY>FAYETTE</COUNTY>
-    <total>5</total>
+    <total>3</total>
     <OutageTime>12/04/2026 08:42 AM</OutageTime>
     <EstimateTime>12/04/2026 11:00 AM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.73688136</LAT>
-    <LNG>-84.1375794329246</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1824844</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MONTGOMERY</COUNTY>
-    <total>5</total>
-    <OutageTime>12/04/2026 09:39 AM</OutageTime>
-    <EstimateTime>12/04/2026 12:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.87100697</LAT>
-    <LNG>-84.2230515913747</LNG>
+    <LAT>39.87108707</LAT>
+    <LNG>-84.2229452845006</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824825</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>5</total>
+    <total>3</total>
     <OutageTime>12/04/2026 08:21 AM</OutageTime>
     <EstimateTime>12/04/2026 10:00 AM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>40.30370637</LAT>
-    <LNG>-84.1694394347758</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1824843</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>SHELBY</COUNTY>
-    <total>5</total>
-    <OutageTime>12/04/2026 09:36 AM</OutageTime>
-    <EstimateTime>12/04/2026 12:00 PM</EstimateTime>
   </Markers>
   <Counties>
     <County>AUGLAIZE</County>
@@ -121,7 +99,7 @@
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
-    <TotOut>2</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>PICKAWAY</County>
@@ -137,7 +115,7 @@
   </Counties>
   <Counties>
     <County>SHELBY</County>
-    <TotOut>1</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>UNION</County>
@@ -154,7 +132,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>5</TotalOut>
-    <Outageat>12/4/2026 9:50:31 AM</Outageat>
+    <TotalOut>3</TotalOut>
+    <Outageat>12/4/2026 10:05:31 AM</Outageat>
   </Message>
 </Incidents>
