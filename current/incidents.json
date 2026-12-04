@@ -1,8 +1,8 @@
 [
   {
     "id": 1824885,
-    "lat": 39.36096588,
-    "lng": -83.5437074260152,
+    "lat": 39.36120618,
+    "lng": -83.5433910185616,
     "customers_affected": 1,
     "county": "HIGHLAND",
     "indicator": "D",
@@ -11,8 +11,8 @@
   },
   {
     "id": 1824890,
-    "lat": 40.04999779,
-    "lng": -84.2127264959138,
+    "lat": 40.05023809,
+    "lng": -84.2124066660996,
     "customers_affected": 1,
     "county": "MIAMI",
     "indicator": "D",
@@ -21,12 +21,22 @@
   },
   {
     "id": 1824894,
-    "lat": 39.45246426,
-    "lng": -83.927484451425,
+    "lat": 39.45270456,
+    "lng": -83.9271675965294,
     "customers_affected": 1,
     "county": "CLINTON",
     "indicator": "D",
     "outage_time": "2026-12-04T14:41:00",
     "estimate_time": "2026-12-04T19:00:00"
+  },
+  {
+    "id": 1824925,
+    "lat": 40.30228237,
+    "lng": -84.1713423247289,
+    "customers_affected": 15,
+    "county": "SHELBY",
+    "indicator": "D",
+    "outage_time": "2026-12-04T17:42:00",
+    "estimate_time": null
   }
 ]
