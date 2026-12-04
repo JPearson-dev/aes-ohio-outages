@@ -1,57 +1,35 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.54201559</LAT>
-    <LNG>-83.4343332085827</LNG>
+    <LAT>39.54323489</LAT>
+    <LNG>-83.4327232006226</LNG>
     <TOTALCUSTS>2</TOTALCUSTS>
     <INCIDENTID>1824829</INCIDENTID>
     <IND>D</IND>
     <COUNTY>FAYETTE</COUNTY>
-    <total>7</total>
+    <total>6</total>
     <OutageTime>12/04/2026 08:42 AM</OutageTime>
     <EstimateTime>12/04/2026 03:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.54345736</LAT>
-    <LNG>-83.4360480875612</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1824858</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>FAYETTE</COUNTY>
-    <total>7</total>
-    <OutageTime>12/04/2026 10:58 AM</OutageTime>
-    <EstimateTime>12/04/2026 02:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.7732092</LAT>
-    <LNG>-84.1685523584562</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1824860</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MONTGOMERY</COUNTY>
-    <total>7</total>
-    <OutageTime>12/04/2026 11:12 AM</OutageTime>
-    <EstimateTime>null</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.86886207</LAT>
-    <LNG>-84.2258982532278</LNG>
+    <LAT>39.86935157</LAT>
+    <LNG>-84.2252486001078</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824825</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>7</total>
+    <total>6</total>
     <OutageTime>12/04/2026 08:21 AM</OutageTime>
     <EstimateTime>12/04/2026 01:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>40.30156147</LAT>
-    <LNG>-84.1723056627678</LNG>
-    <TOTALCUSTS>2</TOTALCUSTS>
+    <LAT>40.30205097</LAT>
+    <LNG>-84.1716515443463</LNG>
+    <TOTALCUSTS>3</TOTALCUSTS>
     <INCIDENTID>1824859</INCIDENTID>
     <IND>D</IND>
     <COUNTY>SHELBY</COUNTY>
-    <total>7</total>
+    <total>6</total>
     <OutageTime>12/04/2026 11:03 AM</OutageTime>
     <EstimateTime>12/04/2026 01:00 PM</EstimateTime>
   </Markers>
@@ -89,7 +67,7 @@
   </Counties>
   <Counties>
     <County>FAYETTE</County>
-    <TotOut>3</TotOut>
+    <TotOut>2</TotOut>
   </Counties>
   <Counties>
     <County>GREENE</County>
@@ -121,7 +99,7 @@
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
-    <TotOut>2</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>PICKAWAY</County>
@@ -137,7 +115,7 @@
   </Counties>
   <Counties>
     <County>SHELBY</County>
-    <TotOut>2</TotOut>
+    <TotOut>3</TotOut>
   </Counties>
   <Counties>
     <County>UNION</County>
@@ -154,7 +132,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>7</TotalOut>
-    <Outageat>12/4/2026 11:20:31 AM</Outageat>
+    <TotalOut>6</TotalOut>
+    <Outageat>12/4/2026 11:35:31 AM</Outageat>
   </Message>
 </Incidents>
