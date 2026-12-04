@@ -1,37 +1,92 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>40.17939516</LAT>
-    <LNG>-84.5863794546575</LNG>
+    <LAT>40.2251766</LAT>
+    <LNG>-83.5568769668218</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1824842</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>CHAMPAIGN</COUNTY>
+    <total>8</total>
+    <OutageTime>12/04/2026 09:26 AM</OutageTime>
+    <EstimateTime>12/04/2026 12:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>40.17614666</LAT>
+    <LNG>-84.5907118042376</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824823</INCIDENTID>
     <IND>D</IND>
     <COUNTY>DARKE</COUNTY>
-    <total>3</total>
+    <total>8</total>
     <OutageTime>12/04/2026 07:01 AM</OutageTime>
     <EstimateTime>12/04/2026 10:00 AM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.54541539</LAT>
-    <LNG>-83.4298439893073</LNG>
+    <LAT>39.54216689</LAT>
+    <LNG>-83.4341334265731</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824829</INCIDENTID>
     <IND>D</IND>
     <COUNTY>FAYETTE</COUNTY>
-    <total>3</total>
+    <total>8</total>
     <OutageTime>12/04/2026 08:42 AM</OutageTime>
     <EstimateTime>12/04/2026 11:00 AM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.87153207</LAT>
-    <LNG>-84.2223546907551</LNG>
+    <LAT>39.77888995</LAT>
+    <LNG>-84.0491227800943</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1824839</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>GREENE</COUNTY>
+    <total>8</total>
+    <OutageTime>12/04/2026 09:25 AM</OutageTime>
+    <EstimateTime>12/04/2026 12:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.86828357</LAT>
+    <LNG>-84.2266660250969</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824825</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>3</total>
+    <total>8</total>
     <OutageTime>12/04/2026 08:21 AM</OutageTime>
     <EstimateTime>12/04/2026 10:00 AM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.84011001</LAT>
+    <LNG>-84.1838609523789</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1824840</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>8</total>
+    <OutageTime>12/04/2026 09:26 AM</OutageTime>
+    <EstimateTime>12/04/2026 12:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.64443598</LAT>
+    <LNG>-84.2790623255508</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1824838</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>8</total>
+    <OutageTime>12/04/2026 09:23 AM</OutageTime>
+    <EstimateTime>12/04/2026 12:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.78664616</LAT>
+    <LNG>-84.2340585558434</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1824841</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>8</total>
+    <OutageTime>12/04/2026 09:26 AM</OutageTime>
+    <EstimateTime>12/04/2026 12:00 PM</EstimateTime>
   </Markers>
   <Counties>
     <County>AUGLAIZE</County>
@@ -47,7 +102,7 @@
   </Counties>
   <Counties>
     <County>CHAMPAIGN</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>CLARK</County>
@@ -71,7 +126,7 @@
   </Counties>
   <Counties>
     <County>GREENE</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>HARDIN</County>
@@ -99,7 +154,7 @@
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
-    <TotOut>1</TotOut>
+    <TotOut>4</TotOut>
   </Counties>
   <Counties>
     <County>PICKAWAY</County>
@@ -132,7 +187,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>3</TotalOut>
-    <Outageat>12/4/2026 9:20:31 AM</Outageat>
+    <TotalOut>8</TotalOut>
+    <Outageat>12/4/2026 9:35:31 AM</Outageat>
   </Message>
 </Incidents>
