@@ -1,8 +1,8 @@
 [
   {
     "id": 1824825,
-    "lat": 39.86899557,
-    "lng": -84.2257210751041,
+    "lat": 39.86886207,
+    "lng": -84.2258982532278,
     "customers_affected": 1,
     "county": "MONTGOMERY",
     "indicator": "D",
@@ -11,22 +11,42 @@
   },
   {
     "id": 1824829,
-    "lat": 39.54287889,
-    "lng": -83.4331932759395,
+    "lat": 39.54201559,
+    "lng": -83.4343332085827,
     "customers_affected": 2,
     "county": "FAYETTE",
     "indicator": "D",
     "outage_time": "2026-12-04T08:42:00",
-    "estimate_time": "2026-12-04T11:00:00"
+    "estimate_time": "2026-12-04T15:00:00"
   },
   {
     "id": 1824858,
-    "lat": 39.54359086,
-    "lng": -83.4358718073694,
+    "lat": 39.54345736,
+    "lng": -83.4360480875612,
     "customers_affected": 1,
     "county": "FAYETTE",
     "indicator": "D",
     "outage_time": "2026-12-04T10:58:00",
+    "estimate_time": "2026-12-04T14:00:00"
+  },
+  {
+    "id": 1824859,
+    "lat": 40.30156147,
+    "lng": -84.1723056627678,
+    "customers_affected": 2,
+    "county": "SHELBY",
+    "indicator": "D",
+    "outage_time": "2026-12-04T11:03:00",
+    "estimate_time": "2026-12-04T13:00:00"
+  },
+  {
+    "id": 1824860,
+    "lat": 39.7732092,
+    "lng": -84.1685523584562,
+    "customers_affected": 1,
+    "county": "MONTGOMERY",
+    "indicator": "D",
+    "outage_time": "2026-12-04T11:12:00",
     "estimate_time": null
   }
 ]
