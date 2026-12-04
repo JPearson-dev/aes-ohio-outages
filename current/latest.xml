@@ -1,35 +1,46 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.54323489</LAT>
-    <LNG>-83.4327232006226</LNG>
+    <LAT>39.54594939</LAT>
+    <LNG>-83.429138876332</LNG>
     <TOTALCUSTS>2</TOTALCUSTS>
     <INCIDENTID>1824829</INCIDENTID>
     <IND>D</IND>
     <COUNTY>FAYETTE</COUNTY>
-    <total>6</total>
+    <total>10</total>
     <OutageTime>12/04/2026 08:42 AM</OutageTime>
     <EstimateTime>12/04/2026 03:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.86935157</LAT>
-    <LNG>-84.2252486001078</LNG>
+    <LAT>39.87206607</LAT>
+    <LNG>-84.2216459782606</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824825</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>6</total>
+    <total>10</total>
     <OutageTime>12/04/2026 08:21 AM</OutageTime>
     <EstimateTime>12/04/2026 01:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>40.30205097</LAT>
-    <LNG>-84.1716515443463</LNG>
+    <LAT>39.87742034</LAT>
+    <LNG>-84.2843835789721</LNG>
+    <TOTALCUSTS>4</TOTALCUSTS>
+    <INCIDENTID>1824864</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>10</total>
+    <OutageTime>12/04/2026 11:38 AM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>40.30476547</LAT>
+    <LNG>-84.168024160373</LNG>
     <TOTALCUSTS>3</TOTALCUSTS>
     <INCIDENTID>1824859</INCIDENTID>
     <IND>D</IND>
     <COUNTY>SHELBY</COUNTY>
-    <total>6</total>
+    <total>10</total>
     <OutageTime>12/04/2026 11:03 AM</OutageTime>
     <EstimateTime>12/04/2026 01:00 PM</EstimateTime>
   </Markers>
@@ -99,7 +110,7 @@
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
-    <TotOut>1</TotOut>
+    <TotOut>5</TotOut>
   </Counties>
   <Counties>
     <County>PICKAWAY</County>
@@ -132,7 +143,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>6</TotalOut>
-    <Outageat>12/4/2026 11:35:31 AM</Outageat>
+    <TotalOut>10</TotalOut>
+    <Outageat>12/4/2026 11:50:31 AM</Outageat>
   </Message>
 </Incidents>
