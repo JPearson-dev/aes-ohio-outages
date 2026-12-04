@@ -1,16 +1,5 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
-  <Markers>
-    <LAT>40.30162377</LAT>
-    <LNG>-84.1722224113323</LNG>
-    <TOTALCUSTS>14</TOTALCUSTS>
-    <INCIDENTID>1824818</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>SHELBY</COUNTY>
-    <total>14</total>
-    <OutageTime>12/04/2026 12:47 AM</OutageTime>
-    <EstimateTime>12/04/2026 03:00 AM</EstimateTime>
-  </Markers>
   <Counties>
     <County>AUGLAIZE</County>
     <TotOut>0</TotOut>
@@ -93,7 +82,7 @@
   </Counties>
   <Counties>
     <County>SHELBY</County>
-    <TotOut>14</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>UNION</County>
@@ -110,7 +99,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>14</TotalOut>
-    <Outageat>12/4/2026 1:50:31 AM</Outageat>
+    <TotalOut>0</TotalOut>
+    <Outageat>12/4/2026 2:05:31 AM</Outageat>
   </Message>
 </Incidents>
