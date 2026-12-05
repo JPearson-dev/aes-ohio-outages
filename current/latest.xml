@@ -1,59 +1,81 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.83453247</LAT>
-    <LNG>-83.6223780822109</LNG>
-    <TOTALCUSTS>280</TOTALCUSTS>
-    <INCIDENTID>1824982</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>CLARK</COUNTY>
-    <total>285</total>
-    <OutageTime>12/05/2026 05:56 AM</OutageTime>
-    <EstimateTime>12/05/2026 09:00 AM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.83445085</LAT>
-    <LNG>-83.6288456226598</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1824979</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>CLARK</COUNTY>
-    <total>285</total>
-    <OutageTime>12/05/2026 06:06 AM</OutageTime>
-    <EstimateTime>12/05/2026 09:00 AM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.83985861</LAT>
-    <LNG>-83.6171289876232</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1824985</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>CLARK</COUNTY>
-    <total>285</total>
-    <OutageTime>12/05/2026 06:32 AM</OutageTime>
-    <EstimateTime>12/05/2026 10:00 AM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.83805693</LAT>
-    <LNG>-83.6179250891173</LNG>
+    <LAT>39.83520893</LAT>
+    <LNG>-83.6217029435759</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824981</INCIDENTID>
     <IND>D</IND>
     <COUNTY>CLARK</COUNTY>
-    <total>285</total>
+    <total>287</total>
     <OutageTime>12/05/2026 06:06 AM</OutageTime>
     <EstimateTime>12/05/2026 09:00 AM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.66382696</LAT>
-    <LNG>-83.5602450512233</LNG>
+    <LAT>39.83701061</LAT>
+    <LNG>-83.6209069488654</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1824985</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>CLARK</COUNTY>
+    <total>287</total>
+    <OutageTime>12/05/2026 06:32 AM</OutageTime>
+    <EstimateTime>12/05/2026 10:00 AM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.83168447</LAT>
+    <LNG>-83.6261557278078</LNG>
+    <TOTALCUSTS>280</TOTALCUSTS>
+    <INCIDENTID>1824982</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>CLARK</COUNTY>
+    <total>287</total>
+    <OutageTime>12/05/2026 05:56 AM</OutageTime>
+    <EstimateTime>12/05/2026 11:00 AM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.83160285</LAT>
+    <LNG>-83.6326232634202</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1824979</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>CLARK</COUNTY>
+    <total>287</total>
+    <OutageTime>12/05/2026 06:06 AM</OutageTime>
+    <EstimateTime>12/05/2026 09:00 AM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.66097896</LAT>
+    <LNG>-83.5640126263959</LNG>
     <TOTALCUSTS>2</TOTALCUSTS>
     <INCIDENTID>1824965</INCIDENTID>
     <IND>D</IND>
     <COUNTY>FAYETTE</COUNTY>
-    <total>285</total>
+    <total>287</total>
     <OutageTime>12/05/2026 04:33 AM</OutageTime>
     <EstimateTime>12/05/2026 12:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.97441557</LAT>
+    <LNG>-84.2676368340836</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1824986</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MIAMI</COUNTY>
+    <total>287</total>
+    <OutageTime>12/05/2026 07:50 AM</OutageTime>
+    <EstimateTime>12/05/2026 10:00 AM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>40.05889658</LAT>
+    <LNG>-84.1814933578932</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1824987</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MIAMI</COUNTY>
+    <total>287</total>
+    <OutageTime>12/05/2026 07:56 AM</OutageTime>
+    <EstimateTime>12/05/2026 01:00 PM</EstimateTime>
   </Markers>
   <Counties>
     <County>AUGLAIZE</County>
@@ -117,7 +139,7 @@
   </Counties>
   <Counties>
     <County>MIAMI</County>
-    <TotOut>0</TotOut>
+    <TotOut>2</TotOut>
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
@@ -154,7 +176,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>285</TotalOut>
-    <Outageat>12/5/2026 7:50:31 AM</Outageat>
+    <TotalOut>287</TotalOut>
+    <Outageat>12/5/2026 8:05:32 AM</Outageat>
   </Message>
 </Incidents>
