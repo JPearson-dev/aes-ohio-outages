@@ -1,8 +1,8 @@
 [
   {
     "id": 1825003,
-    "lat": 39.67104956,
-    "lng": -84.1298017248484,
+    "lat": 39.67266046,
+    "lng": -84.1276703457459,
     "customers_affected": 3,
     "county": "MONTGOMERY",
     "indicator": "D",
@@ -11,18 +11,18 @@
   },
   {
     "id": 1825004,
-    "lat": 39.918461862142,
-    "lng": -84.6014458800344,
+    "lat": 39.920072762142,
+    "lng": -84.5993062243276,
     "customers_affected": 1,
     "county": "PREBLE",
     "indicator": "D",
     "outage_time": "2026-12-05T12:04:00",
-    "estimate_time": "2026-12-05T14:00:00"
+    "estimate_time": "2026-12-05T15:00:00"
   },
   {
     "id": 1825007,
-    "lat": 39.96116438,
-    "lng": -84.0320323956686,
+    "lat": 39.96277528,
+    "lng": -84.0298913006346,
     "customers_affected": 1,
     "county": "MIAMI",
     "indicator": "D",
@@ -30,23 +30,23 @@
     "estimate_time": "2026-12-05T16:00:00"
   },
   {
-    "id": 1825008,
-    "lat": 39.83130115,
-    "lng": -84.7802507741051,
-    "customers_affected": 1,
-    "county": "PREBLE",
-    "indicator": "D",
-    "outage_time": "2026-12-05T13:00:00",
-    "estimate_time": "2026-12-05T15:00:00"
-  },
-  {
     "id": 1825009,
-    "lat": 39.93183753,
-    "lng": -84.1866969388307,
+    "lat": 39.93344843,
+    "lng": -84.184556832629,
     "customers_affected": 1,
     "county": "MIAMI",
     "indicator": "D",
     "outage_time": "2026-12-05T13:12:00",
-    "estimate_time": null
+    "estimate_time": "2026-12-05T16:00:00"
+  },
+  {
+    "id": 1825012,
+    "lat": 39.83133516,
+    "lng": -84.1912857711504,
+    "customers_affected": 1,
+    "county": "MONTGOMERY",
+    "indicator": "D",
+    "outage_time": "2026-12-05T13:28:00",
+    "estimate_time": "2026-12-05T16:00:00"
   }
 ]
