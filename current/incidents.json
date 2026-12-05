@@ -1,8 +1,8 @@
 [
   {
     "id": 1824965,
-    "lat": 39.66435206,
-    "lng": -83.5595504045509,
+    "lat": 39.66102346,
+    "lng": -83.5639537580339,
     "customers_affected": 2,
     "county": "FAYETTE",
     "indicator": "D",
@@ -10,29 +10,9 @@
     "estimate_time": "2026-12-05T12:00:00"
   },
   {
-    "id": 1824982,
-    "lat": 39.83505757,
-    "lng": -83.621681578804,
-    "customers_affected": 189,
-    "county": "CLARK",
-    "indicator": "D",
-    "outage_time": "2026-12-05T05:56:00",
-    "estimate_time": "2026-12-05T11:00:00"
-  },
-  {
-    "id": 1824985,
-    "lat": 39.84038371,
-    "lng": -83.6164324260192,
-    "customers_affected": 1,
-    "county": "CLARK",
-    "indicator": "D",
-    "outage_time": "2026-12-05T06:32:00",
-    "estimate_time": "2026-12-05T10:00:00"
-  },
-  {
     "id": 1824986,
-    "lat": 39.97778867,
-    "lng": -84.2631526308578,
+    "lat": 39.97446007,
+    "lng": -84.2675776757297,
     "customers_affected": 1,
     "county": "MIAMI",
     "indicator": "D",
@@ -41,12 +21,22 @@
   },
   {
     "id": 1824987,
-    "lat": 40.06226968,
-    "lng": -84.1770031683787,
+    "lat": 40.05894108,
+    "lng": -84.1814341205646,
     "customers_affected": 1,
     "county": "MIAMI",
     "indicator": "D",
     "outage_time": "2026-12-05T07:56:00",
     "estimate_time": "2026-12-05T13:00:00"
+  },
+  {
+    "id": 1824988,
+    "lat": 40.36934838,
+    "lng": -83.7433052759772,
+    "customers_affected": 1,
+    "county": "LOGAN",
+    "indicator": "D",
+    "outage_time": "2026-12-05T08:40:00",
+    "estimate_time": null
   }
 ]

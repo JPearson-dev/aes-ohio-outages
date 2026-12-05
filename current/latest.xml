@@ -1,57 +1,46 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.84038371</LAT>
-    <LNG>-83.6164324260192</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1824985</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>CLARK</COUNTY>
-    <total>194</total>
-    <OutageTime>12/05/2026 06:32 AM</OutageTime>
-    <EstimateTime>12/05/2026 10:00 AM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.83505757</LAT>
-    <LNG>-83.621681578804</LNG>
-    <TOTALCUSTS>189</TOTALCUSTS>
-    <INCIDENTID>1824982</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>CLARK</COUNTY>
-    <total>194</total>
-    <OutageTime>12/05/2026 05:56 AM</OutageTime>
-    <EstimateTime>12/05/2026 11:00 AM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.66435206</LAT>
-    <LNG>-83.5595504045509</LNG>
+    <LAT>39.66102346</LAT>
+    <LNG>-83.5639537580339</LNG>
     <TOTALCUSTS>2</TOTALCUSTS>
     <INCIDENTID>1824965</INCIDENTID>
     <IND>D</IND>
     <COUNTY>FAYETTE</COUNTY>
-    <total>194</total>
+    <total>5</total>
     <OutageTime>12/05/2026 04:33 AM</OutageTime>
     <EstimateTime>12/05/2026 12:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>40.06226968</LAT>
-    <LNG>-84.1770031683787</LNG>
+    <LAT>40.36934838</LAT>
+    <LNG>-83.7433052759772</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1824988</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>LOGAN</COUNTY>
+    <total>5</total>
+    <OutageTime>12/05/2026 08:40 AM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>40.05894108</LAT>
+    <LNG>-84.1814341205646</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824987</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MIAMI</COUNTY>
-    <total>194</total>
+    <total>5</total>
     <OutageTime>12/05/2026 07:56 AM</OutageTime>
     <EstimateTime>12/05/2026 01:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.97778867</LAT>
-    <LNG>-84.2631526308578</LNG>
+    <LAT>39.97446007</LAT>
+    <LNG>-84.2675776757297</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824986</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MIAMI</COUNTY>
-    <total>194</total>
+    <total>5</total>
     <OutageTime>12/05/2026 07:50 AM</OutageTime>
     <EstimateTime>12/05/2026 10:00 AM</EstimateTime>
   </Markers>
@@ -73,7 +62,7 @@
   </Counties>
   <Counties>
     <County>CLARK</County>
-    <TotOut>190</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>CLINTON</County>
@@ -105,7 +94,7 @@
   </Counties>
   <Counties>
     <County>LOGAN</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>MADISON</County>
@@ -154,7 +143,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>194</TotalOut>
-    <Outageat>12/5/2026 8:35:31 AM</Outageat>
+    <TotalOut>5</TotalOut>
+    <Outageat>12/5/2026 8:50:32 AM</Outageat>
   </Message>
 </Incidents>
