@@ -1,46 +1,68 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.96233028</LAT>
-    <LNG>-84.0304827633512</LNG>
+    <LAT>39.57908147</LAT>
+    <LNG>-83.4948352418852</LNG>
+    <TOTALCUSTS>4</TOTALCUSTS>
+    <INCIDENTID>1825015</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>FAYETTE</COUNTY>
+    <total>11</total>
+    <OutageTime>12/05/2026 02:13 PM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.57968579</LAT>
+    <LNG>-83.5108932939966</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1825016</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>FAYETTE</COUNTY>
+    <total>11</total>
+    <OutageTime>12/05/2026 02:13 PM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.58132127</LAT>
+    <LNG>-83.49175208787</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1825014</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>FAYETTE</COUNTY>
+    <total>11</total>
+    <OutageTime>12/05/2026 02:12 PM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.96257058</LAT>
+    <LNG>-84.0301633734842</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1825007</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MIAMI</COUNTY>
-    <total>6</total>
+    <total>11</total>
     <OutageTime>12/05/2026 12:59 PM</OutageTime>
     <EstimateTime>12/05/2026 04:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.67221546</LAT>
-    <LNG>-84.1282591245035</LNG>
+    <LAT>39.67245576</LAT>
+    <LNG>-84.1279411839744</LNG>
     <TOTALCUSTS>3</TOTALCUSTS>
     <INCIDENTID>1825003</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>6</total>
+    <total>11</total>
     <OutageTime>12/05/2026 12:04 PM</OutageTime>
     <EstimateTime>12/05/2026 03:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.83089016</LAT>
-    <LNG>-84.191876012846</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1825012</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MONTGOMERY</COUNTY>
-    <total>6</total>
-    <OutageTime>12/05/2026 01:28 PM</OutageTime>
-    <EstimateTime>12/05/2026 04:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.919627762142</LAT>
-    <LNG>-84.59989728944</LNG>
+    <LAT>39.919868062142</LAT>
+    <LNG>-84.5995781142794</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1825004</INCIDENTID>
     <IND>D</IND>
     <COUNTY>PREBLE</COUNTY>
-    <total>6</total>
+    <total>11</total>
     <OutageTime>12/05/2026 12:04 PM</OutageTime>
     <EstimateTime>12/05/2026 03:00 PM</EstimateTime>
   </Markers>
@@ -78,7 +100,7 @@
   </Counties>
   <Counties>
     <County>FAYETTE</County>
-    <TotOut>0</TotOut>
+    <TotOut>6</TotOut>
   </Counties>
   <Counties>
     <County>GREENE</County>
@@ -110,7 +132,7 @@
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
-    <TotOut>4</TotOut>
+    <TotOut>3</TotOut>
   </Counties>
   <Counties>
     <County>PICKAWAY</County>
@@ -143,7 +165,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>6</TotalOut>
-    <Outageat>12/5/2026 2:05:32 PM</Outageat>
+    <TotalOut>11</TotalOut>
+    <Outageat>12/5/2026 2:20:32 PM</Outageat>
   </Message>
 </Incidents>
