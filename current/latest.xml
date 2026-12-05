@@ -1,16 +1,5 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
-  <Markers>
-    <LAT>39.57852967</LAT>
-    <LNG>-83.4955642670174</LNG>
-    <TOTALCUSTS>11</TOTALCUSTS>
-    <INCIDENTID>1825015</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>FAYETTE</COUNTY>
-    <total>11</total>
-    <OutageTime>12/05/2026 02:12 PM</OutageTime>
-    <EstimateTime>12/05/2026 06:00 PM</EstimateTime>
-  </Markers>
   <Counties>
     <County>AUGLAIZE</County>
     <TotOut>0</TotOut>
@@ -45,7 +34,7 @@
   </Counties>
   <Counties>
     <County>FAYETTE</County>
-    <TotOut>11</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>GREENE</County>
@@ -110,7 +99,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>11</TotalOut>
-    <Outageat>12/5/2026 4:05:32 PM</Outageat>
+    <TotalOut>0</TotalOut>
+    <Outageat>12/5/2026 4:20:32 PM</Outageat>
   </Message>
 </Incidents>
