@@ -1,57 +1,68 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.83597186</LAT>
-    <LNG>-83.6234488435381</LNG>
-    <TOTALCUSTS>2</TOTALCUSTS>
-    <INCIDENTID>1824974</INCIDENTID>
+    <LAT>39.83558267</LAT>
+    <LNG>-83.6209850753971</LNG>
+    <TOTALCUSTS>280</TOTALCUSTS>
+    <INCIDENTID>1824982</INCIDENTID>
     <IND>D</IND>
     <COUNTY>CLARK</COUNTY>
-    <total>198</total>
-    <OutageTime>12/05/2026 06:00 AM</OutageTime>
-    <EstimateTime>null</EstimateTime>
+    <total>291</total>
+    <OutageTime>12/05/2026 05:56 AM</OutageTime>
+    <EstimateTime>12/05/2026 10:00 AM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.83334877</LAT>
-    <LNG>-83.6239481661621</LNG>
+    <LAT>39.83550105</LAT>
+    <LNG>-83.6274526176294</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1824979</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>CLARK</COUNTY>
+    <total>291</total>
+    <OutageTime>12/05/2026 06:06 AM</OutageTime>
+    <EstimateTime>12/05/2026 10:00 AM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.84002469</LAT>
+    <LNG>-83.6200294053008</LNG>
+    <TOTALCUSTS>7</TOTALCUSTS>
+    <INCIDENTID>1824978</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>CLARK</COUNTY>
+    <total>291</total>
+    <OutageTime>12/05/2026 05:56 AM</OutageTime>
+    <EstimateTime>12/05/2026 11:00 AM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.83558267</LAT>
+    <LNG>-83.6209850753971</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824973</INCIDENTID>
     <IND>D</IND>
     <COUNTY>CLARK</COUNTY>
-    <total>198</total>
-    <OutageTime>12/05/2026 05:59 AM</OutageTime>
-    <EstimateTime>12/05/2026 11:00 AM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.83779079</LAT>
-    <LNG>-83.6229927025472</LNG>
-    <TOTALCUSTS>5</TOTALCUSTS>
-    <INCIDENTID>1824972</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>CLARK</COUNTY>
-    <total>198</total>
+    <total>291</total>
     <OutageTime>12/05/2026 05:56 AM</OutageTime>
     <EstimateTime>12/05/2026 11:00 AM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.83759123</LAT>
-    <LNG>-83.6236737876401</LNG>
-    <TOTALCUSTS>189</TOTALCUSTS>
-    <INCIDENTID>1824977</INCIDENTID>
+    <LAT>39.83910713</LAT>
+    <LNG>-83.6165320052857</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1824981</INCIDENTID>
     <IND>D</IND>
     <COUNTY>CLARK</COUNTY>
-    <total>198</total>
-    <OutageTime>12/05/2026 05:56 AM</OutageTime>
-    <EstimateTime>null</EstimateTime>
+    <total>291</total>
+    <OutageTime>12/05/2026 06:06 AM</OutageTime>
+    <EstimateTime>12/05/2026 10:00 AM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.66264326</LAT>
-    <LNG>-83.5618109496544</LNG>
+    <LAT>39.66487716</LAT>
+    <LNG>-83.5588557578784</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824965</INCIDENTID>
     <IND>D</IND>
     <COUNTY>FAYETTE</COUNTY>
-    <total>198</total>
+    <total>291</total>
     <OutageTime>12/05/2026 04:33 AM</OutageTime>
     <EstimateTime>12/05/2026 07:00 AM</EstimateTime>
   </Markers>
@@ -73,7 +84,7 @@
   </Counties>
   <Counties>
     <County>CLARK</County>
-    <TotOut>197</TotOut>
+    <TotOut>290</TotOut>
   </Counties>
   <Counties>
     <County>CLINTON</County>
@@ -154,7 +165,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>198</TotalOut>
-    <Outageat>12/5/2026 6:05:32 AM</Outageat>
+    <TotalOut>291</TotalOut>
+    <Outageat>12/5/2026 6:20:32 AM</Outageat>
   </Message>
 </Incidents>
