@@ -1,8 +1,8 @@
 [
   {
     "id": 1825001,
-    "lat": 39.7156532,
-    "lng": -84.1069450018124,
+    "lat": 39.7145407,
+    "lng": -84.1084178943005,
     "customers_affected": 9,
     "county": null,
     "indicator": "D",
@@ -11,12 +11,32 @@
   },
   {
     "id": 1825002,
-    "lat": 39.76732166,
-    "lng": -84.1158227863299,
+    "lat": 39.76620916,
+    "lng": -84.1172968689731,
     "customers_affected": 1,
     "county": "MONTGOMERY",
     "indicator": "D",
     "outage_time": "2026-12-05T11:39:00",
     "estimate_time": "2026-12-05T14:00:00"
+  },
+  {
+    "id": 1825003,
+    "lat": 39.67339026,
+    "lng": -84.1267047485835,
+    "customers_affected": 3,
+    "county": "MONTGOMERY",
+    "indicator": "D",
+    "outage_time": "2026-12-05T12:04:00",
+    "estimate_time": "2026-12-05T14:00:00"
+  },
+  {
+    "id": 1825004,
+    "lat": 39.920802562142,
+    "lng": -84.5983368775434,
+    "customers_affected": 1,
+    "county": "PREBLE",
+    "indicator": "D",
+    "outage_time": "2026-12-05T12:04:00",
+    "estimate_time": null
   }
 ]
