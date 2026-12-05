@@ -1,48 +1,26 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.66337306</LAT>
-    <LNG>-83.5608455085165</LNG>
-    <TOTALCUSTS>2</TOTALCUSTS>
-    <INCIDENTID>1824965</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>FAYETTE</COUNTY>
-    <total>5</total>
-    <OutageTime>12/05/2026 04:33 AM</OutageTime>
-    <EstimateTime>12/05/2026 12:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.71993678</LAT>
-    <LNG>-84.0453798719254</LNG>
+    <LAT>39.71955408</LAT>
+    <LNG>-84.0458865869002</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824995</INCIDENTID>
     <IND>D</IND>
     <COUNTY>GREENE</COUNTY>
-    <total>5</total>
+    <total>2</total>
     <OutageTime>12/05/2026 09:55 AM</OutageTime>
     <EstimateTime>12/05/2026 12:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>40.37169798</LAT>
-    <LNG>-83.7401620650119</LNG>
+    <LAT>40.37131528</LAT>
+    <LNG>-83.740674027404</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824988</INCIDENTID>
     <IND>D</IND>
     <COUNTY>LOGAN</COUNTY>
-    <total>5</total>
+    <total>2</total>
     <OutageTime>12/05/2026 08:40 AM</OutageTime>
     <EstimateTime>12/05/2026 12:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>40.30310117</LAT>
-    <LNG>-84.1702481630058</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1824998</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>SHELBY</COUNTY>
-    <total>5</total>
-    <OutageTime>12/05/2026 10:54 AM</OutageTime>
-    <EstimateTime>12/05/2026 02:00 PM</EstimateTime>
   </Markers>
   <Counties>
     <County>AUGLAIZE</County>
@@ -78,7 +56,7 @@
   </Counties>
   <Counties>
     <County>FAYETTE</County>
-    <TotOut>2</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>GREENE</County>
@@ -126,7 +104,7 @@
   </Counties>
   <Counties>
     <County>SHELBY</County>
-    <TotOut>1</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>UNION</County>
@@ -143,7 +121,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>5</TotalOut>
-    <Outageat>12/5/2026 11:05:32 AM</Outageat>
+    <TotalOut>2</TotalOut>
+    <Outageat>12/5/2026 11:20:32 AM</Outageat>
   </Message>
 </Incidents>
