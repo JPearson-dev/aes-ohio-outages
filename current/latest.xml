@@ -1,13 +1,57 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.66404946</LAT>
-    <LNG>-83.559950709413</LNG>
+    <LAT>39.83597186</LAT>
+    <LNG>-83.6234488435381</LNG>
+    <TOTALCUSTS>2</TOTALCUSTS>
+    <INCIDENTID>1824974</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>CLARK</COUNTY>
+    <total>198</total>
+    <OutageTime>12/05/2026 06:00 AM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.83334877</LAT>
+    <LNG>-83.6239481661621</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1824973</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>CLARK</COUNTY>
+    <total>198</total>
+    <OutageTime>12/05/2026 05:59 AM</OutageTime>
+    <EstimateTime>12/05/2026 11:00 AM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.83779079</LAT>
+    <LNG>-83.6229927025472</LNG>
+    <TOTALCUSTS>5</TOTALCUSTS>
+    <INCIDENTID>1824972</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>CLARK</COUNTY>
+    <total>198</total>
+    <OutageTime>12/05/2026 05:56 AM</OutageTime>
+    <EstimateTime>12/05/2026 11:00 AM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.83759123</LAT>
+    <LNG>-83.6236737876401</LNG>
+    <TOTALCUSTS>189</TOTALCUSTS>
+    <INCIDENTID>1824977</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>CLARK</COUNTY>
+    <total>198</total>
+    <OutageTime>12/05/2026 05:56 AM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.66264326</LAT>
+    <LNG>-83.5618109496544</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824965</INCIDENTID>
     <IND>D</IND>
     <COUNTY>FAYETTE</COUNTY>
-    <total>1</total>
+    <total>198</total>
     <OutageTime>12/05/2026 04:33 AM</OutageTime>
     <EstimateTime>12/05/2026 07:00 AM</EstimateTime>
   </Markers>
@@ -29,7 +73,7 @@
   </Counties>
   <Counties>
     <County>CLARK</County>
-    <TotOut>0</TotOut>
+    <TotOut>197</TotOut>
   </Counties>
   <Counties>
     <County>CLINTON</County>
@@ -110,7 +154,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>1</TotalOut>
-    <Outageat>12/5/2026 5:50:32 AM</Outageat>
+    <TotalOut>198</TotalOut>
+    <Outageat>12/5/2026 6:05:32 AM</Outageat>
   </Message>
 </Incidents>
