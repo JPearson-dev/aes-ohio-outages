@@ -1,59 +1,37 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.81851003</LAT>
-    <LNG>-83.6572985085719</LNG>
+    <LAT>39.81725513</LAT>
+    <LNG>-83.6589626308263</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1825020</INCIDENTID>
     <IND>D</IND>
     <COUNTY>CLARK</COUNTY>
-    <total>15</total>
+    <total>11</total>
     <OutageTime>12/05/2026 02:54 PM</OutageTime>
     <EstimateTime>12/05/2026 06:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.58022957</LAT>
-    <LNG>-83.4933183992713</LNG>
+    <LAT>39.57897467</LAT>
+    <LNG>-83.4949763435236</LNG>
     <TOTALCUSTS>9</TOTALCUSTS>
     <INCIDENTID>1825015</INCIDENTID>
     <IND>D</IND>
     <COUNTY>FAYETTE</COUNTY>
-    <total>15</total>
+    <total>11</total>
     <OutageTime>12/05/2026 02:12 PM</OutageTime>
     <EstimateTime>12/05/2026 05:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.96371868</LAT>
-    <LNG>-84.0286373996755</LNG>
+    <LAT>39.96246378</LAT>
+    <LNG>-84.0303053245362</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1825007</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MIAMI</COUNTY>
-    <total>15</total>
+    <total>11</total>
     <OutageTime>12/05/2026 12:59 PM</OutageTime>
     <EstimateTime>12/05/2026 04:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.67360386</LAT>
-    <LNG>-84.1264221347798</LNG>
-    <TOTALCUSTS>3</TOTALCUSTS>
-    <INCIDENTID>1825003</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MONTGOMERY</COUNTY>
-    <total>15</total>
-    <OutageTime>12/05/2026 12:04 PM</OutageTime>
-    <EstimateTime>12/05/2026 06:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.921016162142</LAT>
-    <LNG>-84.5980531662894</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1825004</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>PREBLE</COUNTY>
-    <total>15</total>
-    <OutageTime>12/05/2026 12:04 PM</OutageTime>
-    <EstimateTime>12/05/2026 06:00 PM</EstimateTime>
   </Markers>
   <Counties>
     <County>AUGLAIZE</County>
@@ -121,7 +99,7 @@
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
-    <TotOut>3</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>PICKAWAY</County>
@@ -129,7 +107,7 @@
   </Counties>
   <Counties>
     <County>PREBLE</County>
-    <TotOut>1</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>ROSS</County>
@@ -154,7 +132,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>15</TotalOut>
-    <Outageat>12/5/2026 3:05:32 PM</Outageat>
+    <TotalOut>11</TotalOut>
+    <Outageat>12/5/2026 3:20:32 PM</Outageat>
   </Message>
 </Incidents>
