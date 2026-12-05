@@ -1,48 +1,59 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.96306898</LAT>
-    <LNG>-84.0295009352417</LNG>
+    <LAT>39.93183753</LAT>
+    <LNG>-84.1866969388307</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1825009</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MIAMI</COUNTY>
+    <total>7</total>
+    <OutageTime>12/05/2026 01:12 PM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.96116438</LAT>
+    <LNG>-84.0320323956686</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1825007</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MIAMI</COUNTY>
-    <total>6</total>
+    <total>7</total>
     <OutageTime>12/05/2026 12:59 PM</OutageTime>
     <EstimateTime>12/05/2026 04:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.67295416</LAT>
-    <LNG>-84.1272817517659</LNG>
+    <LAT>39.67104956</LAT>
+    <LNG>-84.1298017248484</LNG>
     <TOTALCUSTS>3</TOTALCUSTS>
     <INCIDENTID>1825003</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>6</total>
+    <total>7</total>
     <OutageTime>12/05/2026 12:04 PM</OutageTime>
-    <EstimateTime>12/05/2026 02:00 PM</EstimateTime>
+    <EstimateTime>12/05/2026 03:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.920366462142</LAT>
-    <LNG>-84.5989161213535</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1825004</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>PREBLE</COUNTY>
-    <total>6</total>
-    <OutageTime>12/05/2026 12:04 PM</OutageTime>
-    <EstimateTime>12/05/2026 02:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.83320575</LAT>
-    <LNG>-84.7777244771635</LNG>
+    <LAT>39.83130115</LAT>
+    <LNG>-84.7802507741051</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1825008</INCIDENTID>
     <IND>D</IND>
     <COUNTY>PREBLE</COUNTY>
-    <total>6</total>
+    <total>7</total>
     <OutageTime>12/05/2026 01:00 PM</OutageTime>
     <EstimateTime>12/05/2026 03:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.918461862142</LAT>
+    <LNG>-84.6014458800344</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1825004</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>PREBLE</COUNTY>
+    <total>7</total>
+    <OutageTime>12/05/2026 12:04 PM</OutageTime>
+    <EstimateTime>12/05/2026 02:00 PM</EstimateTime>
   </Markers>
   <Counties>
     <County>AUGLAIZE</County>
@@ -106,7 +117,7 @@
   </Counties>
   <Counties>
     <County>MIAMI</County>
-    <TotOut>1</TotOut>
+    <TotOut>2</TotOut>
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
@@ -143,7 +154,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>6</TotalOut>
-    <Outageat>12/5/2026 1:05:32 PM</Outageat>
+    <TotalOut>7</TotalOut>
+    <Outageat>12/5/2026 1:20:32 PM</Outageat>
   </Message>
 </Incidents>
