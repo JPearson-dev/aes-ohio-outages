@@ -1,15 +1,25 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.35935498</LAT>
-    <LNG>-83.5458285278336</LNG>
+    <LAT>39.36323538</LAT>
+    <LNG>-83.540719133398</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1824885</INCIDENTID>
     <IND>D</IND>
     <COUNTY>HIGHLAND</COUNTY>
-    <total>1</total>
+    <total>2</total>
     <OutageTime>12/04/2026 02:09 PM</OutageTime>
     <EstimateTime>12/04/2026 08:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>40.4774102</LAT>
+    <LNG>-83.8734533293076</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1824929</INCIDENTID>
+    <IND>D</IND>
+    <total>2</total>
+    <OutageTime>12/04/2026 06:30 PM</OutageTime>
+    <EstimateTime>null</EstimateTime>
   </Markers>
   <Counties>
     <County>AUGLAIZE</County>
@@ -111,6 +121,6 @@
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
     <TotalOut>1</TotalOut>
-    <Outageat>12/4/2026 7:05:31 PM</Outageat>
+    <Outageat>12/4/2026 7:20:33 PM</Outageat>
   </Message>
 </Incidents>
