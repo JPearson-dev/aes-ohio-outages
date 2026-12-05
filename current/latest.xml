@@ -1,48 +1,59 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.57816477</LAT>
-    <LNG>-83.4960463642822</LNG>
-    <TOTALCUSTS>8</TOTALCUSTS>
+    <LAT>39.81851003</LAT>
+    <LNG>-83.6572985085719</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1825020</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>CLARK</COUNTY>
+    <total>15</total>
+    <OutageTime>12/05/2026 02:54 PM</OutageTime>
+    <EstimateTime>12/05/2026 06:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.58022957</LAT>
+    <LNG>-83.4933183992713</LNG>
+    <TOTALCUSTS>9</TOTALCUSTS>
     <INCIDENTID>1825015</INCIDENTID>
     <IND>D</IND>
     <COUNTY>FAYETTE</COUNTY>
-    <total>13</total>
+    <total>15</total>
     <OutageTime>12/05/2026 02:12 PM</OutageTime>
     <EstimateTime>12/05/2026 05:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.96165388</LAT>
-    <LNG>-84.0313817866804</LNG>
+    <LAT>39.96371868</LAT>
+    <LNG>-84.0286373996755</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1825007</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MIAMI</COUNTY>
-    <total>13</total>
+    <total>15</total>
     <OutageTime>12/05/2026 12:59 PM</OutageTime>
     <EstimateTime>12/05/2026 04:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.67153906</LAT>
-    <LNG>-84.129154068215</LNG>
+    <LAT>39.67360386</LAT>
+    <LNG>-84.1264221347798</LNG>
     <TOTALCUSTS>3</TOTALCUSTS>
     <INCIDENTID>1825003</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>13</total>
+    <total>15</total>
     <OutageTime>12/05/2026 12:04 PM</OutageTime>
-    <EstimateTime>12/05/2026 03:00 PM</EstimateTime>
+    <EstimateTime>12/05/2026 06:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.918951362142</LAT>
-    <LNG>-84.6007957084108</LNG>
+    <LAT>39.921016162142</LAT>
+    <LNG>-84.5980531662894</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1825004</INCIDENTID>
     <IND>D</IND>
     <COUNTY>PREBLE</COUNTY>
-    <total>13</total>
+    <total>15</total>
     <OutageTime>12/05/2026 12:04 PM</OutageTime>
-    <EstimateTime>12/05/2026 03:00 PM</EstimateTime>
+    <EstimateTime>12/05/2026 06:00 PM</EstimateTime>
   </Markers>
   <Counties>
     <County>AUGLAIZE</County>
@@ -62,7 +73,7 @@
   </Counties>
   <Counties>
     <County>CLARK</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>CLINTON</County>
@@ -78,7 +89,7 @@
   </Counties>
   <Counties>
     <County>FAYETTE</County>
-    <TotOut>8</TotOut>
+    <TotOut>9</TotOut>
   </Counties>
   <Counties>
     <County>GREENE</County>
@@ -143,7 +154,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>13</TotalOut>
-    <Outageat>12/5/2026 2:50:32 PM</Outageat>
+    <TotalOut>15</TotalOut>
+    <Outageat>12/5/2026 3:05:32 PM</Outageat>
   </Message>
 </Incidents>

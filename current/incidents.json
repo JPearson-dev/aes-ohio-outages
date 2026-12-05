@@ -1,28 +1,28 @@
 [
   {
     "id": 1825003,
-    "lat": 39.67153906,
-    "lng": -84.129154068215,
+    "lat": 39.67360386,
+    "lng": -84.1264221347798,
     "customers_affected": 3,
     "county": "MONTGOMERY",
     "indicator": "D",
     "outage_time": "2026-12-05T12:04:00",
-    "estimate_time": "2026-12-05T15:00:00"
+    "estimate_time": "2026-12-05T18:00:00"
   },
   {
     "id": 1825004,
-    "lat": 39.918951362142,
-    "lng": -84.6007957084108,
+    "lat": 39.921016162142,
+    "lng": -84.5980531662894,
     "customers_affected": 1,
     "county": "PREBLE",
     "indicator": "D",
     "outage_time": "2026-12-05T12:04:00",
-    "estimate_time": "2026-12-05T15:00:00"
+    "estimate_time": "2026-12-05T18:00:00"
   },
   {
     "id": 1825007,
-    "lat": 39.96165388,
-    "lng": -84.0313817866804,
+    "lat": 39.96371868,
+    "lng": -84.0286373996755,
     "customers_affected": 1,
     "county": "MIAMI",
     "indicator": "D",
@@ -31,12 +31,22 @@
   },
   {
     "id": 1825015,
-    "lat": 39.57816477,
-    "lng": -83.4960463642822,
-    "customers_affected": 8,
+    "lat": 39.58022957,
+    "lng": -83.4933183992713,
+    "customers_affected": 9,
     "county": "FAYETTE",
     "indicator": "D",
     "outage_time": "2026-12-05T14:12:00",
     "estimate_time": "2026-12-05T17:00:00"
+  },
+  {
+    "id": 1825020,
+    "lat": 39.81851003,
+    "lng": -83.6572985085719,
+    "customers_affected": 1,
+    "county": "CLARK",
+    "indicator": "D",
+    "outage_time": "2026-12-05T14:54:00",
+    "estimate_time": "2026-12-05T18:00:00"
   }
 ]
