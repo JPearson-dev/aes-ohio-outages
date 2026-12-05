@@ -1,26 +1,15 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.81721063</LAT>
-    <LNG>-83.6590216422538</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1825020</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>CLARK</COUNTY>
-    <total>12</total>
-    <OutageTime>12/05/2026 02:54 PM</OutageTime>
-    <EstimateTime>12/05/2026 06:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.57893017</LAT>
-    <LNG>-83.495035135873</LNG>
+    <LAT>39.57852967</LAT>
+    <LNG>-83.4955642670174</LNG>
     <TOTALCUSTS>11</TOTALCUSTS>
     <INCIDENTID>1825015</INCIDENTID>
     <IND>D</IND>
     <COUNTY>FAYETTE</COUNTY>
-    <total>12</total>
+    <total>11</total>
     <OutageTime>12/05/2026 02:12 PM</OutageTime>
-    <EstimateTime>12/05/2026 05:00 PM</EstimateTime>
+    <EstimateTime>12/05/2026 06:00 PM</EstimateTime>
   </Markers>
   <Counties>
     <County>AUGLAIZE</County>
@@ -40,7 +29,7 @@
   </Counties>
   <Counties>
     <County>CLARK</County>
-    <TotOut>1</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>CLINTON</County>
@@ -121,7 +110,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>12</TotalOut>
-    <Outageat>12/5/2026 3:50:32 PM</Outageat>
+    <TotalOut>11</TotalOut>
+    <Outageat>12/5/2026 4:05:32 PM</Outageat>
   </Message>
 </Incidents>
