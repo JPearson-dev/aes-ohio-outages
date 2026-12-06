@@ -1,8 +1,8 @@
 [
   {
     "id": 1825049,
-    "lat": 40.00847605,
-    "lng": -84.1931195383797,
+    "lat": 40.00562805,
+    "lng": -84.1969075532728,
     "customers_affected": 1,
     "county": "MIAMI",
     "indicator": "D",
@@ -10,33 +10,33 @@
     "estimate_time": "2026-12-06T11:00:00"
   },
   {
-    "id": 1825052,
-    "lat": 39.79832962,
-    "lng": -84.6197036956268,
-    "customers_affected": 1,
-    "county": "PREBLE",
-    "indicator": "D",
-    "outage_time": "2026-12-06T09:17:00",
-    "estimate_time": "2026-12-06T11:00:00"
-  },
-  {
     "id": 1825053,
-    "lat": 39.65694539,
-    "lng": -84.248999146963,
+    "lat": 39.65409739,
+    "lng": -84.2527663331955,
     "customers_affected": 1,
     "county": "MONTGOMERY",
     "indicator": "D",
     "outage_time": "2026-12-06T09:38:00",
-    "estimate_time": "2026-12-06T13:00:00"
+    "estimate_time": "2026-12-06T12:00:00"
   },
   {
     "id": 1825054,
-    "lat": 39.45816369,
-    "lng": -83.800266536299,
+    "lat": 39.45531569,
+    "lng": -83.8040221118158,
     "customers_affected": 1,
     "county": "CLINTON",
     "indicator": "D",
     "outage_time": "2026-12-06T09:32:00",
+    "estimate_time": "2026-12-06T12:00:00"
+  },
+  {
+    "id": 1825057,
+    "lat": 39.66450281,
+    "lng": -84.738968785926,
+    "customers_affected": 3,
+    "county": "PREBLE",
+    "indicator": "D",
+    "outage_time": "2026-12-06T09:49:00",
     "estimate_time": "2026-12-06T13:00:00"
   }
 ]
