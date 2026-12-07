@@ -1,48 +1,59 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>40.33502469</LAT>
-    <LNG>-84.4720362390978</LNG>
+    <LAT>40.33758789</LAT>
+    <LNG>-84.4686091498292</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1825162</INCIDENTID>
     <IND>D</IND>
     <COUNTY>DARKE</COUNTY>
-    <total>151</total>
+    <total>154</total>
     <OutageTime>12/07/2026 06:56 AM</OutageTime>
     <EstimateTime>12/07/2026 10:00 AM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.3564083</LAT>
-    <LNG>-83.5656275849366</LNG>
+    <LAT>39.3589715</LAT>
+    <LNG>-83.5622527300569</LNG>
     <TOTALCUSTS>148</TOTALCUSTS>
     <INCIDENTID>1825133</INCIDENTID>
     <IND>D</IND>
     <COUNTY>HIGHLAND</COUNTY>
-    <total>151</total>
+    <total>154</total>
     <OutageTime>12/07/2026 04:45 AM</OutageTime>
     <EstimateTime>12/07/2026 10:00 AM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.86687986</LAT>
-    <LNG>-84.2006962192428</LNG>
+    <LAT>39.86944306</LAT>
+    <LNG>-84.1972944495412</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1825163</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>151</total>
+    <total>154</total>
     <OutageTime>12/07/2026 07:49 AM</OutageTime>
     <EstimateTime>12/07/2026 10:00 AM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.32629097</LAT>
-    <LNG>-83.9890995769088</LNG>
+    <LAT>39.32885417</LAT>
+    <LNG>-83.9857262878077</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1825164</INCIDENTID>
     <IND>D</IND>
     <COUNTY>WARREN</COUNTY>
-    <total>151</total>
+    <total>154</total>
     <OutageTime>12/07/2026 07:52 AM</OutageTime>
     <EstimateTime>12/07/2026 11:00 AM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.53743583</LAT>
+    <LNG>-84.0638841018328</LNG>
+    <TOTALCUSTS>3</TOTALCUSTS>
+    <INCIDENTID>1825188</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>WARREN</COUNTY>
+    <total>154</total>
+    <OutageTime>12/07/2026 09:35 AM</OutageTime>
+    <EstimateTime>12/07/2026 01:00 PM</EstimateTime>
   </Markers>
   <Counties>
     <County>AUGLAIZE</County>
@@ -138,12 +149,12 @@
   </Counties>
   <Counties>
     <County>WARREN</County>
-    <TotOut>1</TotOut>
+    <TotOut>4</TotOut>
   </Counties>
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>151</TotalOut>
-    <Outageat>12/7/2026 9:35:32 AM</Outageat>
+    <TotalOut>154</TotalOut>
+    <Outageat>12/7/2026 9:50:32 AM</Outageat>
   </Message>
 </Incidents>
