@@ -7,7 +7,7 @@
     <INCIDENTID>1825124</INCIDENTID>
     <IND>D</IND>
     <COUNTY>CLINTON</COUNTY>
-    <total>112</total>
+    <total>116</total>
     <OutageTime>12/06/2026 11:46 PM</OutageTime>
     <EstimateTime>12/07/2026 06:00 AM</EstimateTime>
   </Markers>
@@ -18,7 +18,7 @@
     <INCIDENTID>1825129</INCIDENTID>
     <IND>D</IND>
     <COUNTY>GREENE</COUNTY>
-    <total>112</total>
+    <total>116</total>
     <OutageTime>12/07/2026 12:43 AM</OutageTime>
     <EstimateTime>12/07/2026 06:00 AM</EstimateTime>
   </Markers>
@@ -29,7 +29,7 @@
     <INCIDENTID>1825130</INCIDENTID>
     <IND>D</IND>
     <COUNTY>GREENE</COUNTY>
-    <total>112</total>
+    <total>116</total>
     <OutageTime>12/07/2026 01:56 AM</OutageTime>
     <EstimateTime>12/07/2026 08:00 AM</EstimateTime>
   </Markers>
@@ -40,9 +40,20 @@
     <INCIDENTID>1825133</INCIDENTID>
     <IND>D</IND>
     <COUNTY>HIGHLAND</COUNTY>
-    <total>112</total>
+    <total>116</total>
     <OutageTime>12/07/2026 04:45 AM</OutageTime>
     <EstimateTime>12/07/2026 07:00 AM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.36265111</LAT>
+    <LNG>-83.5611064713313</LNG>
+    <TOTALCUSTS>4</TOTALCUSTS>
+    <INCIDENTID>1825155</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>HIGHLAND</COUNTY>
+    <total>116</total>
+    <OutageTime>12/07/2026 05:15 AM</OutageTime>
+    <EstimateTime>12/07/2026 08:00 AM</EstimateTime>
   </Markers>
   <Markers>
     <LAT>39.86943459</LAT>
@@ -51,7 +62,7 @@
     <INCIDENTID>1825097</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>112</total>
+    <total>116</total>
     <OutageTime>12/06/2026 05:04 PM</OutageTime>
     <EstimateTime>12/07/2026 06:00 AM</EstimateTime>
   </Markers>
@@ -101,7 +112,7 @@
   </Counties>
   <Counties>
     <County>HIGHLAND</County>
-    <TotOut>108</TotOut>
+    <TotOut>112</TotOut>
   </Counties>
   <Counties>
     <County>LOGAN</County>
@@ -154,7 +165,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>112</TotalOut>
-    <Outageat>12/7/2026 5:20:31 AM</Outageat>
+    <TotalOut>116</TotalOut>
+    <Outageat>12/7/2026 5:35:31 AM</Outageat>
   </Message>
 </Incidents>
