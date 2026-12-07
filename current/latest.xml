@@ -1,30 +1,19 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.78866263</LAT>
-    <LNG>-84.2194385748025</LNG>
+    <LAT>39.59996688</LAT>
+    <LNG>-83.49924796796</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1825234</INCIDENTID>
+    <INCIDENTID>1825235</INCIDENTID>
     <IND>D</IND>
-    <COUNTY>MONTGOMERY</COUNTY>
+    <COUNTY>FAYETTE</COUNTY>
     <total>41</total>
-    <OutageTime>12/07/2026 12:39 PM</OutageTime>
-    <EstimateTime>12/07/2026 03:00 PM</EstimateTime>
+    <OutageTime>12/07/2026 12:50 PM</OutageTime>
+    <EstimateTime>null</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.64158354</LAT>
-    <LNG>-84.1551747660878</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1825226</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MONTGOMERY</COUNTY>
-    <total>41</total>
-    <OutageTime>12/07/2026 12:05 PM</OutageTime>
-    <EstimateTime>12/07/2026 03:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.64367835</LAT>
-    <LNG>-84.2566712189762</LNG>
+    <LAT>39.64599235</LAT>
+    <LNG>-84.2536109228735</LNG>
     <TOTALCUSTS>20</TOTALCUSTS>
     <INCIDENTID>1825208</INCIDENTID>
     <IND>D</IND>
@@ -34,19 +23,30 @@
     <EstimateTime>12/07/2026 01:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.87917761</LAT>
-    <LNG>-84.1083480951892</LNG>
+    <LAT>39.64389754</LAT>
+    <LNG>-84.1521145698494</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1825226</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>41</total>
+    <OutageTime>12/07/2026 12:05 PM</OutageTime>
+    <EstimateTime>12/07/2026 03:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.88149161</LAT>
+    <LNG>-84.1052765026974</LNG>
     <TOTALCUSTS>13</TOTALCUSTS>
     <INCIDENTID>1825202</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
     <total>41</total>
-    <OutageTime>12/07/2026 10:40 AM</OutageTime>
+    <OutageTime>12/07/2026 10:34 AM</OutageTime>
     <EstimateTime>12/07/2026 01:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.81123694</LAT>
-    <LNG>-84.2368772043213</LNG>
+    <LAT>39.81355094</LAT>
+    <LNG>-84.2338088850079</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1825207</INCIDENTID>
     <IND>D</IND>
@@ -56,8 +56,8 @@
     <EstimateTime>12/07/2026 02:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.83074242</LAT>
-    <LNG>-84.1889256802924</LNG>
+    <LAT>39.83305642</LAT>
+    <LNG>-84.1858564224471</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1825224</INCIDENTID>
     <IND>D</IND>
@@ -67,8 +67,8 @@
     <EstimateTime>12/07/2026 02:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.86776986</LAT>
-    <LNG>-84.1995150492075</LNG>
+    <LAT>39.87008386</LAT>
+    <LNG>-84.1964440071158</LNG>
     <TOTALCUSTS>2</TOTALCUSTS>
     <INCIDENTID>1825163</INCIDENTID>
     <IND>D</IND>
@@ -78,8 +78,8 @@
     <EstimateTime>12/07/2026 01:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.32718097</LAT>
-    <LNG>-83.9879282959709</LNG>
+    <LAT>39.32949497</LAT>
+    <LNG>-83.9848829655324</LNG>
     <TOTALCUSTS>2</TOTALCUSTS>
     <INCIDENTID>1825164</INCIDENTID>
     <IND>D</IND>
@@ -122,7 +122,7 @@
   </Counties>
   <Counties>
     <County>FAYETTE</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>GREENE</County>
@@ -154,7 +154,7 @@
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
-    <TotOut>39</TotOut>
+    <TotOut>38</TotOut>
   </Counties>
   <Counties>
     <County>PICKAWAY</County>
@@ -188,6 +188,6 @@
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
     <TotalOut>41</TotalOut>
-    <Outageat>12/7/2026 12:50:31 PM</Outageat>
+    <Outageat>12/7/2026 1:05:31 PM</Outageat>
   </Message>
 </Incidents>
