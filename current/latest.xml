@@ -1,30 +1,19 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>40.04668754</LAT>
-    <LNG>-84.5017807478426</LNG>
-    <TOTALCUSTS>2</TOTALCUSTS>
+    <LAT>40.04542374</LAT>
+    <LNG>-84.5034626955502</LNG>
+    <TOTALCUSTS>5</TOTALCUSTS>
     <INCIDENTID>1825114</INCIDENTID>
     <IND>D</IND>
     <COUNTY>DARKE</COUNTY>
     <total>6</total>
     <OutageTime>12/06/2026 09:44 PM</OutageTime>
-    <EstimateTime>null</EstimateTime>
+    <EstimateTime>12/07/2026 01:00 AM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.7314461</LAT>
-    <LNG>-84.0188765942412</LNG>
-    <TOTALCUSTS>3</TOTALCUSTS>
-    <INCIDENTID>1825107</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>GREENE</COUNTY>
-    <total>6</total>
-    <OutageTime>12/06/2026 07:35 PM</OutageTime>
-    <EstimateTime>12/06/2026 11:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.87078739</LAT>
-    <LNG>-84.2340595096555</LNG>
+    <LAT>39.86952359</LAT>
+    <LNG>-84.2357368020656</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1825097</INCIDENTID>
     <IND>D</IND>
@@ -59,7 +48,7 @@
   </Counties>
   <Counties>
     <County>DARKE</County>
-    <TotOut>2</TotOut>
+    <TotOut>5</TotOut>
   </Counties>
   <Counties>
     <County>DELAWARE</County>
@@ -71,7 +60,7 @@
   </Counties>
   <Counties>
     <County>GREENE</County>
-    <TotOut>3</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>HARDIN</County>
@@ -133,6 +122,6 @@
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
     <TotalOut>6</TotalOut>
-    <Outageat>12/6/2026 9:50:31 PM</Outageat>
+    <Outageat>12/6/2026 10:05:31 PM</Outageat>
   </Message>
 </Incidents>
