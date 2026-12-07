@@ -1,8 +1,8 @@
 [
   {
     "id": 1825097,
-    "lat": 39.86821529,
-    "lng": -84.2374731540676,
+    "lat": 39.86908749,
+    "lng": -84.2363155860663,
     "customers_affected": 1,
     "county": "MONTGOMERY",
     "indicator": "D",
@@ -11,12 +11,22 @@
   },
   {
     "id": 1825114,
-    "lat": 40.04411544,
-    "lng": -84.5052038667686,
+    "lat": 40.04498764,
+    "lng": -84.5040430859564,
     "customers_affected": 5,
     "county": "DARKE",
     "indicator": "D",
     "outage_time": "2026-12-06T21:44:00",
     "estimate_time": "2026-12-07T01:00:00"
+  },
+  {
+    "id": 1825116,
+    "lat": 39.89179342,
+    "lng": -84.2576969915348,
+    "customers_affected": 3,
+    "county": "MONTGOMERY",
+    "indicator": "D",
+    "outage_time": "2026-12-06T22:41:00",
+    "estimate_time": null
   }
 ]
