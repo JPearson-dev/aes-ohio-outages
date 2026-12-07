@@ -1,36 +1,25 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>40.50578325</LAT>
-    <LNG>-84.6419279183639</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1825266</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MERCER</COUNTY>
-    <total>3</total>
-    <OutageTime>12/07/2026 03:37 PM</OutageTime>
-    <EstimateTime>12/07/2026 06:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.75818212</LAT>
-    <LNG>-84.1687304465574</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1825256</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MONTGOMERY</COUNTY>
-    <total>3</total>
-    <OutageTime>12/07/2026 02:48 PM</OutageTime>
-    <EstimateTime>12/07/2026 09:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.7673483</LAT>
-    <LNG>-84.0854496372139</LNG>
+    <LAT>39.7676954</LAT>
+    <LNG>-84.0849897157436</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1825257</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>3</total>
+    <total>2</total>
     <OutageTime>12/07/2026 02:57 PM</OutageTime>
+    <EstimateTime>12/07/2026 09:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.75852922</LAT>
+    <LNG>-84.1682705910387</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1825256</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>2</total>
+    <OutageTime>12/07/2026 02:48 PM</OutageTime>
     <EstimateTime>12/07/2026 09:00 PM</EstimateTime>
   </Markers>
   <Counties>
@@ -91,7 +80,7 @@
   </Counties>
   <Counties>
     <County>MERCER</County>
-    <TotOut>1</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>MIAMI</County>
@@ -132,7 +121,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>3</TotalOut>
-    <Outageat>12/7/2026 5:35:31 PM</Outageat>
+    <TotalOut>2</TotalOut>
+    <Outageat>12/7/2026 5:50:32 PM</Outageat>
   </Message>
 </Incidents>
