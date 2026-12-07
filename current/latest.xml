@@ -1,68 +1,79 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.81118354</LAT>
-    <LNG>-84.23694801169</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1825207</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MONTGOMERY</COUNTY>
-    <total>39</total>
-    <OutageTime>12/07/2026 11:13 AM</OutageTime>
-    <EstimateTime>12/07/2026 03:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.64362495</LAT>
-    <LNG>-84.2567418411939</LNG>
-    <TOTALCUSTS>20</TOTALCUSTS>
-    <INCIDENTID>1825208</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MONTGOMERY</COUNTY>
-    <total>39</total>
-    <OutageTime>12/07/2026 11:16 AM</OutageTime>
-    <EstimateTime>12/07/2026 03:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.87912421</LAT>
-    <LNG>-84.1084189780928</LNG>
-    <TOTALCUSTS>13</TOTALCUSTS>
-    <INCIDENTID>1825202</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MONTGOMERY</COUNTY>
-    <total>39</total>
-    <OutageTime>12/07/2026 10:34 AM</OutageTime>
-    <EstimateTime>12/07/2026 04:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.83068902</LAT>
-    <LNG>-84.1889965093196</LNG>
+    <LAT>39.83205962</LAT>
+    <LNG>-84.1871785642882</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1825224</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>39</total>
+    <total>40</total>
     <OutageTime>12/07/2026 12:02 PM</OutageTime>
     <EstimateTime>12/07/2026 02:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.86771646</LAT>
-    <LNG>-84.1995859194096</LNG>
+    <LAT>39.88049481</LAT>
+    <LNG>-84.1065996502324</LNG>
+    <TOTALCUSTS>13</TOTALCUSTS>
+    <INCIDENTID>1825202</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>40</total>
+    <OutageTime>12/07/2026 10:34 AM</OutageTime>
+    <EstimateTime>12/07/2026 04:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.64499555</LAT>
+    <LNG>-84.2549292042716</LNG>
+    <TOTALCUSTS>20</TOTALCUSTS>
+    <INCIDENTID>1825208</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>40</total>
+    <OutageTime>12/07/2026 11:16 AM</OutageTime>
+    <EstimateTime>12/07/2026 03:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.81255414</LAT>
+    <LNG>-84.2351306225583</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1825207</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>40</total>
+    <OutageTime>12/07/2026 11:13 AM</OutageTime>
+    <EstimateTime>12/07/2026 03:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.86908706</LAT>
+    <LNG>-84.1977669175553</LNG>
     <TOTALCUSTS>2</TOTALCUSTS>
     <INCIDENTID>1825163</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>39</total>
+    <total>40</total>
     <OutageTime>12/07/2026 07:49 AM</OutageTime>
     <EstimateTime>12/07/2026 04:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.32712757</LAT>
-    <LNG>-83.9879985728272</LNG>
+    <LAT>40.40997413</LAT>
+    <LNG>-84.1564982778942</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1825230</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>SHELBY</COUNTY>
+    <total>40</total>
+    <OutageTime>12/07/2026 12:27 PM</OutageTime>
+    <EstimateTime>12/07/2026 03:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.32849817</LAT>
+    <LNG>-83.9861948001829</LNG>
     <TOTALCUSTS>2</TOTALCUSTS>
     <INCIDENTID>1825164</INCIDENTID>
     <IND>D</IND>
     <COUNTY>WARREN</COUNTY>
-    <total>39</total>
+    <total>40</total>
     <OutageTime>12/07/2026 07:52 AM</OutageTime>
     <EstimateTime>12/07/2026 02:00 PM</EstimateTime>
   </Markers>
@@ -148,7 +159,7 @@
   </Counties>
   <Counties>
     <County>SHELBY</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>UNION</County>
@@ -165,7 +176,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>39</TotalOut>
-    <Outageat>12/7/2026 1:20:31 PM</Outageat>
+    <TotalOut>40</TotalOut>
+    <Outageat>12/7/2026 1:35:32 PM</Outageat>
   </Message>
 </Incidents>
