@@ -1,8 +1,8 @@
 [
   {
     "id": 1825133,
-    "lat": 39.3593809,
-    "lng": -83.5617136907359,
+    "lat": 39.3606002,
+    "lng": -83.5601082910188,
     "customers_affected": 148,
     "county": "HIGHLAND",
     "indicator": "D",
@@ -11,8 +11,8 @@
   },
   {
     "id": 1825163,
-    "lat": 39.86985246,
-    "lng": -84.1967511113249,
+    "lat": 39.87107176,
+    "lng": -84.1951329083766,
     "customers_affected": 1,
     "county": "MONTGOMERY",
     "indicator": "D",
@@ -21,8 +21,8 @@
   },
   {
     "id": 1825164,
-    "lat": 39.32926357,
-    "lng": -83.9851874985763,
+    "lat": 39.33048287,
+    "lng": -83.9835828436914,
     "customers_affected": 2,
     "county": "WARREN",
     "indicator": "D",
@@ -31,18 +31,18 @@
   },
   {
     "id": 1825193,
-    "lat": 39.8581794,
-    "lng": -84.2932043652207,
+    "lat": 39.8593987,
+    "lng": -84.2915864588576,
     "customers_affected": 7,
     "county": null,
     "indicator": "D",
     "outage_time": "2026-12-07T09:30:00",
-    "estimate_time": "2026-12-07T12:00:00"
+    "estimate_time": "2026-12-07T15:00:00"
   },
   {
     "id": 1825194,
-    "lat": 39.80875669,
-    "lng": -84.2979094828086,
+    "lat": 39.80997599,
+    "lng": -84.2962928301674,
     "customers_affected": 1,
     "county": "MONTGOMERY",
     "indicator": "D",
@@ -51,8 +51,8 @@
   },
   {
     "id": 1825202,
-    "lat": 39.88126021,
-    "lng": -84.1055836619466,
+    "lat": 39.88247951,
+    "lng": -84.1039651689798,
     "customers_affected": 13,
     "county": "MONTGOMERY",
     "indicator": "D",
@@ -61,8 +61,8 @@
   },
   {
     "id": 1825207,
-    "lat": 39.81331954,
-    "lng": -84.2341157169392,
+    "lat": 39.81453884,
+    "lng": -84.2324989486856,
     "customers_affected": 1,
     "county": "MONTGOMERY",
     "indicator": "D",
@@ -71,12 +71,32 @@
   },
   {
     "id": 1825208,
-    "lat": 39.64576095,
-    "lng": -84.2539169524838,
+    "lat": 39.64698025,
+    "lng": -84.252304411845,
     "customers_affected": 20,
     "county": "MONTGOMERY",
     "indicator": "D",
     "outage_time": "2026-12-07T11:16:00",
     "estimate_time": "2026-12-07T13:00:00"
+  },
+  {
+    "id": 1825218,
+    "lat": 40.34343317,
+    "lng": -83.5657941213449,
+    "customers_affected": 1,
+    "county": "LOGAN",
+    "indicator": "D",
+    "outage_time": "2026-12-07T11:53:00",
+    "estimate_time": "2026-12-07T14:00:00"
+  },
+  {
+    "id": 1825220,
+    "lat": 39.48818303,
+    "lng": -83.449481505965,
+    "customers_affected": 1,
+    "county": "FAYETTE",
+    "indicator": "D",
+    "outage_time": "2026-12-07T11:57:00",
+    "estimate_time": "2026-12-07T14:00:00"
   }
 ]
