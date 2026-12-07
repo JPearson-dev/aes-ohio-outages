@@ -1,46 +1,68 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.76522146</LAT>
-    <LNG>-83.8881820975819</LNG>
+    <LAT>39.76531936</LAT>
+    <LNG>-83.8880523809102</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1825129</INCIDENTID>
     <IND>D</IND>
     <COUNTY>GREENE</COUNTY>
-    <total>157</total>
+    <total>159</total>
     <OutageTime>12/07/2026 12:43 AM</OutageTime>
     <EstimateTime>12/07/2026 12:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.81453359</LAT>
-    <LNG>-84.0055398706216</LNG>
+    <LAT>39.81463149</LAT>
+    <LNG>-84.0054100537364</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1825130</INCIDENTID>
     <IND>D</IND>
     <COUNTY>GREENE</COUNTY>
-    <total>157</total>
+    <total>159</total>
     <OutageTime>12/07/2026 01:56 AM</OutageTime>
     <EstimateTime>12/07/2026 08:00 AM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.3589359</LAT>
-    <LNG>-83.5622996030414</LNG>
+    <LAT>39.36206948</LAT>
+    <LNG>-83.5422542954876</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1825161</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>HIGHLAND</COUNTY>
+    <total>159</total>
+    <OutageTime>12/07/2026 06:23 AM</OutageTime>
+    <EstimateTime>12/07/2026 09:00 AM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.3590338</LAT>
+    <LNG>-83.5621707023341</LNG>
     <TOTALCUSTS>154</TOTALCUSTS>
     <INCIDENTID>1825133</INCIDENTID>
     <IND>D</IND>
     <COUNTY>HIGHLAND</COUNTY>
-    <total>157</total>
+    <total>159</total>
     <OutageTime>12/07/2026 04:45 AM</OutageTime>
     <EstimateTime>12/07/2026 07:00 AM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.87058269</LAT>
-    <LNG>-84.2343311837783</LNG>
+    <LAT>40.00471029</LAT>
+    <LNG>-84.3462390693308</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1825159</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MIAMI</COUNTY>
+    <total>159</total>
+    <OutageTime>12/07/2026 06:11 AM</OutageTime>
+    <EstimateTime>12/07/2026 09:00 AM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.87068059</LAT>
+    <LNG>-84.2342012526761</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1825097</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>157</total>
+    <total>159</total>
     <OutageTime>12/06/2026 05:04 PM</OutageTime>
     <EstimateTime>12/07/2026 11:00 AM</EstimateTime>
   </Markers>
@@ -90,7 +112,7 @@
   </Counties>
   <Counties>
     <County>HIGHLAND</County>
-    <TotOut>154</TotOut>
+    <TotOut>155</TotOut>
   </Counties>
   <Counties>
     <County>LOGAN</County>
@@ -106,7 +128,7 @@
   </Counties>
   <Counties>
     <County>MIAMI</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
@@ -143,7 +165,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>157</TotalOut>
-    <Outageat>12/7/2026 6:20:31 AM</Outageat>
+    <TotalOut>159</TotalOut>
+    <Outageat>12/7/2026 6:35:31 AM</Outageat>
   </Message>
 </Incidents>
