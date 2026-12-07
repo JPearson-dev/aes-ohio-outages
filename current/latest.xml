@@ -1,8 +1,19 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.76541726</LAT>
-    <LNG>-83.8879226642384</LNG>
+    <LAT>40.33577229</LAT>
+    <LNG>-84.4710366713945</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1825162</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>DARKE</COUNTY>
+    <total>159</total>
+    <OutageTime>12/07/2026 06:56 AM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.76344146</LAT>
+    <LNG>-83.890540582523</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1825129</INCIDENTID>
     <IND>D</IND>
@@ -12,8 +23,8 @@
     <EstimateTime>12/07/2026 12:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.81472939</LAT>
-    <LNG>-84.0052802368512</LNG>
+    <LAT>39.81275359</LAT>
+    <LNG>-84.0079001776244</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1825130</INCIDENTID>
     <IND>D</IND>
@@ -23,19 +34,8 @@
     <EstimateTime>12/07/2026 08:00 AM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.36216738</LAT>
-    <LNG>-83.5421253887473</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1825161</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>HIGHLAND</COUNTY>
-    <total>159</total>
-    <OutageTime>12/07/2026 06:23 AM</OutageTime>
-    <EstimateTime>12/07/2026 09:00 AM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.3591317</LAT>
-    <LNG>-83.5620418016269</LNG>
+    <LAT>39.3571559</LAT>
+    <LNG>-83.5646432522634</LNG>
     <TOTALCUSTS>154</TOTALCUSTS>
     <INCIDENTID>1825133</INCIDENTID>
     <IND>D</IND>
@@ -45,8 +45,8 @@
     <EstimateTime>12/07/2026 07:00 AM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>40.00480819</LAT>
-    <LNG>-84.3461088637475</LNG>
+    <LAT>40.00283239</LAT>
+    <LNG>-84.3487366491557</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1825159</INCIDENTID>
     <IND>D</IND>
@@ -56,8 +56,8 @@
     <EstimateTime>12/07/2026 09:00 AM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.87077849</LAT>
-    <LNG>-84.2340713215739</LNG>
+    <LAT>39.86880269</LAT>
+    <LNG>-84.2366935674545</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1825097</INCIDENTID>
     <IND>D</IND>
@@ -92,7 +92,7 @@
   </Counties>
   <Counties>
     <County>DARKE</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>DELAWARE</County>
@@ -112,7 +112,7 @@
   </Counties>
   <Counties>
     <County>HIGHLAND</County>
-    <TotOut>155</TotOut>
+    <TotOut>154</TotOut>
   </Counties>
   <Counties>
     <County>LOGAN</County>
@@ -166,6 +166,6 @@
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
     <TotalOut>159</TotalOut>
-    <Outageat>12/7/2026 6:50:31 AM</Outageat>
+    <Outageat>12/7/2026 7:05:32 AM</Outageat>
   </Message>
 </Incidents>
