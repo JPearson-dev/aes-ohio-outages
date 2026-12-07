@@ -1,8 +1,8 @@
 [
   {
     "id": 1825097,
-    "lat": 39.86853569,
-    "lng": -84.2370479250059,
+    "lat": 39.86894509,
+    "lng": -84.2365045767604,
     "customers_affected": 1,
     "county": "MONTGOMERY",
     "indicator": "D",
@@ -11,8 +11,8 @@
   },
   {
     "id": 1825124,
-    "lat": 39.46011579,
-    "lng": -83.811422456608,
+    "lat": 39.46052519,
+    "lng": -83.8108825571371,
     "customers_affected": 1,
     "county": "CLINTON",
     "indicator": "D",
@@ -21,8 +21,8 @@
   },
   {
     "id": 1825129,
-    "lat": 39.76317446,
-    "lng": -83.8908943552641,
+    "lat": 39.76358386,
+    "lng": -83.8903519037277,
     "customers_affected": 1,
     "county": "GREENE",
     "indicator": "D",
@@ -31,22 +31,52 @@
   },
   {
     "id": 1825130,
-    "lat": 39.81248659,
-    "lng": -84.0082542236748,
+    "lat": 39.81289599,
+    "lng": -84.0077113530642,
     "customers_affected": 1,
     "county": "GREENE",
     "indicator": "D",
     "outage_time": "2026-12-07T01:56:00",
-    "estimate_time": "2026-12-07T05:00:00"
+    "estimate_time": "2026-12-07T08:00:00"
   },
   {
     "id": 1825131,
-    "lat": 39.85768161,
-    "lng": -84.1172671910086,
+    "lat": 39.85809101,
+    "lng": -84.1167239353674,
     "customers_affected": 1,
     "county": "MONTGOMERY",
     "indicator": "D",
     "outage_time": "2026-12-07T03:09:00",
-    "estimate_time": "2026-12-07T05:00:00"
+    "estimate_time": "2026-12-07T07:00:00"
+  },
+  {
+    "id": 1825133,
+    "lat": 39.36501634,
+    "lng": -83.5474001795136,
+    "customers_affected": 83,
+    "county": "HIGHLAND",
+    "indicator": "D",
+    "outage_time": "2026-12-07T04:45:00",
+    "estimate_time": "2026-12-07T07:00:00"
+  },
+  {
+    "id": 1825141,
+    "lat": 39.3765285,
+    "lng": -83.5384480251826,
+    "customers_affected": 1,
+    "county": "HIGHLAND",
+    "indicator": "D",
+    "outage_time": "2026-12-07T04:54:00",
+    "estimate_time": "2026-12-07T08:00:00"
+  },
+  {
+    "id": 1825147,
+    "lat": 39.36812399,
+    "lng": -83.5480625649077,
+    "customers_affected": 1,
+    "county": "HIGHLAND",
+    "indicator": "D",
+    "outage_time": "2026-12-07T04:59:00",
+    "estimate_time": null
   }
 ]
