@@ -1,26 +1,15 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>40.5352737</LAT>
-    <LNG>-83.8456048780603</LNG>
+    <LAT>40.535603</LAT>
+    <LNG>-83.8451631845793</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1825297</INCIDENTID>
     <IND>D</IND>
     <COUNTY>LOGAN</COUNTY>
-    <total>2</total>
+    <total>1</total>
     <OutageTime>12/08/2026 02:45 AM</OutageTime>
     <EstimateTime>12/08/2026 09:00 AM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>40.06223286</LAT>
-    <LNG>-84.1687463737784</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1825298</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MIAMI</COUNTY>
-    <total>2</total>
-    <OutageTime>12/08/2026 05:16 AM</OutageTime>
-    <EstimateTime>null</EstimateTime>
   </Markers>
   <Counties>
     <County>AUGLAIZE</County>
@@ -84,7 +73,7 @@
   </Counties>
   <Counties>
     <County>MIAMI</County>
-    <TotOut>1</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
@@ -121,7 +110,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>2</TotalOut>
-    <Outageat>12/8/2026 6:35:31 AM</Outageat>
+    <TotalOut>1</TotalOut>
+    <Outageat>12/8/2026 6:50:31 AM</Outageat>
   </Message>
 </Incidents>
