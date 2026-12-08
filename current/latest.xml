@@ -1,26 +1,48 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>40.5369647</LAT>
-    <LNG>-83.8433367223473</LNG>
+    <LAT>40.38791758</LAT>
+    <LNG>-83.7348887944219</LNG>
+    <TOTALCUSTS>4</TOTALCUSTS>
+    <INCIDENTID>1825368</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>LOGAN</COUNTY>
+    <total>369</total>
+    <OutageTime>12/08/2026 11:58 AM</OutageTime>
+    <EstimateTime>12/08/2026 02:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>40.5361014</LAT>
+    <LNG>-83.8444946755271</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1825297</INCIDENTID>
     <IND>D</IND>
     <COUNTY>LOGAN</COUNTY>
-    <total>364</total>
+    <total>369</total>
     <OutageTime>12/08/2026 02:45 AM</OutageTime>
     <EstimateTime>12/08/2026 01:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>40.53687941</LAT>
-    <LNG>-83.845935824153</LNG>
+    <LAT>40.53601611</LAT>
+    <LNG>-83.8470937757437</LNG>
     <TOTALCUSTS>363</TOTALCUSTS>
     <INCIDENTID>1825316</INCIDENTID>
     <IND>D</IND>
     <COUNTY>LOGAN</COUNTY>
-    <total>364</total>
+    <total>369</total>
     <OutageTime>12/08/2026 08:52 AM</OutageTime>
     <EstimateTime>12/08/2026 01:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>40.51292931</LAT>
+    <LNG>-83.6075788347784</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1825364</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>LOGAN</COUNTY>
+    <total>369</total>
+    <OutageTime>12/08/2026 11:49 AM</OutageTime>
+    <EstimateTime>12/08/2026 02:00 PM</EstimateTime>
   </Markers>
   <Counties>
     <County>AUGLAIZE</County>
@@ -72,7 +94,7 @@
   </Counties>
   <Counties>
     <County>LOGAN</County>
-    <TotOut>364</TotOut>
+    <TotOut>369</TotOut>
   </Counties>
   <Counties>
     <County>MADISON</County>
@@ -121,7 +143,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>364</TotalOut>
-    <Outageat>12/8/2026 11:50:31 AM</Outageat>
+    <TotalOut>369</TotalOut>
+    <Outageat>12/8/2026 12:05:32 PM</Outageat>
   </Message>
 </Incidents>
