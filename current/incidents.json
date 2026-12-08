@@ -1,8 +1,8 @@
 [
   {
     "id": 1825297,
-    "lat": 40.5372851,
-    "lng": -83.842906966528,
+    "lat": 40.5362616,
+    "lng": -83.8442797976174,
     "customers_affected": 1,
     "county": "LOGAN",
     "indicator": "D",
@@ -11,12 +11,22 @@
   },
   {
     "id": 1825304,
-    "lat": 40.00755421,
-    "lng": -84.1893740070949,
+    "lat": 40.00653071,
+    "lng": -84.190735296915,
     "customers_affected": 1,
     "county": "MIAMI",
     "indicator": "D",
     "outage_time": "2026-12-08T08:08:00",
     "estimate_time": "2026-12-08T11:00:00"
+  },
+  {
+    "id": 1825310,
+    "lat": 40.58275353,
+    "lng": -83.9775705030786,
+    "customers_affected": 30,
+    "county": "AUGLAIZE",
+    "indicator": "D",
+    "outage_time": "2026-12-08T08:36:00",
+    "estimate_time": null
   }
 ]
