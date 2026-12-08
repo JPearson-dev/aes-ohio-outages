@@ -1,18 +1,8 @@
 [
   {
-    "id": 1825416,
-    "lat": 39.8272167,
-    "lng": -84.1802799674616,
-    "customers_affected": 17,
-    "county": null,
-    "indicator": "D",
-    "outage_time": "2026-12-08T14:54:00",
-    "estimate_time": "2026-12-08T19:00:00"
-  },
-  {
     "id": 1825419,
-    "lat": 39.49472874,
-    "lng": -83.6138254052444,
+    "lat": 39.49473764,
+    "lng": -83.6138136620669,
     "customers_affected": 1,
     "county": "CLINTON",
     "indicator": "D",
@@ -21,12 +11,22 @@
   },
   {
     "id": 1825422,
-    "lat": 39.75589304,
-    "lng": -84.1408700041443,
+    "lat": 39.75590194,
+    "lng": -84.1408582131236,
     "customers_affected": 1,
     "county": "MONTGOMERY",
     "indicator": "D",
     "outage_time": "2026-12-08T16:58:00",
     "estimate_time": "2026-12-08T19:00:00"
+  },
+  {
+    "id": 1825425,
+    "lat": 39.77853921,
+    "lng": -84.2503625610182,
+    "customers_affected": 1,
+    "county": "MONTGOMERY",
+    "indicator": "D",
+    "outage_time": "2026-12-08T17:09:00",
+    "estimate_time": null
   }
 ]
