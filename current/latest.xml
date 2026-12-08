@@ -1,8 +1,8 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.41692548</LAT>
-    <LNG>-83.8869283336492</LNG>
+    <LAT>39.41972898</LAT>
+    <LNG>-83.8832336347896</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1825395</INCIDENTID>
     <IND>D</IND>
@@ -12,8 +12,8 @@
     <EstimateTime>12/08/2026 04:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>40.53409</LAT>
-    <LNG>-83.8471925870594</LNG>
+    <LAT>40.5368935</LAT>
+    <LNG>-83.8434322236404</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1825297</INCIDENTID>
     <IND>D</IND>
@@ -23,20 +23,9 @@
     <EstimateTime>12/08/2026 05:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>40.47007127</LAT>
-    <LNG>-83.6590715818136</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1825399</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>LOGAN</COUNTY>
-    <total>40</total>
-    <OutageTime>12/08/2026 02:28 PM</OutageTime>
-    <EstimateTime>12/08/2026 05:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.83584672</LAT>
-    <LNG>-84.1934033978459</LNG>
-    <TOTALCUSTS>37</TOTALCUSTS>
+    <LAT>39.83865022</LAT>
+    <LNG>-84.1896845221728</LNG>
+    <TOTALCUSTS>38</TOTALCUSTS>
     <INCIDENTID>1825393</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
@@ -94,7 +83,7 @@
   </Counties>
   <Counties>
     <County>LOGAN</County>
-    <TotOut>2</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>MADISON</County>
@@ -110,7 +99,7 @@
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
-    <TotOut>37</TotOut>
+    <TotOut>38</TotOut>
   </Counties>
   <Counties>
     <County>PICKAWAY</County>
@@ -144,6 +133,6 @@
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
     <TotalOut>40</TotalOut>
-    <Outageat>12/8/2026 2:35:31 PM</Outageat>
+    <Outageat>12/8/2026 2:50:31 PM</Outageat>
   </Message>
 </Incidents>
