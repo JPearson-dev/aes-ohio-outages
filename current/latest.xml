@@ -1,37 +1,26 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>40.14393756</LAT>
-    <LNG>-83.9670013270859</LNG>
+    <LAT>40.14315436</LAT>
+    <LNG>-83.968045273912</LNG>
     <TOTALCUSTS>4</TOTALCUSTS>
     <INCIDENTID>1825281</INCIDENTID>
     <IND>D</IND>
     <COUNTY>CHAMPAIGN</COUNTY>
-    <total>6</total>
+    <total>5</total>
     <OutageTime>12/07/2026 06:57 PM</OutageTime>
-    <EstimateTime>12/08/2026 12:00 AM</EstimateTime>
+    <EstimateTime>12/08/2026 01:00 AM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.80849716</LAT>
-    <LNG>-84.1933604106482</LNG>
+    <LAT>39.80771396</LAT>
+    <LNG>-84.1943988506662</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1825284</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>6</total>
+    <total>5</total>
     <OutageTime>12/07/2026 07:15 PM</OutageTime>
     <EstimateTime>12/07/2026 11:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.34825243</LAT>
-    <LNG>-84.0123213076418</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1825288</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>WARREN</COUNTY>
-    <total>6</total>
-    <OutageTime>12/07/2026 09:03 PM</OutageTime>
-    <EstimateTime>12/08/2026 12:00 AM</EstimateTime>
   </Markers>
   <Counties>
     <County>AUGLAIZE</County>
@@ -127,12 +116,12 @@
   </Counties>
   <Counties>
     <County>WARREN</County>
-    <TotOut>1</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>6</TotalOut>
-    <Outageat>12/7/2026 10:20:32 PM</Outageat>
+    <TotalOut>5</TotalOut>
+    <Outageat>12/7/2026 10:35:31 PM</Outageat>
   </Message>
 </Incidents>
