@@ -1,8 +1,8 @@
 [
   {
     "id": 1825297,
-    "lat": 40.5362616,
-    "lng": -83.8442797976174,
+    "lat": 40.5341345,
+    "lng": -83.8471328987512,
     "customers_affected": 1,
     "county": "LOGAN",
     "indicator": "D",
@@ -11,8 +11,8 @@
   },
   {
     "id": 1825304,
-    "lat": 40.00653071,
-    "lng": -84.190735296915,
+    "lat": 40.00440361,
+    "lng": -84.1935644122803,
     "customers_affected": 1,
     "county": "MIAMI",
     "indicator": "D",
@@ -21,12 +21,52 @@
   },
   {
     "id": 1825310,
-    "lat": 40.58275353,
-    "lng": -83.9775705030786,
+    "lat": 40.58062643,
+    "lng": -83.980425741189,
     "customers_affected": 30,
     "county": "AUGLAIZE",
     "indicator": "D",
     "outage_time": "2026-12-08T08:36:00",
+    "estimate_time": "2026-12-08T11:00:00"
+  },
+  {
+    "id": 1825313,
+    "lat": 39.69393482,
+    "lng": -84.2087190842163,
+    "customers_affected": 1,
+    "county": "MONTGOMERY",
+    "indicator": "D",
+    "outage_time": "2026-12-08T08:49:00",
+    "estimate_time": null
+  },
+  {
+    "id": 1825315,
+    "lat": 39.60036177,
+    "lng": -84.1889030592097,
+    "customers_affected": 1,
+    "county": "MONTGOMERY",
+    "indicator": "D",
+    "outage_time": "2026-12-08T08:54:00",
+    "estimate_time": null
+  },
+  {
+    "id": 1825316,
+    "lat": 40.53404921,
+    "lng": -83.8497319953471,
+    "customers_affected": 363,
+    "county": "LOGAN",
+    "indicator": "D",
+    "outage_time": "2026-12-08T08:52:00",
+    "estimate_time": null
+  },
+  {
+    "id": 1825321,
+    "lat": 39.90898213,
+    "lng": -84.4734139584558,
+    "customers_affected": 1,
+    "county": "PREBLE",
+    "indicator": "D",
+    "outage_time": "2026-12-08T09:00:00",
     "estimate_time": null
   }
 ]
