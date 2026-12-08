@@ -1,24 +1,24 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>40.14262926</LAT>
-    <LNG>-83.9687451928067</LNG>
-    <TOTALCUSTS>4</TOTALCUSTS>
-    <INCIDENTID>1825281</INCIDENTID>
+    <LAT>40.14986513</LAT>
+    <LNG>-84.0987396390605</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1825296</INCIDENTID>
     <IND>D</IND>
-    <COUNTY>CHAMPAIGN</COUNTY>
-    <total>5</total>
-    <OutageTime>12/07/2026 06:57 PM</OutageTime>
-    <EstimateTime>12/08/2026 01:00 AM</EstimateTime>
+    <COUNTY>MIAMI</COUNTY>
+    <total>2</total>
+    <OutageTime>12/08/2026 12:56 AM</OutageTime>
+    <EstimateTime>null</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.80718886</LAT>
-    <LNG>-84.1950950774965</LNG>
+    <LAT>39.80647686</LAT>
+    <LNG>-84.1960391138765</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1825284</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>5</total>
+    <total>2</total>
     <OutageTime>12/07/2026 07:15 PM</OutageTime>
     <EstimateTime>12/08/2026 03:00 AM</EstimateTime>
   </Markers>
@@ -36,7 +36,7 @@
   </Counties>
   <Counties>
     <County>CHAMPAIGN</County>
-    <TotOut>4</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>CLARK</County>
@@ -84,7 +84,7 @@
   </Counties>
   <Counties>
     <County>MIAMI</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
@@ -121,7 +121,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>5</TotalOut>
-    <Outageat>12/8/2026 12:50:32 AM</Outageat>
+    <TotalOut>2</TotalOut>
+    <Outageat>12/8/2026 1:05:31 AM</Outageat>
   </Message>
 </Incidents>
