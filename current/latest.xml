@@ -1,90 +1,79 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>40.58105363</LAT>
-    <LNG>-83.9798523042463</LNG>
+    <LAT>40.58312733</LAT>
+    <LNG>-83.9770687457537</LNG>
     <TOTALCUSTS>30</TOTALCUSTS>
     <INCIDENTID>1825310</INCIDENTID>
     <IND>D</IND>
     <COUNTY>AUGLAIZE</COUNTY>
-    <total>399</total>
+    <total>398</total>
     <OutageTime>12/08/2026 08:36 AM</OutageTime>
     <EstimateTime>12/08/2026 11:00 AM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.46315493</LAT>
-    <LNG>-83.7710315370416</LNG>
+    <LAT>39.46522863</LAT>
+    <LNG>-83.7682966983429</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1825337</INCIDENTID>
     <IND>D</IND>
     <COUNTY>CLINTON</COUNTY>
-    <total>399</total>
+    <total>398</total>
     <OutageTime>12/08/2026 09:35 AM</OutageTime>
     <EstimateTime>12/08/2026 12:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>40.22281457</LAT>
-    <LNG>-84.6249326912265</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1825339</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>DARKE</COUNTY>
-    <total>399</total>
-    <OutageTime>12/08/2026 09:40 AM</OutageTime>
-    <EstimateTime>null</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>40.47271386</LAT>
-    <LNG>-83.6624640154224</LNG>
+    <LAT>40.47478756</LAT>
+    <LNG>-83.6596853038516</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1825326</INCIDENTID>
     <IND>D</IND>
     <COUNTY>LOGAN</COUNTY>
-    <total>399</total>
+    <total>398</total>
     <OutageTime>12/08/2026 09:05 AM</OutageTime>
     <EstimateTime>12/08/2026 11:00 AM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>40.53447641</LAT>
-    <LNG>-83.8491589883744</LNG>
-    <TOTALCUSTS>363</TOTALCUSTS>
-    <INCIDENTID>1825316</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>LOGAN</COUNTY>
-    <total>399</total>
-    <OutageTime>12/08/2026 08:52 AM</OutageTime>
-    <EstimateTime>12/08/2026 11:00 AM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>40.5345617</LAT>
-    <LNG>-83.8465598909921</LNG>
+    <LAT>40.5366354</LAT>
+    <LNG>-83.8437784158282</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1825297</INCIDENTID>
     <IND>D</IND>
     <COUNTY>LOGAN</COUNTY>
-    <total>399</total>
+    <total>398</total>
     <OutageTime>12/08/2026 02:45 AM</OutageTime>
     <EstimateTime>12/08/2026 01:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>40.00483081</LAT>
-    <LNG>-84.1929962217466</LNG>
+    <LAT>40.53655011</LAT>
+    <LNG>-83.8463775170278</LNG>
+    <TOTALCUSTS>363</TOTALCUSTS>
+    <INCIDENTID>1825316</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>LOGAN</COUNTY>
+    <total>398</total>
+    <OutageTime>12/08/2026 08:52 AM</OutageTime>
+    <EstimateTime>12/08/2026 11:00 AM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>40.00690451</LAT>
+    <LNG>-84.1902381301981</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1825304</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MIAMI</COUNTY>
-    <total>399</total>
+    <total>398</total>
     <OutageTime>12/08/2026 08:08 AM</OutageTime>
     <EstimateTime>12/08/2026 11:00 AM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.70778581</LAT>
-    <LNG>-84.1136260863284</LNG>
+    <LAT>39.70985951</LAT>
+    <LNG>-84.1108808272563</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1825328</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>399</total>
+    <total>398</total>
     <OutageTime>12/08/2026 09:07 AM</OutageTime>
     <EstimateTime>12/08/2026 11:00 AM</EstimateTime>
   </Markers>
@@ -114,7 +103,7 @@
   </Counties>
   <Counties>
     <County>DARKE</County>
-    <TotOut>1</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>DELAWARE</County>
@@ -187,7 +176,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>399</TotalOut>
-    <Outageat>12/8/2026 9:50:31 AM</Outageat>
+    <TotalOut>398</TotalOut>
+    <Outageat>12/8/2026 10:05:31 AM</Outageat>
   </Message>
 </Incidents>
