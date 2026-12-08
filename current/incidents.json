@@ -1,8 +1,8 @@
 [
   {
     "id": 1825297,
-    "lat": 40.5359768,
-    "lng": -83.8446618027901,
+    "lat": 40.53409,
+    "lng": -83.8471925870594,
     "customers_affected": 1,
     "county": "LOGAN",
     "indicator": "D",
@@ -11,8 +11,8 @@
   },
   {
     "id": 1825393,
-    "lat": 39.83773352,
-    "lng": -84.1909005354881,
+    "lat": 39.83584672,
+    "lng": -84.1934033978459,
     "customers_affected": 37,
     "county": "MONTGOMERY",
     "indicator": "D",
@@ -21,12 +21,22 @@
   },
   {
     "id": 1825395,
-    "lat": 39.41881228,
-    "lng": -83.8844417426706,
+    "lat": 39.41692548,
+    "lng": -83.8869283336492,
     "customers_affected": 1,
     "county": "CLINTON",
     "indicator": "D",
     "outage_time": "2026-12-08T14:07:00",
     "estimate_time": "2026-12-08T16:00:00"
+  },
+  {
+    "id": 1825399,
+    "lat": 40.47007127,
+    "lng": -83.6590715818136,
+    "customers_affected": 1,
+    "county": "LOGAN",
+    "indicator": "D",
+    "outage_time": "2026-12-08T14:28:00",
+    "estimate_time": "2026-12-08T17:00:00"
   }
 ]
