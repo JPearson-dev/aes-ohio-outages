@@ -1,8 +1,8 @@
 [
   {
     "id": 1825256,
-    "lat": 39.75690942,
-    "lng": -84.1704165834592,
+    "lat": 39.75899202,
+    "lng": -84.1676574503471,
     "customers_affected": 1,
     "county": "MONTGOMERY",
     "indicator": "D",
@@ -11,12 +11,32 @@
   },
   {
     "id": 1825257,
-    "lat": 39.7660756,
-    "lng": -84.0871360159381,
+    "lat": 39.7681582,
+    "lng": -84.0843764871167,
     "customers_affected": 1,
     "county": "MONTGOMERY",
     "indicator": "D",
     "outage_time": "2026-12-07T14:57:00",
     "estimate_time": "2026-12-07T21:00:00"
+  },
+  {
+    "id": 1825280,
+    "lat": 40.32061109,
+    "lng": -84.1513017899637,
+    "customers_affected": 1,
+    "county": "SHELBY",
+    "indicator": "D",
+    "outage_time": "2026-12-07T18:46:00",
+    "estimate_time": "2026-12-07T21:00:00"
+  },
+  {
+    "id": 1825281,
+    "lat": 40.14472076,
+    "lng": -83.9659573802598,
+    "customers_affected": 3,
+    "county": "CHAMPAIGN",
+    "indicator": "D",
+    "outage_time": "2026-12-07T18:57:00",
+    "estimate_time": null
   }
 ]
