@@ -1,59 +1,26 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>40.0890529898404</LAT>
-    <LNG>-83.5268563272195</LNG>
-    <TOTALCUSTS>1312</TOTALCUSTS>
-    <INCIDENTID>299830</INCIDENTID>
-    <IND>T</IND>
-    <COUNTY>CHAMPAIGN</COUNTY>
-    <total>1375</total>
-    <OutageTime>12/09/2026 10:07 AM</OutageTime>
-    <EstimateTime>12/09/2026 12:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.72462852</LAT>
-    <LNG>-83.9087115274714</LNG>
+    <LAT>39.72376522</LAT>
+    <LNG>-83.9098546559515</LNG>
     <TOTALCUSTS>2</TOTALCUSTS>
     <INCIDENTID>1825500</INCIDENTID>
     <IND>D</IND>
     <COUNTY>GREENE</COUNTY>
-    <total>1375</total>
+    <total>4</total>
     <OutageTime>12/09/2026 10:31 AM</OutageTime>
     <EstimateTime>12/09/2026 01:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>40.06475719</LAT>
-    <LNG>-84.1789550559966</LNG>
-    <TOTALCUSTS>58</TOTALCUSTS>
-    <INCIDENTID>1825492</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MIAMI</COUNTY>
-    <total>1375</total>
-    <OutageTime>12/09/2026 10:14 AM</OutageTime>
-    <EstimateTime>12/09/2026 01:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.75776568</LAT>
-    <LNG>-84.3315264923111</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
+    <LAT>39.75690238</LAT>
+    <LNG>-84.3326702131066</LNG>
+    <TOTALCUSTS>2</TOTALCUSTS>
     <INCIDENTID>1825490</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>1375</total>
+    <total>4</total>
     <OutageTime>12/09/2026 10:14 AM</OutageTime>
     <EstimateTime>12/09/2026 01:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>40.23746314</LAT>
-    <LNG>-83.3642626169953</LNG>
-    <TOTALCUSTS>2</TOTALCUSTS>
-    <INCIDENTID>1825494</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>UNION</COUNTY>
-    <total>1375</total>
-    <OutageTime>12/09/2026 09:57 AM</OutageTime>
-    <EstimateTime>12/09/2026 12:00 PM</EstimateTime>
   </Markers>
   <Counties>
     <County>AUGLAIZE</County>
@@ -69,7 +36,7 @@
   </Counties>
   <Counties>
     <County>CHAMPAIGN</County>
-    <TotOut>1312</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>CLARK</County>
@@ -117,11 +84,11 @@
   </Counties>
   <Counties>
     <County>MIAMI</County>
-    <TotOut>58</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
-    <TotOut>1</TotOut>
+    <TotOut>2</TotOut>
   </Counties>
   <Counties>
     <County>PICKAWAY</County>
@@ -141,7 +108,7 @@
   </Counties>
   <Counties>
     <County>UNION</County>
-    <TotOut>2</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>VAN WERT</County>
@@ -154,7 +121,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>1375</TotalOut>
-    <Outageat>12/9/2026 11:05:39 AM</Outageat>
+    <TotalOut>4</TotalOut>
+    <Outageat>12/9/2026 11:20:31 AM</Outageat>
   </Message>
 </Incidents>
