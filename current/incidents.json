@@ -1,18 +1,18 @@
 [
   {
     "id": 1825556,
-    "lat": 39.57358387,
-    "lng": -84.6289867324574,
+    "lat": 39.57396657,
+    "lng": -84.628481153127,
     "customers_affected": 35,
     "county": "BUTLER",
     "indicator": "D",
     "outage_time": "2026-12-09T14:10:00",
-    "estimate_time": "2026-12-09T16:00:00"
+    "estimate_time": "2026-12-09T19:00:00"
   },
   {
     "id": 1825559,
-    "lat": 39.3568719,
-    "lng": -83.3810954603769,
+    "lat": 39.3572546,
+    "lng": -83.3805915740594,
     "customers_affected": 1,
     "county": "HIGHLAND",
     "indicator": "D",
@@ -21,8 +21,8 @@
   },
   {
     "id": 1825566,
-    "lat": 39.80938912,
-    "lng": -84.1340820342254,
+    "lat": 39.80977182,
+    "lng": -84.133574590945,
     "customers_affected": 5,
     "county": "MONTGOMERY",
     "indicator": "D",
@@ -31,8 +31,8 @@
   },
   {
     "id": 1825567,
-    "lat": 39.54712666,
-    "lng": -84.0599060813789,
+    "lat": 39.54750936,
+    "lng": -84.0594007097613,
     "customers_affected": 1,
     "county": "WARREN",
     "indicator": "D",
@@ -41,8 +41,8 @@
   },
   {
     "id": 1825572,
-    "lat": 39.8669116,
-    "lng": -84.2810189535328,
+    "lat": 39.8672943,
+    "lng": -84.2805110520813,
     "customers_affected": 1,
     "county": "MONTGOMERY",
     "indicator": "D",
@@ -51,8 +51,8 @@
   },
   {
     "id": 1825573,
-    "lat": 39.90222041,
-    "lng": -84.0321955116188,
+    "lat": 39.90260311,
+    "lng": -84.0316873282498,
     "customers_affected": 1,
     "county": "CLARK",
     "indicator": "D",
@@ -60,23 +60,53 @@
     "estimate_time": "2026-12-09T18:00:00"
   },
   {
+    "id": 1825574,
+    "lat": 39.61784913,
+    "lng": -84.2149926682577,
+    "customers_affected": 2,
+    "county": "MONTGOMERY",
+    "indicator": "D",
+    "outage_time": "2026-12-09T15:46:00",
+    "estimate_time": "2026-12-09T18:00:00"
+  },
+  {
     "id": 1825575,
-    "lat": 39.63084103,
-    "lng": -84.187416337159,
+    "lat": 39.63122373,
+    "lng": -84.1869103073302,
     "customers_affected": 1,
     "county": "MONTGOMERY",
     "indicator": "D",
     "outage_time": "2026-12-09T15:42:00",
-    "estimate_time": null
+    "estimate_time": "2026-12-09T18:00:00"
   },
   {
     "id": 1825576,
-    "lat": 39.61746643,
-    "lng": -84.2154985927354,
+    "lat": 39.61784913,
+    "lng": -84.2149926682577,
     "customers_affected": 323,
     "county": "MONTGOMERY",
     "indicator": "D",
     "outage_time": "2026-12-09T15:36:00",
+    "estimate_time": "2026-12-09T17:00:00"
+  },
+  {
+    "id": 1825578,
+    "lat": 40.06223849,
+    "lng": -84.1823080428999,
+    "customers_affected": 1,
+    "county": "MIAMI",
+    "indicator": "D",
+    "outage_time": "2026-12-09T15:48:00",
+    "estimate_time": "2026-12-09T18:00:00"
+  },
+  {
+    "id": 1825579,
+    "lat": 0.0096298,
+    "lng": 0.0096298,
+    "customers_affected": 1,
+    "county": "SHELBY",
+    "indicator": "D",
+    "outage_time": "2026-12-09T15:50:00",
     "estimate_time": null
   }
 ]
