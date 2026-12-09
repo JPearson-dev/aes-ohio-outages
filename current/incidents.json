@@ -1,8 +1,18 @@
 [
   {
+    "id": 299830,
+    "lat": 40.0886168898404,
+    "lng": -83.5274371029678,
+    "customers_affected": 1312,
+    "county": "CHAMPAIGN",
+    "indicator": "T",
+    "outage_time": "2026-12-09T10:07:00",
+    "estimate_time": "2026-12-09T12:00:00"
+  },
+  {
     "id": 1825452,
-    "lat": 39.70931615,
-    "lng": -84.1902025501002,
+    "lat": 39.70907585,
+    "lng": -84.1905206653849,
     "customers_affected": 1,
     "county": "MONTGOMERY",
     "indicator": "D",
@@ -10,13 +20,23 @@
     "estimate_time": "2026-12-09T12:00:00"
   },
   {
-    "id": 1825473,
-    "lat": 39.79044757,
-    "lng": -84.1173375023202,
+    "id": 1825489,
+    "lat": 39.67372369,
+    "lng": -84.1515048865152,
+    "customers_affected": 2,
+    "county": "MONTGOMERY",
+    "indicator": "D",
+    "outage_time": "2026-12-09T09:57:00",
+    "estimate_time": null
+  },
+  {
+    "id": 1825490,
+    "lat": 39.75732958,
+    "lng": -84.3321042481769,
     "customers_affected": 1,
     "county": "MONTGOMERY",
     "indicator": "D",
-    "outage_time": "2026-12-09T09:55:00",
-    "estimate_time": "2026-12-09T13:00:00"
+    "outage_time": "2026-12-09T10:14:00",
+    "estimate_time": null
   }
 ]

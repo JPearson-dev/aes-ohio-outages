@@ -1,24 +1,46 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.79044757</LAT>
-    <LNG>-84.1173375023202</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1825473</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MONTGOMERY</COUNTY>
-    <total>2</total>
-    <OutageTime>12/09/2026 09:55 AM</OutageTime>
-    <EstimateTime>12/09/2026 01:00 PM</EstimateTime>
+    <LAT>40.0886168898404</LAT>
+    <LNG>-83.5274371029678</LNG>
+    <TOTALCUSTS>1312</TOTALCUSTS>
+    <INCIDENTID>299830</INCIDENTID>
+    <IND>T</IND>
+    <COUNTY>CHAMPAIGN</COUNTY>
+    <total>1316</total>
+    <OutageTime>12/09/2026 10:07 AM</OutageTime>
+    <EstimateTime>12/09/2026 12:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.70931615</LAT>
-    <LNG>-84.1902025501002</LNG>
+    <LAT>39.75732958</LAT>
+    <LNG>-84.3321042481769</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1825490</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>1316</total>
+    <OutageTime>12/09/2026 10:14 AM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.67372369</LAT>
+    <LNG>-84.1515048865152</LNG>
+    <TOTALCUSTS>2</TOTALCUSTS>
+    <INCIDENTID>1825489</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>1316</total>
+    <OutageTime>12/09/2026 09:57 AM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.70907585</LAT>
+    <LNG>-84.1905206653849</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1825452</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>2</total>
+    <total>1316</total>
     <OutageTime>12/09/2026 09:38 AM</OutageTime>
     <EstimateTime>12/09/2026 12:00 PM</EstimateTime>
   </Markers>
@@ -36,7 +58,7 @@
   </Counties>
   <Counties>
     <County>CHAMPAIGN</County>
-    <TotOut>0</TotOut>
+    <TotOut>1312</TotOut>
   </Counties>
   <Counties>
     <County>CLARK</County>
@@ -88,7 +110,7 @@
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
-    <TotOut>2</TotOut>
+    <TotOut>4</TotOut>
   </Counties>
   <Counties>
     <County>PICKAWAY</County>
@@ -121,7 +143,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>2</TotalOut>
-    <Outageat>12/9/2026 10:05:32 AM</Outageat>
+    <TotalOut>1316</TotalOut>
+    <Outageat>12/9/2026 10:20:31 AM</Outageat>
   </Message>
 </Incidents>
