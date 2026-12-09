@@ -1,8 +1,8 @@
 [
   {
     "id": 299830,
-    "lat": 40.0862494898404,
-    "lng": -83.5305898856014,
+    "lat": 40.0881362898404,
+    "lng": -83.5280771415476,
     "customers_affected": 1312,
     "county": "CHAMPAIGN",
     "indicator": "T",
@@ -11,8 +11,8 @@
   },
   {
     "id": 1825490,
-    "lat": 39.75496218,
-    "lng": -84.3352406371624,
+    "lat": 39.75684898,
+    "lng": -84.3327409587228,
     "customers_affected": 1,
     "county": "MONTGOMERY",
     "indicator": "D",
@@ -21,8 +21,8 @@
   },
   {
     "id": 1825492,
-    "lat": 40.06195369,
-    "lng": -84.1826871792282,
+    "lat": 40.06384049,
+    "lng": -84.1801754010533,
     "customers_affected": 58,
     "county": "MIAMI",
     "indicator": "D",
@@ -31,12 +31,22 @@
   },
   {
     "id": 1825494,
-    "lat": 40.23465964,
-    "lng": -83.3680049815349,
+    "lat": 40.23654644,
+    "lng": -83.3654863107971,
     "customers_affected": 2,
     "county": "UNION",
     "indicator": "D",
     "outage_time": "2026-12-09T09:57:00",
     "estimate_time": "2026-12-09T12:00:00"
+  },
+  {
+    "id": 1825500,
+    "lat": 39.72371182,
+    "lng": -83.9099253649296,
+    "customers_affected": 2,
+    "county": "GREENE",
+    "indicator": "D",
+    "outage_time": "2026-12-09T10:31:00",
+    "estimate_time": "2026-12-09T13:00:00"
   }
 ]
