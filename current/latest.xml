@@ -1,57 +1,90 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.57604027</LAT>
-    <LNG>-84.6257416186155</LNG>
+    <LAT>39.57358387</LAT>
+    <LNG>-84.6289867324574</LNG>
     <TOTALCUSTS>35</TOTALCUSTS>
     <INCIDENTID>1825556</INCIDENTID>
     <IND>D</IND>
     <COUNTY>BUTLER</COUNTY>
-    <total>43</total>
+    <total>368</total>
     <OutageTime>12/09/2026 02:10 PM</OutageTime>
     <EstimateTime>12/09/2026 04:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.3593283</LAT>
-    <LNG>-83.3778612133162</LNG>
+    <LAT>39.90222041</LAT>
+    <LNG>-84.0321955116188</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1825573</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>CLARK</COUNTY>
+    <total>368</total>
+    <OutageTime>12/09/2026 03:36 PM</OutageTime>
+    <EstimateTime>12/09/2026 06:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.3568719</LAT>
+    <LNG>-83.3810954603769</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1825559</INCIDENTID>
     <IND>D</IND>
     <COUNTY>HIGHLAND</COUNTY>
-    <total>43</total>
+    <total>368</total>
     <OutageTime>12/09/2026 02:39 PM</OutageTime>
     <EstimateTime>12/09/2026 04:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.869368</LAT>
-    <LNG>-84.277758934914</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1825572</INCIDENTID>
+    <LAT>39.61746643</LAT>
+    <LNG>-84.2154985927354</LNG>
+    <TOTALCUSTS>323</TOTALCUSTS>
+    <INCIDENTID>1825576</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>43</total>
-    <OutageTime>12/09/2026 03:30 PM</OutageTime>
-    <EstimateTime>12/09/2026 06:00 PM</EstimateTime>
+    <total>368</total>
+    <OutageTime>12/09/2026 03:36 PM</OutageTime>
+    <EstimateTime>null</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.81184552</LAT>
-    <LNG>-84.1308249564258</LNG>
+    <LAT>39.63084103</LAT>
+    <LNG>-84.187416337159</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1825575</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>368</total>
+    <OutageTime>12/09/2026 03:42 PM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.80938912</LAT>
+    <LNG>-84.1340820342254</LNG>
     <TOTALCUSTS>5</TOTALCUSTS>
     <INCIDENTID>1825566</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>43</total>
+    <total>368</total>
     <OutageTime>12/09/2026 02:56 PM</OutageTime>
     <EstimateTime>12/09/2026 06:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.54958306</LAT>
-    <LNG>-84.0566623007635</LNG>
+    <LAT>39.8669116</LAT>
+    <LNG>-84.2810189535328</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1825572</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>368</total>
+    <OutageTime>12/09/2026 03:30 PM</OutageTime>
+    <EstimateTime>12/09/2026 06:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.54712666</LAT>
+    <LNG>-84.0599060813789</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1825567</INCIDENTID>
     <IND>D</IND>
     <COUNTY>WARREN</COUNTY>
-    <total>43</total>
+    <total>368</total>
     <OutageTime>12/09/2026 03:05 PM</OutageTime>
     <EstimateTime>12/09/2026 05:00 PM</EstimateTime>
   </Markers>
@@ -73,7 +106,7 @@
   </Counties>
   <Counties>
     <County>CLARK</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>CLINTON</County>
@@ -121,7 +154,7 @@
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
-    <TotOut>6</TotOut>
+    <TotOut>330</TotOut>
   </Counties>
   <Counties>
     <County>PICKAWAY</County>
@@ -154,7 +187,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>43</TotalOut>
-    <Outageat>12/9/2026 3:35:31 PM</Outageat>
+    <TotalOut>368</TotalOut>
+    <Outageat>12/9/2026 3:50:31 PM</Outageat>
   </Message>
 </Incidents>
