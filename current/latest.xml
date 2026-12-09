@@ -1,25 +1,58 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.57361947</LAT>
-    <LNG>-84.628939701822</LNG>
+    <LAT>39.57536387</LAT>
+    <LNG>-84.6266352006879</LNG>
     <TOTALCUSTS>35</TOTALCUSTS>
     <INCIDENTID>1825556</INCIDENTID>
     <IND>D</IND>
     <COUNTY>BUTLER</COUNTY>
-    <total>36</total>
+    <total>39</total>
     <OutageTime>12/09/2026 02:10 PM</OutageTime>
     <EstimateTime>12/09/2026 04:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.3569075</LAT>
-    <LNG>-83.381048587231</LNG>
+    <LAT>39.3586519</LAT>
+    <LNG>-83.3787518030866</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1825559</INCIDENTID>
     <IND>D</IND>
     <COUNTY>HIGHLAND</COUNTY>
-    <total>36</total>
+    <total>39</total>
     <OutageTime>12/09/2026 02:39 PM</OutageTime>
+    <EstimateTime>12/09/2026 04:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.75281116</LAT>
+    <LNG>-84.1962437960831</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1825563</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>39</total>
+    <OutageTime>12/09/2026 02:54 PM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.90970431</LAT>
+    <LNG>-84.1586901643994</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1825564</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>39</total>
+    <OutageTime>12/09/2026 02:56 PM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>40.2324586</LAT>
+    <LNG>-83.3723255125208</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1825562</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>UNION</COUNTY>
+    <total>39</total>
+    <OutageTime>12/09/2026 02:52 PM</OutageTime>
     <EstimateTime>null</EstimateTime>
   </Markers>
   <Counties>
@@ -88,7 +121,7 @@
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
-    <TotOut>0</TotOut>
+    <TotOut>2</TotOut>
   </Counties>
   <Counties>
     <County>PICKAWAY</County>
@@ -108,7 +141,7 @@
   </Counties>
   <Counties>
     <County>UNION</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>VAN WERT</County>
@@ -121,7 +154,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>36</TotalOut>
-    <Outageat>12/9/2026 2:50:31 PM</Outageat>
+    <TotalOut>39</TotalOut>
+    <Outageat>12/9/2026 3:05:31 PM</Outageat>
   </Message>
 </Incidents>

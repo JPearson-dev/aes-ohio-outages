@@ -1,8 +1,8 @@
 [
   {
     "id": 1825556,
-    "lat": 39.57361947,
-    "lng": -84.628939701822,
+    "lat": 39.57536387,
+    "lng": -84.6266352006879,
     "customers_affected": 35,
     "county": "BUTLER",
     "indicator": "D",
@@ -11,12 +11,42 @@
   },
   {
     "id": 1825559,
-    "lat": 39.3569075,
-    "lng": -83.381048587231,
+    "lat": 39.3586519,
+    "lng": -83.3787518030866,
     "customers_affected": 1,
     "county": "HIGHLAND",
     "indicator": "D",
     "outage_time": "2026-12-09T14:39:00",
+    "estimate_time": "2026-12-09T16:00:00"
+  },
+  {
+    "id": 1825562,
+    "lat": 40.2324586,
+    "lng": -83.3723255125208,
+    "customers_affected": 1,
+    "county": "UNION",
+    "indicator": "D",
+    "outage_time": "2026-12-09T14:52:00",
+    "estimate_time": null
+  },
+  {
+    "id": 1825563,
+    "lat": 39.75281116,
+    "lng": -84.1962437960831,
+    "customers_affected": 1,
+    "county": "MONTGOMERY",
+    "indicator": "D",
+    "outage_time": "2026-12-09T14:54:00",
+    "estimate_time": null
+  },
+  {
+    "id": 1825564,
+    "lat": 39.90970431,
+    "lng": -84.1586901643994,
+    "customers_affected": 1,
+    "county": "MONTGOMERY",
+    "indicator": "D",
+    "outage_time": "2026-12-09T14:56:00",
     "estimate_time": null
   }
 ]
