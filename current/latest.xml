@@ -1,35 +1,24 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.57332577</LAT>
-    <LNG>-84.629327704564</LNG>
-    <TOTALCUSTS>3</TOTALCUSTS>
-    <INCIDENTID>1825553</INCIDENTID>
+    <LAT>39.57680567</LAT>
+    <LNG>-84.6247304599546</LNG>
+    <TOTALCUSTS>35</TOTALCUSTS>
+    <INCIDENTID>1825556</INCIDENTID>
     <IND>D</IND>
     <COUNTY>BUTLER</COUNTY>
-    <total>119</total>
-    <OutageTime>12/09/2026 02:13 PM</OutageTime>
-    <EstimateTime>null</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.71765024</LAT>
-    <LNG>-84.0390345520714</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1825522</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>GREENE</COUNTY>
-    <total>119</total>
-    <OutageTime>12/09/2026 12:23 PM</OutageTime>
+    <total>150</total>
+    <OutageTime>12/09/2026 02:10 PM</OutageTime>
     <EstimateTime>12/09/2026 04:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.9073009</LAT>
-    <LNG>-84.1682601476833</LNG>
+    <LAT>39.9107808</LAT>
+    <LNG>-84.1636388364894</LNG>
     <TOTALCUSTS>115</TOTALCUSTS>
     <INCIDENTID>1825545</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>119</total>
+    <total>150</total>
     <OutageTime>12/09/2026 02:04 PM</OutageTime>
     <EstimateTime>12/09/2026 05:00 PM</EstimateTime>
   </Markers>
@@ -43,7 +32,7 @@
   </Counties>
   <Counties>
     <County>BUTLER</County>
-    <TotOut>3</TotOut>
+    <TotOut>35</TotOut>
   </Counties>
   <Counties>
     <County>CHAMPAIGN</County>
@@ -71,7 +60,7 @@
   </Counties>
   <Counties>
     <County>GREENE</County>
-    <TotOut>1</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>HARDIN</County>
@@ -132,7 +121,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>119</TotalOut>
-    <Outageat>12/9/2026 2:20:31 PM</Outageat>
+    <TotalOut>150</TotalOut>
+    <Outageat>12/9/2026 2:35:31 PM</Outageat>
   </Message>
 </Incidents>
