@@ -1,59 +1,48 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.57581777</LAT>
-    <LNG>-84.6260355600866</LNG>
+    <LAT>39.57485657</LAT>
+    <LNG>-84.6273053872422</LNG>
     <TOTALCUSTS>2</TOTALCUSTS>
     <INCIDENTID>1825556</INCIDENTID>
     <IND>D</IND>
     <COUNTY>BUTLER</COUNTY>
-    <total>329</total>
+    <total>328</total>
     <OutageTime>12/09/2026 02:10 PM</OutageTime>
     <EstimateTime>12/09/2026 07:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>40.06408969</LAT>
-    <LNG>-84.1798436567661</LNG>
+    <LAT>40.06312849</LAT>
+    <LNG>-84.181123241874</LNG>
     <TOTALCUSTS>2</TOTALCUSTS>
     <INCIDENTID>1825578</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MIAMI</COUNTY>
-    <total>329</total>
+    <total>328</total>
     <OutageTime>12/09/2026 03:48 PM</OutageTime>
     <EstimateTime>12/09/2026 10:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.61970033</LAT>
-    <LNG>-84.2125454056677</LNG>
-    <TOTALCUSTS>323</TOTALCUSTS>
-    <INCIDENTID>1825576</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MONTGOMERY</COUNTY>
-    <total>329</total>
-    <OutageTime>12/09/2026 03:36 PM</OutageTime>
-    <EstimateTime>12/09/2026 07:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.8691455</LAT>
-    <LNG>-84.2780542264555</LNG>
+    <LAT>39.8681843</LAT>
+    <LNG>-84.279329885915</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1825572</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>329</total>
+    <total>328</total>
     <OutageTime>12/09/2026 03:30 PM</OutageTime>
     <EstimateTime>12/09/2026 11:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.54936056</LAT>
-    <LNG>-84.0569561214714</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1825567</INCIDENTID>
+    <LAT>39.61873913</LAT>
+    <LNG>-84.2138160997048</LNG>
+    <TOTALCUSTS>323</TOTALCUSTS>
+    <INCIDENTID>1825576</INCIDENTID>
     <IND>D</IND>
-    <COUNTY>WARREN</COUNTY>
-    <total>329</total>
-    <OutageTime>12/09/2026 03:05 PM</OutageTime>
-    <EstimateTime>12/09/2026 09:00 PM</EstimateTime>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>328</total>
+    <OutageTime>12/09/2026 03:36 PM</OutageTime>
+    <EstimateTime>12/09/2026 07:00 PM</EstimateTime>
   </Markers>
   <Counties>
     <County>AUGLAIZE</County>
@@ -149,12 +138,12 @@
   </Counties>
   <Counties>
     <County>WARREN</County>
-    <TotOut>1</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>329</TotalOut>
-    <Outageat>12/9/2026 6:35:31 PM</Outageat>
+    <TotalOut>328</TotalOut>
+    <Outageat>12/9/2026 6:50:31 PM</Outageat>
   </Message>
 </Incidents>
