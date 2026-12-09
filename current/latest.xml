@@ -1,25 +1,47 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.80418388</LAT>
-    <LNG>-84.0109936555216</LNG>
-    <TOTALCUSTS>5</TOTALCUSTS>
-    <INCIDENTID>1825514</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>GREENE</COUNTY>
-    <total>7</total>
-    <OutageTime>12/09/2026 11:24 AM</OutageTime>
-    <EstimateTime>12/09/2026 01:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.72256372</LAT>
-    <LNG>-83.9114456079598</LNG>
+    <LAT>39.72294642</LAT>
+    <LNG>-83.9109388602831</LNG>
     <TOTALCUSTS>2</TOTALCUSTS>
     <INCIDENTID>1825500</INCIDENTID>
     <IND>D</IND>
     <COUNTY>GREENE</COUNTY>
-    <total>7</total>
+    <total>16</total>
     <OutageTime>12/09/2026 10:31 AM</OutageTime>
+    <EstimateTime>12/09/2026 01:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.80456658</LAT>
+    <LNG>-84.0104862602854</LNG>
+    <TOTALCUSTS>5</TOTALCUSTS>
+    <INCIDENTID>1825514</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>GREENE</COUNTY>
+    <total>16</total>
+    <OutageTime>12/09/2026 11:24 AM</OutageTime>
+    <EstimateTime>12/09/2026 01:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.80580231</LAT>
+    <LNG>-84.1963967915778</LNG>
+    <TOTALCUSTS>8</TOTALCUSTS>
+    <INCIDENTID>1825461</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>16</total>
+    <OutageTime>12/09/2026 09:17 AM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.81834851</LAT>
+    <LNG>-84.0985176824472</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1825518</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>16</total>
+    <OutageTime>12/09/2026 11:29 AM</OutageTime>
     <EstimateTime>12/09/2026 01:00 PM</EstimateTime>
   </Markers>
   <Counties>
@@ -88,7 +110,7 @@
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
-    <TotOut>0</TotOut>
+    <TotOut>9</TotOut>
   </Counties>
   <Counties>
     <County>PICKAWAY</County>
@@ -121,7 +143,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>7</TotalOut>
-    <Outageat>12/9/2026 11:35:31 AM</Outageat>
+    <TotalOut>16</TotalOut>
+    <Outageat>12/9/2026 11:50:31 AM</Outageat>
   </Message>
 </Incidents>
