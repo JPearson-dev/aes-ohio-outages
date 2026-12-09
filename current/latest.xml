@@ -1,14 +1,25 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.70825705</LAT>
-    <LNG>-84.1916046137622</LNG>
-    <TOTALCUSTS>2</TOTALCUSTS>
+    <LAT>39.79044757</LAT>
+    <LNG>-84.1173375023202</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1825473</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>2</total>
+    <OutageTime>12/09/2026 09:55 AM</OutageTime>
+    <EstimateTime>12/09/2026 01:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.70931615</LAT>
+    <LNG>-84.1902025501002</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1825452</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
     <total>2</total>
-    <OutageTime>12/09/2026 08:49 AM</OutageTime>
+    <OutageTime>12/09/2026 09:38 AM</OutageTime>
     <EstimateTime>12/09/2026 12:00 PM</EstimateTime>
   </Markers>
   <Counties>
@@ -111,6 +122,6 @@
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
     <TotalOut>2</TotalOut>
-    <Outageat>12/9/2026 9:50:31 AM</Outageat>
+    <Outageat>12/9/2026 10:05:32 AM</Outageat>
   </Message>
 </Incidents>
