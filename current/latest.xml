@@ -1,14 +1,36 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.70275586</LAT>
-    <LNG>-84.1353838496876</LNG>
+    <LAT>39.7875209</LAT>
+    <LNG>-83.9786381143745</LNG>
+    <TOTALCUSTS>3</TOTALCUSTS>
+    <INCIDENTID>1825819</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>GREENE</COUNTY>
+    <total>5</total>
+    <OutageTime>12/10/2026 01:13 PM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.70240876</LAT>
+    <LNG>-84.1358433148026</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1825811</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>1</total>
+    <total>5</total>
     <OutageTime>12/10/2026 12:18 PM</OutageTime>
+    <EstimateTime>12/10/2026 03:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>40.28406168</LAT>
+    <LNG>-84.148821471728</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1825817</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>SHELBY</COUNTY>
+    <total>5</total>
+    <OutageTime>12/10/2026 01:03 PM</OutageTime>
     <EstimateTime>12/10/2026 03:00 PM</EstimateTime>
   </Markers>
   <Counties>
@@ -49,7 +71,7 @@
   </Counties>
   <Counties>
     <County>GREENE</County>
-    <TotOut>0</TotOut>
+    <TotOut>3</TotOut>
   </Counties>
   <Counties>
     <County>HARDIN</County>
@@ -93,7 +115,7 @@
   </Counties>
   <Counties>
     <County>SHELBY</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>UNION</County>
@@ -110,7 +132,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>1</TotalOut>
-    <Outageat>12/10/2026 1:05:31 PM</Outageat>
+    <TotalOut>5</TotalOut>
+    <Outageat>12/10/2026 1:20:31 PM</Outageat>
   </Message>
 </Incidents>
