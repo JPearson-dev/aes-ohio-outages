@@ -1,26 +1,26 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.75457601</LAT>
-    <LNG>-84.0355042647308</LNG>
-    <TOTALCUSTS>2</TOTALCUSTS>
-    <INCIDENTID>1825828</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>GREENE</COUNTY>
-    <total>3</total>
-    <OutageTime>12/10/2026 01:32 PM</OutageTime>
-    <EstimateTime>12/10/2026 05:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.81700871</LAT>
-    <LNG>-84.1807146604715</LNG>
+    <LAT>39.81421411</LAT>
+    <LNG>-84.1844204764198</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1825843</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>3</total>
+    <total>2</total>
     <OutageTime>12/10/2026 04:41 PM</OutageTime>
-    <EstimateTime>null</EstimateTime>
+    <EstimateTime>12/10/2026 07:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.61013942</LAT>
+    <LNG>-84.2425455896329</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1825844</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>2</total>
+    <OutageTime>12/10/2026 04:59 PM</OutageTime>
+    <EstimateTime>12/10/2026 07:00 PM</EstimateTime>
   </Markers>
   <Counties>
     <County>AUGLAIZE</County>
@@ -60,7 +60,7 @@
   </Counties>
   <Counties>
     <County>GREENE</County>
-    <TotOut>2</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>HARDIN</County>
@@ -88,7 +88,7 @@
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
-    <TotOut>1</TotOut>
+    <TotOut>2</TotOut>
   </Counties>
   <Counties>
     <County>PICKAWAY</County>
@@ -121,7 +121,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>3</TotalOut>
-    <Outageat>12/10/2026 4:50:31 PM</Outageat>
+    <TotalOut>2</TotalOut>
+    <Outageat>12/10/2026 5:05:31 PM</Outageat>
   </Message>
 </Incidents>
