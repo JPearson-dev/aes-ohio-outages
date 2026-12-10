@@ -1,35 +1,46 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.77463498</LAT>
-    <LNG>-84.0432547182351</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1825821</INCIDENTID>
+    <LAT>39.75600001</LAT>
+    <LNG>-84.0336177959528</LNG>
+    <TOTALCUSTS>21</TOTALCUSTS>
+    <INCIDENTID>1825828</INCIDENTID>
     <IND>D</IND>
     <COUNTY>GREENE</COUNTY>
-    <total>62</total>
-    <OutageTime>12/10/2026 01:22 PM</OutageTime>
-    <EstimateTime>12/10/2026 03:00 PM</EstimateTime>
+    <total>83</total>
+    <OutageTime>12/10/2026 01:32 PM</OutageTime>
+    <EstimateTime>null</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.7871916</LAT>
-    <LNG>-83.9790745976672</LNG>
+    <LAT>39.7907605</LAT>
+    <LNG>-83.9743440625224</LNG>
     <TOTALCUSTS>60</TOTALCUSTS>
     <INCIDENTID>1825820</INCIDENTID>
     <IND>D</IND>
     <COUNTY>GREENE</COUNTY>
-    <total>62</total>
+    <total>83</total>
     <OutageTime>12/10/2026 01:09 PM</OutageTime>
     <EstimateTime>12/10/2026 03:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.70207946</LAT>
-    <LNG>-84.136279217604</LNG>
+    <LAT>39.77820388</LAT>
+    <LNG>-84.0385251129952</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1825821</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>GREENE</COUNTY>
+    <total>83</total>
+    <OutageTime>12/10/2026 01:22 PM</OutageTime>
+    <EstimateTime>12/10/2026 03:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.70564836</LAT>
+    <LNG>-84.1315549737298</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1825811</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>62</total>
+    <total>83</total>
     <OutageTime>12/10/2026 12:18 PM</OutageTime>
     <EstimateTime>12/10/2026 03:00 PM</EstimateTime>
   </Markers>
@@ -71,7 +82,7 @@
   </Counties>
   <Counties>
     <County>GREENE</County>
-    <TotOut>61</TotOut>
+    <TotOut>82</TotOut>
   </Counties>
   <Counties>
     <County>HARDIN</County>
@@ -132,7 +143,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>62</TotalOut>
-    <Outageat>12/10/2026 1:35:31 PM</Outageat>
+    <TotalOut>83</TotalOut>
+    <Outageat>12/10/2026 1:50:31 PM</Outageat>
   </Message>
 </Incidents>
