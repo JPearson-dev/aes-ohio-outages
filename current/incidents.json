@@ -1,8 +1,8 @@
 [
   {
     "id": 1825706,
-    "lat": 39.67275292,
-    "lng": -84.6189807210758,
+    "lat": 39.67251262,
+    "lng": -84.6192986544295,
     "customers_affected": 1,
     "county": "PREBLE",
     "indicator": "D",
@@ -11,8 +11,8 @@
   },
   {
     "id": 1825775,
-    "lat": 39.8372874,
-    "lng": -84.2144533085247,
+    "lat": 39.8370471,
+    "lng": -84.2147720611022,
     "customers_affected": 2,
     "county": "MONTGOMERY",
     "indicator": "D",
@@ -21,8 +21,8 @@
   },
   {
     "id": 1825783,
-    "lat": 39.94753695,
-    "lng": -84.0309946829462,
+    "lat": 39.94729665,
+    "lng": -84.031313988397,
     "customers_affected": 1,
     "county": "MIAMI",
     "indicator": "D",
@@ -31,8 +31,8 @@
   },
   {
     "id": 1825790,
-    "lat": 40.31360381,
-    "lng": -84.1921921335757,
+    "lat": 40.31336351,
+    "lng": -84.1925132977068,
     "customers_affected": 1,
     "county": "SHELBY",
     "indicator": "D",
@@ -40,19 +40,9 @@
     "estimate_time": "2026-12-10T13:00:00"
   },
   {
-    "id": 1825792,
-    "lat": 39.8524362,
-    "lng": -84.1049690083228,
-    "customers_affected": 60,
-    "county": "MONTGOMERY",
-    "indicator": "D",
-    "outage_time": "2026-12-10T10:29:00",
-    "estimate_time": "2026-12-10T12:00:00"
-  },
-  {
     "id": 1825795,
-    "lat": 39.93500809,
-    "lng": -84.1705901317261,
+    "lat": 39.93476779,
+    "lng": -84.170909374188,
     "customers_affected": 12,
     "county": "MIAMI",
     "indicator": "D",
@@ -61,12 +51,22 @@
   },
   {
     "id": 1825798,
-    "lat": 39.82339264,
-    "lng": -84.1817703515078,
+    "lat": 39.82315234,
+    "lng": -84.1820890346313,
     "customers_affected": 1,
     "county": "MONTGOMERY",
     "indicator": "D",
     "outage_time": "2026-12-10T11:11:00",
-    "estimate_time": null
+    "estimate_time": "2026-12-10T13:00:00"
+  },
+  {
+    "id": 1825801,
+    "lat": 40.28890578,
+    "lng": -84.1491924755801,
+    "customers_affected": 1,
+    "county": "SHELBY",
+    "indicator": "D",
+    "outage_time": "2026-12-10T11:29:00",
+    "estimate_time": "2026-12-10T13:00:00"
   }
 ]
