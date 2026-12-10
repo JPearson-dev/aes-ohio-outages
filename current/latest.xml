@@ -1,79 +1,101 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.93476779</LAT>
-    <LNG>-84.170909374188</LNG>
+    <LAT>39.93554209</LAT>
+    <LNG>-84.169880704033</LNG>
     <TOTALCUSTS>12</TOTALCUSTS>
     <INCIDENTID>1825795</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MIAMI</COUNTY>
-    <total>19</total>
+    <total>21</total>
     <OutageTime>12/10/2026 10:50 AM</OutageTime>
     <EstimateTime>12/10/2026 02:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.94729665</LAT>
-    <LNG>-84.031313988397</LNG>
+    <LAT>39.94807095</LAT>
+    <LNG>-84.0302851152776</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1825783</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MIAMI</COUNTY>
-    <total>19</total>
+    <total>21</total>
     <OutageTime>12/10/2026 09:50 AM</OutageTime>
     <EstimateTime>12/10/2026 01:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.8370471</LAT>
-    <LNG>-84.2147720611022</LNG>
+    <LAT>39.8378214</LAT>
+    <LNG>-84.2137449694638</LNG>
     <TOTALCUSTS>2</TOTALCUSTS>
     <INCIDENTID>1825775</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>19</total>
+    <total>21</total>
     <OutageTime>12/10/2026 09:30 AM</OutageTime>
     <EstimateTime>12/10/2026 12:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.82315234</LAT>
-    <LNG>-84.1820890346313</LNG>
+    <LAT>39.8529702</LAT>
+    <LNG>-84.104260500863</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1825806</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>21</total>
+    <OutageTime>12/10/2026 11:41 AM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.82392664</LAT>
+    <LNG>-84.1810621667888</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1825798</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>19</total>
+    <total>21</total>
     <OutageTime>12/10/2026 11:11 AM</OutageTime>
     <EstimateTime>12/10/2026 01:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.67251262</LAT>
-    <LNG>-84.6192986544295</LNG>
+    <LAT>39.67328692</LAT>
+    <LNG>-84.6182742025119</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1825706</INCIDENTID>
     <IND>D</IND>
     <COUNTY>PREBLE</COUNTY>
-    <total>19</total>
+    <total>21</total>
     <OutageTime>12/10/2026 07:02 AM</OutageTime>
     <EstimateTime>12/10/2026 01:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>40.31336351</LAT>
-    <LNG>-84.1925132977068</LNG>
+    <LAT>40.31413781</LAT>
+    <LNG>-84.1914784355067</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1825790</INCIDENTID>
     <IND>D</IND>
     <COUNTY>SHELBY</COUNTY>
-    <total>19</total>
+    <total>21</total>
     <OutageTime>12/10/2026 10:36 AM</OutageTime>
     <EstimateTime>12/10/2026 01:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>40.28890578</LAT>
-    <LNG>-84.1491924755801</LNG>
+    <LAT>40.31043936</LAT>
+    <LNG>-84.1234933382756</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1825804</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>SHELBY</COUNTY>
+    <total>21</total>
+    <OutageTime>12/10/2026 11:34 AM</OutageTime>
+    <EstimateTime>12/10/2026 02:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>40.28968008</LAT>
+    <LNG>-84.1481580170989</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1825801</INCIDENTID>
     <IND>D</IND>
     <COUNTY>SHELBY</COUNTY>
-    <total>19</total>
+    <total>21</total>
     <OutageTime>12/10/2026 11:29 AM</OutageTime>
     <EstimateTime>12/10/2026 01:00 PM</EstimateTime>
   </Markers>
@@ -143,7 +165,7 @@
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
-    <TotOut>3</TotOut>
+    <TotOut>4</TotOut>
   </Counties>
   <Counties>
     <County>PICKAWAY</County>
@@ -159,7 +181,7 @@
   </Counties>
   <Counties>
     <County>SHELBY</County>
-    <TotOut>2</TotOut>
+    <TotOut>3</TotOut>
   </Counties>
   <Counties>
     <County>UNION</County>
@@ -176,7 +198,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>19</TotalOut>
-    <Outageat>12/10/2026 11:35:31 AM</Outageat>
+    <TotalOut>21</TotalOut>
+    <Outageat>12/10/2026 11:50:31 AM</Outageat>
   </Message>
 </Incidents>
