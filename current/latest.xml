@@ -1,48 +1,37 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.57485657</LAT>
-    <LNG>-84.6273053872422</LNG>
-    <TOTALCUSTS>2</TOTALCUSTS>
-    <INCIDENTID>1825556</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>BUTLER</COUNTY>
-    <total>328</total>
-    <OutageTime>12/09/2026 02:10 PM</OutageTime>
-    <EstimateTime>12/09/2026 07:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>40.06312849</LAT>
-    <LNG>-84.181123241874</LNG>
+    <LAT>40.06303949</LAT>
+    <LNG>-84.1812417219766</LNG>
     <TOTALCUSTS>2</TOTALCUSTS>
     <INCIDENTID>1825578</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MIAMI</COUNTY>
-    <total>328</total>
+    <total>24</total>
     <OutageTime>12/09/2026 03:48 PM</OutageTime>
     <EstimateTime>12/09/2026 10:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.8681843</LAT>
-    <LNG>-84.279329885915</LNG>
+    <LAT>39.61792033</LAT>
+    <LNG>-84.2148985427734</LNG>
+    <TOTALCUSTS>21</TOTALCUSTS>
+    <INCIDENTID>1825576</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>24</total>
+    <OutageTime>12/09/2026 03:36 PM</OutageTime>
+    <EstimateTime>12/09/2026 07:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.8673655</LAT>
+    <LNG>-84.280416558788</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1825572</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>328</total>
+    <total>24</total>
     <OutageTime>12/09/2026 03:30 PM</OutageTime>
     <EstimateTime>12/09/2026 11:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.61873913</LAT>
-    <LNG>-84.2138160997048</LNG>
-    <TOTALCUSTS>323</TOTALCUSTS>
-    <INCIDENTID>1825576</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MONTGOMERY</COUNTY>
-    <total>328</total>
-    <OutageTime>12/09/2026 03:36 PM</OutageTime>
-    <EstimateTime>12/09/2026 07:00 PM</EstimateTime>
   </Markers>
   <Counties>
     <County>AUGLAIZE</County>
@@ -54,7 +43,7 @@
   </Counties>
   <Counties>
     <County>BUTLER</County>
-    <TotOut>2</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>CHAMPAIGN</County>
@@ -110,7 +99,7 @@
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
-    <TotOut>324</TotOut>
+    <TotOut>22</TotOut>
   </Counties>
   <Counties>
     <County>PICKAWAY</County>
@@ -143,7 +132,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>328</TotalOut>
-    <Outageat>12/9/2026 6:50:31 PM</Outageat>
+    <TotalOut>24</TotalOut>
+    <Outageat>12/9/2026 7:05:31 PM</Outageat>
   </Message>
 </Incidents>
