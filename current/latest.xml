@@ -1,15 +1,15 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.86636467</LAT>
-    <LNG>-84.7732564975171</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1825849</INCIDENTID>
+    <LAT>40.29725951</LAT>
+    <LNG>-84.1703328776607</LNG>
+    <TOTALCUSTS>5</TOTALCUSTS>
+    <INCIDENTID>1825852</INCIDENTID>
     <IND>D</IND>
-    <COUNTY>PREBLE</COUNTY>
-    <total>1</total>
-    <OutageTime>12/10/2026 07:20 PM</OutageTime>
-    <EstimateTime>12/10/2026 09:00 PM</EstimateTime>
+    <COUNTY>SHELBY</COUNTY>
+    <total>5</total>
+    <OutageTime>12/10/2026 08:15 PM</OutageTime>
+    <EstimateTime>12/10/2026 10:00 PM</EstimateTime>
   </Markers>
   <Counties>
     <County>AUGLAIZE</County>
@@ -85,7 +85,7 @@
   </Counties>
   <Counties>
     <County>PREBLE</County>
-    <TotOut>1</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>ROSS</County>
@@ -93,7 +93,7 @@
   </Counties>
   <Counties>
     <County>SHELBY</County>
-    <TotOut>0</TotOut>
+    <TotOut>5</TotOut>
   </Counties>
   <Counties>
     <County>UNION</County>
@@ -110,7 +110,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>1</TotalOut>
-    <Outageat>12/10/2026 8:20:31 PM</Outageat>
+    <TotalOut>5</TotalOut>
+    <Outageat>12/10/2026 8:35:32 PM</Outageat>
   </Message>
 </Incidents>
