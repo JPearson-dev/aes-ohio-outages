@@ -1,8 +1,8 @@
 [
   {
     "id": 1825882,
-    "lat": 40.79048961,
-    "lng": -84.5356833462022,
+    "lat": 40.78767721,
+    "lng": -84.5394711353422,
     "customers_affected": 1,
     "county": "VAN WERT",
     "indicator": "D",
@@ -11,12 +11,32 @@
   },
   {
     "id": 1825899,
-    "lat": 39.77697568,
-    "lng": -84.0401527576912,
+    "lat": 39.77416328,
+    "lng": -84.0438798281546,
     "customers_affected": 1,
     "county": "GREENE",
     "indicator": "D",
     "outage_time": "2026-12-11T11:45:00",
     "estimate_time": "2026-12-11T14:00:00"
+  },
+  {
+    "id": 1825905,
+    "lat": 39.80120019,
+    "lng": -84.0276933081834,
+    "customers_affected": 1,
+    "county": "GREENE",
+    "indicator": "D",
+    "outage_time": "2026-12-11T12:39:00",
+    "estimate_time": null
+  },
+  {
+    "id": 1825906,
+    "lat": 39.84993018,
+    "lng": -84.1067890681138,
+    "customers_affected": 1,
+    "county": "MONTGOMERY",
+    "indicator": "D",
+    "outage_time": "2026-12-11T12:43:00",
+    "estimate_time": null
   }
 ]
