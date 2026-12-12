@@ -1,57 +1,35 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.56269314</LAT>
-    <LNG>-83.2747614491533</LNG>
+    <LAT>39.56061054</LAT>
+    <LNG>-83.2775121446578</LNG>
     <TOTALCUSTS>16</TOTALCUSTS>
     <INCIDENTID>1825996</INCIDENTID>
     <IND>D</IND>
     <COUNTY>FAYETTE</COUNTY>
-    <total>86</total>
+    <total>84</total>
     <OutageTime>12/12/2026 01:51 PM</OutageTime>
     <EstimateTime>12/12/2026 04:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.3598506467881</LAT>
-    <LNG>-83.5652697655924</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1825990</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>HIGHLAND</COUNTY>
-    <total>86</total>
-    <OutageTime>12/12/2026 01:32 PM</OutageTime>
-    <EstimateTime>12/12/2026 04:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.35656079</LAT>
-    <LNG>-83.5821244769993</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1825991</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>HIGHLAND</COUNTY>
-    <total>86</total>
-    <OutageTime>12/12/2026 01:38 PM</OutageTime>
-    <EstimateTime>12/12/2026 04:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.67780443</LAT>
-    <LNG>-84.157069965746</LNG>
+    <LAT>39.67572183</LAT>
+    <LNG>-84.1598255937485</LNG>
     <TOTALCUSTS>7</TOTALCUSTS>
     <INCIDENTID>1825998</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>86</total>
+    <total>84</total>
     <OutageTime>12/12/2026 02:06 PM</OutageTime>
     <EstimateTime>12/12/2026 04:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.63999836</LAT>
-    <LNG>-84.6302058064309</LNG>
+    <LAT>39.63791576</LAT>
+    <LNG>-84.6329598111962</LNG>
     <TOTALCUSTS>61</TOTALCUSTS>
     <INCIDENTID>1825985</INCIDENTID>
     <IND>D</IND>
     <COUNTY>PREBLE</COUNTY>
-    <total>86</total>
+    <total>84</total>
     <OutageTime>12/12/2026 01:09 PM</OutageTime>
     <EstimateTime>12/12/2026 03:00 PM</EstimateTime>
   </Markers>
@@ -101,7 +79,7 @@
   </Counties>
   <Counties>
     <County>HIGHLAND</County>
-    <TotOut>2</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>LOGAN</County>
@@ -154,7 +132,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>86</TotalOut>
-    <Outageat>12/12/2026 2:35:32 PM</Outageat>
+    <TotalOut>84</TotalOut>
+    <Outageat>12/12/2026 2:50:32 PM</Outageat>
   </Message>
 </Incidents>
