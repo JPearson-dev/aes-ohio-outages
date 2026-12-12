@@ -1,34 +1,45 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.77816158</LAT>
-    <LNG>-84.0617492119685</LNG>
+    <LAT>39.77950548</LAT>
+    <LNG>-84.0599681835276</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1826004</INCIDENTID>
     <IND>D</IND>
     <COUNTY>GREENE</COUNTY>
-    <total>63</total>
+    <total>64</total>
     <OutageTime>12/12/2026 03:25 PM</OutageTime>
     <EstimateTime>12/12/2026 06:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.63879686</LAT>
-    <LNG>-84.631794655334</LNG>
+    <LAT>39.71488902</LAT>
+    <LNG>-84.0134386385275</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1826007</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>GREENE</COUNTY>
+    <total>64</total>
+    <OutageTime>12/12/2026 04:04 PM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.64014076</LAT>
+    <LNG>-84.6300174984128</LNG>
     <TOTALCUSTS>43</TOTALCUSTS>
     <INCIDENTID>1825985</INCIDENTID>
     <IND>D</IND>
     <COUNTY>PREBLE</COUNTY>
-    <total>63</total>
+    <total>64</total>
     <OutageTime>12/12/2026 01:09 PM</OutageTime>
     <EstimateTime>12/12/2026 06:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.6388411</LAT>
-    <LNG>-84.6310301952052</LNG>
+    <LAT>39.640185</LAT>
+    <LNG>-84.6292530370595</LNG>
     <TOTALCUSTS>19</TOTALCUSTS>
     <INCIDENTID>1826002</INCIDENTID>
     <IND>D</IND>
-    <total>63</total>
+    <total>64</total>
     <OutageTime>12/12/2026 02:10 PM</OutageTime>
     <EstimateTime>12/12/2026 04:00 PM</EstimateTime>
   </Markers>
@@ -70,7 +81,7 @@
   </Counties>
   <Counties>
     <County>GREENE</County>
-    <TotOut>1</TotOut>
+    <TotOut>2</TotOut>
   </Counties>
   <Counties>
     <County>HARDIN</County>
@@ -131,7 +142,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>44</TotalOut>
-    <Outageat>12/12/2026 4:05:32 PM</Outageat>
+    <TotalOut>45</TotalOut>
+    <Outageat>12/12/2026 4:20:32 PM</Outageat>
   </Message>
 </Incidents>
