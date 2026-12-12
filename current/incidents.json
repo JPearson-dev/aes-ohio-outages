@@ -1,8 +1,8 @@
 [
   {
     "id": 1825955,
-    "lat": 40.10839681,
-    "lng": -84.6155745816109,
+    "lat": 40.10783611,
+    "lng": -84.616321519126,
     "customers_affected": 6,
     "county": "DARKE",
     "indicator": "D",
@@ -11,12 +11,22 @@
   },
   {
     "id": 1825966,
-    "lat": 39.77807322,
-    "lng": -84.0176931701045,
+    "lat": 39.77751252,
+    "lng": -84.0184362322606,
     "customers_affected": 1,
     "county": "GREENE",
     "indicator": "D",
     "outage_time": "2026-12-12T10:39:00",
     "estimate_time": "2026-12-12T14:00:00"
+  },
+  {
+    "id": 1825981,
+    "lat": 40.00491499,
+    "lng": -84.345966821293,
+    "customers_affected": 1,
+    "county": "MIAMI",
+    "indicator": "D",
+    "outage_time": "2026-12-12T12:47:00",
+    "estimate_time": "2026-12-12T15:00:00"
   }
 ]
