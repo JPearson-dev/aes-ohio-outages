@@ -1,47 +1,25 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>40.10699951</LAT>
-    <LNG>-84.6174359973231</LNG>
+    <LAT>40.10738221</LAT>
+    <LNG>-84.6169261828286</LNG>
     <TOTALCUSTS>6</TOTALCUSTS>
     <INCIDENTID>1825955</INCIDENTID>
     <IND>D</IND>
     <COUNTY>DARKE</COUNTY>
-    <total>51</total>
+    <total>7</total>
     <OutageTime>12/12/2026 11:55 AM</OutageTime>
     <EstimateTime>12/12/2026 02:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.77667592</LAT>
-    <LNG>-84.019544928176</LNG>
+    <LAT>39.77705862</LAT>
+    <LNG>-84.0190377587679</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1825966</INCIDENTID>
     <IND>D</IND>
     <COUNTY>GREENE</COUNTY>
-    <total>51</total>
+    <total>7</total>
     <OutageTime>12/12/2026 10:39 AM</OutageTime>
-    <EstimateTime>12/12/2026 01:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.79932747</LAT>
-    <LNG>-84.3032637460949</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1825977</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MONTGOMERY</COUNTY>
-    <total>51</total>
-    <OutageTime>12/12/2026 11:59 AM</OutageTime>
-    <EstimateTime>12/12/2026 02:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.67725745</LAT>
-    <LNG>-84.1031301467236</LNG>
-    <TOTALCUSTS>43</TOTALCUSTS>
-    <INCIDENTID>1825976</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MONTGOMERY</COUNTY>
-    <total>51</total>
-    <OutageTime>12/12/2026 11:46 AM</OutageTime>
     <EstimateTime>12/12/2026 02:00 PM</EstimateTime>
   </Markers>
   <Counties>
@@ -110,7 +88,7 @@
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
-    <TotOut>44</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>PICKAWAY</County>
@@ -143,7 +121,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>51</TotalOut>
-    <Outageat>12/12/2026 12:20:31 PM</Outageat>
+    <TotalOut>7</TotalOut>
+    <Outageat>12/12/2026 12:35:32 PM</Outageat>
   </Message>
 </Incidents>
