@@ -1,58 +1,47 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.71311792</LAT>
-    <LNG>-84.0157834514725</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1826007</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>GREENE</COUNTY>
-    <total>65</total>
-    <OutageTime>12/12/2026 04:04 PM</OutageTime>
-    <EstimateTime>12/12/2026 06:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.77773438</LAT>
-    <LNG>-84.0623153667047</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1826004</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>GREENE</COUNTY>
-    <total>65</total>
-    <OutageTime>12/12/2026 03:25 PM</OutageTime>
-    <EstimateTime>12/12/2026 06:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.82726198</LAT>
-    <LNG>-84.007212889715</LNG>
+    <LAT>39.82915768</LAT>
+    <LNG>-84.0046986277328</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1825973</INCIDENTID>
     <IND>D</IND>
     <COUNTY>GREENE</COUNTY>
-    <total>65</total>
+    <total>64</total>
     <OutageTime>12/12/2026 11:18 AM</OutageTime>
-    <EstimateTime>null</EstimateTime>
+    <EstimateTime>12/13/2026 12:00 AM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.63836966</LAT>
-    <LNG>-84.6323595793884</LNG>
+    <LAT>39.71501362</LAT>
+    <LNG>-84.0132736768127</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1826007</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>GREENE</COUNTY>
+    <total>64</total>
+    <OutageTime>12/12/2026 04:04 PM</OutageTime>
+    <EstimateTime>12/12/2026 06:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.64026536</LAT>
+    <LNG>-84.6298527288969</LNG>
     <TOTALCUSTS>43</TOTALCUSTS>
     <INCIDENTID>1825985</INCIDENTID>
     <IND>D</IND>
     <COUNTY>PREBLE</COUNTY>
-    <total>65</total>
+    <total>64</total>
     <OutageTime>12/12/2026 01:09 PM</OutageTime>
     <EstimateTime>12/12/2026 06:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.6384139</LAT>
-    <LNG>-84.6315951196489</LNG>
+    <LAT>39.6403096</LAT>
+    <LNG>-84.6290882674301</LNG>
     <TOTALCUSTS>19</TOTALCUSTS>
     <INCIDENTID>1826002</INCIDENTID>
     <IND>D</IND>
-    <total>65</total>
+    <total>64</total>
     <OutageTime>12/12/2026 02:10 PM</OutageTime>
-    <EstimateTime>12/12/2026 04:00 PM</EstimateTime>
+    <EstimateTime>12/12/2026 07:00 PM</EstimateTime>
   </Markers>
   <Counties>
     <County>AUGLAIZE</County>
@@ -92,7 +81,7 @@
   </Counties>
   <Counties>
     <County>GREENE</County>
-    <TotOut>3</TotOut>
+    <TotOut>2</TotOut>
   </Counties>
   <Counties>
     <County>HARDIN</County>
@@ -153,7 +142,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>46</TotalOut>
-    <Outageat>12/12/2026 4:50:32 PM</Outageat>
+    <TotalOut>45</TotalOut>
+    <Outageat>12/12/2026 5:05:31 PM</Outageat>
   </Message>
 </Incidents>
