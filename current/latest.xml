@@ -1,26 +1,48 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.77662252</LAT>
-    <LNG>-84.0196156960004</LNG>
+    <LAT>39.77850932</LAT>
+    <LNG>-84.017115232872</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1825966</INCIDENTID>
     <IND>D</IND>
     <COUNTY>GREENE</COUNTY>
-    <total>2</total>
+    <total>46</total>
     <OutageTime>12/12/2026 10:39 AM</OutageTime>
     <EstimateTime>12/12/2026 01:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>40.51661246</LAT>
-    <LNG>-83.6625722699968</LNG>
+    <LAT>40.51849926</LAT>
+    <LNG>-83.6600422775085</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1825967</INCIDENTID>
     <IND>D</IND>
     <COUNTY>LOGAN</COUNTY>
-    <total>2</total>
+    <total>46</total>
     <OutageTime>12/12/2026 10:53 AM</OutageTime>
     <EstimateTime>12/12/2026 01:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.80116087</LAT>
+    <LNG>-84.3008331887774</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1825977</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>46</total>
+    <OutageTime>12/12/2026 11:59 AM</OutageTime>
+    <EstimateTime>12/12/2026 02:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.67909085</LAT>
+    <LNG>-84.1007042228442</LNG>
+    <TOTALCUSTS>43</TOTALCUSTS>
+    <INCIDENTID>1825976</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>46</total>
+    <OutageTime>12/12/2026 11:46 AM</OutageTime>
+    <EstimateTime>12/12/2026 02:00 PM</EstimateTime>
   </Markers>
   <Counties>
     <County>AUGLAIZE</County>
@@ -88,7 +110,7 @@
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
-    <TotOut>0</TotOut>
+    <TotOut>44</TotOut>
   </Counties>
   <Counties>
     <County>PICKAWAY</County>
@@ -121,7 +143,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>2</TotalOut>
-    <Outageat>12/12/2026 11:50:32 AM</Outageat>
+    <TotalOut>46</TotalOut>
+    <Outageat>12/12/2026 12:05:32 PM</Outageat>
   </Message>
 </Incidents>
