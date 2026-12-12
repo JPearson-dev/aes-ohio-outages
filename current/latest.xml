@@ -1,46 +1,46 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.77850932</LAT>
-    <LNG>-84.017115232872</LNG>
+    <LAT>40.10699951</LAT>
+    <LNG>-84.6174359973231</LNG>
+    <TOTALCUSTS>6</TOTALCUSTS>
+    <INCIDENTID>1825955</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>DARKE</COUNTY>
+    <total>51</total>
+    <OutageTime>12/12/2026 11:55 AM</OutageTime>
+    <EstimateTime>12/12/2026 02:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.77667592</LAT>
+    <LNG>-84.019544928176</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1825966</INCIDENTID>
     <IND>D</IND>
     <COUNTY>GREENE</COUNTY>
-    <total>46</total>
+    <total>51</total>
     <OutageTime>12/12/2026 10:39 AM</OutageTime>
     <EstimateTime>12/12/2026 01:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>40.51849926</LAT>
-    <LNG>-83.6600422775085</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1825967</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>LOGAN</COUNTY>
-    <total>46</total>
-    <OutageTime>12/12/2026 10:53 AM</OutageTime>
-    <EstimateTime>12/12/2026 01:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.80116087</LAT>
-    <LNG>-84.3008331887774</LNG>
+    <LAT>39.79932747</LAT>
+    <LNG>-84.3032637460949</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1825977</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>46</total>
+    <total>51</total>
     <OutageTime>12/12/2026 11:59 AM</OutageTime>
     <EstimateTime>12/12/2026 02:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.67909085</LAT>
-    <LNG>-84.1007042228442</LNG>
+    <LAT>39.67725745</LAT>
+    <LNG>-84.1031301467236</LNG>
     <TOTALCUSTS>43</TOTALCUSTS>
     <INCIDENTID>1825976</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>46</total>
+    <total>51</total>
     <OutageTime>12/12/2026 11:46 AM</OutageTime>
     <EstimateTime>12/12/2026 02:00 PM</EstimateTime>
   </Markers>
@@ -70,7 +70,7 @@
   </Counties>
   <Counties>
     <County>DARKE</County>
-    <TotOut>0</TotOut>
+    <TotOut>6</TotOut>
   </Counties>
   <Counties>
     <County>DELAWARE</County>
@@ -94,7 +94,7 @@
   </Counties>
   <Counties>
     <County>LOGAN</County>
-    <TotOut>1</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>MADISON</County>
@@ -143,7 +143,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>46</TotalOut>
-    <Outageat>12/12/2026 12:05:32 PM</Outageat>
+    <TotalOut>51</TotalOut>
+    <Outageat>12/12/2026 12:20:31 PM</Outageat>
   </Message>
 </Incidents>
