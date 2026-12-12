@@ -1,8 +1,8 @@
 [
   {
     "id": 1825948,
-    "lat": 40.23778033,
-    "lng": -83.3656600607952,
+    "lat": 40.23553753,
+    "lng": -83.368653984083,
     "customers_affected": 2,
     "county": "UNION",
     "indicator": "D",
@@ -11,12 +11,22 @@
   },
   {
     "id": 1825950,
-    "lat": 39.76564031,
-    "lng": -84.1672095276887,
+    "lat": 39.76339751,
+    "lng": -84.170181225775,
     "customers_affected": 12,
     "county": "MONTGOMERY",
     "indicator": "D",
     "outage_time": "2026-12-12T08:25:00",
     "estimate_time": "2026-12-12T10:00:00"
+  },
+  {
+    "id": 1825956,
+    "lat": 39.79398149,
+    "lng": -84.0113181502351,
+    "customers_affected": 1,
+    "county": "GREENE",
+    "indicator": "D",
+    "outage_time": "2026-12-12T09:09:00",
+    "estimate_time": null
   }
 ]
