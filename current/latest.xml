@@ -1,8 +1,8 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>40.10796961</LAT>
-    <LNG>-84.6161436768605</LNG>
+    <LAT>40.10614511</LAT>
+    <LNG>-84.6185741878223</LNG>
     <TOTALCUSTS>6</TOTALCUSTS>
     <INCIDENTID>1825955</INCIDENTID>
     <IND>D</IND>
@@ -12,19 +12,8 @@
     <EstimateTime>12/12/2026 02:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.77764602</LAT>
-    <LNG>-84.0182593126996</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1825966</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>GREENE</COUNTY>
-    <total>105</total>
-    <OutageTime>12/12/2026 10:39 AM</OutageTime>
-    <EstimateTime>12/12/2026 02:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>40.00504849</LAT>
-    <LNG>-84.3457892682249</LNG>
+    <LAT>40.00322399</LAT>
+    <LNG>-84.3482158268226</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1825981</INCIDENTID>
     <IND>D</IND>
@@ -34,26 +23,26 @@
     <EstimateTime>12/12/2026 03:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.64788607</LAT>
-    <LNG>-84.1425285865205</LNG>
+    <LAT>39.64606157</LAT>
+    <LNG>-84.1449415925155</LNG>
     <TOTALCUSTS>58</TOTALCUSTS>
     <INCIDENTID>1825987</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
     <total>105</total>
     <OutageTime>12/12/2026 01:06 PM</OutageTime>
-    <EstimateTime>null</EstimateTime>
+    <EstimateTime>12/12/2026 03:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.63965126</LAT>
-    <LNG>-84.6306648072251</LNG>
-    <TOTALCUSTS>39</TOTALCUSTS>
+    <LAT>39.63782676</LAT>
+    <LNG>-84.6330775037076</LNG>
+    <TOTALCUSTS>40</TOTALCUSTS>
     <INCIDENTID>1825985</INCIDENTID>
     <IND>D</IND>
     <COUNTY>PREBLE</COUNTY>
     <total>105</total>
     <OutageTime>12/12/2026 01:09 PM</OutageTime>
-    <EstimateTime>null</EstimateTime>
+    <EstimateTime>12/12/2026 03:00 PM</EstimateTime>
   </Markers>
   <Counties>
     <County>AUGLAIZE</County>
@@ -93,7 +82,7 @@
   </Counties>
   <Counties>
     <County>GREENE</County>
-    <TotOut>1</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>HARDIN</County>
@@ -129,7 +118,7 @@
   </Counties>
   <Counties>
     <County>PREBLE</County>
-    <TotOut>39</TotOut>
+    <TotOut>40</TotOut>
   </Counties>
   <Counties>
     <County>ROSS</County>
@@ -155,6 +144,6 @@
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
     <TotalOut>105</TotalOut>
-    <Outageat>12/12/2026 1:20:32 PM</Outageat>
+    <Outageat>12/12/2026 1:35:31 PM</Outageat>
   </Message>
 </Incidents>
