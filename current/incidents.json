@@ -1,18 +1,18 @@
 [
   {
     "id": 1825985,
-    "lat": 39.63791576,
-    "lng": -84.6329598111962,
-    "customers_affected": 61,
+    "lat": 39.64068366,
+    "lng": -84.6292995740936,
+    "customers_affected": 42,
     "county": "PREBLE",
     "indicator": "D",
     "outage_time": "2026-12-12T13:09:00",
-    "estimate_time": "2026-12-12T15:00:00"
+    "estimate_time": "2026-12-12T18:00:00"
   },
   {
     "id": 1825996,
-    "lat": 39.56061054,
-    "lng": -83.2775121446578,
+    "lat": 39.56337844,
+    "lng": -83.2738563057608,
     "customers_affected": 16,
     "county": "FAYETTE",
     "indicator": "D",
@@ -21,12 +21,32 @@
   },
   {
     "id": 1825998,
-    "lat": 39.67572183,
-    "lng": -84.1598255937485,
+    "lat": 39.67848973,
+    "lng": -84.1561631992665,
     "customers_affected": 7,
     "county": "MONTGOMERY",
     "indicator": "D",
     "outage_time": "2026-12-12T14:06:00",
     "estimate_time": "2026-12-12T16:00:00"
+  },
+  {
+    "id": 1826002,
+    "lat": 39.6407279,
+    "lng": -84.6285351122456,
+    "customers_affected": 19,
+    "county": null,
+    "indicator": "D",
+    "outage_time": "2026-12-12T14:10:00",
+    "estimate_time": "2026-12-12T16:00:00"
+  },
+  {
+    "id": 1826003,
+    "lat": 39.75979676,
+    "lng": -84.2344103153767,
+    "customers_affected": 1,
+    "county": "MONTGOMERY",
+    "indicator": "D",
+    "outage_time": "2026-12-12T15:00:00",
+    "estimate_time": "2026-12-12T17:00:00"
   }
 ]
