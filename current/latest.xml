@@ -1,26 +1,15 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.77578234</LAT>
-    <LNG>-84.236141137409</LNG>
+    <LAT>39.77678804</LAT>
+    <LNG>-84.2348083365876</LNG>
     <TOTALCUSTS>3</TOTALCUSTS>
     <INCIDENTID>1826045</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>10</total>
+    <total>3</total>
     <OutageTime>12/13/2026 01:20 AM</OutageTime>
     <EstimateTime>12/13/2026 09:00 AM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>40.44820239</LAT>
-    <LNG>-84.2080868704875</LNG>
-    <TOTALCUSTS>7</TOTALCUSTS>
-    <INCIDENTID>1826046</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>SHELBY</COUNTY>
-    <total>10</total>
-    <OutageTime>12/13/2026 04:26 AM</OutageTime>
-    <EstimateTime>12/13/2026 07:00 AM</EstimateTime>
   </Markers>
   <Counties>
     <County>AUGLAIZE</County>
@@ -104,7 +93,7 @@
   </Counties>
   <Counties>
     <County>SHELBY</County>
-    <TotOut>7</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>UNION</County>
@@ -121,7 +110,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>10</TotalOut>
-    <Outageat>12/13/2026 6:05:31 AM</Outageat>
+    <TotalOut>3</TotalOut>
+    <Outageat>12/13/2026 6:20:33 AM</Outageat>
   </Message>
 </Incidents>
