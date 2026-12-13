@@ -1,16 +1,5 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
-  <Markers>
-    <LAT>40.70837698</LAT>
-    <LNG>-84.6315480116108</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1826024</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MERCER</COUNTY>
-    <total>1</total>
-    <OutageTime>12/12/2026 06:46 PM</OutageTime>
-    <EstimateTime>12/12/2026 09:00 PM</EstimateTime>
-  </Markers>
   <Counties>
     <County>AUGLAIZE</County>
     <TotOut>0</TotOut>
@@ -69,7 +58,7 @@
   </Counties>
   <Counties>
     <County>MERCER</County>
-    <TotOut>1</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>MIAMI</County>
@@ -110,7 +99,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>1</TotalOut>
-    <Outageat>12/12/2026 8:35:32 PM</Outageat>
+    <TotalOut>0</TotalOut>
+    <Outageat>12/12/2026 8:50:31 PM</Outageat>
   </Message>
 </Incidents>
