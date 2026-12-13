@@ -1,26 +1,15 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.70799792</LAT>
-    <LNG>-83.9177755314964</LNG>
+    <LAT>39.71037422</LAT>
+    <LNG>-83.9146297038588</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1826061</INCIDENTID>
     <IND>D</IND>
     <COUNTY>GREENE</COUNTY>
-    <total>4</total>
+    <total>1</total>
     <OutageTime>12/13/2026 11:24 AM</OutageTime>
     <EstimateTime>12/13/2026 02:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.54637943</LAT>
-    <LNG>-84.0742430934353</LNG>
-    <TOTALCUSTS>3</TOTALCUSTS>
-    <INCIDENTID>1826059</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>WARREN</COUNTY>
-    <total>4</total>
-    <OutageTime>12/13/2026 10:43 AM</OutageTime>
-    <EstimateTime>12/13/2026 01:00 PM</EstimateTime>
   </Markers>
   <Counties>
     <County>AUGLAIZE</County>
@@ -116,12 +105,12 @@
   </Counties>
   <Counties>
     <County>WARREN</County>
-    <TotOut>3</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>4</TotalOut>
-    <Outageat>12/13/2026 11:35:32 AM</Outageat>
+    <TotalOut>1</TotalOut>
+    <Outageat>12/13/2026 11:50:31 AM</Outageat>
   </Message>
 </Incidents>
