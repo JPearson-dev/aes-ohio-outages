@@ -1,48 +1,59 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.59318254</LAT>
-    <LNG>-83.8080406830902</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1826095</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>GREENE</COUNTY>
-    <total>10</total>
-    <OutageTime>12/14/2026 08:47 AM</OutageTime>
-    <EstimateTime>12/14/2026 12:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.68931178</LAT>
-    <LNG>-83.9208139855009</LNG>
+    <LAT>39.69086928</LAT>
+    <LNG>-83.9187526964544</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1826122</INCIDENTID>
     <IND>D</IND>
     <COUNTY>GREENE</COUNTY>
-    <total>10</total>
+    <total>11</total>
     <OutageTime>12/14/2026 11:02 AM</OutageTime>
     <EstimateTime>null</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>40.48956348</LAT>
-    <LNG>-84.6293079530094</LNG>
+    <LAT>39.59474004</LAT>
+    <LNG>-83.8059824783725</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1826095</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>GREENE</COUNTY>
+    <total>11</total>
+    <OutageTime>12/14/2026 08:47 AM</OutageTime>
+    <EstimateTime>12/14/2026 12:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>40.49112098</LAT>
+    <LNG>-84.6272203796268</LNG>
     <TOTALCUSTS>7</TOTALCUSTS>
     <INCIDENTID>1826104</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MERCER</COUNTY>
-    <total>10</total>
+    <total>11</total>
     <OutageTime>12/14/2026 09:48 AM</OutageTime>
     <EstimateTime>12/14/2026 12:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.63948316</LAT>
-    <LNG>-84.1750963514582</LNG>
+    <LAT>39.64104066</LAT>
+    <LNG>-84.1730366630973</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1826086</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>10</total>
+    <total>11</total>
     <OutageTime>12/14/2026 12:28 AM</OutageTime>
     <EstimateTime>12/14/2026 03:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.50732595</LAT>
+    <LNG>-83.9883214742943</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1826124</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>WARREN</COUNTY>
+    <total>11</total>
+    <OutageTime>12/14/2026 11:26 AM</OutageTime>
+    <EstimateTime>12/14/2026 02:00 PM</EstimateTime>
   </Markers>
   <Counties>
     <County>AUGLAIZE</County>
@@ -138,12 +149,12 @@
   </Counties>
   <Counties>
     <County>WARREN</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>10</TotalOut>
-    <Outageat>12/14/2026 11:20:37 AM</Outageat>
+    <TotalOut>11</TotalOut>
+    <Outageat>12/14/2026 11:35:33 AM</Outageat>
   </Message>
 </Incidents>
