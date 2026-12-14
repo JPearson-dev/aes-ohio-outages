@@ -1,46 +1,35 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.59287104</LAT>
-    <LNG>-83.8084523240337</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1826095</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>GREENE</COUNTY>
-    <total>10</total>
-    <OutageTime>12/14/2026 08:47 AM</OutageTime>
-    <EstimateTime>12/14/2026 03:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>40.48925198</LAT>
-    <LNG>-84.6297254676859</LNG>
+    <LAT>40.49177068</LAT>
+    <LNG>-84.6263495633015</LNG>
     <TOTALCUSTS>7</TOTALCUSTS>
     <INCIDENTID>1826104</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MERCER</COUNTY>
-    <total>10</total>
+    <total>9</total>
     <OutageTime>12/14/2026 09:48 AM</OutageTime>
     <EstimateTime>12/14/2026 12:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.63917166</LAT>
-    <LNG>-84.1755082891303</LNG>
+    <LAT>39.64169036</LAT>
+    <LNG>-84.1721774788096</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1826086</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>10</total>
+    <total>9</total>
     <OutageTime>12/14/2026 12:28 AM</OutageTime>
     <EstimateTime>12/14/2026 03:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.50545695</LAT>
-    <LNG>-83.9907879703183</LNG>
+    <LAT>39.50797565</LAT>
+    <LNG>-83.9874640732954</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1826124</INCIDENTID>
     <IND>D</IND>
     <COUNTY>WARREN</COUNTY>
-    <total>10</total>
+    <total>9</total>
     <OutageTime>12/14/2026 11:26 AM</OutageTime>
     <EstimateTime>12/14/2026 02:00 PM</EstimateTime>
   </Markers>
@@ -82,7 +71,7 @@
   </Counties>
   <Counties>
     <County>GREENE</County>
-    <TotOut>1</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>HARDIN</County>
@@ -143,7 +132,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>10</TotalOut>
-    <Outageat>12/14/2026 12:35:33 PM</Outageat>
+    <TotalOut>9</TotalOut>
+    <Outageat>12/14/2026 12:50:33 PM</Outageat>
   </Message>
 </Incidents>
