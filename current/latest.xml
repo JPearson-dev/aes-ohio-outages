@@ -1,8 +1,8 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.91952114</LAT>
-    <LNG>-84.0239864126282</LNG>
+    <LAT>39.91880024</LAT>
+    <LNG>-84.0249439087471</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1826155</INCIDENTID>
     <IND>D</IND>
@@ -12,8 +12,8 @@
     <EstimateTime>12/14/2026 04:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.56059913</LAT>
-    <LNG>-83.4060637256679</LNG>
+    <LAT>39.55987823</LAT>
+    <LNG>-83.4070158645848</LNG>
     <TOTALCUSTS>136</TOTALCUSTS>
     <INCIDENTID>1826142</INCIDENTID>
     <IND>D</IND>
@@ -23,8 +23,8 @@
     <EstimateTime>12/14/2026 04:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.79276218</LAT>
-    <LNG>-84.0565760241504</LNG>
+    <LAT>39.79204128</LAT>
+    <LNG>-84.0575316168588</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1826159</INCIDENTID>
     <IND>D</IND>
@@ -34,8 +34,8 @@
     <EstimateTime>12/14/2026 05:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.35879125</LAT>
-    <LNG>-83.5619901420239</LNG>
+    <LAT>39.35807035</LAT>
+    <LNG>-83.5629393123722</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1826135</INCIDENTID>
     <IND>D</IND>
@@ -45,8 +45,8 @@
     <EstimateTime>12/14/2026 05:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>40.49183298</LAT>
-    <LNG>-84.6262660603662</LNG>
+    <LAT>40.49111208</LAT>
+    <LNG>-84.6272323086176</LNG>
     <TOTALCUSTS>7</TOTALCUSTS>
     <INCIDENTID>1826104</INCIDENTID>
     <IND>D</IND>
@@ -56,8 +56,8 @@
     <EstimateTime>12/14/2026 05:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.67027629</LAT>
-    <LNG>-84.1277193294774</LNG>
+    <LAT>39.66955539</LAT>
+    <LNG>-84.128673094823</LNG>
     <TOTALCUSTS>77</TOTALCUSTS>
     <INCIDENTID>1826154</INCIDENTID>
     <IND>D</IND>
@@ -67,8 +67,19 @@
     <EstimateTime>12/14/2026 04:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.62253302</LAT>
-    <LNG>-84.1540217933411</LNG>
+    <LAT>39.59956136</LAT>
+    <LNG>-84.1863126489902</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1826166</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>260</total>
+    <OutageTime>12/14/2026 03:09 PM</OutageTime>
+    <EstimateTime>12/14/2026 05:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.62181212</LAT>
+    <LNG>-84.1549748495514</LNG>
     <TOTALCUSTS>36</TOTALCUSTS>
     <INCIDENTID>1826137</INCIDENTID>
     <IND>D</IND>
@@ -76,17 +87,6 @@
     <total>260</total>
     <OutageTime>12/14/2026 01:12 PM</OutageTime>
     <EstimateTime>12/14/2026 03:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.64175266</LAT>
-    <LNG>-84.1720950912752</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1826163</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MONTGOMERY</COUNTY>
-    <total>260</total>
-    <OutageTime>12/14/2026 02:58 PM</OutageTime>
-    <EstimateTime>12/14/2026 05:00 PM</EstimateTime>
   </Markers>
   <Counties>
     <County>AUGLAIZE</County>
@@ -188,6 +188,6 @@
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
     <TotalOut>260</TotalOut>
-    <Outageat>12/14/2026 3:05:32 PM</Outageat>
+    <Outageat>12/14/2026 3:20:32 PM</Outageat>
   </Message>
 </Incidents>
