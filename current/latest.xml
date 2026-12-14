@@ -1,24 +1,46 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.59246164</LAT>
-    <LNG>-83.8089933378452</LNG>
+    <LAT>39.59307574</LAT>
+    <LNG>-83.808181817128</LNG>
     <TOTALCUSTS>17</TOTALCUSTS>
     <INCIDENTID>1826095</INCIDENTID>
     <IND>D</IND>
     <COUNTY>GREENE</COUNTY>
-    <total>23</total>
+    <total>171</total>
     <OutageTime>12/14/2026 08:47 AM</OutageTime>
     <EstimateTime>12/14/2026 11:00 AM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.63876226</LAT>
-    <LNG>-84.176049692928</LNG>
+    <LAT>40.49656485</LAT>
+    <LNG>-84.6295878717574</LNG>
+    <TOTALCUSTS>129</TOTALCUSTS>
+    <INCIDENTID>1826104</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MERCER</COUNTY>
+    <total>171</total>
+    <OutageTime>12/14/2026 09:48 AM</OutageTime>
+    <EstimateTime>12/14/2026 12:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>40.48945668</LAT>
+    <LNG>-84.6294511008985</LNG>
+    <TOTALCUSTS>19</TOTALCUSTS>
+    <INCIDENTID>1826105</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MERCER</COUNTY>
+    <total>171</total>
+    <OutageTime>12/14/2026 09:59 AM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.63937636</LAT>
+    <LNG>-84.1752375872315</LNG>
     <TOTALCUSTS>6</TOTALCUSTS>
     <INCIDENTID>1826086</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>23</total>
+    <total>171</total>
     <OutageTime>12/14/2026 12:28 AM</OutageTime>
     <EstimateTime>12/14/2026 03:00 PM</EstimateTime>
   </Markers>
@@ -80,7 +102,7 @@
   </Counties>
   <Counties>
     <County>MERCER</County>
-    <TotOut>0</TotOut>
+    <TotOut>148</TotOut>
   </Counties>
   <Counties>
     <County>MIAMI</County>
@@ -121,7 +143,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>23</TotalOut>
-    <Outageat>12/14/2026 9:50:32 AM</Outageat>
+    <TotalOut>171</TotalOut>
+    <Outageat>12/14/2026 10:05:32 AM</Outageat>
   </Message>
 </Incidents>
