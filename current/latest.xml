@@ -1,79 +1,90 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.92060694</LAT>
-    <LNG>-84.02254425798</LNG>
+    <LAT>40.11855336</LAT>
+    <LNG>-83.728747353182</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1826182</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>CHAMPAIGN</COUNTY>
+    <total>226</total>
+    <OutageTime>12/14/2026 05:24 PM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.91669094</LAT>
+    <LNG>-84.0277454714654</LNG>
     <TOTALCUSTS>2</TOTALCUSTS>
     <INCIDENTID>1826155</INCIDENTID>
     <IND>D</IND>
     <COUNTY>CLARK</COUNTY>
-    <total>225</total>
+    <total>226</total>
     <OutageTime>12/14/2026 02:03 PM</OutageTime>
     <EstimateTime>12/14/2026 10:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.56168493</LAT>
-    <LNG>-83.4046296398917</LNG>
+    <LAT>39.55776893</LAT>
+    <LNG>-83.4098017525271</LNG>
     <TOTALCUSTS>136</TOTALCUSTS>
     <INCIDENTID>1826142</INCIDENTID>
     <IND>D</IND>
     <COUNTY>FAYETTE</COUNTY>
-    <total>225</total>
+    <total>226</total>
     <OutageTime>12/14/2026 01:26 PM</OutageTime>
     <EstimateTime>12/14/2026 07:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.35987705</LAT>
-    <LNG>-83.5605605274252</LNG>
+    <LAT>39.35596105</LAT>
+    <LNG>-83.5657165145026</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1826135</INCIDENTID>
     <IND>D</IND>
     <COUNTY>HIGHLAND</COUNTY>
-    <total>225</total>
+    <total>226</total>
     <OutageTime>12/14/2026 01:05 PM</OutageTime>
     <EstimateTime>12/14/2026 08:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>40.49291878</LAT>
-    <LNG>-84.6248107234938</LNG>
+    <LAT>40.48900278</LAT>
+    <LNG>-84.6300594794272</LNG>
     <TOTALCUSTS>7</TOTALCUSTS>
     <INCIDENTID>1826104</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MERCER</COUNTY>
-    <total>225</total>
+    <total>226</total>
     <OutageTime>12/14/2026 09:48 AM</OutageTime>
     <EstimateTime>12/14/2026 07:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.9356117</LAT>
-    <LNG>-84.184762111812</LNG>
+    <LAT>39.9316957</LAT>
+    <LNG>-84.1899645537316</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1826176</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MIAMI</COUNTY>
-    <total>225</total>
+    <total>226</total>
     <OutageTime>12/14/2026 04:30 PM</OutageTime>
     <EstimateTime>12/14/2026 07:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.65143895</LAT>
-    <LNG>-84.2476060317452</LNG>
+    <LAT>39.64752295</LAT>
+    <LNG>-84.2527853706713</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1826170</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>225</total>
+    <total>226</total>
     <OutageTime>12/14/2026 03:44 PM</OutageTime>
     <EstimateTime>12/14/2026 07:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.67136209</LAT>
-    <LNG>-84.1262827940187</LNG>
+    <LAT>39.66744609</LAT>
+    <LNG>-84.1314637415747</LNG>
     <TOTALCUSTS>77</TOTALCUSTS>
     <INCIDENTID>1826154</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>225</total>
+    <total>226</total>
     <OutageTime>12/14/2026 01:55 PM</OutageTime>
     <EstimateTime>12/14/2026 08:00 PM</EstimateTime>
   </Markers>
@@ -91,7 +102,7 @@
   </Counties>
   <Counties>
     <County>CHAMPAIGN</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>CLARK</County>
@@ -176,7 +187,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>225</TotalOut>
-    <Outageat>12/14/2026 5:20:32 PM</Outageat>
+    <TotalOut>226</TotalOut>
+    <Outageat>12/14/2026 5:35:32 PM</Outageat>
   </Message>
 </Incidents>
