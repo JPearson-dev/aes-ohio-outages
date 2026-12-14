@@ -1,8 +1,8 @@
 [
   {
     "id": 1826086,
-    "lat": 39.64233116,
-    "lng": -84.1713300641697,
+    "lat": 39.64198406,
+    "lng": -84.171789080433,
     "customers_affected": 1,
     "county": "MONTGOMERY",
     "indicator": "D",
@@ -11,8 +11,8 @@
   },
   {
     "id": 1826104,
-    "lat": 40.49241148,
-    "lng": -84.625490675967,
+    "lat": 40.49206438,
+    "lng": -84.6259559066065,
     "customers_affected": 7,
     "county": "MERCER",
     "indicator": "D",
@@ -20,19 +20,9 @@
     "estimate_time": "2026-12-14T17:00:00"
   },
   {
-    "id": 1826124,
-    "lat": 39.50861645,
-    "lng": -83.9866184175158,
-    "customers_affected": 1,
-    "county": "WARREN",
-    "indicator": "D",
-    "outage_time": "2026-12-14T11:26:00",
-    "estimate_time": "2026-12-14T14:00:00"
-  },
-  {
     "id": 1826135,
-    "lat": 39.35936975,
-    "lng": -83.5612284621148,
+    "lat": 39.35902265,
+    "lng": -83.5616854700603,
     "customers_affected": 1,
     "county": "HIGHLAND",
     "indicator": "D",
@@ -40,23 +30,23 @@
     "estimate_time": "2026-12-14T16:00:00"
   },
   {
-    "id": 1826136,
-    "lat": 39.66999138,
-    "lng": -84.1113938246252,
-    "customers_affected": 1,
-    "county": "MONTGOMERY",
-    "indicator": "D",
-    "outage_time": "2026-12-14T13:13:00",
-    "estimate_time": null
-  },
-  {
     "id": 1826137,
-    "lat": 39.62311152,
-    "lng": -84.1532569951477,
-    "customers_affected": 7,
+    "lat": 39.62276442,
+    "lng": -84.1537158740638,
+    "customers_affected": 36,
     "county": "MONTGOMERY",
     "indicator": "D",
     "outage_time": "2026-12-14T13:12:00",
+    "estimate_time": "2026-12-14T15:00:00"
+  },
+  {
+    "id": 1826138,
+    "lat": 39.56083053,
+    "lng": -83.4057581008303,
+    "customers_affected": 5,
+    "county": "FAYETTE",
+    "indicator": "D",
+    "outage_time": "2026-12-14T13:26:00",
     "estimate_time": null
   }
 ]
