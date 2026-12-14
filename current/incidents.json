@@ -1,8 +1,8 @@
 [
   {
     "id": 1826104,
-    "lat": 40.48907398,
-    "lng": -84.6299640475011,
+    "lat": 40.49183298,
+    "lng": -84.6262660603662,
     "customers_affected": 7,
     "county": "MERCER",
     "indicator": "D",
@@ -11,18 +11,18 @@
   },
   {
     "id": 1826135,
-    "lat": 39.35603225,
-    "lng": -83.565622769283,
+    "lat": 39.35879125,
+    "lng": -83.5619901420239,
     "customers_affected": 1,
     "county": "HIGHLAND",
     "indicator": "D",
     "outage_time": "2026-12-14T13:05:00",
-    "estimate_time": "2026-12-14T16:00:00"
+    "estimate_time": "2026-12-14T17:00:00"
   },
   {
     "id": 1826137,
-    "lat": 39.61977402,
-    "lng": -84.1576692924176,
+    "lat": 39.62253302,
+    "lng": -84.1540217933411,
     "customers_affected": 36,
     "county": "MONTGOMERY",
     "indicator": "D",
@@ -31,8 +31,8 @@
   },
   {
     "id": 1826142,
-    "lat": 39.55784013,
-    "lng": -83.4097077141155,
+    "lat": 39.56059913,
+    "lng": -83.4060637256679,
     "customers_affected": 136,
     "county": "FAYETTE",
     "indicator": "D",
@@ -41,8 +41,8 @@
   },
   {
     "id": 1826154,
-    "lat": 39.66751729,
-    "lng": -84.1313695425282,
+    "lat": 39.67027629,
+    "lng": -84.1277193294774,
     "customers_affected": 77,
     "county": "MONTGOMERY",
     "indicator": "D",
@@ -51,8 +51,8 @@
   },
   {
     "id": 1826155,
-    "lat": 39.91676214,
-    "lng": -84.0276509039475,
+    "lat": 39.91952114,
+    "lng": -84.0239864126282,
     "customers_affected": 1,
     "county": "CLARK",
     "indicator": "D",
@@ -61,12 +61,22 @@
   },
   {
     "id": 1826159,
-    "lat": 39.79000318,
-    "lng": -84.0602332308121,
+    "lat": 39.79276218,
+    "lng": -84.0565760241504,
     "customers_affected": 1,
     "county": "GREENE",
     "indicator": "D",
     "outage_time": "2026-12-14T14:28:00",
+    "estimate_time": "2026-12-14T17:00:00"
+  },
+  {
+    "id": 1826163,
+    "lat": 39.64175266,
+    "lng": -84.1720950912752,
+    "customers_affected": 1,
+    "county": "MONTGOMERY",
+    "indicator": "D",
+    "outage_time": "2026-12-14T14:58:00",
     "estimate_time": "2026-12-14T17:00:00"
   }
 ]
