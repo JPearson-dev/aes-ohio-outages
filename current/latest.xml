@@ -1,24 +1,35 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.8128685</LAT>
-    <LNG>-84.3167236154284</LNG>
+    <LAT>39.55913953</LAT>
+    <LNG>-83.4079915131047</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1826212</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>FAYETTE</COUNTY>
+    <total>35</total>
+    <OutageTime>12/15/2026 07:30 AM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.8143815</LAT>
+    <LNG>-84.3147173251125</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1826209</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>34</total>
+    <total>35</total>
     <OutageTime>12/15/2026 06:54 AM</OutageTime>
     <EstimateTime>12/15/2026 10:00 AM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>0.0089356</LAT>
-    <LNG>0.0089356</LNG>
+    <LAT>0.0104486</LAT>
+    <LNG>0.0104486</LNG>
     <TOTALCUSTS>33</TOTALCUSTS>
     <INCIDENTID>1826201</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>34</total>
+    <total>35</total>
     <OutageTime>12/15/2026 04:52 AM</OutageTime>
     <EstimateTime>12/15/2026 09:00 AM</EstimateTime>
   </Markers>
@@ -56,7 +67,7 @@
   </Counties>
   <Counties>
     <County>FAYETTE</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>GREENE</County>
@@ -121,7 +132,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>34</TotalOut>
-    <Outageat>12/15/2026 7:20:32 AM</Outageat>
+    <TotalOut>35</TotalOut>
+    <Outageat>12/15/2026 7:35:31 AM</Outageat>
   </Message>
 </Incidents>
