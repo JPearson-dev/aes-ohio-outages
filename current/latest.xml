@@ -1,35 +1,46 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.91684224</LAT>
-    <LNG>-84.0275445154899</LNG>
+    <LAT>39.92033994</LAT>
+    <LNG>-84.0228988861722</LNG>
     <TOTALCUSTS>2</TOTALCUSTS>
     <INCIDENTID>1826155</INCIDENTID>
     <IND>D</IND>
     <COUNTY>CLARK</COUNTY>
-    <total>8</total>
+    <total>9</total>
     <OutageTime>12/14/2026 02:03 PM</OutageTime>
     <EstimateTime>12/14/2026 10:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>40.48915408</LAT>
-    <LNG>-84.6298566865843</LNG>
+    <LAT>39.36748194</LAT>
+    <LNG>-83.3705232479917</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1826187</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>HIGHLAND</COUNTY>
+    <total>9</total>
+    <OutageTime>12/14/2026 07:22 PM</OutageTime>
+    <EstimateTime>12/14/2026 09:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>40.49265178</LAT>
+    <LNG>-84.6251685932165</LNG>
     <TOTALCUSTS>5</TOTALCUSTS>
     <INCIDENTID>1826104</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MERCER</COUNTY>
-    <total>8</total>
+    <total>9</total>
     <OutageTime>12/14/2026 09:48 AM</OutageTime>
     <EstimateTime>12/14/2026 10:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.931847</LAT>
-    <LNG>-84.1897635502938</LNG>
+    <LAT>39.9353447</LAT>
+    <LNG>-84.185116823761</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1826176</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MIAMI</COUNTY>
-    <total>8</total>
+    <total>9</total>
     <OutageTime>12/14/2026 04:30 PM</OutageTime>
     <EstimateTime>12/14/2026 07:00 PM</EstimateTime>
   </Markers>
@@ -79,7 +90,7 @@
   </Counties>
   <Counties>
     <County>HIGHLAND</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>LOGAN</County>
@@ -132,7 +143,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>8</TotalOut>
-    <Outageat>12/14/2026 7:20:32 PM</Outageat>
+    <TotalOut>9</TotalOut>
+    <Outageat>12/14/2026 7:35:31 PM</Outageat>
   </Message>
 </Incidents>
