@@ -1,26 +1,25 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.56051903</LAT>
-    <LNG>-83.4061695188809</LNG>
+    <LAT>39.55795583</LAT>
+    <LNG>-83.4095549016968</LNG>
     <TOTALCUSTS>123</TOTALCUSTS>
     <INCIDENTID>1826142</INCIDENTID>
     <IND>D</IND>
     <COUNTY>FAYETTE</COUNTY>
-    <total>128</total>
+    <total>234</total>
     <OutageTime>12/14/2026 01:26 PM</OutageTime>
     <EstimateTime>12/15/2026 01:00 AM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>40.49175288</LAT>
-    <LNG>-84.626373421283</LNG>
-    <TOTALCUSTS>5</TOTALCUSTS>
-    <INCIDENTID>1826104</INCIDENTID>
+    <LAT>39.5591169</LAT>
+    <LNG>-83.4081150310394</LNG>
+    <TOTALCUSTS>111</TOTALCUSTS>
+    <INCIDENTID>1826197</INCIDENTID>
     <IND>D</IND>
-    <COUNTY>MERCER</COUNTY>
-    <total>128</total>
-    <OutageTime>12/14/2026 09:48 AM</OutageTime>
-    <EstimateTime>12/15/2026 01:00 AM</EstimateTime>
+    <total>234</total>
+    <OutageTime>12/14/2026 01:37 PM</OutageTime>
+    <EstimateTime>null</EstimateTime>
   </Markers>
   <Counties>
     <County>AUGLAIZE</County>
@@ -80,7 +79,7 @@
   </Counties>
   <Counties>
     <County>MERCER</County>
-    <TotOut>5</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>MIAMI</County>
@@ -121,7 +120,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>128</TotalOut>
-    <Outageat>12/14/2026 11:05:32 PM</Outageat>
+    <TotalOut>123</TotalOut>
+    <Outageat>12/14/2026 11:20:32 PM</Outageat>
   </Message>
 </Incidents>
