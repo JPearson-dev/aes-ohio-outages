@@ -1,8 +1,8 @@
 [
   {
     "id": 1826201,
-    "lat": 0.0116234,
-    "lng": 0.0116234,
+    "lat": 0.0128783,
+    "lng": 0.0128783,
     "customers_affected": 33,
     "county": "MONTGOMERY",
     "indicator": "D",
@@ -11,8 +11,8 @@
   },
   {
     "id": 1826209,
-    "lat": 39.8155563,
-    "lng": -84.3131594996907,
+    "lat": 39.8168112,
+    "lng": -84.3114954588993,
     "customers_affected": 1,
     "county": "MONTGOMERY",
     "indicator": "D",
@@ -20,13 +20,33 @@
     "estimate_time": "2026-12-15T11:00:00"
   },
   {
-    "id": 1826216,
-    "lat": 39.64462855,
-    "lng": -84.1167648531928,
+    "id": 1826220,
+    "lat": 39.78334844,
+    "lng": -84.1985884986236,
     "customers_affected": 1,
     "county": "MONTGOMERY",
     "indicator": "D",
-    "outage_time": "2026-12-15T08:30:00",
-    "estimate_time": "2026-12-15T11:00:00"
+    "outage_time": "2026-12-15T09:15:00",
+    "estimate_time": "2026-12-15T13:00:00"
+  },
+  {
+    "id": 1826221,
+    "lat": 39.88501552,
+    "lng": -84.1818153091192,
+    "customers_affected": 1,
+    "county": "MONTGOMERY",
+    "indicator": "D",
+    "outage_time": "2026-12-15T09:21:00",
+    "estimate_time": "2026-12-15T13:00:00"
+  },
+  {
+    "id": 1826224,
+    "lat": 39.64630281,
+    "lng": -84.2532634698836,
+    "customers_affected": 2,
+    "county": "MONTGOMERY",
+    "indicator": "D",
+    "outage_time": "2026-12-15T09:26:00",
+    "estimate_time": "2026-12-15T12:00:00"
   }
 ]
