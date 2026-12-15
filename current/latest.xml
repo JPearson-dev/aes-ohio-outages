@@ -1,46 +1,35 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.92067814</LAT>
-    <LNG>-84.022449690462</LNG>
+    <LAT>39.91684224</LAT>
+    <LNG>-84.0275445154899</LNG>
     <TOTALCUSTS>2</TOTALCUSTS>
     <INCIDENTID>1826155</INCIDENTID>
     <IND>D</IND>
     <COUNTY>CLARK</COUNTY>
-    <total>146</total>
+    <total>8</total>
     <OutageTime>12/14/2026 02:03 PM</OutageTime>
     <EstimateTime>12/14/2026 10:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.56175613</LAT>
-    <LNG>-83.4045356014801</LNG>
-    <TOTALCUSTS>136</TOTALCUSTS>
-    <INCIDENTID>1826142</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>FAYETTE</COUNTY>
-    <total>146</total>
-    <OutageTime>12/14/2026 01:26 PM</OutageTime>
-    <EstimateTime>12/14/2026 07:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>40.49298998</LAT>
-    <LNG>-84.6247152915677</LNG>
-    <TOTALCUSTS>7</TOTALCUSTS>
+    <LAT>40.48915408</LAT>
+    <LNG>-84.6298566865843</LNG>
+    <TOTALCUSTS>5</TOTALCUSTS>
     <INCIDENTID>1826104</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MERCER</COUNTY>
-    <total>146</total>
+    <total>8</total>
     <OutageTime>12/14/2026 09:48 AM</OutageTime>
-    <EstimateTime>12/14/2026 07:00 PM</EstimateTime>
+    <EstimateTime>12/14/2026 10:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.9356829</LAT>
-    <LNG>-84.1846675219589</LNG>
+    <LAT>39.931847</LAT>
+    <LNG>-84.1897635502938</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1826176</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MIAMI</COUNTY>
-    <total>146</total>
+    <total>8</total>
     <OutageTime>12/14/2026 04:30 PM</OutageTime>
     <EstimateTime>12/14/2026 07:00 PM</EstimateTime>
   </Markers>
@@ -78,7 +67,7 @@
   </Counties>
   <Counties>
     <County>FAYETTE</County>
-    <TotOut>136</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>GREENE</County>
@@ -102,7 +91,7 @@
   </Counties>
   <Counties>
     <County>MERCER</County>
-    <TotOut>7</TotOut>
+    <TotOut>5</TotOut>
   </Counties>
   <Counties>
     <County>MIAMI</County>
@@ -143,7 +132,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>146</TotalOut>
-    <Outageat>12/14/2026 7:05:31 PM</Outageat>
+    <TotalOut>8</TotalOut>
+    <Outageat>12/14/2026 7:20:32 PM</Outageat>
   </Message>
 </Incidents>
