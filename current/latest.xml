@@ -1,35 +1,24 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.36791804</LAT>
-    <LNG>-83.3699489888249</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1826187</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>HIGHLAND</COUNTY>
-    <total>7</total>
-    <OutageTime>12/14/2026 07:22 PM</OutageTime>
-    <EstimateTime>12/14/2026 09:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>40.49308788</LAT>
-    <LNG>-84.6245840726694</LNG>
+    <LAT>40.49163718</LAT>
+    <LNG>-84.6265284981629</LNG>
     <TOTALCUSTS>5</TOTALCUSTS>
     <INCIDENTID>1826104</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MERCER</COUNTY>
-    <total>7</total>
+    <total>6</total>
     <OutageTime>12/14/2026 09:48 AM</OutageTime>
     <EstimateTime>12/14/2026 10:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.9357808</LAT>
-    <LNG>-84.1845374609109</LNG>
+    <LAT>39.9343301</LAT>
+    <LNG>-84.1864647291675</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1826176</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MIAMI</COUNTY>
-    <total>7</total>
+    <total>6</total>
     <OutageTime>12/14/2026 04:30 PM</OutageTime>
     <EstimateTime>12/14/2026 09:00 PM</EstimateTime>
   </Markers>
@@ -79,7 +68,7 @@
   </Counties>
   <Counties>
     <County>HIGHLAND</County>
-    <TotOut>1</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>LOGAN</County>
@@ -132,7 +121,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>7</TotalOut>
-    <Outageat>12/14/2026 8:20:32 PM</Outageat>
+    <TotalOut>6</TotalOut>
+    <Outageat>12/14/2026 8:35:32 PM</Outageat>
   </Message>
 </Incidents>
