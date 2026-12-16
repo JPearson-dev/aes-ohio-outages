@@ -1,81 +1,70 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.85020217</LAT>
-    <LNG>-83.9931986212556</LNG>
+    <LAT>39.84964147</LAT>
+    <LNG>-83.9939425226005</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1826406</INCIDENTID>
     <IND>D</IND>
     <COUNTY>GREENE</COUNTY>
-    <total>7</total>
+    <total>6</total>
     <OutageTime>12/16/2026 03:32 PM</OutageTime>
     <EstimateTime>null</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>40.30769089</LAT>
-    <LNG>-83.5674512568718</LNG>
+    <LAT>40.30713019</LAT>
+    <LNG>-83.568200563598</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1826392</INCIDENTID>
     <IND>D</IND>
     <COUNTY>LOGAN</COUNTY>
-    <total>7</total>
+    <total>6</total>
     <OutageTime>12/16/2026 02:14 PM</OutageTime>
     <EstimateTime>12/16/2026 05:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.8116247400601</LAT>
-    <LNG>-84.1926201792374</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1826410</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MONTGOMERY</COUNTY>
-    <total>7</total>
-    <OutageTime>12/16/2026 03:48 PM</OutageTime>
-    <EstimateTime>12/16/2026 06:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.78967122</LAT>
-    <LNG>-84.2019778083035</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1826412</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MONTGOMERY</COUNTY>
-    <total>7</total>
-    <OutageTime>12/16/2026 03:53 PM</OutageTime>
-    <EstimateTime>12/16/2026 06:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.82460647</LAT>
-    <LNG>-84.2320493259949</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1826409</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MONTGOMERY</COUNTY>
-    <total>7</total>
-    <OutageTime>12/16/2026 03:45 PM</OutageTime>
-    <EstimateTime>12/16/2026 06:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.86116887</LAT>
-    <LNG>-84.3385129529729</LNG>
+    <LAT>39.86060817</LAT>
+    <LNG>-84.3392569823916</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1826404</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>7</total>
+    <total>6</total>
     <OutageTime>12/16/2026 03:26 PM</OutageTime>
     <EstimateTime>12/16/2026 06:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.72685102</LAT>
-    <LNG>-84.794091998559</LNG>
+    <LAT>39.8110640400601</LAT>
+    <LNG>-84.1933636306387</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1826397</INCIDENTID>
+    <INCIDENTID>1826410</INCIDENTID>
     <IND>D</IND>
-    <COUNTY>PREBLE</COUNTY>
-    <total>7</total>
-    <OutageTime>12/16/2026 02:37 PM</OutageTime>
-    <EstimateTime>12/16/2026 05:00 PM</EstimateTime>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>6</total>
+    <OutageTime>12/16/2026 03:48 PM</OutageTime>
+    <EstimateTime>12/16/2026 06:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.78911052</LAT>
+    <LNG>-84.2027210040552</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1826412</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>6</total>
+    <OutageTime>12/16/2026 03:53 PM</OutageTime>
+    <EstimateTime>12/16/2026 06:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.82404577</LAT>
+    <LNG>-84.2327929287064</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1826409</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>6</total>
+    <OutageTime>12/16/2026 03:45 PM</OutageTime>
+    <EstimateTime>12/16/2026 06:00 PM</EstimateTime>
   </Markers>
   <Counties>
     <County>AUGLAIZE</County>
@@ -151,7 +140,7 @@
   </Counties>
   <Counties>
     <County>PREBLE</County>
-    <TotOut>1</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>ROSS</County>
@@ -176,7 +165,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>7</TotalOut>
-    <Outageat>12/16/2026 4:05:32 PM</Outageat>
+    <TotalOut>6</TotalOut>
+    <Outageat>12/16/2026 4:20:31 PM</Outageat>
   </Message>
 </Incidents>
