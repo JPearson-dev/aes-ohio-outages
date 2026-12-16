@@ -1,8 +1,8 @@
 [
   {
     "id": 1826305,
-    "lat": 39.58846761,
-    "lng": -84.1517733019223,
+    "lat": 39.58861001,
+    "lng": -84.1515851390572,
     "customers_affected": 3,
     "county": "WARREN",
     "indicator": "D",
@@ -11,12 +11,22 @@
   },
   {
     "id": 1826307,
-    "lat": 39.86544825,
-    "lng": -84.7781489005368,
+    "lat": 39.86559065,
+    "lng": -84.7779599215424,
     "customers_affected": 1,
     "county": "PREBLE",
     "indicator": "D",
     "outage_time": "2026-12-15T21:09:00",
     "estimate_time": "2026-12-16T04:00:00"
+  },
+  {
+    "id": 1826313,
+    "lat": 40.17852803,
+    "lng": -84.2003940832917,
+    "customers_affected": 1,
+    "county": "MIAMI",
+    "indicator": "D",
+    "outage_time": "2026-12-16T02:43:00",
+    "estimate_time": null
   }
 ]
