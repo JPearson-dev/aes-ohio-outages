@@ -1,8 +1,8 @@
 [
   {
     "id": 1826305,
-    "lat": 39.58804041,
-    "lng": -84.1523377905176,
+    "lat": 39.59103971,
+    "lng": -84.1483746101715,
     "customers_affected": 2,
     "county": "WARREN",
     "indicator": "D",
@@ -11,12 +11,32 @@
   },
   {
     "id": 1826306,
-    "lat": 40.2979383,
-    "lng": -83.7475630963049,
+    "lat": 40.3009376,
+    "lng": -83.7435553574761,
     "customers_affected": 1,
     "county": "LOGAN",
     "indicator": "D",
     "outage_time": "2026-12-15T20:46:00",
-    "estimate_time": "2026-12-16T00:00:00"
+    "estimate_time": "2026-12-15T23:00:00"
+  },
+  {
+    "id": 1826307,
+    "lat": 39.86802035,
+    "lng": -84.7747354674516,
+    "customers_affected": 1,
+    "county": "PREBLE",
+    "indicator": "D",
+    "outage_time": "2026-12-15T21:09:00",
+    "estimate_time": "2026-12-16T01:00:00"
+  },
+  {
+    "id": 1826308,
+    "lat": 39.45468631,
+    "lng": -83.8344350861794,
+    "customers_affected": 1,
+    "county": "CLINTON",
+    "indicator": "D",
+    "outage_time": "2026-12-15T21:15:00",
+    "estimate_time": null
   }
 ]
