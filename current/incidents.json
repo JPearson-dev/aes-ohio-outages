@@ -1,8 +1,8 @@
 [
   {
     "id": 1826392,
-    "lat": 40.30442459,
-    "lng": -83.571816265896,
+    "lat": 40.30813589,
+    "lng": -83.5668565689938,
     "customers_affected": 1,
     "county": "LOGAN",
     "indicator": "D",
@@ -11,8 +11,8 @@
   },
   {
     "id": 1826404,
-    "lat": 39.85790257,
-    "lng": -84.3428472195866,
+    "lat": 39.86161387,
+    "lng": -84.3379224534342,
     "customers_affected": 1,
     "county": "MONTGOMERY",
     "indicator": "D",
@@ -20,19 +20,9 @@
     "estimate_time": "2026-12-16T18:00:00"
   },
   {
-    "id": 1826406,
-    "lat": 39.84693587,
-    "lng": -83.9975321417885,
-    "customers_affected": 1,
-    "county": "GREENE",
-    "indicator": "D",
-    "outage_time": "2026-12-16T15:32:00",
-    "estimate_time": null
-  },
-  {
     "id": 1826410,
-    "lat": 39.8083584400601,
-    "lng": -84.1969510786704,
+    "lat": 39.8120697400601,
+    "lng": -84.1920301384427,
     "customers_affected": 1,
     "county": "MONTGOMERY",
     "indicator": "D",
@@ -41,9 +31,9 @@
   },
   {
     "id": 1826412,
-    "lat": 39.78640492,
-    "lng": -84.206307218476,
-    "customers_affected": 1,
+    "lat": 39.79011622,
+    "lng": -84.2013879704053,
+    "customers_affected": 2,
     "county": "MONTGOMERY",
     "indicator": "D",
     "outage_time": "2026-12-16T15:53:00",
@@ -51,12 +41,32 @@
   },
   {
     "id": 1826413,
-    "lat": 39.79989903,
-    "lng": -84.2084630874926,
+    "lat": 39.80361033,
+    "lng": -84.2035427995372,
     "customers_affected": 1,
     "county": "MONTGOMERY",
     "indicator": "D",
     "outage_time": "2026-12-16T16:19:00",
+    "estimate_time": "2026-12-16T19:00:00"
+  },
+  {
+    "id": 1826414,
+    "lat": 40.01310325,
+    "lng": -84.184229362866,
+    "customers_affected": 1,
+    "county": "MIAMI",
+    "indicator": "D",
+    "outage_time": "2026-12-16T16:38:00",
+    "estimate_time": "2026-12-16T19:00:00"
+  },
+  {
+    "id": 1826415,
+    "lat": 40.38630121,
+    "lng": -83.7497520549361,
+    "customers_affected": 1,
+    "county": "LOGAN",
+    "indicator": "D",
+    "outage_time": "2026-12-16T16:40:00",
     "estimate_time": null
   }
 ]
