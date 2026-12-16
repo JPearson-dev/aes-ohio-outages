@@ -1,35 +1,24 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>40.17852803</LAT>
-    <LNG>-84.2003940832917</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1826313</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MIAMI</COUNTY>
-    <total>5</total>
-    <OutageTime>12/16/2026 02:43 AM</OutageTime>
-    <EstimateTime>null</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.86559065</LAT>
-    <LNG>-84.7779599215424</LNG>
+    <LAT>39.86709475</LAT>
+    <LNG>-84.7759638309148</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1826307</INCIDENTID>
     <IND>D</IND>
     <COUNTY>PREBLE</COUNTY>
-    <total>5</total>
+    <total>4</total>
     <OutageTime>12/15/2026 09:09 PM</OutageTime>
     <EstimateTime>12/16/2026 04:00 AM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.58861001</LAT>
-    <LNG>-84.1515851390572</LNG>
+    <LAT>39.59011411</LAT>
+    <LNG>-84.1495976687946</LNG>
     <TOTALCUSTS>3</TOTALCUSTS>
     <INCIDENTID>1826305</INCIDENTID>
     <IND>D</IND>
     <COUNTY>WARREN</COUNTY>
-    <total>5</total>
+    <total>4</total>
     <OutageTime>12/15/2026 08:14 PM</OutageTime>
     <EstimateTime>12/16/2026 05:00 AM</EstimateTime>
   </Markers>
@@ -95,7 +84,7 @@
   </Counties>
   <Counties>
     <County>MIAMI</County>
-    <TotOut>1</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
@@ -132,7 +121,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>5</TotalOut>
-    <Outageat>12/16/2026 2:50:32 AM</Outageat>
+    <TotalOut>4</TotalOut>
+    <Outageat>12/16/2026 3:05:32 AM</Outageat>
   </Message>
 </Incidents>
