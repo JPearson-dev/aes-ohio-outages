@@ -1,13 +1,24 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.71816029</LAT>
-    <LNG>-84.1437167792379</LNG>
-    <TOTALCUSTS>16</TOTALCUSTS>
+    <LAT>40.12437491</LAT>
+    <LNG>-83.7498549957412</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1826301</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>CHAMPAIGN</COUNTY>
+    <total>19</total>
+    <OutageTime>12/15/2026 06:46 PM</OutageTime>
+    <EstimateTime>12/15/2026 10:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.72004709</LAT>
+    <LNG>-84.1412185619914</LNG>
+    <TOTALCUSTS>18</TOTALCUSTS>
     <INCIDENTID>1826299</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>16</total>
+    <total>19</total>
     <OutageTime>12/15/2026 06:21 PM</OutageTime>
     <EstimateTime>12/15/2026 09:00 PM</EstimateTime>
   </Markers>
@@ -25,7 +36,7 @@
   </Counties>
   <Counties>
     <County>CHAMPAIGN</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>CLARK</County>
@@ -77,7 +88,7 @@
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
-    <TotOut>16</TotOut>
+    <TotOut>18</TotOut>
   </Counties>
   <Counties>
     <County>PICKAWAY</County>
@@ -110,7 +121,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>16</TotalOut>
-    <Outageat>12/15/2026 6:50:32 PM</Outageat>
+    <TotalOut>19</TotalOut>
+    <Outageat>12/15/2026 7:05:32 PM</Outageat>
   </Message>
 </Incidents>
