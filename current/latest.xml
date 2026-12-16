@@ -1,30 +1,30 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>40.55128276</LAT>
-    <LNG>-84.0914958419964</LNG>
+    <LAT>40.0680381</LAT>
+    <LNG>-84.0035747138206</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1826347</INCIDENTID>
+    <INCIDENTID>1826351</INCIDENTID>
     <IND>D</IND>
-    <COUNTY>AUGLAIZE</COUNTY>
+    <COUNTY>CHAMPAIGN</COUNTY>
     <total>2</total>
-    <OutageTime>12/16/2026 09:58 AM</OutageTime>
+    <OutageTime>12/16/2026 10:13 AM</OutageTime>
     <EstimateTime>null</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.72429672</LAT>
-    <LNG>-84.7974743428432</LNG>
+    <LAT>39.67872209</LAT>
+    <LNG>-84.2032170044187</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1826336</INCIDENTID>
+    <INCIDENTID>1826352</INCIDENTID>
     <IND>D</IND>
-    <COUNTY>PREBLE</COUNTY>
+    <COUNTY>MONTGOMERY</COUNTY>
     <total>2</total>
-    <OutageTime>12/16/2026 09:16 AM</OutageTime>
-    <EstimateTime>12/16/2026 11:00 AM</EstimateTime>
+    <OutageTime>12/16/2026 10:14 AM</OutageTime>
+    <EstimateTime>null</EstimateTime>
   </Markers>
   <Counties>
     <County>AUGLAIZE</County>
-    <TotOut>1</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>BROWN</County>
@@ -36,7 +36,7 @@
   </Counties>
   <Counties>
     <County>CHAMPAIGN</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>CLARK</County>
@@ -88,7 +88,7 @@
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>PICKAWAY</County>
@@ -96,7 +96,7 @@
   </Counties>
   <Counties>
     <County>PREBLE</County>
-    <TotOut>1</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>ROSS</County>
@@ -122,6 +122,6 @@
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
     <TotalOut>2</TotalOut>
-    <Outageat>12/16/2026 10:05:32 AM</Outageat>
+    <Outageat>12/16/2026 10:20:31 AM</Outageat>
   </Message>
 </Incidents>
