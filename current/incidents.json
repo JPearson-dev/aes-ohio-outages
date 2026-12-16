@@ -1,8 +1,8 @@
 [
   {
     "id": 1826380,
-    "lat": 39.9073365,
-    "lng": -84.1682128708424,
+    "lat": 39.9097039,
+    "lng": -84.1650689609254,
     "customers_affected": 1,
     "county": "MONTGOMERY",
     "indicator": "D",
@@ -11,8 +11,8 @@
   },
   {
     "id": 1826389,
-    "lat": 40.30136755,
-    "lng": -84.1652010252974,
+    "lat": 40.30373495,
+    "lng": -84.1620374288763,
     "customers_affected": 1,
     "county": "SHELBY",
     "indicator": "D",
@@ -21,12 +21,22 @@
   },
   {
     "id": 1826392,
-    "lat": 40.30420209,
-    "lng": -83.572113609835,
+    "lat": 40.30656949,
+    "lng": -83.5689498703242,
     "customers_affected": 1,
     "county": "LOGAN",
     "indicator": "D",
     "outage_time": "2026-12-16T14:14:00",
+    "estimate_time": "2026-12-16T17:00:00"
+  },
+  {
+    "id": 1826397,
+    "lat": 39.72572962,
+    "lng": -84.7955769301959,
+    "customers_affected": 1,
+    "county": "PREBLE",
+    "indicator": "D",
+    "outage_time": "2026-12-16T14:37:00",
     "estimate_time": "2026-12-16T17:00:00"
   }
 ]
