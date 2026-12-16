@@ -1,23 +1,23 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.58933981</LAT>
-    <LNG>-84.1506208043736</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
+    <LAT>39.58910841</LAT>
+    <LNG>-84.1509265690294</LNG>
+    <TOTALCUSTS>2</TOTALCUSTS>
     <INCIDENTID>1826305</INCIDENTID>
     <IND>D</IND>
     <COUNTY>WARREN</COUNTY>
-    <total>2</total>
+    <total>3</total>
     <OutageTime>12/15/2026 08:14 PM</OutageTime>
-    <EstimateTime>null</EstimateTime>
+    <EstimateTime>12/16/2026 12:00 AM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.714814</LAT>
-    <LNG>-84.147953174157</LNG>
+    <LAT>39.7145826</LAT>
+    <LNG>-84.1482595372299</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1826303</INCIDENTID>
     <IND>D</IND>
-    <total>2</total>
+    <total>3</total>
     <OutageTime>12/15/2026 07:52 PM</OutageTime>
     <EstimateTime>12/15/2026 11:00 PM</EstimateTime>
   </Markers>
@@ -115,12 +115,12 @@
   </Counties>
   <Counties>
     <County>WARREN</County>
-    <TotOut>1</TotOut>
+    <TotOut>2</TotOut>
   </Counties>
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>1</TotalOut>
-    <Outageat>12/15/2026 8:20:32 PM</Outageat>
+    <TotalOut>2</TotalOut>
+    <Outageat>12/15/2026 8:35:32 PM</Outageat>
   </Message>
 </Incidents>
