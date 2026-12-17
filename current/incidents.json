@@ -1,8 +1,8 @@
 [
   {
     "id": 1826463,
-    "lat": 39.7117404,
-    "lng": -84.6340642316182,
+    "lat": 39.7102185,
+    "lng": -84.6360790262632,
     "customers_affected": 1,
     "county": "PREBLE",
     "indicator": "D",
@@ -11,9 +11,9 @@
   },
   {
     "id": 1826464,
-    "lat": 39.56347471,
-    "lng": -84.1495565886613,
-    "customers_affected": 3,
+    "lat": 39.56195281,
+    "lng": -84.1515667364223,
+    "customers_affected": 7,
     "county": "WARREN",
     "indicator": "D",
     "outage_time": "2026-12-17T09:21:00",
@@ -21,12 +21,22 @@
   },
   {
     "id": 1826465,
-    "lat": 39.6932924,
-    "lng": -84.1085948204268,
+    "lat": 39.6917705,
+    "lng": -84.1106090349301,
     "customers_affected": 1,
     "county": "MONTGOMERY",
     "indicator": "D",
     "outage_time": "2026-12-17T09:22:00",
     "estimate_time": "2026-12-17T12:00:00"
+  },
+  {
+    "id": 1826469,
+    "lat": 40.41933118,
+    "lng": -84.7305808144683,
+    "customers_affected": 1,
+    "county": "MERCER",
+    "indicator": "D",
+    "outage_time": "2026-12-17T09:35:00",
+    "estimate_time": "2026-12-17T13:00:00"
   }
 ]

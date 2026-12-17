@@ -1,35 +1,46 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.6932924</LAT>
-    <LNG>-84.1085948204268</LNG>
+    <LAT>40.41933118</LAT>
+    <LNG>-84.7305808144683</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1826469</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MERCER</COUNTY>
+    <total>10</total>
+    <OutageTime>12/17/2026 09:35 AM</OutageTime>
+    <EstimateTime>12/17/2026 01:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.6917705</LAT>
+    <LNG>-84.1106090349301</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1826465</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>5</total>
+    <total>10</total>
     <OutageTime>12/17/2026 09:22 AM</OutageTime>
     <EstimateTime>12/17/2026 12:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.7117404</LAT>
-    <LNG>-84.6340642316182</LNG>
+    <LAT>39.7102185</LAT>
+    <LNG>-84.6360790262632</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1826463</INCIDENTID>
     <IND>D</IND>
     <COUNTY>PREBLE</COUNTY>
-    <total>5</total>
+    <total>10</total>
     <OutageTime>12/17/2026 09:20 AM</OutageTime>
     <EstimateTime>12/17/2026 11:00 AM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.56347471</LAT>
-    <LNG>-84.1495565886613</LNG>
-    <TOTALCUSTS>3</TOTALCUSTS>
+    <LAT>39.56195281</LAT>
+    <LNG>-84.1515667364223</LNG>
+    <TOTALCUSTS>7</TOTALCUSTS>
     <INCIDENTID>1826464</INCIDENTID>
     <IND>D</IND>
     <COUNTY>WARREN</COUNTY>
-    <total>5</total>
+    <total>10</total>
     <OutageTime>12/17/2026 09:21 AM</OutageTime>
     <EstimateTime>12/17/2026 12:00 PM</EstimateTime>
   </Markers>
@@ -91,7 +102,7 @@
   </Counties>
   <Counties>
     <County>MERCER</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>MIAMI</County>
@@ -127,12 +138,12 @@
   </Counties>
   <Counties>
     <County>WARREN</County>
-    <TotOut>3</TotOut>
+    <TotOut>7</TotOut>
   </Counties>
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>5</TotalOut>
-    <Outageat>12/17/2026 9:35:34 AM</Outageat>
+    <TotalOut>10</TotalOut>
+    <Outageat>12/17/2026 9:50:33 AM</Outageat>
   </Message>
 </Incidents>
