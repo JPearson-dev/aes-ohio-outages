@@ -1,8 +1,8 @@
 [
   {
     "id": 1826560,
-    "lat": 40.13227892,
-    "lng": -84.3552186699337,
+    "lat": 40.13162032,
+    "lng": -84.3560963489645,
     "customers_affected": 1,
     "county": "MIAMI",
     "indicator": "D",
@@ -10,19 +10,9 @@
     "estimate_time": "2026-12-17T18:00:00"
   },
   {
-    "id": 1826563,
-    "lat": 39.76316952,
-    "lng": -84.158574425804,
-    "customers_affected": 1,
-    "county": "MONTGOMERY",
-    "indicator": "D",
-    "outage_time": "2026-12-17T15:36:00",
-    "estimate_time": "2026-12-17T18:00:00"
-  },
-  {
     "id": 1826572,
-    "lat": 40.04562686,
-    "lng": -84.3546973677842,
+    "lat": 40.04496826,
+    "lng": -84.3555738436636,
     "customers_affected": 1,
     "county": "MIAMI",
     "indicator": "D",
@@ -31,9 +21,9 @@
   },
   {
     "id": 1826575,
-    "lat": 39.8233384,
-    "lng": -84.4487951547213,
-    "customers_affected": 1,
+    "lat": 39.8226798,
+    "lng": -84.4496685688793,
+    "customers_affected": 104,
     "county": "MONTGOMERY",
     "indicator": "D",
     "outage_time": "2026-12-17T16:22:00",
@@ -41,12 +31,22 @@
   },
   {
     "id": 1826578,
-    "lat": 40.27384017,
-    "lng": -83.3408146584914,
+    "lat": 40.27318157,
+    "lng": -83.3416943148144,
     "customers_affected": 1,
     "county": "UNION",
     "indicator": "D",
     "outage_time": "2026-12-17T16:39:00",
-    "estimate_time": null
+    "estimate_time": "2026-12-17T18:00:00"
+  },
+  {
+    "id": 1826579,
+    "lat": 40.55848899,
+    "lng": -84.7104837877535,
+    "customers_affected": 1,
+    "county": "MERCER",
+    "indicator": "D",
+    "outage_time": "2026-12-17T16:52:00",
+    "estimate_time": "2026-12-17T19:00:00"
   }
 ]
