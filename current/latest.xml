@@ -1,8 +1,8 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.86149817</LAT>
-    <LNG>-84.3380759833143</LNG>
+    <LAT>39.86093747</LAT>
+    <LNG>-84.338820012733</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1826404</INCIDENTID>
     <IND>D</IND>
@@ -12,14 +12,14 @@
     <EstimateTime>12/17/2026 01:00 AM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.6678564634939</LAT>
-    <LNG>-84.6042170205565</LNG>
+    <LAT>40.49449099</LAT>
+    <LNG>-84.1676241686523</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1826448</INCIDENTID>
+    <INCIDENTID>1826449</INCIDENTID>
     <IND>D</IND>
-    <COUNTY>PREBLE</COUNTY>
+    <COUNTY>SHELBY</COUNTY>
     <total>2</total>
-    <OutageTime>12/16/2026 11:27 PM</OutageTime>
+    <OutageTime>12/16/2026 11:45 PM</OutageTime>
     <EstimateTime>null</EstimateTime>
   </Markers>
   <Counties>
@@ -96,7 +96,7 @@
   </Counties>
   <Counties>
     <County>PREBLE</County>
-    <TotOut>1</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>ROSS</County>
@@ -104,7 +104,7 @@
   </Counties>
   <Counties>
     <County>SHELBY</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>UNION</County>
@@ -122,6 +122,6 @@
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
     <TotalOut>2</TotalOut>
-    <Outageat>12/16/2026 11:35:54 PM</Outageat>
+    <Outageat>12/16/2026 11:50:59 PM</Outageat>
   </Message>
 </Incidents>
