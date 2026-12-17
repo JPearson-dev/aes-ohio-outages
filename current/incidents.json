@@ -1,8 +1,8 @@
 [
   {
     "id": 1826392,
-    "lat": 40.30753069,
-    "lng": -83.5676653445078,
+    "lat": 40.30570619,
+    "lng": -83.5701035648075,
     "customers_affected": 1,
     "county": "LOGAN",
     "indicator": "D",
@@ -11,8 +11,8 @@
   },
   {
     "id": 1826404,
-    "lat": 39.86100867,
-    "lng": -84.3387255328068,
+    "lat": 39.85918417,
+    "lng": -84.3411465809153,
     "customers_affected": 1,
     "county": "MONTGOMERY",
     "indicator": "D",
@@ -20,19 +20,9 @@
     "estimate_time": "2026-12-16T21:00:00"
   },
   {
-    "id": 1826410,
-    "lat": 39.8114645400601,
-    "lng": -84.1928325939235,
-    "customers_affected": 1,
-    "county": "MONTGOMERY",
-    "indicator": "D",
-    "outage_time": "2026-12-16T15:48:00",
-    "estimate_time": "2026-12-16T20:00:00"
-  },
-  {
     "id": 1826422,
-    "lat": 39.56104413,
-    "lng": -83.4054759855956,
+    "lat": 39.55921963,
+    "lng": -83.4078857198917,
     "customers_affected": 1,
     "county": "FAYETTE",
     "indicator": "D",
@@ -41,12 +31,32 @@
   },
   {
     "id": 1826423,
-    "lat": 39.86818799,
-    "lng": -84.1082560947228,
+    "lat": 39.86636349,
+    "lng": -84.1106774157832,
     "customers_affected": 1,
     "county": "MONTGOMERY",
     "indicator": "D",
     "outage_time": "2026-12-16T19:13:00",
-    "estimate_time": null
+    "estimate_time": "2026-12-16T22:00:00"
+  },
+  {
+    "id": 1826424,
+    "lat": 39.91548847,
+    "lng": -84.5272061220291,
+    "customers_affected": 1,
+    "county": "PREBLE",
+    "indicator": "D",
+    "outage_time": "2026-12-16T19:16:00",
+    "estimate_time": "2026-12-16T23:00:00"
+  },
+  {
+    "id": 1826426,
+    "lat": 39.92805584,
+    "lng": -84.5294719362864,
+    "customers_affected": 2,
+    "county": "DARKE",
+    "indicator": "D",
+    "outage_time": "2026-12-16T19:24:00",
+    "estimate_time": "2026-12-16T23:00:00"
   }
 ]
