@@ -1,8 +1,8 @@
 [
   {
     "id": 1826519,
-    "lat": 39.60852942,
-    "lng": -84.1536821086414,
+    "lat": 39.61061202,
+    "lng": -84.1509293233803,
     "customers_affected": 1,
     "county": "MONTGOMERY",
     "indicator": "D",
@@ -11,8 +11,8 @@
   },
   {
     "id": 1826539,
-    "lat": 40.07696016,
-    "lng": -84.3595368105714,
+    "lat": 40.07904276,
+    "lng": -84.356763715886,
     "customers_affected": 243,
     "county": "MIAMI",
     "indicator": "D",
@@ -21,8 +21,8 @@
   },
   {
     "id": 1826552,
-    "lat": 39.6372297,
-    "lng": -84.1558259849749,
+    "lat": 39.6393123,
+    "lng": -84.153071969553,
     "customers_affected": 1,
     "county": "MONTGOMERY",
     "indicator": "D",
@@ -31,12 +31,22 @@
   },
   {
     "id": 1826560,
-    "lat": 40.12858542,
-    "lng": -84.3601407888224,
+    "lat": 40.13066802,
+    "lng": -84.3573654254008,
     "customers_affected": 1,
     "county": "MIAMI",
     "indicator": "D",
     "outage_time": "2026-12-17T15:24:00",
+    "estimate_time": "2026-12-17T18:00:00"
+  },
+  {
+    "id": 1826563,
+    "lat": 39.76155862,
+    "lng": -84.1607087374132,
+    "customers_affected": 1,
+    "county": "MONTGOMERY",
+    "indicator": "D",
+    "outage_time": "2026-12-17T15:36:00",
     "estimate_time": "2026-12-17T18:00:00"
   }
 ]
