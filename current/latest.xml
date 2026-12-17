@@ -1,19 +1,8 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>40.41933118</LAT>
-    <LNG>-84.7305808144683</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1826469</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MERCER</COUNTY>
-    <total>10</total>
-    <OutageTime>12/17/2026 09:35 AM</OutageTime>
-    <EstimateTime>12/17/2026 01:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.6917705</LAT>
-    <LNG>-84.1106090349301</LNG>
+    <LAT>39.6928652</LAT>
+    <LNG>-84.1091602139716</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1826465</INCIDENTID>
     <IND>D</IND>
@@ -23,8 +12,8 @@
     <EstimateTime>12/17/2026 12:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.7102185</LAT>
-    <LNG>-84.6360790262632</LNG>
+    <LAT>39.7113132</LAT>
+    <LNG>-84.6346297880098</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1826463</INCIDENTID>
     <IND>D</IND>
@@ -34,9 +23,9 @@
     <EstimateTime>12/17/2026 11:00 AM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.56195281</LAT>
-    <LNG>-84.1515667364223</LNG>
-    <TOTALCUSTS>7</TOTALCUSTS>
+    <LAT>39.56304751</LAT>
+    <LNG>-84.1501208406644</LNG>
+    <TOTALCUSTS>8</TOTALCUSTS>
     <INCIDENTID>1826464</INCIDENTID>
     <IND>D</IND>
     <COUNTY>WARREN</COUNTY>
@@ -102,7 +91,7 @@
   </Counties>
   <Counties>
     <County>MERCER</County>
-    <TotOut>1</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>MIAMI</County>
@@ -138,12 +127,12 @@
   </Counties>
   <Counties>
     <County>WARREN</County>
-    <TotOut>7</TotOut>
+    <TotOut>8</TotOut>
   </Counties>
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
     <TotalOut>10</TotalOut>
-    <Outageat>12/17/2026 9:50:33 AM</Outageat>
+    <Outageat>12/17/2026 10:05:34 AM</Outageat>
   </Message>
 </Incidents>
