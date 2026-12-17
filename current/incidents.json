@@ -1,8 +1,8 @@
 [
   {
     "id": 1826392,
-    "lat": 40.30849189,
-    "lng": -83.5663808186914,
+    "lat": 40.30753069,
+    "lng": -83.5676653445078,
     "customers_affected": 1,
     "county": "LOGAN",
     "indicator": "D",
@@ -11,8 +11,8 @@
   },
   {
     "id": 1826404,
-    "lat": 39.86196987,
-    "lng": -84.3374500538033,
+    "lat": 39.86100867,
+    "lng": -84.3387255328068,
     "customers_affected": 1,
     "county": "MONTGOMERY",
     "indicator": "D",
@@ -21,8 +21,8 @@
   },
   {
     "id": 1826410,
-    "lat": 39.8124257400601,
-    "lng": -84.191558105807,
+    "lat": 39.8114645400601,
+    "lng": -84.1928325939235,
     "customers_affected": 1,
     "county": "MONTGOMERY",
     "indicator": "D",
@@ -31,12 +31,22 @@
   },
   {
     "id": 1826422,
-    "lat": 39.56200533,
-    "lng": -83.4042064670397,
+    "lat": 39.56104413,
+    "lng": -83.4054759855956,
     "customers_affected": 1,
     "county": "FAYETTE",
     "indicator": "D",
     "outage_time": "2026-12-16T18:31:00",
     "estimate_time": "2026-12-16T21:00:00"
+  },
+  {
+    "id": 1826423,
+    "lat": 39.86818799,
+    "lng": -84.1082560947228,
+    "customers_affected": 1,
+    "county": "MONTGOMERY",
+    "indicator": "D",
+    "outage_time": "2026-12-16T19:13:00",
+    "estimate_time": null
   }
 ]
