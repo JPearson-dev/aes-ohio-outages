@@ -1,8 +1,8 @@
 [
   {
     "id": 1826463,
-    "lat": 39.7113132,
-    "lng": -84.6346297880098,
+    "lat": 39.7084207,
+    "lng": -84.6384590760777,
     "customers_affected": 1,
     "county": "PREBLE",
     "indicator": "D",
@@ -11,9 +11,9 @@
   },
   {
     "id": 1826464,
-    "lat": 39.56304751,
-    "lng": -84.1501208406644,
-    "customers_affected": 8,
+    "lat": 39.56015501,
+    "lng": -84.1539412969352,
+    "customers_affected": 9,
     "county": "WARREN",
     "indicator": "D",
     "outage_time": "2026-12-17T09:21:00",
@@ -21,12 +21,32 @@
   },
   {
     "id": 1826465,
-    "lat": 39.6928652,
-    "lng": -84.1091602139716,
+    "lat": 39.6899727,
+    "lng": -84.112988399431,
     "customers_affected": 1,
     "county": "MONTGOMERY",
     "indicator": "D",
     "outage_time": "2026-12-17T09:22:00",
     "estimate_time": "2026-12-17T12:00:00"
+  },
+  {
+    "id": 1826480,
+    "lat": 39.6791798,
+    "lng": -84.1115768065695,
+    "customers_affected": 3,
+    "county": "MONTGOMERY",
+    "indicator": "D",
+    "outage_time": "2026-12-17T10:11:00",
+    "estimate_time": null
+  },
+  {
+    "id": 1826481,
+    "lat": 39.63717884,
+    "lng": -84.138314516716,
+    "customers_affected": 1,
+    "county": "MONTGOMERY",
+    "indicator": "D",
+    "outage_time": "2026-12-17T10:13:00",
+    "estimate_time": null
   }
 ]
