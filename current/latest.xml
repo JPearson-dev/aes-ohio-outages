@@ -1,26 +1,15 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>40.55646869</LAT>
-    <LNG>-84.7131945546438</LNG>
+    <LAT>40.55576559</LAT>
+    <LNG>-84.7141379492885</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1826579</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MERCER</COUNTY>
-    <total>3</total>
+    <total>1</total>
     <OutageTime>12/17/2026 04:52 PM</OutageTime>
     <EstimateTime>12/17/2026 07:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>40.27116127</LAT>
-    <LNG>-83.3443927200216</LNG>
-    <TOTALCUSTS>2</TOTALCUSTS>
-    <INCIDENTID>1826578</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>UNION</COUNTY>
-    <total>3</total>
-    <OutageTime>12/17/2026 04:39 PM</OutageTime>
-    <EstimateTime>12/17/2026 06:00 PM</EstimateTime>
   </Markers>
   <Counties>
     <County>AUGLAIZE</County>
@@ -108,7 +97,7 @@
   </Counties>
   <Counties>
     <County>UNION</County>
-    <TotOut>2</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>VAN WERT</County>
@@ -121,7 +110,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>3</TotalOut>
-    <Outageat>12/17/2026 5:20:35 PM</Outageat>
+    <TotalOut>1</TotalOut>
+    <Outageat>12/17/2026 5:35:34 PM</Outageat>
   </Message>
 </Incidents>
