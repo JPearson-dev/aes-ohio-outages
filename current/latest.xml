@@ -1,5 +1,49 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
+  <Markers>
+    <LAT>40.03617533</LAT>
+    <LNG>-84.1890557362422</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1826614</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MIAMI</COUNTY>
+    <total>17</total>
+    <OutageTime>12/18/2026 08:29 AM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>40.03694117</LAT>
+    <LNG>-84.1919600721902</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1826616</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MIAMI</COUNTY>
+    <total>17</total>
+    <OutageTime>12/18/2026 08:29 AM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>40.03701356</LAT>
+    <LNG>-84.1897646385736</LNG>
+    <TOTALCUSTS>14</TOTALCUSTS>
+    <INCIDENTID>1826613</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MIAMI</COUNTY>
+    <total>17</total>
+    <OutageTime>12/18/2026 08:29 AM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>40.32276117</LAT>
+    <LNG>-84.1387541966796</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1826610</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>SHELBY</COUNTY>
+    <total>17</total>
+    <OutageTime>12/18/2026 08:16 AM</OutageTime>
+    <EstimateTime>12/18/2026 10:00 AM</EstimateTime>
+  </Markers>
   <Counties>
     <County>AUGLAIZE</County>
     <TotOut>0</TotOut>
@@ -62,7 +106,7 @@
   </Counties>
   <Counties>
     <County>MIAMI</County>
-    <TotOut>0</TotOut>
+    <TotOut>16</TotOut>
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
@@ -82,7 +126,7 @@
   </Counties>
   <Counties>
     <County>SHELBY</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>UNION</County>
@@ -99,7 +143,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>0</TotalOut>
-    <Outageat>12/18/2026 8:20:32 AM</Outageat>
+    <TotalOut>17</TotalOut>
+    <Outageat>12/18/2026 8:35:32 AM</Outageat>
   </Message>
 </Incidents>
