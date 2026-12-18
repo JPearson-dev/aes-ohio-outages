@@ -1,8 +1,8 @@
 [
   {
     "id": 1826655,
-    "lat": 39.79603627,
-    "lng": -84.0105081296843,
+    "lat": 39.79356207,
+    "lng": -84.0137879475675,
     "customers_affected": 4,
     "county": "GREENE",
     "indicator": "D",
@@ -11,8 +11,8 @@
   },
   {
     "id": 1826656,
-    "lat": 39.62717813,
-    "lng": -84.2104179090973,
+    "lat": 39.62470393,
+    "lng": -84.213689090145,
     "customers_affected": 1,
     "county": "MONTGOMERY",
     "indicator": "D",
@@ -21,9 +21,9 @@
   },
   {
     "id": 1826658,
-    "lat": 39.73788438,
-    "lng": -84.0331940184876,
-    "customers_affected": 6,
+    "lat": 39.73541018,
+    "lng": -84.0364708534282,
+    "customers_affected": 5,
     "county": "GREENE",
     "indicator": "D",
     "outage_time": "2026-12-18T14:15:00",
@@ -31,42 +31,52 @@
   },
   {
     "id": 1826659,
-    "lat": 39.79436072,
-    "lng": -84.1431104202759,
-    "customers_affected": 7,
+    "lat": 39.79188652,
+    "lng": -84.1463901520842,
+    "customers_affected": 8,
     "county": "MONTGOMERY",
     "indicator": "D",
     "outage_time": "2026-12-18T14:35:00",
     "estimate_time": "2026-12-18T16:00:00"
   },
   {
-    "id": 1826661,
-    "lat": 39.86777115,
-    "lng": -84.7750661806917,
-    "customers_affected": 1,
-    "county": "PREBLE",
-    "indicator": "D",
-    "outage_time": "2026-12-18T14:40:00",
-    "estimate_time": "2026-12-18T17:00:00"
-  },
-  {
     "id": 1826676,
-    "lat": 39.55353654,
-    "lng": -83.9012424483548,
+    "lat": 39.55106234,
+    "lng": -83.9045098864134,
     "customers_affected": 72,
     "county": "CLINTON",
     "indicator": "D",
     "outage_time": "2026-12-18T15:48:00",
-    "estimate_time": "2026-12-18T18:00:00"
+    "estimate_time": "2026-12-18T19:00:00"
   },
   {
     "id": 1826678,
-    "lat": 39.77824336,
-    "lng": -84.1157649064298,
+    "lat": 39.77576916,
+    "lng": -84.1190438106551,
     "customers_affected": 1,
     "county": "MONTGOMERY",
     "indicator": "D",
     "outage_time": "2026-12-18T16:21:00",
     "estimate_time": "2026-12-18T19:00:00"
+  },
+  {
+    "id": 1826680,
+    "lat": 39.84631987,
+    "lng": -84.7801933591319,
+    "customers_affected": 1,
+    "county": "PREBLE",
+    "indicator": "D",
+    "outage_time": "2026-12-18T16:37:00",
+    "estimate_time": "2026-12-18T19:00:00"
+  },
+  {
+    "id": 1826681,
+    "lat": 39.7332525,
+    "lng": -84.036954138571,
+    "customers_affected": 8,
+    "county": null,
+    "indicator": "D",
+    "outage_time": "2026-12-18T16:25:00",
+    "estimate_time": null
   }
 ]
