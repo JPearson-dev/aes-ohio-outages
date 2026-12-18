@@ -1,8 +1,8 @@
 [
   {
     "id": 1826610,
-    "lat": 40.32547567,
-    "lng": -84.1351255211445,
+    "lat": 40.32379357,
+    "lng": -84.1373741102466,
     "customers_affected": 1,
     "county": "SHELBY",
     "indicator": "D",
@@ -10,13 +10,23 @@
     "estimate_time": "2026-12-18T12:00:00"
   },
   {
-    "id": 1826613,
-    "lat": 40.03972806,
-    "lng": -84.1861523971955,
-    "customers_affected": 11,
-    "county": "MIAMI",
+    "id": 1826641,
+    "lat": 39.79229807,
+    "lng": -84.196321444904,
+    "customers_affected": 1,
+    "county": "MONTGOMERY",
     "indicator": "D",
-    "outage_time": "2026-12-18T08:29:00",
-    "estimate_time": "2026-12-18T12:00:00"
+    "outage_time": "2026-12-18T11:39:00",
+    "estimate_time": null
+  },
+  {
+    "id": 1826642,
+    "lat": 39.7444753,
+    "lng": -84.1102613588482,
+    "customers_affected": 1,
+    "county": "MONTGOMERY",
+    "indicator": "D",
+    "outage_time": "2026-12-18T11:38:00",
+    "estimate_time": null
   }
 ]
