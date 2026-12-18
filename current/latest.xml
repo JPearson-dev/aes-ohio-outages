@@ -1,37 +1,26 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.68645747</LAT>
-    <LNG>-84.2601279416229</LNG>
+    <LAT>39.35714475</LAT>
+    <LNG>-83.5641580002269</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1826646</INCIDENTID>
+    <INCIDENTID>1826648</INCIDENTID>
     <IND>D</IND>
-    <COUNTY>MONTGOMERY</COUNTY>
-    <total>3</total>
-    <OutageTime>12/18/2026 12:45 PM</OutageTime>
-    <EstimateTime>null</EstimateTime>
+    <COUNTY>HIGHLAND</COUNTY>
+    <total>2</total>
+    <OutageTime>12/18/2026 12:46 PM</OutageTime>
+    <EstimateTime>12/18/2026 03:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.7450538</LAT>
-    <LNG>-84.1094950812614</LNG>
+    <LAT>39.7447601</LAT>
+    <LNG>-84.1098841144978</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1826642</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>3</total>
+    <total>2</total>
     <OutageTime>12/18/2026 11:38 AM</OutageTime>
     <EstimateTime>12/18/2026 02:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.72366774</LAT>
-    <LNG>-84.1101475939094</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1826645</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MONTGOMERY</COUNTY>
-    <total>3</total>
-    <OutageTime>12/18/2026 12:42 PM</OutageTime>
-    <EstimateTime>null</EstimateTime>
   </Markers>
   <Counties>
     <County>AUGLAIZE</County>
@@ -79,7 +68,7 @@
   </Counties>
   <Counties>
     <County>HIGHLAND</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>LOGAN</County>
@@ -99,7 +88,7 @@
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
-    <TotOut>3</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>PICKAWAY</County>
@@ -132,7 +121,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>3</TotalOut>
-    <Outageat>12/18/2026 12:50:32 PM</Outageat>
+    <TotalOut>2</TotalOut>
+    <Outageat>12/18/2026 1:05:35 PM</Outageat>
   </Message>
 </Incidents>
