@@ -1,59 +1,81 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.55828165</LAT>
-    <LNG>-83.4365471147282</LNG>
+    <LAT>39.55825495</LAT>
+    <LNG>-83.4365823791306</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1826657</INCIDENTID>
     <IND>D</IND>
     <COUNTY>FAYETTE</COUNTY>
-    <total>13</total>
+    <total>19</total>
     <OutageTime>12/18/2026 02:22 PM</OutageTime>
     <EstimateTime>null</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.73481388</LAT>
-    <LNG>-84.0372605942232</LNG>
-    <TOTALCUSTS>6</TOTALCUSTS>
-    <INCIDENTID>1826658</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>GREENE</COUNTY>
-    <total>13</total>
-    <OutageTime>12/18/2026 02:15 PM</OutageTime>
-    <EstimateTime>12/18/2026 05:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.79296577</LAT>
-    <LNG>-84.0145784072732</LNG>
+    <LAT>39.79293907</LAT>
+    <LNG>-84.0146138009913</LNG>
     <TOTALCUSTS>4</TOTALCUSTS>
     <INCIDENTID>1826655</INCIDENTID>
     <IND>D</IND>
     <COUNTY>GREENE</COUNTY>
-    <total>13</total>
+    <total>19</total>
     <OutageTime>12/18/2026 02:13 PM</OutageTime>
     <EstimateTime>12/18/2026 05:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.7440926</LAT>
-    <LNG>-84.1107682809441</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1826642</INCIDENTID>
+    <LAT>39.73478718</LAT>
+    <LNG>-84.0372959557514</LNG>
+    <TOTALCUSTS>5</TOTALCUSTS>
+    <INCIDENTID>1826658</INCIDENTID>
     <IND>D</IND>
-    <COUNTY>MONTGOMERY</COUNTY>
-    <total>13</total>
-    <OutageTime>12/18/2026 11:38 AM</OutageTime>
-    <EstimateTime>12/18/2026 03:00 PM</EstimateTime>
+    <COUNTY>GREENE</COUNTY>
+    <total>19</total>
+    <OutageTime>12/18/2026 02:15 PM</OutageTime>
+    <EstimateTime>12/18/2026 05:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.62410763</LAT>
-    <LNG>-84.2144774683112</LNG>
+    <LAT>39.79126352</LAT>
+    <LNG>-84.1472159838346</LNG>
+    <TOTALCUSTS>6</TOTALCUSTS>
+    <INCIDENTID>1826659</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>19</total>
+    <OutageTime>12/18/2026 02:35 PM</OutageTime>
+    <EstimateTime>12/18/2026 04:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.62408093</LAT>
+    <LNG>-84.2145127688261</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1826656</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>13</total>
+    <total>19</total>
     <OutageTime>12/18/2026 02:18 PM</OutageTime>
     <EstimateTime>12/18/2026 05:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.7440659</LAT>
+    <LNG>-84.110803647602</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1826642</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>19</total>
+    <OutageTime>12/18/2026 11:38 AM</OutageTime>
+    <EstimateTime>12/18/2026 03:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.86467395</LAT>
+    <LNG>-84.7791764738184</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1826661</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>PREBLE</COUNTY>
+    <total>19</total>
+    <OutageTime>12/18/2026 02:40 PM</OutageTime>
+    <EstimateTime>null</EstimateTime>
   </Markers>
   <Counties>
     <County>AUGLAIZE</County>
@@ -93,7 +115,7 @@
   </Counties>
   <Counties>
     <County>GREENE</County>
-    <TotOut>10</TotOut>
+    <TotOut>9</TotOut>
   </Counties>
   <Counties>
     <County>HARDIN</County>
@@ -121,7 +143,7 @@
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
-    <TotOut>2</TotOut>
+    <TotOut>8</TotOut>
   </Counties>
   <Counties>
     <County>PICKAWAY</County>
@@ -129,7 +151,7 @@
   </Counties>
   <Counties>
     <County>PREBLE</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>ROSS</County>
@@ -154,7 +176,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>13</TotalOut>
-    <Outageat>12/18/2026 2:35:33 PM</Outageat>
+    <TotalOut>19</TotalOut>
+    <Outageat>12/18/2026 2:50:33 PM</Outageat>
   </Message>
 </Incidents>
