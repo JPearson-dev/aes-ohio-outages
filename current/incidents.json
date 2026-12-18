@@ -1,8 +1,8 @@
 [
   {
     "id": 1826655,
-    "lat": 39.79373117,
-    "lng": -84.0135637873524,
+    "lat": 39.79603627,
+    "lng": -84.0105081296843,
     "customers_affected": 4,
     "county": "GREENE",
     "indicator": "D",
@@ -11,8 +11,8 @@
   },
   {
     "id": 1826656,
-    "lat": 39.62487303,
-    "lng": -84.2134655202173,
+    "lat": 39.62717813,
+    "lng": -84.2104179090973,
     "customers_affected": 1,
     "county": "MONTGOMERY",
     "indicator": "D",
@@ -21,9 +21,9 @@
   },
   {
     "id": 1826658,
-    "lat": 39.73557928,
-    "lng": -84.0362468970834,
-    "customers_affected": 5,
+    "lat": 39.73788438,
+    "lng": -84.0331940184876,
+    "customers_affected": 6,
     "county": "GREENE",
     "indicator": "D",
     "outage_time": "2026-12-18T14:15:00",
@@ -31,8 +31,8 @@
   },
   {
     "id": 1826659,
-    "lat": 39.79205562,
-    "lng": -84.146165997752,
+    "lat": 39.79436072,
+    "lng": -84.1431104202759,
     "customers_affected": 7,
     "county": "MONTGOMERY",
     "indicator": "D",
@@ -41,8 +41,8 @@
   },
   {
     "id": 1826661,
-    "lat": 39.86546605,
-    "lng": -84.7781252781625,
+    "lat": 39.86777115,
+    "lng": -84.7750661806917,
     "customers_affected": 1,
     "county": "PREBLE",
     "indicator": "D",
@@ -50,23 +50,23 @@
     "estimate_time": "2026-12-18T17:00:00"
   },
   {
-    "id": 1826665,
-    "lat": 39.2488683,
-    "lng": -83.7763884158137,
-    "customers_affected": 1,
-    "county": "HIGHLAND",
-    "indicator": "D",
-    "outage_time": "2026-12-18T14:50:00",
-    "estimate_time": "2026-12-18T17:00:00"
-  },
-  {
     "id": 1826676,
-    "lat": 39.55123144,
-    "lng": -83.9042865723014,
+    "lat": 39.55353654,
+    "lng": -83.9012424483548,
     "customers_affected": 72,
     "county": "CLINTON",
     "indicator": "D",
     "outage_time": "2026-12-18T15:48:00",
     "estimate_time": "2026-12-18T18:00:00"
+  },
+  {
+    "id": 1826678,
+    "lat": 39.77824336,
+    "lng": -84.1157649064298,
+    "customers_affected": 1,
+    "county": "MONTGOMERY",
+    "indicator": "D",
+    "outage_time": "2026-12-18T16:21:00",
+    "estimate_time": "2026-12-18T19:00:00"
   }
 ]
