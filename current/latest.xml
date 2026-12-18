@@ -1,25 +1,14 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>40.55576559</LAT>
-    <LNG>-84.7141379492885</LNG>
+    <LAT>40.55749219</LAT>
+    <LNG>-84.7118212586421</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1826579</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MERCER</COUNTY>
-    <total>2</total>
+    <total>1</total>
     <OutageTime>12/17/2026 04:52 PM</OutageTime>
-    <EstimateTime>12/17/2026 09:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.79487178</LAT>
-    <LNG>-84.217130384594</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1826584</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MONTGOMERY</COUNTY>
-    <total>2</total>
-    <OutageTime>12/17/2026 06:57 PM</OutageTime>
     <EstimateTime>12/17/2026 09:00 PM</EstimateTime>
   </Markers>
   <Counties>
@@ -88,7 +77,7 @@
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
-    <TotOut>1</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>PICKAWAY</County>
@@ -121,7 +110,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>2</TotalOut>
-    <Outageat>12/17/2026 7:05:33 PM</Outageat>
+    <TotalOut>1</TotalOut>
+    <Outageat>12/17/2026 7:20:34 PM</Outageat>
   </Message>
 </Incidents>
