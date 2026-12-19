@@ -1,35 +1,14 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.7984594</LAT>
-    <LNG>-84.0045677070392</LNG>
+    <LAT>39.7975961</LAT>
+    <LNG>-84.0057121888511</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1826687</INCIDENTID>
     <IND>D</IND>
     <COUNTY>GREENE</COUNTY>
-    <total>21</total>
+    <total>1</total>
     <OutageTime>12/18/2026 05:07 PM</OutageTime>
-    <EstimateTime>12/18/2026 11:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.2488594</LAT>
-    <LNG>-83.7764001144427</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1826694</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>HIGHLAND</COUNTY>
-    <total>21</total>
-    <OutageTime>12/18/2026 07:05 PM</OutageTime>
-    <EstimateTime>12/18/2026 10:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.7928507</LAT>
-    <LNG>-84.0124792225702</LNG>
-    <TOTALCUSTS>19</TOTALCUSTS>
-    <INCIDENTID>1826702</INCIDENTID>
-    <IND>D</IND>
-    <total>21</total>
-    <OutageTime>12/18/2026 07:46 PM</OutageTime>
     <EstimateTime>12/18/2026 11:00 PM</EstimateTime>
   </Markers>
   <Counties>
@@ -78,7 +57,7 @@
   </Counties>
   <Counties>
     <County>HIGHLAND</County>
-    <TotOut>1</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>LOGAN</County>
@@ -131,7 +110,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>2</TotalOut>
-    <Outageat>12/18/2026 9:05:34 PM</Outageat>
+    <TotalOut>1</TotalOut>
+    <Outageat>12/18/2026 9:20:43 PM</Outageat>
   </Message>
 </Incidents>
