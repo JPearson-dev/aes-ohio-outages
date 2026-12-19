@@ -1,18 +1,18 @@
 [
   {
     "id": 1826687,
-    "lat": 39.8006755,
-    "lng": -84.0016298104294,
+    "lat": 39.8013697,
+    "lng": -84.0007095054673,
     "customers_affected": 1,
     "county": "GREENE",
     "indicator": "D",
     "outage_time": "2026-12-18T17:07:00",
-    "estimate_time": "2026-12-18T20:00:00"
+    "estimate_time": "2026-12-18T23:00:00"
   },
   {
     "id": 1826694,
-    "lat": 39.2510755,
-    "lng": -83.7734871558152,
+    "lat": 39.2517697,
+    "lng": -83.7725746627512,
     "customers_affected": 1,
     "county": "HIGHLAND",
     "indicator": "D",
@@ -21,8 +21,8 @@
   },
   {
     "id": 1826696,
-    "lat": 39.60655959,
-    "lng": -84.2290225391924,
+    "lat": 39.60725379,
+    "lng": -84.2281050188503,
     "customers_affected": 1,
     "county": "MONTGOMERY",
     "indicator": "D",
@@ -31,12 +31,22 @@
   },
   {
     "id": 1826697,
-    "lat": 39.69192782,
-    "lng": -83.9212405630815,
+    "lat": 39.69262202,
+    "lng": -83.9203218215804,
     "customers_affected": 1,
     "county": "GREENE",
     "indicator": "D",
     "outage_time": "2026-12-18T19:26:00",
     "estimate_time": "2026-12-18T22:00:00"
+  },
+  {
+    "id": 1826702,
+    "lat": 39.795761,
+    "lng": -84.0086213599567,
+    "customers_affected": 11,
+    "county": null,
+    "indicator": "D",
+    "outage_time": "2026-12-18T19:46:00",
+    "estimate_time": null
   }
 ]
