@@ -1,37 +1,15 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.55391034</LAT>
-    <LNG>-83.9007488066337</LNG>
-    <TOTALCUSTS>72</TOTALCUSTS>
-    <INCIDENTID>1826676</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>CLINTON</COUNTY>
-    <total>80</total>
-    <OutageTime>12/18/2026 03:48 PM</OutageTime>
-    <EstimateTime>12/18/2026 06:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.8011472</LAT>
-    <LNG>-84.0010044750064</LNG>
+    <LAT>39.7972312</LAT>
+    <LNG>-84.0061959388953</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1826687</INCIDENTID>
     <IND>D</IND>
     <COUNTY>GREENE</COUNTY>
-    <total>80</total>
+    <total>1</total>
     <OutageTime>12/18/2026 05:07 PM</OutageTime>
     <EstimateTime>12/18/2026 08:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.851892</LAT>
-    <LNG>-84.1286029255173</LNG>
-    <TOTALCUSTS>7</TOTALCUSTS>
-    <INCIDENTID>1826690</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MONTGOMERY</COUNTY>
-    <total>80</total>
-    <OutageTime>12/18/2026 06:00 PM</OutageTime>
-    <EstimateTime>12/18/2026 09:00 PM</EstimateTime>
   </Markers>
   <Counties>
     <County>AUGLAIZE</County>
@@ -55,7 +33,7 @@
   </Counties>
   <Counties>
     <County>CLINTON</County>
-    <TotOut>72</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>DARKE</County>
@@ -99,7 +77,7 @@
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
-    <TotOut>7</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>PICKAWAY</County>
@@ -132,7 +110,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>80</TotalOut>
-    <Outageat>12/18/2026 6:50:32 PM</Outageat>
+    <TotalOut>1</TotalOut>
+    <Outageat>12/18/2026 7:05:33 PM</Outageat>
   </Message>
 </Incidents>
