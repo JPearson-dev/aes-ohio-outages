@@ -1,67 +1,56 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>40.11937462</LAT>
-    <LNG>-84.6099408917139</LNG>
+    <LAT>39.95891827</LAT>
+    <LNG>-84.0190900254738</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1826983</INCIDENTID>
+    <INCIDENTID>1826990</INCIDENTID>
     <IND>D</IND>
-    <COUNTY>DARKE</COUNTY>
-    <total>9</total>
-    <OutageTime>12/21/2026 11:56 AM</OutageTime>
-    <EstimateTime>12/21/2026 02:00 PM</EstimateTime>
+    <COUNTY>CLARK</COUNTY>
+    <total>8</total>
+    <OutageTime>12/21/2026 12:14 PM</OutageTime>
+    <EstimateTime>null</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>40.10199122</LAT>
-    <LNG>-84.5988260030941</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1826981</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>DARKE</COUNTY>
-    <total>9</total>
-    <OutageTime>12/21/2026 11:47 AM</OutageTime>
-    <EstimateTime>12/21/2026 02:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.6563189</LAT>
-    <LNG>-84.0854602992538</LNG>
+    <LAT>39.657289</LAT>
+    <LNG>-84.0841770942156</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1826953</INCIDENTID>
     <IND>D</IND>
     <COUNTY>GREENE</COUNTY>
-    <total>9</total>
+    <total>8</total>
     <OutageTime>12/21/2026 10:41 AM</OutageTime>
     <EstimateTime>12/21/2026 01:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.73576805</LAT>
-    <LNG>-84.0456803807303</LNG>
+    <LAT>39.73673815</LAT>
+    <LNG>-84.0443955835082</LNG>
     <TOTALCUSTS>4</TOTALCUSTS>
     <INCIDENTID>1826979</INCIDENTID>
     <IND>D</IND>
     <COUNTY>GREENE</COUNTY>
-    <total>9</total>
+    <total>8</total>
     <OutageTime>12/21/2026 11:40 AM</OutageTime>
     <EstimateTime>12/21/2026 02:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.62376298</LAT>
-    <LNG>-84.1745711986794</LNG>
+    <LAT>39.62473308</LAT>
+    <LNG>-84.173288644175</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1826973</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>9</total>
+    <total>8</total>
     <OutageTime>12/21/2026 11:02 AM</OutageTime>
     <EstimateTime>12/21/2026 01:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.8526657</LAT>
-    <LNG>-84.1051460071125</LNG>
+    <LAT>39.8536358</LAT>
+    <LNG>-84.1038588552372</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1826982</INCIDENTID>
     <IND>D</IND>
-    <total>9</total>
+    <total>8</total>
     <OutageTime>12/21/2026 11:40 AM</OutageTime>
     <EstimateTime>12/21/2026 01:00 PM</EstimateTime>
   </Markers>
@@ -83,7 +72,7 @@
   </Counties>
   <Counties>
     <County>CLARK</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>CLINTON</County>
@@ -91,7 +80,7 @@
   </Counties>
   <Counties>
     <County>DARKE</County>
-    <TotOut>2</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>DELAWARE</County>
@@ -164,7 +153,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>8</TotalOut>
-    <Outageat>12/21/2026 12:05:35 PM</Outageat>
+    <TotalOut>7</TotalOut>
+    <Outageat>12/21/2026 12:20:33 PM</Outageat>
   </Message>
 </Incidents>
