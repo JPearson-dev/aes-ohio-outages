@@ -1,13 +1,24 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.67226198</LAT>
-    <LNG>-84.0911513172899</LNG>
-    <TOTALCUSTS>48</TOTALCUSTS>
+    <LAT>39.6864728862897</LAT>
+    <LNG>-84.0662826379511</LNG>
+    <TOTALCUSTS>779</TOTALCUSTS>
+    <INCIDENTID>1826888</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>GREENE</COUNTY>
+    <total>856</total>
+    <OutageTime>12/20/2026 11:40 PM</OutageTime>
+    <EstimateTime>12/21/2026 02:00 AM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.67295618</LAT>
+    <LNG>-84.0902328517178</LNG>
+    <TOTALCUSTS>77</TOTALCUSTS>
     <INCIDENTID>1826879</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>48</total>
+    <total>856</total>
     <OutageTime>12/20/2026 05:27 PM</OutageTime>
     <EstimateTime>12/21/2026 01:00 AM</EstimateTime>
   </Markers>
@@ -49,7 +60,7 @@
   </Counties>
   <Counties>
     <County>GREENE</County>
-    <TotOut>0</TotOut>
+    <TotOut>779</TotOut>
   </Counties>
   <Counties>
     <County>HARDIN</County>
@@ -77,7 +88,7 @@
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
-    <TotOut>48</TotOut>
+    <TotOut>77</TotOut>
   </Counties>
   <Counties>
     <County>PICKAWAY</County>
@@ -110,7 +121,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>48</TotalOut>
-    <Outageat>12/20/2026 11:50:32 PM</Outageat>
+    <TotalOut>856</TotalOut>
+    <Outageat>12/21/2026 12:05:33 AM</Outageat>
   </Message>
 </Incidents>
