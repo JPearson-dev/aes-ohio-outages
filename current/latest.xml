@@ -1,14 +1,58 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>40.11053342</LAT>
-    <LNG>-83.7119733705239</LNG>
+    <LAT>40.11291862</LAT>
+    <LNG>-83.7087956383843</LNG>
     <TOTALCUSTS>88</TOTALCUSTS>
     <INCIDENTID>1826909</INCIDENTID>
     <IND>D</IND>
     <COUNTY>CHAMPAIGN</COUNTY>
-    <total>88</total>
+    <total>92</total>
     <OutageTime>12/21/2026 08:42 AM</OutageTime>
+    <EstimateTime>12/21/2026 11:00 AM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>40.12415283</LAT>
+    <LNG>-84.4749364511924</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1826925</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>DARKE</COUNTY>
+    <total>92</total>
+    <OutageTime>12/21/2026 09:27 AM</OutageTime>
+    <EstimateTime>12/21/2026 12:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.45348129</LAT>
+    <LNG>-83.3957556652972</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1826928</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>FAYETTE</COUNTY>
+    <total>92</total>
+    <OutageTime>12/21/2026 09:30 AM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.80544412</LAT>
+    <LNG>-84.239098516706</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1826924</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>92</total>
+    <OutageTime>12/21/2026 09:26 AM</OutageTime>
+    <EstimateTime>12/21/2026 12:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.39360421</LAT>
+    <LNG>-84.0278534079215</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1826923</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>WARREN</COUNTY>
+    <total>92</total>
+    <OutageTime>12/21/2026 09:25 AM</OutageTime>
     <EstimateTime>12/21/2026 11:00 AM</EstimateTime>
   </Markers>
   <Counties>
@@ -37,7 +81,7 @@
   </Counties>
   <Counties>
     <County>DARKE</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>DELAWARE</County>
@@ -45,7 +89,7 @@
   </Counties>
   <Counties>
     <County>FAYETTE</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>GREENE</County>
@@ -77,7 +121,7 @@
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>PICKAWAY</County>
@@ -105,12 +149,12 @@
   </Counties>
   <Counties>
     <County>WARREN</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>88</TotalOut>
-    <Outageat>12/21/2026 9:20:32 AM</Outageat>
+    <TotalOut>92</TotalOut>
+    <Outageat>12/21/2026 9:35:32 AM</Outageat>
   </Message>
 </Incidents>
