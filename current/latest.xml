@@ -1,8 +1,8 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>40.16277223</LAT>
-    <LNG>-84.3573460848414</LNG>
+    <LAT>40.15941693</LAT>
+    <LNG>-84.3618196875338</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1827049</INCIDENTID>
     <IND>D</IND>
@@ -12,19 +12,8 @@
     <EstimateTime>12/21/2026 08:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.6033454</LAT>
-    <LNG>-84.1692073869056</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1827046</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MONTGOMERY</COUNTY>
-    <total>3</total>
-    <OutageTime>12/21/2026 04:46 PM</OutageTime>
-    <EstimateTime>12/21/2026 07:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.61945653</LAT>
-    <LNG>-84.2912511259739</LNG>
+    <LAT>39.61610123</LAT>
+    <LNG>-84.2956866878001</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1827047</INCIDENTID>
     <IND>D</IND>
@@ -32,6 +21,17 @@
     <total>3</total>
     <OutageTime>12/21/2026 05:21 PM</OutageTime>
     <EstimateTime>12/21/2026 08:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.69672798</LAT>
+    <LNG>-84.1443692089776</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1827050</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>3</total>
+    <OutageTime>12/21/2026 05:43 PM</OutageTime>
+    <EstimateTime>null</EstimateTime>
   </Markers>
   <Counties>
     <County>AUGLAIZE</County>
@@ -133,6 +133,6 @@
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
     <TotalOut>3</TotalOut>
-    <Outageat>12/21/2026 5:35:32 PM</Outageat>
+    <Outageat>12/21/2026 5:50:32 PM</Outageat>
   </Message>
 </Incidents>
