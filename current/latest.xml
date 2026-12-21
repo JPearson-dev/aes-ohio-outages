@@ -1,37 +1,37 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.94635643</LAT>
-    <LNG>-84.0173177360398</LNG>
+    <LAT>40.16277223</LAT>
+    <LNG>-84.3573460848414</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1827036</INCIDENTID>
+    <INCIDENTID>1827049</INCIDENTID>
     <IND>D</IND>
-    <COUNTY>CLARK</COUNTY>
-    <total>5</total>
-    <OutageTime>12/21/2026 03:30 PM</OutageTime>
-    <EstimateTime>12/21/2026 06:00 PM</EstimateTime>
+    <COUNTY>MIAMI</COUNTY>
+    <total>3</total>
+    <OutageTime>12/21/2026 05:26 PM</OutageTime>
+    <EstimateTime>12/21/2026 08:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.72862916</LAT>
-    <LNG>-84.0530437353162</LNG>
-    <TOTALCUSTS>3</TOTALCUSTS>
-    <INCIDENTID>1827044</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>GREENE</COUNTY>
-    <total>5</total>
-    <OutageTime>12/21/2026 04:40 PM</OutageTime>
-    <EstimateTime>12/21/2026 07:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.6027224</LAT>
-    <LNG>-84.1700307596064</LNG>
+    <LAT>39.6033454</LAT>
+    <LNG>-84.1692073869056</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1827046</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>5</total>
+    <total>3</total>
     <OutageTime>12/21/2026 04:46 PM</OutageTime>
-    <EstimateTime>null</EstimateTime>
+    <EstimateTime>12/21/2026 07:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.61945653</LAT>
+    <LNG>-84.2912511259739</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1827047</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>3</total>
+    <OutageTime>12/21/2026 05:21 PM</OutageTime>
+    <EstimateTime>12/21/2026 08:00 PM</EstimateTime>
   </Markers>
   <Counties>
     <County>AUGLAIZE</County>
@@ -51,7 +51,7 @@
   </Counties>
   <Counties>
     <County>CLARK</County>
-    <TotOut>1</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>CLINTON</County>
@@ -71,7 +71,7 @@
   </Counties>
   <Counties>
     <County>GREENE</County>
-    <TotOut>3</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>HARDIN</County>
@@ -95,11 +95,11 @@
   </Counties>
   <Counties>
     <County>MIAMI</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
-    <TotOut>1</TotOut>
+    <TotOut>2</TotOut>
   </Counties>
   <Counties>
     <County>PICKAWAY</County>
@@ -132,7 +132,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>5</TotalOut>
-    <Outageat>12/21/2026 5:20:37 PM</Outageat>
+    <TotalOut>3</TotalOut>
+    <Outageat>12/21/2026 5:35:32 PM</Outageat>
   </Message>
 </Incidents>
