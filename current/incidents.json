@@ -1,8 +1,8 @@
 [
   {
     "id": 1827036,
-    "lat": 39.94640983,
-    "lng": -84.0172467806321,
+    "lat": 39.94647213,
+    "lng": -84.017163999323,
     "customers_affected": 1,
     "county": "CLARK",
     "indicator": "D",
@@ -11,12 +11,22 @@
   },
   {
     "id": 1827037,
-    "lat": 40.29889871,
-    "lng": -84.1482338935217,
+    "lat": 40.29896101,
+    "lng": -84.1481506484004,
     "customers_affected": 14,
     "county": "SHELBY",
     "indicator": "D",
     "outage_time": "2026-12-21T15:34:00",
+    "estimate_time": "2026-12-21T18:00:00"
+  },
+  {
+    "id": 1827039,
+    "lat": 39.79008571,
+    "lng": -84.1213191009546,
+    "customers_affected": 1,
+    "county": "MONTGOMERY",
+    "indicator": "D",
+    "outage_time": "2026-12-21T16:06:00",
     "estimate_time": "2026-12-21T18:00:00"
   }
 ]
