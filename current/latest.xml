@@ -1,5 +1,27 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
+  <Markers>
+    <LAT>39.94507483</LAT>
+    <LNG>-84.0190206658265</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1827036</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>CLARK</COUNTY>
+    <total>15</total>
+    <OutageTime>12/21/2026 03:30 PM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>40.29756371</LAT>
+    <LNG>-84.1500177175479</LNG>
+    <TOTALCUSTS>14</TOTALCUSTS>
+    <INCIDENTID>1827037</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>SHELBY</COUNTY>
+    <total>15</total>
+    <OutageTime>12/21/2026 03:34 PM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
   <Counties>
     <County>AUGLAIZE</County>
     <TotOut>0</TotOut>
@@ -18,7 +40,7 @@
   </Counties>
   <Counties>
     <County>CLARK</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>CLINTON</County>
@@ -82,7 +104,7 @@
   </Counties>
   <Counties>
     <County>SHELBY</County>
-    <TotOut>0</TotOut>
+    <TotOut>14</TotOut>
   </Counties>
   <Counties>
     <County>UNION</County>
@@ -99,7 +121,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>0</TotalOut>
-    <Outageat>12/21/2026 3:35:33 PM</Outageat>
+    <TotalOut>15</TotalOut>
+    <Outageat>12/21/2026 3:50:32 PM</Outageat>
   </Message>
 </Incidents>
