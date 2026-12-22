@@ -1,46 +1,35 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.45865743</LAT>
-    <LNG>-83.7938927697462</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
+    <LAT>39.45945843</LAT>
+    <LNG>-83.7928364936988</LNG>
+    <TOTALCUSTS>2</TOTALCUSTS>
     <INCIDENTID>1827191</INCIDENTID>
     <IND>D</IND>
     <COUNTY>CLINTON</COUNTY>
-    <total>40</total>
+    <total>22</total>
     <OutageTime>12/22/2026 01:45 PM</OutageTime>
     <EstimateTime>12/22/2026 04:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>40.03004456</LAT>
-    <LNG>-84.7095030481655</LNG>
-    <TOTALCUSTS>20</TOTALCUSTS>
-    <INCIDENTID>1827114</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>DARKE</COUNTY>
-    <total>40</total>
-    <OutageTime>12/22/2026 09:08 AM</OutageTime>
-    <EstimateTime>12/22/2026 03:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.6792368</LAT>
-    <LNG>-83.9537482433431</LNG>
+    <LAT>39.6800378</LAT>
+    <LNG>-83.9526883414067</LNG>
     <TOTALCUSTS>3</TOTALCUSTS>
     <INCIDENTID>1827190</INCIDENTID>
     <IND>D</IND>
     <COUNTY>GREENE</COUNTY>
-    <total>40</total>
+    <total>22</total>
     <OutageTime>12/22/2026 01:34 PM</OutageTime>
     <EstimateTime>12/22/2026 04:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>40.24996585</LAT>
-    <LNG>-83.3654464696097</LNG>
-    <TOTALCUSTS>16</TOTALCUSTS>
+    <LAT>40.25076685</LAT>
+    <LNG>-83.3643769906467</LNG>
+    <TOTALCUSTS>17</TOTALCUSTS>
     <INCIDENTID>1827179</INCIDENTID>
     <IND>D</IND>
     <COUNTY>UNION</COUNTY>
-    <total>40</total>
+    <total>22</total>
     <OutageTime>12/22/2026 12:55 PM</OutageTime>
     <EstimateTime>12/22/2026 04:00 PM</EstimateTime>
   </Markers>
@@ -66,11 +55,11 @@
   </Counties>
   <Counties>
     <County>CLINTON</County>
-    <TotOut>1</TotOut>
+    <TotOut>2</TotOut>
   </Counties>
   <Counties>
     <County>DARKE</County>
-    <TotOut>20</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>DELAWARE</County>
@@ -130,7 +119,7 @@
   </Counties>
   <Counties>
     <County>UNION</County>
-    <TotOut>16</TotOut>
+    <TotOut>17</TotOut>
   </Counties>
   <Counties>
     <County>VAN WERT</County>
@@ -143,7 +132,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>40</TotalOut>
-    <Outageat>12/22/2026 2:05:32 PM</Outageat>
+    <TotalOut>22</TotalOut>
+    <Outageat>12/22/2026 2:20:31 PM</Outageat>
   </Message>
 </Incidents>
