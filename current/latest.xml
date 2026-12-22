@@ -1,46 +1,68 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.45926263</LAT>
-    <LNG>-83.7930946945104</LNG>
+    <LAT>39.45718003</LAT>
+    <LNG>-83.7958410122338</LNG>
     <TOTALCUSTS>2</TOTALCUSTS>
     <INCIDENTID>1827191</INCIDENTID>
     <IND>D</IND>
     <COUNTY>CLINTON</COUNTY>
-    <total>23</total>
+    <total>25</total>
     <OutageTime>12/22/2026 01:45 PM</OutageTime>
     <EstimateTime>12/22/2026 04:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>40.17800674</LAT>
-    <LNG>-84.5082464722326</LNG>
+    <LAT>40.17592414</LAT>
+    <LNG>-84.5110239103944</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1827196</INCIDENTID>
     <IND>D</IND>
     <COUNTY>DARKE</COUNTY>
-    <total>23</total>
+    <total>25</total>
     <OutageTime>12/22/2026 02:38 PM</OutageTime>
     <EstimateTime>12/22/2026 05:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.679842</LAT>
-    <LNG>-83.9529474285467</LNG>
+    <LAT>39.67044764</LAT>
+    <LNG>-83.3500228144741</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1827198</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>FAYETTE</COUNTY>
+    <total>25</total>
+    <OutageTime>12/22/2026 02:51 PM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.6777594</LAT>
+    <LNG>-83.9557031735812</LNG>
     <TOTALCUSTS>3</TOTALCUSTS>
     <INCIDENTID>1827190</INCIDENTID>
     <IND>D</IND>
     <COUNTY>GREENE</COUNTY>
-    <total>23</total>
+    <total>25</total>
     <OutageTime>12/22/2026 01:34 PM</OutageTime>
     <EstimateTime>12/22/2026 04:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>40.25057105</LAT>
-    <LNG>-83.3646384188376</LNG>
+    <LAT>40.0576239</LAT>
+    <LNG>-84.2011060367039</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1827199</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MIAMI</COUNTY>
+    <total>25</total>
+    <OutageTime>12/22/2026 02:53 PM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>40.24848845</LAT>
+    <LNG>-83.3674190641414</LNG>
     <TOTALCUSTS>17</TOTALCUSTS>
     <INCIDENTID>1827179</INCIDENTID>
     <IND>D</IND>
     <COUNTY>UNION</COUNTY>
-    <total>23</total>
+    <total>25</total>
     <OutageTime>12/22/2026 12:55 PM</OutageTime>
     <EstimateTime>12/22/2026 04:00 PM</EstimateTime>
   </Markers>
@@ -78,7 +100,7 @@
   </Counties>
   <Counties>
     <County>FAYETTE</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>GREENE</County>
@@ -106,7 +128,7 @@
   </Counties>
   <Counties>
     <County>MIAMI</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
@@ -143,7 +165,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>23</TotalOut>
-    <Outageat>12/22/2026 2:50:31 PM</Outageat>
+    <TotalOut>25</TotalOut>
+    <Outageat>12/22/2026 3:05:31 PM</Outageat>
   </Message>
 </Incidents>
