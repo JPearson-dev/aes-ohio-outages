@@ -1,8 +1,8 @@
 [
   {
     "id": 1827114,
-    "lat": 40.03053406,
-    "lng": -84.708851753532,
+    "lat": 40.03004456,
+    "lng": -84.7095030481655,
     "customers_affected": 20,
     "county": "DARKE",
     "indicator": "D",
@@ -11,9 +11,9 @@
   },
   {
     "id": 1827179,
-    "lat": 40.25045535,
-    "lng": -83.3647928991323,
-    "customers_affected": 15,
+    "lat": 40.24996585,
+    "lng": -83.3654464696097,
+    "customers_affected": 16,
     "county": "UNION",
     "indicator": "D",
     "outage_time": "2026-12-22T12:55:00",
@@ -21,12 +21,22 @@
   },
   {
     "id": 1827190,
-    "lat": 39.6797263,
-    "lng": -83.9531005254931,
+    "lat": 39.6792368,
+    "lng": -83.9537482433431,
     "customers_affected": 3,
     "county": "GREENE",
     "indicator": "D",
     "outage_time": "2026-12-22T13:34:00",
-    "estimate_time": null
+    "estimate_time": "2026-12-22T16:00:00"
+  },
+  {
+    "id": 1827191,
+    "lat": 39.45865743,
+    "lng": -83.7938927697462,
+    "customers_affected": 1,
+    "county": "CLINTON",
+    "indicator": "D",
+    "outage_time": "2026-12-22T13:45:00",
+    "estimate_time": "2026-12-22T16:00:00"
   }
 ]
