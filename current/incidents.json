@@ -1,9 +1,9 @@
 [
   {
     "id": 1827179,
-    "lat": 40.24848845,
-    "lng": -83.3674190641414,
-    "customers_affected": 17,
+    "lat": 40.25196835,
+    "lng": -83.3627727722022,
+    "customers_affected": 18,
     "county": "UNION",
     "indicator": "D",
     "outage_time": "2026-12-22T12:55:00",
@@ -11,8 +11,8 @@
   },
   {
     "id": 1827190,
-    "lat": 39.6777594,
-    "lng": -83.9557031735812,
+    "lat": 39.6812393,
+    "lng": -83.9510984885022,
     "customers_affected": 3,
     "county": "GREENE",
     "indicator": "D",
@@ -20,19 +20,9 @@
     "estimate_time": "2026-12-22T16:00:00"
   },
   {
-    "id": 1827191,
-    "lat": 39.45718003,
-    "lng": -83.7958410122338,
-    "customers_affected": 2,
-    "county": "CLINTON",
-    "indicator": "D",
-    "outage_time": "2026-12-22T13:45:00",
-    "estimate_time": "2026-12-22T16:00:00"
-  },
-  {
     "id": 1827196,
-    "lat": 40.17592414,
-    "lng": -84.5110239103944,
+    "lat": 40.17940404,
+    "lng": -84.5063829773974,
     "customers_affected": 1,
     "county": "DARKE",
     "indicator": "D",
@@ -41,22 +31,32 @@
   },
   {
     "id": 1827198,
-    "lat": 39.67044764,
-    "lng": -83.3500228144741,
+    "lat": 39.67392754,
+    "lng": -83.3454186544549,
     "customers_affected": 1,
     "county": "FAYETTE",
     "indicator": "D",
     "outage_time": "2026-12-22T14:51:00",
-    "estimate_time": null
+    "estimate_time": "2026-12-22T17:00:00"
   },
   {
     "id": 1827199,
-    "lat": 40.0576239,
-    "lng": -84.2011060367039,
+    "lat": 40.0611038,
+    "lng": -84.1964737969194,
     "customers_affected": 1,
     "county": "MIAMI",
     "indicator": "D",
     "outage_time": "2026-12-22T14:53:00",
+    "estimate_time": "2026-12-22T17:00:00"
+  },
+  {
+    "id": 1827202,
+    "lat": 39.71350802,
+    "lng": -84.1723472933068,
+    "customers_affected": 4,
+    "county": "MONTGOMERY",
+    "indicator": "D",
+    "outage_time": "2026-12-22T15:07:00",
     "estimate_time": null
   }
 ]
