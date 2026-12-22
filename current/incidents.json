@@ -1,8 +1,8 @@
 [
   {
     "id": 1827083,
-    "lat": 39.6030962,
-    "lng": -84.1695367359859,
+    "lat": 39.6038082,
+    "lng": -84.1685957386137,
     "customers_affected": 1,
     "county": "MONTGOMERY",
     "indicator": "D",
@@ -10,19 +10,9 @@
     "estimate_time": "2026-12-22T11:00:00"
   },
   {
-    "id": 1827092,
-    "lat": 39.80492877,
-    "lng": -84.1935708473888,
-    "customers_affected": 1,
-    "county": "MONTGOMERY",
-    "indicator": "D",
-    "outage_time": "2026-12-22T08:52:00",
-    "estimate_time": "2026-12-22T12:00:00"
-  },
-  {
     "id": 1827098,
-    "lat": 40.52402424,
-    "lng": -83.9028631975012,
+    "lat": 40.52473624,
+    "lng": -83.901908392787,
     "customers_affected": 1,
     "county": "LOGAN",
     "indicator": "D",
@@ -31,8 +21,8 @@
   },
   {
     "id": 1827104,
-    "lat": 39.7662875936433,
-    "lng": -84.1676157735049,
+    "lat": 39.7669995936433,
+    "lng": -84.1666723774541,
     "customers_affected": 1,
     "county": "MONTGOMERY",
     "indicator": "D",
@@ -41,12 +31,42 @@
   },
   {
     "id": 1827114,
-    "lat": 40.03147746,
-    "lng": -84.7075965311474,
-    "customers_affected": 18,
+    "lat": 40.03218946,
+    "lng": -84.7066491934987,
+    "customers_affected": 216,
     "county": "DARKE",
     "indicator": "D",
     "outage_time": "2026-12-22T09:08:00",
-    "estimate_time": null
+    "estimate_time": "2026-12-22T12:00:00"
+  },
+  {
+    "id": 1827117,
+    "lat": 39.77313803,
+    "lng": -84.2365488665181,
+    "customers_affected": 1,
+    "county": "MONTGOMERY",
+    "indicator": "D",
+    "outage_time": "2026-12-22T09:17:00",
+    "estimate_time": "2026-12-22T12:00:00"
+  },
+  {
+    "id": 1827126,
+    "lat": 39.65911557,
+    "lng": -84.2254820013856,
+    "customers_affected": 1,
+    "county": "MONTGOMERY",
+    "indicator": "D",
+    "outage_time": "2026-12-22T09:22:00",
+    "estimate_time": "2026-12-22T12:00:00"
+  },
+  {
+    "id": 1827129,
+    "lat": 40.49291865,
+    "lng": -83.8660675541989,
+    "customers_affected": 1,
+    "county": "LOGAN",
+    "indicator": "D",
+    "outage_time": "2026-12-22T09:28:00",
+    "estimate_time": "2026-12-22T12:00:00"
   }
 ]
