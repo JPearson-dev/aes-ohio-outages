@@ -1,26 +1,15 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.87274652</LAT>
-    <LNG>-84.1406685549296</LNG>
+    <LAT>39.87294232</LAT>
+    <LNG>-84.1404086743376</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1827051</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>2</total>
+    <total>1</total>
     <OutageTime>12/21/2026 05:48 PM</OutageTime>
     <EstimateTime>12/21/2026 08:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.65345716</LAT>
-    <LNG>-84.5163592221976</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1827056</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>PREBLE</COUNTY>
-    <total>2</total>
-    <OutageTime>12/21/2026 07:23 PM</OutageTime>
-    <EstimateTime>12/21/2026 10:00 PM</EstimateTime>
   </Markers>
   <Counties>
     <County>AUGLAIZE</County>
@@ -96,7 +85,7 @@
   </Counties>
   <Counties>
     <County>PREBLE</County>
-    <TotOut>1</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>ROSS</County>
@@ -121,7 +110,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>2</TotalOut>
-    <Outageat>12/21/2026 7:35:32 PM</Outageat>
+    <TotalOut>1</TotalOut>
+    <Outageat>12/21/2026 7:50:33 PM</Outageat>
   </Message>
 </Incidents>
