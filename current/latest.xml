@@ -1,81 +1,81 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>40.03208266</LAT>
-    <LNG>-84.706791294146</LNG>
+    <LAT>40.03232296</LAT>
+    <LNG>-84.7064715676896</LNG>
     <TOTALCUSTS>20</TOTALCUSTS>
     <INCIDENTID>1827114</INCIDENTID>
     <IND>D</IND>
     <COUNTY>DARKE</COUNTY>
-    <total>135</total>
+    <total>132</total>
     <OutageTime>12/22/2026 09:08 AM</OutageTime>
     <EstimateTime>12/22/2026 12:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.76218907</LAT>
-    <LNG>-84.0539047963816</LNG>
+    <LAT>39.76242937</LAT>
+    <LNG>-84.0535864236448</LNG>
     <TOTALCUSTS>5</TOTALCUSTS>
     <INCIDENTID>1827089</INCIDENTID>
     <IND>D</IND>
     <COUNTY>GREENE</COUNTY>
-    <total>135</total>
+    <total>132</total>
     <OutageTime>12/22/2026 08:56 AM</OutageTime>
     <EstimateTime>12/22/2026 02:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.77676751</LAT>
-    <LNG>-84.1795529870735</LNG>
+    <LAT>40.02143698</LAT>
+    <LNG>-84.3441816114186</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1827168</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MIAMI</COUNTY>
+    <total>132</total>
+    <OutageTime>12/22/2026 11:38 AM</OutageTime>
+    <EstimateTime>12/22/2026 02:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.89786921</LAT>
+    <LNG>-84.1931804803616</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1827167</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>132</total>
+    <OutageTime>12/22/2026 11:39 AM</OutageTime>
+    <EstimateTime>12/22/2026 01:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.77700781</LAT>
+    <LNG>-84.1792345416995</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1827157</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>135</total>
+    <total>132</total>
     <OutageTime>12/22/2026 11:22 AM</OutageTime>
     <EstimateTime>12/22/2026 01:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.8290579</LAT>
-    <LNG>-84.2187828669177</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1827161</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MONTGOMERY</COUNTY>
-    <total>135</total>
-    <OutageTime>12/22/2026 11:28 AM</OutageTime>
-    <EstimateTime>12/22/2026 01:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.7317129</LAT>
-    <LNG>-84.14329525273</LNG>
+    <LAT>39.7319532</LAT>
+    <LNG>-84.142977031663</LNG>
     <TOTALCUSTS>103</TOTALCUSTS>
     <INCIDENTID>1827147</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>135</total>
+    <total>132</total>
     <OutageTime>12/22/2026 10:14 AM</OutageTime>
     <EstimateTime>12/22/2026 12:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.6037014</LAT>
-    <LNG>-84.1687368882196</LNG>
+    <LAT>39.8292982</LAT>
+    <LNG>-84.2184641605531</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1827083</INCIDENTID>
+    <INCIDENTID>1827161</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>135</total>
-    <OutageTime>12/22/2026 08:39 AM</OutageTime>
+    <total>132</total>
+    <OutageTime>12/22/2026 11:28 AM</OutageTime>
     <EstimateTime>12/22/2026 01:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.76304001</LAT>
-    <LNG>-84.0932002759437</LNG>
-    <TOTALCUSTS>4</TOTALCUSTS>
-    <INCIDENTID>1827128</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MONTGOMERY</COUNTY>
-    <total>135</total>
-    <OutageTime>12/22/2026 09:24 AM</OutageTime>
-    <EstimateTime>12/22/2026 12:00 PM</EstimateTime>
   </Markers>
   <Counties>
     <County>AUGLAIZE</County>
@@ -139,11 +139,11 @@
   </Counties>
   <Counties>
     <County>MIAMI</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
-    <TotOut>110</TotOut>
+    <TotOut>106</TotOut>
   </Counties>
   <Counties>
     <County>PICKAWAY</County>
@@ -176,7 +176,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>135</TotalOut>
-    <Outageat>12/22/2026 11:35:31 AM</Outageat>
+    <TotalOut>132</TotalOut>
+    <Outageat>12/22/2026 11:50:31 AM</Outageat>
   </Message>
 </Incidents>
