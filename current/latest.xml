@@ -1,37 +1,59 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>40.52277824</LAT>
-    <LNG>-83.9045341057511</LNG>
+    <LAT>40.03147746</LAT>
+    <LNG>-84.7075965311474</LNG>
+    <TOTALCUSTS>18</TOTALCUSTS>
+    <INCIDENTID>1827114</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>DARKE</COUNTY>
+    <total>22</total>
+    <OutageTime>12/22/2026 09:08 AM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>40.52402424</LAT>
+    <LNG>-83.9028631975012</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1827098</INCIDENTID>
     <IND>D</IND>
     <COUNTY>LOGAN</COUNTY>
-    <total>3</total>
+    <total>22</total>
     <OutageTime>12/22/2026 09:00 AM</OutageTime>
-    <EstimateTime>null</EstimateTime>
+    <EstimateTime>12/22/2026 11:00 AM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.6018502</LAT>
-    <LNG>-84.1711834813874</LNG>
+    <LAT>39.7662875936433</LAT>
+    <LNG>-84.1676157735049</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1827104</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>22</total>
+    <OutageTime>12/22/2026 09:09 AM</OutageTime>
+    <EstimateTime>12/22/2026 12:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.6030962</LAT>
+    <LNG>-84.1695367359859</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1827083</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>3</total>
+    <total>22</total>
     <OutageTime>12/22/2026 08:39 AM</OutageTime>
     <EstimateTime>12/22/2026 11:00 AM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.80368277</LAT>
-    <LNG>-84.1952227896499</LNG>
+    <LAT>39.80492877</LAT>
+    <LNG>-84.1935708473888</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1827092</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>3</total>
+    <total>22</total>
     <OutageTime>12/22/2026 08:52 AM</OutageTime>
-    <EstimateTime>null</EstimateTime>
+    <EstimateTime>12/22/2026 12:00 PM</EstimateTime>
   </Markers>
   <Counties>
     <County>AUGLAIZE</County>
@@ -59,7 +81,7 @@
   </Counties>
   <Counties>
     <County>DARKE</County>
-    <TotOut>0</TotOut>
+    <TotOut>18</TotOut>
   </Counties>
   <Counties>
     <County>DELAWARE</County>
@@ -99,7 +121,7 @@
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
-    <TotOut>2</TotOut>
+    <TotOut>3</TotOut>
   </Counties>
   <Counties>
     <County>PICKAWAY</County>
@@ -132,7 +154,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>3</TotalOut>
-    <Outageat>12/22/2026 9:05:31 AM</Outageat>
+    <TotalOut>22</TotalOut>
+    <Outageat>12/22/2026 9:20:31 AM</Outageat>
   </Message>
 </Incidents>
