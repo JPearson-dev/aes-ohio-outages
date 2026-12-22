@@ -1,15 +1,26 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.45305166</LAT>
-    <LNG>-83.9267099172357</LNG>
+    <LAT>39.45376366</LAT>
+    <LNG>-83.9257710879153</LNG>
     <TOTALCUSTS>2</TOTALCUSTS>
     <INCIDENTID>1827058</INCIDENTID>
     <IND>D</IND>
     <COUNTY>CLINTON</COUNTY>
-    <total>2</total>
+    <total>3</total>
     <OutageTime>12/21/2026 07:57 PM</OutageTime>
     <EstimateTime>12/22/2026 04:00 AM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>40.14124116</LAT>
+    <LNG>-84.6735016670526</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1827068</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>DARKE</COUNTY>
+    <total>3</total>
+    <OutageTime>12/22/2026 12:25 AM</OutageTime>
+    <EstimateTime>12/22/2026 02:00 AM</EstimateTime>
   </Markers>
   <Counties>
     <County>AUGLAIZE</County>
@@ -37,7 +48,7 @@
   </Counties>
   <Counties>
     <County>DARKE</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>DELAWARE</County>
@@ -110,7 +121,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>2</TotalOut>
-    <Outageat>12/22/2026 12:20:31 AM</Outageat>
+    <TotalOut>3</TotalOut>
+    <Outageat>12/22/2026 12:35:34 AM</Outageat>
   </Message>
 </Incidents>
