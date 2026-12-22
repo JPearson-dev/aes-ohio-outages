@@ -1,8 +1,8 @@
 [
   {
     "id": 1827051,
-    "lat": 39.87644002,
-    "lng": -84.135766261944,
+    "lat": 39.87325382,
+    "lng": -84.1399952279412,
     "customers_affected": 1,
     "county": "MONTGOMERY",
     "indicator": "D",
@@ -11,12 +11,42 @@
   },
   {
     "id": 1827058,
-    "lat": 39.45482276,
-    "lng": -83.9243745793013,
+    "lat": 39.45163656,
+    "lng": -83.9285758405099,
     "customers_affected": 1,
     "county": "CLINTON",
     "indicator": "D",
     "outage_time": "2026-12-21T19:57:00",
+    "estimate_time": "2026-12-21T22:00:00"
+  },
+  {
+    "id": 1827059,
+    "lat": 39.79597714,
+    "lng": -84.0084513772953,
+    "customers_affected": 1,
+    "county": "GREENE",
+    "indicator": "D",
+    "outage_time": "2026-12-21T20:06:00",
+    "estimate_time": "2026-12-21T23:00:00"
+  },
+  {
+    "id": 1827060,
+    "lat": 39.78841368,
+    "lng": -84.1631716107165,
+    "customers_affected": 1,
+    "county": "MONTGOMERY",
+    "indicator": "D",
+    "outage_time": "2026-12-21T20:12:00",
+    "estimate_time": null
+  },
+  {
+    "id": 1827061,
+    "lat": 39.90343155,
+    "lng": -84.1829671491022,
+    "customers_affected": 1,
+    "county": "MONTGOMERY",
+    "indicator": "D",
+    "outage_time": "2026-12-21T20:13:00",
     "estimate_time": null
   }
 ]
