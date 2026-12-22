@@ -1,46 +1,57 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>40.03075656</LAT>
-    <LNG>-84.7085557105168</LNG>
+    <LAT>40.02805096</LAT>
+    <LNG>-84.7121555935819</LNG>
     <TOTALCUSTS>20</TOTALCUSTS>
     <INCIDENTID>1827114</INCIDENTID>
     <IND>D</IND>
     <COUNTY>DARKE</COUNTY>
-    <total>127</total>
+    <total>132</total>
     <OutageTime>12/22/2026 09:08 AM</OutageTime>
     <EstimateTime>12/22/2026 12:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.76171391</LAT>
-    <LNG>-84.094957245177</LNG>
-    <TOTALCUSTS>4</TOTALCUSTS>
-    <INCIDENTID>1827128</INCIDENTID>
+    <LAT>39.75815737</LAT>
+    <LNG>-84.059246383411</LNG>
+    <TOTALCUSTS>5</TOTALCUSTS>
+    <INCIDENTID>1827089</INCIDENTID>
     <IND>D</IND>
-    <COUNTY>MONTGOMERY</COUNTY>
-    <total>127</total>
-    <OutageTime>12/22/2026 09:24 AM</OutageTime>
+    <COUNTY>GREENE</COUNTY>
+    <total>132</total>
+    <OutageTime>12/22/2026 08:56 AM</OutageTime>
     <EstimateTime>null</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.6023753</LAT>
-    <LNG>-84.1704894958253</LNG>
+    <LAT>39.5996697</LAT>
+    <LNG>-84.1740652858398</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1827083</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>127</total>
+    <total>132</total>
     <OutageTime>12/22/2026 08:39 AM</OutageTime>
-    <EstimateTime>12/22/2026 11:00 AM</EstimateTime>
+    <EstimateTime>12/22/2026 01:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.7303868</LAT>
-    <LNG>-84.145051361581</LNG>
+    <LAT>39.75900831</LAT>
+    <LNG>-84.0985419340824</LNG>
+    <TOTALCUSTS>4</TOTALCUSTS>
+    <INCIDENTID>1827128</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>132</total>
+    <OutageTime>12/22/2026 09:24 AM</OutageTime>
+    <EstimateTime>12/22/2026 12:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.7276812</LAT>
+    <LNG>-84.1486342950756</LNG>
     <TOTALCUSTS>102</TOTALCUSTS>
     <INCIDENTID>1827147</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>127</total>
+    <total>132</total>
     <OutageTime>12/22/2026 10:14 AM</OutageTime>
     <EstimateTime>12/22/2026 12:00 PM</EstimateTime>
   </Markers>
@@ -82,7 +93,7 @@
   </Counties>
   <Counties>
     <County>GREENE</County>
-    <TotOut>0</TotOut>
+    <TotOut>5</TotOut>
   </Counties>
   <Counties>
     <County>HARDIN</County>
@@ -143,7 +154,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>127</TotalOut>
-    <Outageat>12/22/2026 11:05:31 AM</Outageat>
+    <TotalOut>132</TotalOut>
+    <Outageat>12/22/2026 11:20:31 AM</Outageat>
   </Message>
 </Incidents>
