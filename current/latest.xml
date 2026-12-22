@@ -1,9 +1,9 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.45163656</LAT>
-    <LNG>-83.9285758405099</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
+    <LAT>39.45327416</LAT>
+    <LNG>-83.9264165330731</LNG>
+    <TOTALCUSTS>2</TOTALCUSTS>
     <INCIDENTID>1827058</INCIDENTID>
     <IND>D</IND>
     <COUNTY>CLINTON</COUNTY>
@@ -12,8 +12,8 @@
     <EstimateTime>12/21/2026 10:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.79597714</LAT>
-    <LNG>-84.0084513772953</LNG>
+    <LAT>39.79761474</LAT>
+    <LNG>-84.0062804638112</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1827059</INCIDENTID>
     <IND>D</IND>
@@ -23,37 +23,26 @@
     <EstimateTime>12/21/2026 11:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.90343155</LAT>
-    <LNG>-84.1829671491022</LNG>
+    <LAT>39.90506915</LAT>
+    <LNG>-84.1807925711158</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1827061</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
     <total>5</total>
     <OutageTime>12/21/2026 08:13 PM</OutageTime>
-    <EstimateTime>null</EstimateTime>
+    <EstimateTime>12/21/2026 11:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.87325382</LAT>
-    <LNG>-84.1399952279412</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1827051</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MONTGOMERY</COUNTY>
-    <total>5</total>
-    <OutageTime>12/21/2026 05:48 PM</OutageTime>
-    <EstimateTime>12/21/2026 10:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.78841368</LAT>
-    <LNG>-84.1631716107165</LNG>
+    <LAT>39.79005128</LAT>
+    <LNG>-84.1610009543971</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1827060</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
     <total>5</total>
     <OutageTime>12/21/2026 08:12 PM</OutageTime>
-    <EstimateTime>null</EstimateTime>
+    <EstimateTime>12/21/2026 11:00 PM</EstimateTime>
   </Markers>
   <Counties>
     <County>AUGLAIZE</County>
@@ -77,7 +66,7 @@
   </Counties>
   <Counties>
     <County>CLINTON</County>
-    <TotOut>1</TotOut>
+    <TotOut>2</TotOut>
   </Counties>
   <Counties>
     <County>DARKE</County>
@@ -121,7 +110,7 @@
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
-    <TotOut>3</TotOut>
+    <TotOut>2</TotOut>
   </Counties>
   <Counties>
     <County>PICKAWAY</County>
@@ -155,6 +144,6 @@
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
     <TotalOut>5</TotalOut>
-    <Outageat>12/21/2026 8:20:33 PM</Outageat>
+    <Outageat>12/21/2026 8:35:33 PM</Outageat>
   </Message>
 </Incidents>
