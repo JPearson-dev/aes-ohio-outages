@@ -1,26 +1,15 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.67036754</LAT>
-    <LNG>-83.350128792582</LNG>
+    <LAT>39.67084814</LAT>
+    <LNG>-83.3494929239348</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1827198</INCIDENTID>
     <IND>D</IND>
     <COUNTY>FAYETTE</COUNTY>
-    <total>10</total>
+    <total>1</total>
     <OutageTime>12/22/2026 02:51 PM</OutageTime>
     <EstimateTime>12/23/2026 12:00 AM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.6776793</LAT>
-    <LNG>-83.9558091637749</LNG>
-    <TOTALCUSTS>9</TOTALCUSTS>
-    <INCIDENTID>1827190</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>GREENE</COUNTY>
-    <total>10</total>
-    <OutageTime>12/22/2026 01:34 PM</OutageTime>
-    <EstimateTime>12/23/2026 02:00 AM</EstimateTime>
   </Markers>
   <Counties>
     <County>AUGLAIZE</County>
@@ -60,7 +49,7 @@
   </Counties>
   <Counties>
     <County>GREENE</County>
-    <TotOut>9</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>HARDIN</County>
@@ -121,7 +110,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>10</TotalOut>
-    <Outageat>12/22/2026 10:50:31 PM</Outageat>
+    <TotalOut>1</TotalOut>
+    <Outageat>12/22/2026 11:05:31 PM</Outageat>
   </Message>
 </Incidents>
