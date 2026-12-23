@@ -1,18 +1,18 @@
 [
   {
     "id": 300009,
-    "lat": 39.9097842465284,
-    "lng": -84.177013705063,
+    "lat": 39.9100423465284,
+    "lng": -84.1766709384646,
     "customers_affected": 35,
     "county": "MONTGOMERY",
     "indicator": "T",
     "outage_time": "2026-12-23T05:45:00",
-    "estimate_time": "2026-12-23T11:00:00"
+    "estimate_time": "2026-12-23T12:00:00"
   },
   {
     "id": 1827245,
-    "lat": 39.7493413,
-    "lng": -84.2026520630387,
+    "lat": 39.7495994,
+    "lng": -84.202310157904,
     "customers_affected": 2,
     "county": "MONTGOMERY",
     "indicator": "D",
@@ -21,8 +21,8 @@
   },
   {
     "id": 1827246,
-    "lat": 39.75442764,
-    "lng": -84.2018082597634,
+    "lat": 39.75468574,
+    "lng": -84.201466327429,
     "customers_affected": 1,
     "county": "MONTGOMERY",
     "indicator": "D",
@@ -31,8 +31,8 @@
   },
   {
     "id": 1827255,
-    "lat": 39.89961559,
-    "lng": -84.199331496247,
+    "lat": 39.89987369,
+    "lng": -84.1989887844607,
     "customers_affected": 1,
     "county": "MONTGOMERY",
     "indicator": "D",
@@ -41,8 +41,8 @@
   },
   {
     "id": 1827265,
-    "lat": 39.96599835,
-    "lng": -84.2637060749729,
+    "lat": 39.96625645,
+    "lng": -84.2633630048393,
     "customers_affected": 1,
     "county": "MIAMI",
     "indicator": "D",
@@ -51,8 +51,8 @@
   },
   {
     "id": 1827271,
-    "lat": 40.33157184,
-    "lng": -83.9858862713064,
+    "lat": 40.33182994,
+    "lng": -83.985541205365,
     "customers_affected": 1,
     "county": "LOGAN",
     "indicator": "D",
@@ -61,12 +61,22 @@
   },
   {
     "id": 1827277,
-    "lat": 39.75149247,
-    "lng": -84.196420910297,
+    "lat": 39.75175057,
+    "lng": -84.1960789936596,
     "customers_affected": 1,
     "county": "MONTGOMERY",
     "indicator": "D",
     "outage_time": "2026-12-23T10:34:00",
     "estimate_time": "2026-12-23T14:00:00"
+  },
+  {
+    "id": 1827279,
+    "lat": 39.87773392,
+    "lng": -84.1080968095824,
+    "customers_affected": 1,
+    "county": "MONTGOMERY",
+    "indicator": "D",
+    "outage_time": "2026-12-23T10:57:00",
+    "estimate_time": null
   }
 ]
