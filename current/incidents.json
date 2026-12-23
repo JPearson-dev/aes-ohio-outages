@@ -1,8 +1,8 @@
 [
   {
     "id": 1827287,
-    "lat": 39.75564452,
-    "lng": -84.2731634944204,
+    "lat": 39.75794072,
+    "lng": -84.2701213860546,
     "customers_affected": 1,
     "county": "MONTGOMERY",
     "indicator": "D",
@@ -11,12 +11,22 @@
   },
   {
     "id": 1827294,
-    "lat": 39.69801359,
-    "lng": -84.4456186579566,
+    "lat": 39.70030979,
+    "lng": -84.4425792879298,
     "customers_affected": 4,
     "county": "MONTGOMERY",
     "indicator": "D",
     "outage_time": "2026-12-23T13:06:00",
-    "estimate_time": null
+    "estimate_time": "2026-12-23T15:00:00"
+  },
+  {
+    "id": 1827296,
+    "lat": 39.53628394,
+    "lng": -83.2304980022217,
+    "customers_affected": 1,
+    "county": "PICKAWAY",
+    "indicator": "D",
+    "outage_time": "2026-12-23T13:22:00",
+    "estimate_time": "2026-12-23T16:00:00"
   }
 ]
