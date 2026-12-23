@@ -1,16 +1,5 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
-  <Markers>
-    <LAT>39.53575884</LAT>
-    <LNG>-83.2311912799053</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1827296</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>PICKAWAY</COUNTY>
-    <total>1</total>
-    <OutageTime>12/23/2026 01:22 PM</OutageTime>
-    <EstimateTime>12/23/2026 04:00 PM</EstimateTime>
-  </Markers>
   <Counties>
     <County>AUGLAIZE</County>
     <TotOut>0</TotOut>
@@ -81,7 +70,7 @@
   </Counties>
   <Counties>
     <County>PICKAWAY</County>
-    <TotOut>1</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>PREBLE</County>
@@ -110,7 +99,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>1</TotalOut>
-    <Outageat>12/23/2026 2:20:33 PM</Outageat>
+    <TotalOut>0</TotalOut>
+    <Outageat>12/23/2026 2:35:32 PM</Outageat>
   </Message>
 </Incidents>
