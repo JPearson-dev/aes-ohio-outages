@@ -1,8 +1,8 @@
 [
   {
     "id": 300011,
-    "lat": 39.7765768981924,
-    "lng": -84.0038848034737,
+    "lat": 39.7778139981924,
+    "lng": -84.0022453201248,
     "customers_affected": 269,
     "county": "GREENE",
     "indicator": "T",
@@ -11,8 +11,8 @@
   },
   {
     "id": 1827305,
-    "lat": 39.8516811,
-    "lng": -84.0218221965406,
+    "lat": 39.8529182,
+    "lng": -84.0201807819083,
     "customers_affected": 1,
     "county": "GREENE",
     "indicator": "D",
@@ -20,19 +20,9 @@
     "estimate_time": "2026-12-23T22:00:00"
   },
   {
-    "id": 1827323,
-    "lat": 39.75722749,
-    "lng": -84.0053265205118,
-    "customers_affected": 98,
-    "county": "GREENE",
-    "indicator": "D",
-    "outage_time": "2026-12-23T18:39:00",
-    "estimate_time": "2026-12-23T21:00:00"
-  },
-  {
     "id": 1827324,
-    "lat": 39.69011542,
-    "lng": -84.0000880912161,
+    "lat": 39.69135252,
+    "lng": -83.9984508218794,
     "customers_affected": 20,
     "county": "GREENE",
     "indicator": "D",
@@ -41,8 +31,8 @@
   },
   {
     "id": 1827325,
-    "lat": 39.79457064,
-    "lng": -84.0071452632586,
+    "lat": 39.79580774,
+    "lng": -84.0055053178927,
     "customers_affected": 83,
     "county": "GREENE",
     "indicator": "D",
@@ -51,8 +41,8 @@
   },
   {
     "id": 1827329,
-    "lat": 39.78504971,
-    "lng": -84.1587358765368,
+    "lat": 39.78628681,
+    "lng": -84.1570961756893,
     "customers_affected": 4,
     "county": "MONTGOMERY",
     "indicator": "D",
@@ -61,8 +51,8 @@
   },
   {
     "id": 1827337,
-    "lat": 39.68365651,
-    "lng": -83.9538679457346,
+    "lat": 39.68489361,
+    "lng": -83.9522308413916,
     "customers_affected": 1,
     "county": "GREENE",
     "indicator": "D",
@@ -71,8 +61,8 @@
   },
   {
     "id": 1827338,
-    "lat": 39.79503147,
-    "lng": -84.0090792696602,
+    "lat": 39.79626857,
+    "lng": -84.0074393124561,
     "customers_affected": 1,
     "county": "GREENE",
     "indicator": "D",
@@ -81,8 +71,8 @@
   },
   {
     "id": 1827343,
-    "lat": 39.69875229,
-    "lng": -84.4446408761263,
+    "lat": 39.69998939,
+    "lng": -84.4430033860731,
     "customers_affected": 9,
     "county": "MONTGOMERY",
     "indicator": "D",
@@ -91,8 +81,8 @@
   },
   {
     "id": 1827346,
-    "lat": 39.87545283,
-    "lng": -84.5276315609995,
+    "lat": 39.87668993,
+    "lng": -84.5259895335099,
     "customers_affected": 2,
     "county": "PREBLE",
     "indicator": "D",
@@ -101,12 +91,22 @@
   },
   {
     "id": 1827352,
-    "lat": 40.41372573,
-    "lng": -84.7047978391508,
+    "lat": 40.41496283,
+    "lng": -84.7031417292982,
     "customers_affected": 37,
     "county": "MERCER",
     "indicator": "D",
     "outage_time": "2026-12-23T19:25:00",
     "estimate_time": "2026-12-23T22:00:00"
+  },
+  {
+    "id": 1827356,
+    "lat": 39.7906895,
+    "lng": -84.1122155487617,
+    "customers_affected": 1,
+    "county": "MONTGOMERY",
+    "indicator": "D",
+    "outage_time": "2026-12-23T20:40:00",
+    "estimate_time": null
   }
 ]
