@@ -1,35 +1,46 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.7793536981924</LAT>
-    <LNG>-84.0002048120718</LNG>
+    <LAT>39.7769328981924</LAT>
+    <LNG>-84.0034130097042</LNG>
     <TOTALCUSTS>187</TOTALCUSTS>
     <INCIDENTID>300011</INCIDENTID>
     <IND>T</IND>
     <COUNTY>GREENE</COUNTY>
-    <total>197</total>
+    <total>198</total>
     <OutageTime>12/23/2026 06:39 PM</OutageTime>
     <EstimateTime>12/23/2026 11:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.8544579</LAT>
-    <LNG>-84.0181378701717</LNG>
+    <LAT>39.8520371</LAT>
+    <LNG>-84.0213498470061</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1827305</INCIDENTID>
     <IND>D</IND>
     <COUNTY>GREENE</COUNTY>
-    <total>197</total>
+    <total>198</total>
     <OutageTime>12/23/2026 03:39 PM</OutageTime>
     <EstimateTime>12/24/2026 12:00 AM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.70152909</LAT>
-    <LNG>-84.4409653588846</LNG>
+    <LAT>39.79972988</LAT>
+    <LNG>-83.8546729953346</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1827366</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>GREENE</COUNTY>
+    <total>198</total>
+    <OutageTime>12/23/2026 10:36 PM</OutageTime>
+    <EstimateTime>12/24/2026 03:00 AM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.69910829</LAT>
+    <LNG>-84.4441696559671</LNG>
     <TOTALCUSTS>9</TOTALCUSTS>
     <INCIDENTID>1827343</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>197</total>
+    <total>198</total>
     <OutageTime>12/23/2026 07:07 PM</OutageTime>
     <EstimateTime>12/23/2026 11:00 PM</EstimateTime>
   </Markers>
@@ -71,7 +82,7 @@
   </Counties>
   <Counties>
     <County>GREENE</County>
-    <TotOut>188</TotOut>
+    <TotOut>189</TotOut>
   </Counties>
   <Counties>
     <County>HARDIN</County>
@@ -132,7 +143,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>197</TotalOut>
-    <Outageat>12/23/2026 10:35:32 PM</Outageat>
+    <TotalOut>198</TotalOut>
+    <Outageat>12/23/2026 10:50:33 PM</Outageat>
   </Message>
 </Incidents>
