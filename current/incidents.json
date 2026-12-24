@@ -1,8 +1,8 @@
 [
   {
     "id": 300011,
-    "lat": 39.7797986981924,
-    "lng": -83.99961506986,
+    "lat": 39.7788819981924,
+    "lng": -84.0008299388164,
     "customers_affected": 269,
     "county": "GREENE",
     "indicator": "T",
@@ -11,8 +11,8 @@
   },
   {
     "id": 1827305,
-    "lat": 39.8549029,
-    "lng": -84.0175474332536,
+    "lat": 39.8539862,
+    "lng": -84.0187637333049,
     "customers_affected": 1,
     "county": "GREENE",
     "indicator": "D",
@@ -21,8 +21,8 @@
   },
   {
     "id": 1827343,
-    "lat": 39.70197409,
-    "lng": -84.4403763336856,
+    "lat": 39.70105739,
+    "lng": -84.4415897255956,
     "customers_affected": 9,
     "county": "MONTGOMERY",
     "indicator": "D",
@@ -31,12 +31,22 @@
   },
   {
     "id": 1827352,
-    "lat": 40.41694753,
-    "lng": -84.7004848048584,
+    "lat": 40.41603083,
+    "lng": -84.7017119941736,
     "customers_affected": 37,
     "county": "MERCER",
     "indicator": "D",
     "outage_time": "2026-12-23T19:25:00",
     "estimate_time": "2026-12-23T22:00:00"
+  },
+  {
+    "id": 1827359,
+    "lat": 39.85735755,
+    "lng": -84.4290433445997,
+    "customers_affected": 1,
+    "county": "MONTGOMERY",
+    "indicator": "D",
+    "outage_time": "2026-12-23T21:36:00",
+    "estimate_time": "2026-12-24T01:00:00"
   }
 ]
