@@ -1,25 +1,36 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.7791044981924</LAT>
-    <LNG>-84.0005350677104</LNG>
+    <LAT>39.7779118981924</LAT>
+    <LNG>-84.0021155768382</LNG>
     <TOTALCUSTS>156</TOTALCUSTS>
     <INCIDENTID>300030</INCIDENTID>
     <IND>T</IND>
     <COUNTY>GREENE</COUNTY>
-    <total>189</total>
+    <total>190</total>
     <OutageTime>12/24/2026 10:55 AM</OutageTime>
-    <EstimateTime>12/24/2026 04:00 PM</EstimateTime>
+    <EstimateTime>12/24/2026 05:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.77297493</LAT>
-    <LNG>-84.1269567653734</LNG>
+    <LAT>39.77178233</LAT>
+    <LNG>-84.1285371228716</LNG>
     <TOTALCUSTS>33</TOTALCUSTS>
     <INCIDENTID>1827424</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>189</total>
+    <total>190</total>
     <OutageTime>12/24/2026 01:04 AM</OutageTime>
+    <EstimateTime>12/24/2026 06:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.6897038</LAT>
+    <LNG>-84.5000220447682</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1827513</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>PREBLE</COUNTY>
+    <total>190</total>
+    <OutageTime>12/24/2026 03:59 PM</OutageTime>
     <EstimateTime>12/24/2026 06:00 PM</EstimateTime>
   </Markers>
   <Counties>
@@ -96,7 +107,7 @@
   </Counties>
   <Counties>
     <County>PREBLE</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>ROSS</County>
@@ -121,7 +132,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>189</TotalOut>
-    <Outageat>12/24/2026 3:50:32 PM</Outageat>
+    <TotalOut>190</TotalOut>
+    <Outageat>12/24/2026 4:05:32 PM</Outageat>
   </Message>
 </Incidents>
