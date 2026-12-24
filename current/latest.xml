@@ -1,48 +1,37 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.7771731981924</LAT>
-    <LNG>-84.0030945489098</LNG>
+    <LAT>39.7765056981924</LAT>
+    <LNG>-84.0039791622276</LNG>
     <TOTALCUSTS>156</TOTALCUSTS>
     <INCIDENTID>300030</INCIDENTID>
     <IND>T</IND>
     <COUNTY>GREENE</COUNTY>
-    <total>192</total>
+    <total>191</total>
     <OutageTime>12/24/2026 10:55 AM</OutageTime>
-    <EstimateTime>12/24/2026 02:00 PM</EstimateTime>
+    <EstimateTime>12/24/2026 03:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.75885354</LAT>
-    <LNG>-84.1124729537183</LNG>
+    <LAT>39.75818604</LAT>
+    <LNG>-84.1133573134706</LNG>
     <TOTALCUSTS>2</TOTALCUSTS>
     <INCIDENTID>1827375</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>192</total>
+    <total>191</total>
     <OutageTime>12/24/2026 12:15 AM</OutageTime>
     <EstimateTime>12/24/2026 06:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.77104363</LAT>
-    <LNG>-84.1295160010234</LNG>
+    <LAT>39.77037613</LAT>
+    <LNG>-84.1304005294739</LNG>
     <TOTALCUSTS>33</TOTALCUSTS>
     <INCIDENTID>1827424</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>192</total>
+    <total>191</total>
     <OutageTime>12/24/2026 01:04 AM</OutageTime>
     <EstimateTime>12/24/2026 06:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.7700962</LAT>
-    <LNG>-84.4873483949224</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1827506</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>PREBLE</COUNTY>
-    <total>192</total>
-    <OutageTime>12/24/2026 12:57 PM</OutageTime>
-    <EstimateTime>12/24/2026 03:00 PM</EstimateTime>
   </Markers>
   <Counties>
     <County>AUGLAIZE</County>
@@ -118,7 +107,7 @@
   </Counties>
   <Counties>
     <County>PREBLE</County>
-    <TotOut>1</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>ROSS</County>
@@ -143,7 +132,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>192</TotalOut>
-    <Outageat>12/24/2026 1:50:35 PM</Outageat>
+    <TotalOut>191</TotalOut>
+    <Outageat>12/24/2026 2:05:31 PM</Outageat>
   </Message>
 </Incidents>
