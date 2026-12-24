@@ -1,8 +1,8 @@
 [
   {
     "id": 300011,
-    "lat": 39.7757758981924,
-    "lng": -84.004946339455,
+    "lat": 39.7787128981924,
+    "lng": -84.0010540408569,
     "customers_affected": 156,
     "county": "GREENE",
     "indicator": "T",
@@ -11,8 +11,8 @@
   },
   {
     "id": 1827305,
-    "lat": 39.8508801,
-    "lng": -84.0228849829931,
+    "lat": 39.8538171,
+    "lng": -84.0189880993337,
     "customers_affected": 1,
     "county": "GREENE",
     "indicator": "D",
@@ -21,8 +21,8 @@
   },
   {
     "id": 1827343,
-    "lat": 39.69795129,
-    "lng": -84.4457011214845,
+    "lat": 39.70088829,
+    "lng": -84.4418135551712,
     "customers_affected": 9,
     "county": "MONTGOMERY",
     "indicator": "D",
@@ -31,8 +31,8 @@
   },
   {
     "id": 1827366,
-    "lat": 39.79857288,
-    "lng": -83.856206872601,
+    "lat": 39.80150988,
+    "lng": -83.8523131841554,
     "customers_affected": 1,
     "county": "GREENE",
     "indicator": "D",
@@ -41,8 +41,8 @@
   },
   {
     "id": 1827371,
-    "lat": 39.51204456,
-    "lng": -83.8895020297499,
+    "lat": 39.51498156,
+    "lng": -83.8856256907186,
     "customers_affected": 22,
     "county": "CLINTON",
     "indicator": "D",
@@ -51,12 +51,22 @@
   },
   {
     "id": 1827374,
-    "lat": 40.25481755,
-    "lng": -84.3229159550537,
+    "lat": 40.25775455,
+    "lng": -84.3189941013052,
     "customers_affected": 12,
     "county": "SHELBY",
     "indicator": "D",
     "outage_time": "2026-12-23T23:09:00",
     "estimate_time": "2026-12-24T02:00:00"
+  },
+  {
+    "id": 1827375,
+    "lat": 39.76039324,
+    "lng": -84.1104330305565,
+    "customers_affected": 1,
+    "county": "MONTGOMERY",
+    "indicator": "D",
+    "outage_time": "2026-12-24T00:15:00",
+    "estimate_time": null
   }
 ]
