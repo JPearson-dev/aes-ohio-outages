@@ -1,19 +1,19 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.83578442</LAT>
-    <LNG>-84.1934860395275</LNG>
-    <TOTALCUSTS>37</TOTALCUSTS>
-    <INCIDENTID>1827624</INCIDENTID>
+    <LAT>39.70447011</LAT>
+    <LNG>-84.1557918799223</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1827627</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
     <total>49</total>
-    <OutageTime>12/25/2026 01:35 PM</OutageTime>
-    <EstimateTime>12/25/2026 04:00 PM</EstimateTime>
+    <OutageTime>12/25/2026 03:07 PM</OutageTime>
+    <EstimateTime>12/25/2026 05:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.83657736</LAT>
-    <LNG>-84.2082964425134</LNG>
+    <LAT>39.83743176</LAT>
+    <LNG>-84.2071630567804</LNG>
     <TOTALCUSTS>11</TOTALCUSTS>
     <INCIDENTID>1827614</INCIDENTID>
     <IND>D</IND>
@@ -23,14 +23,14 @@
     <EstimateTime>12/25/2026 05:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.85762701</LAT>
-    <LNG>-84.6167573976094</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1827625</INCIDENTID>
+    <LAT>39.83663882</LAT>
+    <LNG>-84.1923526678938</LNG>
+    <TOTALCUSTS>37</TOTALCUSTS>
+    <INCIDENTID>1827624</INCIDENTID>
     <IND>D</IND>
-    <COUNTY>PREBLE</COUNTY>
+    <COUNTY>MONTGOMERY</COUNTY>
     <total>49</total>
-    <OutageTime>12/25/2026 01:44 PM</OutageTime>
+    <OutageTime>12/25/2026 01:35 PM</OutageTime>
     <EstimateTime>12/25/2026 04:00 PM</EstimateTime>
   </Markers>
   <Counties>
@@ -99,7 +99,7 @@
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
-    <TotOut>48</TotOut>
+    <TotOut>49</TotOut>
   </Counties>
   <Counties>
     <County>PICKAWAY</County>
@@ -107,7 +107,7 @@
   </Counties>
   <Counties>
     <County>PREBLE</County>
-    <TotOut>1</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>ROSS</County>
@@ -133,6 +133,6 @@
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
     <TotalOut>49</TotalOut>
-    <Outageat>12/25/2026 3:05:32 PM</Outageat>
+    <Outageat>12/25/2026 3:20:32 PM</Outageat>
   </Message>
 </Incidents>
