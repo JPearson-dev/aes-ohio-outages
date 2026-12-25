@@ -1,8 +1,8 @@
 [
   {
     "id": 1827541,
-    "lat": 39.63641988,
-    "lng": -84.249598719494,
+    "lat": 39.63624188,
+    "lng": -84.2498340909094,
     "customers_affected": 4,
     "county": "MONTGOMERY",
     "indicator": "D",
@@ -11,22 +11,32 @@
   },
   {
     "id": 1827560,
-    "lat": 40.11355967,
-    "lng": -84.582380761898,
+    "lat": 40.11338167,
+    "lng": -84.5826179041153,
     "customers_affected": 191,
     "county": "DARKE",
     "indicator": "D",
     "outage_time": "2026-12-25T03:04:00",
-    "estimate_time": null
+    "estimate_time": "2026-12-25T06:00:00"
   },
   {
     "id": 1827568,
-    "lat": 40.49236874,
-    "lng": -84.5975356038442,
+    "lat": 40.49219074,
+    "lng": -84.597774183632,
     "customers_affected": 1156,
     "county": "MERCER",
     "indicator": "D",
     "outage_time": "2026-12-25T03:02:00",
-    "estimate_time": null
+    "estimate_time": "2026-12-25T05:00:00"
+  },
+  {
+    "id": 1827569,
+    "lat": 40.11268145,
+    "lng": -84.5814324555288,
+    "customers_affected": 1,
+    "county": "DARKE",
+    "indicator": "D",
+    "outage_time": "2026-12-25T03:15:00",
+    "estimate_time": "2026-12-25T07:00:00"
   }
 ]
