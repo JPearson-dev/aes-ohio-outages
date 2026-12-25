@@ -1,8 +1,8 @@
 [
   {
     "id": 1827560,
-    "lat": 40.11034677,
-    "lng": -84.5866611789207,
+    "lat": 40.11031117,
+    "lng": -84.5867086073642,
     "customers_affected": 4,
     "county": "DARKE",
     "indicator": "D",
@@ -11,12 +11,22 @@
   },
   {
     "id": 1827568,
-    "lat": 40.48915584,
-    "lng": -84.6018419690138,
+    "lat": 40.48912024,
+    "lng": -84.6018896849713,
     "customers_affected": 343,
     "county": "MERCER",
     "indicator": "D",
     "outage_time": "2026-12-25T03:02:00",
-    "estimate_time": "2026-12-25T08:00:00"
+    "estimate_time": "2026-12-25T09:00:00"
+  },
+  {
+    "id": 1827575,
+    "lat": 40.401611,
+    "lng": -84.5826088151431,
+    "customers_affected": 1,
+    "county": "MERCER",
+    "indicator": "D",
+    "outage_time": "2026-12-25T07:06:00",
+    "estimate_time": "2026-12-25T11:00:00"
   }
 ]
