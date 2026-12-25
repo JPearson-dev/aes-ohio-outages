@@ -1,37 +1,59 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.59526505</LAT>
-    <LNG>-84.1473688926349</LNG>
+    <LAT>39.59285315</LAT>
+    <LNG>-84.150556159505</LNG>
     <TOTALCUSTS>3</TOTALCUSTS>
     <INCIDENTID>1827623</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>18</total>
+    <total>57</total>
     <OutageTime>12/25/2026 01:20 PM</OutageTime>
     <EstimateTime>12/25/2026 03:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.83959446</LAT>
-    <LNG>-84.2042941741439</LNG>
-    <TOTALCUSTS>10</TOTALCUSTS>
-    <INCIDENTID>1827614</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MONTGOMERY</COUNTY>
-    <total>18</total>
-    <OutageTime>12/25/2026 12:54 PM</OutageTime>
-    <EstimateTime>12/25/2026 03:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.83807386</LAT>
-    <LNG>-84.2292273515389</LNG>
+    <LAT>39.83566196</LAT>
+    <LNG>-84.2324267286904</LNG>
     <TOTALCUSTS>5</TOTALCUSTS>
     <INCIDENTID>1827604</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>18</total>
+    <total>57</total>
     <OutageTime>12/25/2026 12:11 PM</OutageTime>
     <EstimateTime>12/25/2026 04:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.83638962</LAT>
+    <LNG>-84.1926832346203</LNG>
+    <TOTALCUSTS>38</TOTALCUSTS>
+    <INCIDENTID>1827624</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>57</total>
+    <OutageTime>12/25/2026 01:35 PM</OutageTime>
+    <EstimateTime>12/25/2026 04:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.83718256</LAT>
+    <LNG>-84.2074936276192</LNG>
+    <TOTALCUSTS>10</TOTALCUSTS>
+    <INCIDENTID>1827614</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>57</total>
+    <OutageTime>12/25/2026 12:54 PM</OutageTime>
+    <EstimateTime>12/25/2026 03:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.85823221</LAT>
+    <LNG>-84.615954317447</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1827625</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>PREBLE</COUNTY>
+    <total>57</total>
+    <OutageTime>12/25/2026 01:44 PM</OutageTime>
+    <EstimateTime>null</EstimateTime>
   </Markers>
   <Counties>
     <County>AUGLAIZE</County>
@@ -99,7 +121,7 @@
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
-    <TotOut>18</TotOut>
+    <TotOut>56</TotOut>
   </Counties>
   <Counties>
     <County>PICKAWAY</County>
@@ -107,7 +129,7 @@
   </Counties>
   <Counties>
     <County>PREBLE</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>ROSS</County>
@@ -132,7 +154,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>18</TotalOut>
-    <Outageat>12/25/2026 1:35:33 PM</Outageat>
+    <TotalOut>57</TotalOut>
+    <Outageat>12/25/2026 1:50:32 PM</Outageat>
   </Message>
 </Incidents>
