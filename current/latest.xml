@@ -1,13 +1,35 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.63490688</LAT>
-    <LNG>-84.2515993765248</LNG>
+    <LAT>40.11355967</LAT>
+    <LNG>-84.582380761898</LNG>
+    <TOTALCUSTS>191</TOTALCUSTS>
+    <INCIDENTID>1827560</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>DARKE</COUNTY>
+    <total>1351</total>
+    <OutageTime>12/25/2026 03:04 AM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>40.49236874</LAT>
+    <LNG>-84.5975356038442</LNG>
+    <TOTALCUSTS>1156</TOTALCUSTS>
+    <INCIDENTID>1827568</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MERCER</COUNTY>
+    <total>1351</total>
+    <OutageTime>12/25/2026 03:02 AM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.63641988</LAT>
+    <LNG>-84.249598719494</LNG>
     <TOTALCUSTS>4</TOTALCUSTS>
     <INCIDENTID>1827541</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>4</total>
+    <total>1351</total>
     <OutageTime>12/25/2026 02:41 AM</OutageTime>
     <EstimateTime>12/25/2026 05:00 AM</EstimateTime>
   </Markers>
@@ -37,7 +59,7 @@
   </Counties>
   <Counties>
     <County>DARKE</County>
-    <TotOut>0</TotOut>
+    <TotOut>191</TotOut>
   </Counties>
   <Counties>
     <County>DELAWARE</County>
@@ -69,7 +91,7 @@
   </Counties>
   <Counties>
     <County>MERCER</County>
-    <TotOut>0</TotOut>
+    <TotOut>1156</TotOut>
   </Counties>
   <Counties>
     <County>MIAMI</County>
@@ -110,7 +132,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>4</TotalOut>
-    <Outageat>12/25/2026 3:05:32 AM</Outageat>
+    <TotalOut>1351</TotalOut>
+    <Outageat>12/25/2026 3:20:32 AM</Outageat>
   </Message>
 </Incidents>
