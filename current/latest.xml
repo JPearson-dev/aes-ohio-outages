@@ -1,48 +1,59 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.70494181</LAT>
-    <LNG>-84.1551674573024</LNG>
+    <LAT>40.22478916</LAT>
+    <LNG>-84.621150653557</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1827627</INCIDENTID>
+    <INCIDENTID>1827633</INCIDENTID>
     <IND>D</IND>
-    <COUNTY>MONTGOMERY</COUNTY>
-    <total>50</total>
+    <COUNTY>DARKE</COUNTY>
+    <total>52</total>
+    <OutageTime>12/25/2026 03:42 PM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>40.51834796</LAT>
+    <LNG>-83.6602451542646</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1827626</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>LOGAN</COUNTY>
+    <total>52</total>
     <OutageTime>12/25/2026 03:07 PM</OutageTime>
-    <EstimateTime>12/25/2026 05:00 PM</EstimateTime>
+    <EstimateTime>null</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.83872929</LAT>
-    <LNG>-84.2051492374967</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1827631</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MONTGOMERY</COUNTY>
-    <total>50</total>
-    <OutageTime>12/25/2026 03:29 PM</OutageTime>
-    <EstimateTime>12/25/2026 06:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.83790346</LAT>
-    <LNG>-84.206537333407</LNG>
-    <TOTALCUSTS>11</TOTALCUSTS>
-    <INCIDENTID>1827614</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MONTGOMERY</COUNTY>
-    <total>50</total>
-    <OutageTime>12/25/2026 12:54 PM</OutageTime>
-    <EstimateTime>12/25/2026 05:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.83711052</LAT>
-    <LNG>-84.1917269523044</LNG>
+    <LAT>39.83955802</LAT>
+    <LNG>-84.1884803148119</LNG>
     <TOTALCUSTS>37</TOTALCUSTS>
     <INCIDENTID>1827624</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>50</total>
+    <total>52</total>
     <OutageTime>12/25/2026 01:35 PM</OutageTime>
     <EstimateTime>12/25/2026 04:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.70738931</LAT>
+    <LNG>-84.1519275286138</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1827627</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>52</total>
+    <OutageTime>12/25/2026 03:07 PM</OutageTime>
+    <EstimateTime>12/25/2026 05:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.84035096</LAT>
+    <LNG>-84.2032906555261</LNG>
+    <TOTALCUSTS>12</TOTALCUSTS>
+    <INCIDENTID>1827614</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>52</total>
+    <OutageTime>12/25/2026 12:54 PM</OutageTime>
+    <EstimateTime>12/25/2026 05:00 PM</EstimateTime>
   </Markers>
   <Counties>
     <County>AUGLAIZE</County>
@@ -70,7 +81,7 @@
   </Counties>
   <Counties>
     <County>DARKE</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>DELAWARE</County>
@@ -94,7 +105,7 @@
   </Counties>
   <Counties>
     <County>LOGAN</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>MADISON</County>
@@ -143,7 +154,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>50</TotalOut>
-    <Outageat>12/25/2026 3:35:32 PM</Outageat>
+    <TotalOut>52</TotalOut>
+    <Outageat>12/25/2026 3:50:32 PM</Outageat>
   </Message>
 </Incidents>
