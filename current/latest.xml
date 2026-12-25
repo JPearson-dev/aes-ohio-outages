@@ -1,13 +1,24 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>40.11242047</LAT>
-    <LNG>-84.5838984720889</LNG>
+    <LAT>40.16363871</LAT>
+    <LNG>-83.6179784558519</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1827600</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>CHAMPAIGN</COUNTY>
+    <total>5</total>
+    <OutageTime>12/25/2026 11:20 AM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>40.11305237</LAT>
+    <LNG>-84.5830566172174</LNG>
     <TOTALCUSTS>4</TOTALCUSTS>
     <INCIDENTID>1827560</INCIDENTID>
     <IND>D</IND>
     <COUNTY>DARKE</COUNTY>
-    <total>4</total>
+    <total>5</total>
     <OutageTime>12/25/2026 03:04 AM</OutageTime>
     <EstimateTime>12/25/2026 12:00 PM</EstimateTime>
   </Markers>
@@ -25,7 +36,7 @@
   </Counties>
   <Counties>
     <County>CHAMPAIGN</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>CLARK</County>
@@ -110,7 +121,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>4</TotalOut>
-    <Outageat>12/25/2026 11:35:32 AM</Outageat>
+    <TotalOut>5</TotalOut>
+    <Outageat>12/25/2026 11:50:32 AM</Outageat>
   </Message>
 </Incidents>
