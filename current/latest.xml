@@ -1,26 +1,48 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>40.50948739</LAT>
-    <LNG>-84.5259015498402</LNG>
+    <LAT>40.50843719</LAT>
+    <LNG>-84.5273095862622</LNG>
     <TOTALCUSTS>6</TOTALCUSTS>
     <INCIDENTID>1827672</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MERCER</COUNTY>
-    <total>7</total>
+    <total>9</total>
     <OutageTime>12/26/2026 02:42 PM</OutageTime>
     <EstimateTime>12/26/2026 05:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>40.03382225</LAT>
-    <LNG>-84.2037420461381</LNG>
+    <LAT>40.03277205</LAT>
+    <LNG>-84.2051394488374</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1827671</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MIAMI</COUNTY>
-    <total>7</total>
+    <total>9</total>
     <OutageTime>12/26/2026 02:46 PM</OutageTime>
     <EstimateTime>12/26/2026 05:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.68924954</LAT>
+    <LNG>-84.6688035435482</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1827678</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>PREBLE</COUNTY>
+    <total>9</total>
+    <OutageTime>12/26/2026 04:29 PM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.71788523</LAT>
+    <LNG>-84.5036713090852</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1827676</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>PREBLE</COUNTY>
+    <total>9</total>
+    <OutageTime>12/26/2026 04:10 PM</OutageTime>
+    <EstimateTime>12/26/2026 07:00 PM</EstimateTime>
   </Markers>
   <Counties>
     <County>AUGLAIZE</County>
@@ -96,7 +118,7 @@
   </Counties>
   <Counties>
     <County>PREBLE</County>
-    <TotOut>0</TotOut>
+    <TotOut>2</TotOut>
   </Counties>
   <Counties>
     <County>ROSS</County>
@@ -121,7 +143,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>7</TotalOut>
-    <Outageat>12/26/2026 4:20:33 PM</Outageat>
+    <TotalOut>9</TotalOut>
+    <Outageat>12/26/2026 4:35:32 PM</Outageat>
   </Message>
 </Incidents>

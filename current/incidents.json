@@ -1,8 +1,8 @@
 [
   {
     "id": 1827671,
-    "lat": 40.03382225,
-    "lng": -84.2037420461381,
+    "lat": 40.03277205,
+    "lng": -84.2051394488374,
     "customers_affected": 1,
     "county": "MIAMI",
     "indicator": "D",
@@ -11,12 +11,32 @@
   },
   {
     "id": 1827672,
-    "lat": 40.50948739,
-    "lng": -84.5259015498402,
+    "lat": 40.50843719,
+    "lng": -84.5273095862622,
     "customers_affected": 6,
     "county": "MERCER",
     "indicator": "D",
     "outage_time": "2026-12-26T14:42:00",
     "estimate_time": "2026-12-26T17:00:00"
+  },
+  {
+    "id": 1827676,
+    "lat": 39.71788523,
+    "lng": -84.5036713090852,
+    "customers_affected": 1,
+    "county": "PREBLE",
+    "indicator": "D",
+    "outage_time": "2026-12-26T16:10:00",
+    "estimate_time": "2026-12-26T19:00:00"
+  },
+  {
+    "id": 1827678,
+    "lat": 39.68924954,
+    "lng": -84.6688035435482,
+    "customers_affected": 1,
+    "county": "PREBLE",
+    "indicator": "D",
+    "outage_time": "2026-12-26T16:29:00",
+    "estimate_time": null
   }
 ]
