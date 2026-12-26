@@ -1,26 +1,37 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.89225835</LAT>
-    <LNG>-84.0343688370424</LNG>
+    <LAT>39.89301485</LAT>
+    <LNG>-84.0333644947559</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1827645</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MIAMI</COUNTY>
-    <total>4</total>
+    <total>5</total>
     <OutageTime>12/25/2026 11:13 PM</OutageTime>
     <EstimateTime>null</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.84080848</LAT>
-    <LNG>-84.1997231729513</LNG>
+    <LAT>39.84156498</LAT>
+    <LNG>-84.1987196418055</LNG>
     <TOTALCUSTS>3</TOTALCUSTS>
     <INCIDENTID>1827635</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>4</total>
+    <total>5</total>
     <OutageTime>12/25/2026 03:56 PM</OutageTime>
     <EstimateTime>12/26/2026 02:00 AM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.85109417</LAT>
+    <LNG>-84.2937831429448</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1827646</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>5</total>
+    <OutageTime>12/26/2026 12:23 AM</OutageTime>
+    <EstimateTime>12/26/2026 04:00 AM</EstimateTime>
   </Markers>
   <Counties>
     <County>AUGLAIZE</County>
@@ -88,7 +99,7 @@
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
-    <TotOut>3</TotOut>
+    <TotOut>4</TotOut>
   </Counties>
   <Counties>
     <County>PICKAWAY</County>
@@ -121,7 +132,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>4</TotalOut>
-    <Outageat>12/26/2026 12:20:31 AM</Outageat>
+    <TotalOut>5</TotalOut>
+    <Outageat>12/26/2026 12:35:33 AM</Outageat>
   </Message>
 </Incidents>
