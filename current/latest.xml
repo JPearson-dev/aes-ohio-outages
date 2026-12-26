@@ -1,47 +1,25 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.5479775</LAT>
-    <LNG>-83.4178220647601</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1827640</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>FAYETTE</COUNTY>
-    <total>12</total>
-    <OutageTime>12/25/2026 06:54 PM</OutageTime>
-    <EstimateTime>12/25/2026 09:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.83622942</LAT>
-    <LNG>-84.1928957418016</LNG>
-    <TOTALCUSTS>7</TOTALCUSTS>
-    <INCIDENTID>1827624</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MONTGOMERY</COUNTY>
-    <total>12</total>
-    <OutageTime>12/25/2026 01:35 PM</OutageTime>
-    <EstimateTime>12/26/2026 01:00 AM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.83781808</LAT>
-    <LNG>-84.2036900725391</LNG>
+    <LAT>39.83778248</LAT>
+    <LNG>-84.2037372975342</LNG>
     <TOTALCUSTS>3</TOTALCUSTS>
     <INCIDENTID>1827635</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>12</total>
+    <total>10</total>
     <OutageTime>12/25/2026 03:56 PM</OutageTime>
     <EstimateTime>12/25/2026 10:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.70406071</LAT>
-    <LNG>-84.1563338316302</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1827627</INCIDENTID>
+    <LAT>39.83619382</LAT>
+    <LNG>-84.1929429656197</LNG>
+    <TOTALCUSTS>7</TOTALCUSTS>
+    <INCIDENTID>1827624</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>12</total>
-    <OutageTime>12/25/2026 03:07 PM</OutageTime>
+    <total>10</total>
+    <OutageTime>12/25/2026 01:35 PM</OutageTime>
     <EstimateTime>12/26/2026 01:00 AM</EstimateTime>
   </Markers>
   <Counties>
@@ -78,7 +56,7 @@
   </Counties>
   <Counties>
     <County>FAYETTE</County>
-    <TotOut>1</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>GREENE</County>
@@ -110,7 +88,7 @@
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
-    <TotOut>11</TotOut>
+    <TotOut>10</TotOut>
   </Counties>
   <Counties>
     <County>PICKAWAY</County>
@@ -143,7 +121,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>12</TotalOut>
-    <Outageat>12/25/2026 9:20:34 PM</Outageat>
+    <TotalOut>10</TotalOut>
+    <Outageat>12/25/2026 9:35:36 PM</Outageat>
   </Message>
 </Incidents>
