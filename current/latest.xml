@@ -1,5 +1,27 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
+  <Markers>
+    <LAT>40.51158779</LAT>
+    <LNG>-84.5230854769962</LNG>
+    <TOTALCUSTS>6</TOTALCUSTS>
+    <INCIDENTID>1827672</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MERCER</COUNTY>
+    <total>7</total>
+    <OutageTime>12/26/2026 02:42 PM</OutageTime>
+    <EstimateTime>12/26/2026 05:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>40.03592265</LAT>
+    <LNG>-84.2009472407396</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1827671</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MIAMI</COUNTY>
+    <total>7</total>
+    <OutageTime>12/26/2026 02:46 PM</OutageTime>
+    <EstimateTime>12/26/2026 05:00 PM</EstimateTime>
+  </Markers>
   <Counties>
     <County>AUGLAIZE</County>
     <TotOut>0</TotOut>
@@ -58,11 +80,11 @@
   </Counties>
   <Counties>
     <County>MERCER</County>
-    <TotOut>0</TotOut>
+    <TotOut>6</TotOut>
   </Counties>
   <Counties>
     <County>MIAMI</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
@@ -99,7 +121,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>0</TotalOut>
-    <Outageat>12/26/2026 2:50:32 PM</Outageat>
+    <TotalOut>7</TotalOut>
+    <Outageat>12/26/2026 3:05:34 PM</Outageat>
   </Message>
 </Incidents>
