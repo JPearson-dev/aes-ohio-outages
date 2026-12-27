@@ -1,80 +1,69 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>40.12505389</LAT>
-    <LNG>-83.744479073413</LNG>
+    <LAT>40.12543659</LAT>
+    <LNG>-83.7439691269167</LNG>
     <TOTALCUSTS>17</TOTALCUSTS>
     <INCIDENTID>1827726</INCIDENTID>
     <IND>D</IND>
     <COUNTY>CHAMPAIGN</COUNTY>
-    <total>58</total>
+    <total>45</total>
     <OutageTime>12/27/2026 09:08 AM</OutageTime>
-    <EstimateTime>null</EstimateTime>
+    <EstimateTime>12/27/2026 12:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>40.13419073</LAT>
-    <LNG>-84.620023778339</LNG>
+    <LAT>40.13457343</LAT>
+    <LNG>-84.6195137579672</LNG>
     <TOTALCUSTS>13</TOTALCUSTS>
     <INCIDENTID>1827723</INCIDENTID>
     <IND>D</IND>
     <COUNTY>DARKE</COUNTY>
-    <total>58</total>
+    <total>45</total>
     <OutageTime>12/27/2026 09:10 AM</OutageTime>
-    <EstimateTime>null</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.76769025</LAT>
-    <LNG>-84.1682842662499</LNG>
-    <TOTALCUSTS>13</TOTALCUSTS>
-    <INCIDENTID>1827711</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MONTGOMERY</COUNTY>
-    <total>58</total>
-    <OutageTime>12/27/2026 08:08 AM</OutageTime>
-    <EstimateTime>12/27/2026 10:00 AM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.70856749</LAT>
-    <LNG>-84.6865557320319</LNG>
-    <TOTALCUSTS>2</TOTALCUSTS>
-    <INCIDENTID>1827709</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>PREBLE</COUNTY>
-    <total>58</total>
-    <OutageTime>12/27/2026 08:06 AM</OutageTime>
     <EstimateTime>12/27/2026 11:00 AM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.69182164</LAT>
-    <LNG>-84.6653995021757</LNG>
+    <LAT>39.67906634</LAT>
+    <LNG>-84.1915716717734</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1827725</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>45</total>
+    <OutageTime>12/27/2026 09:17 AM</OutageTime>
+    <EstimateTime>12/27/2026 11:00 AM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.69220434</LAT>
+    <LNG>-84.6648930185113</LNG>
     <TOTALCUSTS>2</TOTALCUSTS>
     <INCIDENTID>1827712</INCIDENTID>
     <IND>D</IND>
     <COUNTY>PREBLE</COUNTY>
-    <total>58</total>
+    <total>45</total>
     <OutageTime>12/27/2026 08:13 AM</OutageTime>
     <EstimateTime>12/27/2026 11:00 AM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>40.31860619</LAT>
-    <LNG>-84.1420200347941</LNG>
+    <LAT>39.70895019</LAT>
+    <LNG>-84.6860491159629</LNG>
+    <TOTALCUSTS>2</TOTALCUSTS>
+    <INCIDENTID>1827709</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>PREBLE</COUNTY>
+    <total>45</total>
+    <OutageTime>12/27/2026 08:06 AM</OutageTime>
+    <EstimateTime>12/27/2026 11:00 AM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>40.31898889</LAT>
+    <LNG>-84.1415085157851</LNG>
     <TOTALCUSTS>10</TOTALCUSTS>
     <INCIDENTID>1827719</INCIDENTID>
     <IND>D</IND>
     <COUNTY>SHELBY</COUNTY>
-    <total>58</total>
+    <total>45</total>
     <OutageTime>12/27/2026 08:37 AM</OutageTime>
-    <EstimateTime>12/27/2026 11:00 AM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>40.24465562</LAT>
-    <LNG>-83.3477678935914</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1827717</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>UNION</COUNTY>
-    <total>58</total>
-    <OutageTime>12/27/2026 08:39 AM</OutageTime>
     <EstimateTime>12/27/2026 11:00 AM</EstimateTime>
   </Markers>
   <Counties>
@@ -143,7 +132,7 @@
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
-    <TotOut>13</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>PICKAWAY</County>
@@ -163,7 +152,7 @@
   </Counties>
   <Counties>
     <County>UNION</County>
-    <TotOut>1</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>VAN WERT</County>
@@ -176,7 +165,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>58</TotalOut>
-    <Outageat>12/27/2026 9:20:32 AM</Outageat>
+    <TotalOut>45</TotalOut>
+    <Outageat>12/27/2026 9:35:32 AM</Outageat>
   </Message>
 </Incidents>
