@@ -1,8 +1,8 @@
 [
   {
     "id": 1827703,
-    "lat": 39.63791446,
-    "lng": -84.1663714254156,
+    "lat": 39.63981906,
+    "lng": -84.163852814103,
     "customers_affected": 55,
     "county": "MONTGOMERY",
     "indicator": "D",
@@ -11,8 +11,8 @@
   },
   {
     "id": 1827706,
-    "lat": 39.84731415,
-    "lng": -84.0539619065777,
+    "lat": 39.84921875,
+    "lng": -84.0514350362435,
     "customers_affected": 2,
     "county": "MONTGOMERY",
     "indicator": "D",
@@ -21,8 +21,8 @@
   },
   {
     "id": 1827707,
-    "lat": 39.70089499,
-    "lng": -84.0692338898371,
+    "lat": 39.70279959,
+    "lng": -84.06671280393,
     "customers_affected": 18,
     "county": "GREENE",
     "indicator": "D",
@@ -31,9 +31,9 @@
   },
   {
     "id": 1827709,
-    "lat": 39.70629799,
-    "lng": -84.6895600831389,
-    "customers_affected": 1,
+    "lat": 39.70820259,
+    "lng": -84.6870387845629,
+    "customers_affected": 2,
     "county": "PREBLE",
     "indicator": "D",
     "outage_time": "2026-12-27T08:06:00",
@@ -41,8 +41,8 @@
   },
   {
     "id": 1827711,
-    "lat": 39.76542075,
-    "lng": -84.1712913950156,
+    "lat": 39.76732535,
+    "lng": -84.1687677653848,
     "customers_affected": 13,
     "county": "MONTGOMERY",
     "indicator": "D",
@@ -51,8 +51,8 @@
   },
   {
     "id": 1827712,
-    "lat": 39.68955214,
-    "lng": -84.6684030680926,
+    "lat": 39.69145674,
+    "lng": -84.6658824284604,
     "customers_affected": 2,
     "county": "PREBLE",
     "indicator": "D",
@@ -61,8 +61,8 @@
   },
   {
     "id": 1827717,
-    "lat": 40.24238612,
-    "lng": -83.3507977462046,
+    "lat": 40.24429072,
+    "lng": -83.3482550463646,
     "customers_affected": 1,
     "county": "UNION",
     "indicator": "D",
@@ -70,23 +70,23 @@
     "estimate_time": "2026-12-27T11:00:00"
   },
   {
-    "id": 1827718,
-    "lat": 40.31630814,
-    "lng": -84.1451910178403,
-    "customers_affected": 1,
-    "county": "SHELBY",
-    "indicator": "D",
-    "outage_time": "2026-12-27T08:42:00",
-    "estimate_time": null
-  },
-  {
     "id": 1827719,
-    "lat": 40.31633669,
-    "lng": -84.1450534614754,
-    "customers_affected": 9,
+    "lat": 40.31824129,
+    "lng": -84.1425077622213,
+    "customers_affected": 10,
     "county": "SHELBY",
     "indicator": "D",
     "outage_time": "2026-12-27T08:37:00",
+    "estimate_time": "2026-12-27T11:00:00"
+  },
+  {
+    "id": 1827720,
+    "lat": 39.90631963,
+    "lng": -84.1609779973816,
+    "customers_affected": 1,
+    "county": "MONTGOMERY",
+    "indicator": "D",
+    "outage_time": "2026-12-27T08:51:00",
     "estimate_time": null
   }
 ]
