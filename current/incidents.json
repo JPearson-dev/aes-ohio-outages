@@ -1,22 +1,32 @@
 [
   {
     "id": 1827740,
-    "lat": 40.16106343,
-    "lng": -84.3596244183081,
+    "lat": 40.16058283,
+    "lng": -84.3602651995956,
     "customers_affected": 1,
     "county": "MIAMI",
     "indicator": "D",
     "outage_time": "2026-12-27T13:10:00",
-    "estimate_time": null
+    "estimate_time": "2026-12-27T16:00:00"
   },
   {
     "id": 1827742,
-    "lat": 39.6891073,
-    "lng": -84.2943858257246,
+    "lat": 39.6886267,
+    "lng": -84.2950218650861,
     "customers_affected": 1,
     "county": "MONTGOMERY",
     "indicator": "D",
     "outage_time": "2026-12-27T13:15:00",
+    "estimate_time": null
+  },
+  {
+    "id": 1827743,
+    "lat": 39.67648534,
+    "lng": -84.1949867918045,
+    "customers_affected": 1,
+    "county": "MONTGOMERY",
+    "indicator": "D",
+    "outage_time": "2026-12-27T13:30:00",
     "estimate_time": null
   }
 ]
