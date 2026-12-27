@@ -1,8 +1,19 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>40.16090323</LAT>
-    <LNG>-84.3598380120706</LNG>
+    <LAT>39.68726894</LAT>
+    <LNG>-83.9820769390204</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1827745</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>GREENE</COUNTY>
+    <total>3</total>
+    <OutageTime>12/27/2026 01:51 PM</OutageTime>
+    <EstimateTime>12/27/2026 04:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>40.16294133</LAT>
+    <LNG>-84.3571206247587</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1827740</INCIDENTID>
     <IND>D</IND>
@@ -12,8 +23,8 @@
     <EstimateTime>12/27/2026 04:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.67680574</LAT>
-    <LNG>-84.1945628458696</LNG>
+    <LAT>39.67884384</LAT>
+    <LNG>-84.1918660786727</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1827743</INCIDENTID>
     <IND>D</IND>
@@ -21,17 +32,6 @@
     <total>3</total>
     <OutageTime>12/27/2026 01:30 PM</OutageTime>
     <EstimateTime>12/27/2026 04:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.6889471</LAT>
-    <LNG>-84.2945978388451</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1827742</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MONTGOMERY</COUNTY>
-    <total>3</total>
-    <OutageTime>12/27/2026 01:15 PM</OutageTime>
-    <EstimateTime>null</EstimateTime>
   </Markers>
   <Counties>
     <County>AUGLAIZE</County>
@@ -71,7 +71,7 @@
   </Counties>
   <Counties>
     <County>GREENE</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>HARDIN</County>
@@ -99,7 +99,7 @@
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
-    <TotOut>2</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>PICKAWAY</County>
@@ -133,6 +133,6 @@
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
     <TotalOut>3</TotalOut>
-    <Outageat>12/27/2026 1:50:31 PM</Outageat>
+    <Outageat>12/27/2026 2:05:32 PM</Outageat>
   </Message>
 </Incidents>
