@@ -10,10 +10,17 @@
 
 ### Map boundaries
 
-`npm run build-geo` (from `site/`) rebuilds `site/public/geo/aes-ohio-territory.geojson`, the AES Ohio territory outline the map draws, from PUCO's service-area data (see [maps.md](maps.md)). It needs network access to `tims.dot.state.oh.us` and runs mapshaper through `npx`. The **Build Map Boundaries** workflow runs the same script in CI and commits the result; that's the usual way to refresh it.
+`npm run build-geo` (from `site/`) rebuilds both outlines the map draws, in `site/public/geo/` (see [maps.md](maps.md)). The **Build Map Boundaries** workflow runs the same command in CI and commits the result. To rebuild just one:
 
-* `--input <file>` skips the fetch and uses a saved query response instead; `--raw-out <file>` keeps the unsimplified response for comparison.
-* Without the file the map still works, just with no outline.
+* `npm run build-geo:territory`: the AES Ohio territory outline, from PUCO's service-area data. Needs network access to `tims.dot.state.oh.us`.
+* `npm run build-geo:counties`: county lines, from the US Census Bureau. Needs network access to `www2.census.gov`.
+
+Both run mapshaper through `npx`. The individual commands take options after `--`:
+
+* `--input <file>` skips the fetch and uses a saved query response (territory) or Census zip (counties) instead.
+* `--raw-out <file>` (territory only) keeps the unsimplified response for comparison.
+
+Without the files the map still works, just with no outlines.
 
 ## Ingest (`ingest/`)
 

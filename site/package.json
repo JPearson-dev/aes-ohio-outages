@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "build-geo": "node scripts/build-territory.mjs",
+    "build-geo": "npm run build-geo:territory && npm run build-geo:counties",
+    "build-geo:territory": "node scripts/build-territory.mjs",
+    "build-geo:counties": "node scripts/build-counties.mjs",
     "lint": "oxlint",
     "preview": "vite preview --base /aes-ohio-outages/",
     "test": "vitest run",

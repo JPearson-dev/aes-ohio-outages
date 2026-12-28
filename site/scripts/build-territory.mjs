@@ -84,7 +84,8 @@ function checkSource(collection) {
   const companies = new Map()
   for (const feature of collection.features) {
     const { COMPANY_CD: code, COMPANY_NAME: name, COMPANY_TYPE: type } = feature.properties ?? {}
-    companies.set(code, `${name} (${type}, code ${code})`)
+    // Keyed on both: PUCO's data can leave the code null.
+    companies.set(`${code}|${name}`, `${name} (${type}, code ${code})`)
   }
   console.log(`Matched ${collection.features.length} feature(s) from: ${[...companies.values()].join('; ')}`)
   if (companies.size !== 1) fail(`expected exactly one company, got ${companies.size}; tighten --where`)

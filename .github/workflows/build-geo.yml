@@ -1,15 +1,16 @@
 name: Build Map Boundaries
 
-# Rebuilds site/public/geo/aes-ohio-territory.geojson from PUCO's service-area
-# data and commits it to the branch this was run on. Manual only: the
-# territory changes rarely, and a refresh is worth a human look at the diff
-# (see docs/maps.md).
+# Rebuilds the map's outlines in site/public/geo/ and commits them to the
+# branch this was run on: AES Ohio's territory (from PUCO) and county lines
+# (from the US Census Bureau). The same as `npm run build-geo` in site/.
+# Manual only: boundaries change rarely, and a refresh is worth a human look
+# at the diff (see docs/maps.md).
 #
 # GitHub only offers "Run workflow" for workflows on the default branch, but
-# it can then run against any branch. On main, the new outline is committed
+# it can then run against any branch. On main, the new outlines are committed
 # straight to main and Deploy Site is dispatched to publish it (a push made
 # with GITHUB_TOKEN doesn't trigger workflows by itself; a dispatch does). On
-# any other branch it's just committed there, to merge as usual.
+# any other branch they're just committed there, to merge as usual.
 on:
   workflow_dispatch:
 
@@ -22,7 +23,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build-territory:
+  build-geo:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -35,24 +36,25 @@ jobs:
 
       # Needs only Node built-ins plus mapshaper (fetched by npx at a pinned
       # version), so no `npm ci` of the site's dependencies.
-      - name: Build territory outline
-        run: node site/scripts/build-territory.mjs
+      - name: Build territory outline and county lines
+        working-directory: site
+        run: npm run build-geo
 
       - name: Commit if changed
         id: commit
         run: |
-          git add site/public/geo/aes-ohio-territory.geojson
+          git add site/public/geo
           if git diff --cached --quiet; then
-            echo "Territory outline unchanged."
+            echo "Map boundaries unchanged."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Rebuild AES Ohio territory outline from PUCO data"
+          git commit -m "Rebuild map boundaries from PUCO and Census data"
           git push origin "HEAD:${{ github.ref_name }}"
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
-      - name: Deploy the new outline
+      - name: Deploy the new outlines
         if: steps.commit.outputs.changed == 'true' && github.ref_name == github.event.repository.default_branch
         env:
           GH_TOKEN: ${{ github.token }}

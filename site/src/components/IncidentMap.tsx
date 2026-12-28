@@ -2,8 +2,8 @@
  * Map of the incidents active at the selected moment.
  *
  * * Basemap: OpenFreeMap (no key), light or dark to match the page
- * * Context: AES Ohio's certified-territory outline, if built (see
- *   docs/maps.md); the map works without it
+ * * Context: county lines and AES Ohio's certified-territory outline, if
+ *   built (see docs/maps.md); the map works without them
  * * Data: one circle per incident, area proportional to customers affected,
  *   at the moment shared with the size distribution chart
  * * Deliberately not here (yet): clustering/aggregation, zoom-dependent
@@ -14,18 +14,22 @@
  */
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { Layer, Map, Source, type LayerProps } from '@vis.gl/react-maplibre'
-import { setWorkerUrl, type ExpressionSpecification } from 'maplibre-gl'
+import { LngLat, setWorkerUrl, type ExpressionSpecification, type TransformConstrainFunction } from 'maplibre-gl'
 import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import type { FeatureCollection } from 'geojson'
 import {
   BASEMAP_STYLE_URL,
-  MAP_INITIAL_BOUNDS,
+  COUNTY_LINES_GEOJSON_PATH,
+  MAP_AREA,
+  MAP_MIN_ZOOM,
   PLAUSIBLE_INCIDENT_BOUNDS,
+  SHOW_COUNTIES,
   SITE_ROOT,
   TERRITORY_GEOJSON_PATH,
 } from '../config'
 import { incidentFeatures, partitionByLocation, queryIncidentsAt } from '../lib/incidents'
+import { clampCenter } from '../lib/mapLimits'
 import type { Moment } from '../lib/moments'
 import type { HistoryDbState } from '../lib/useHistoryDb'
 import { InfoTooltip } from './InfoTooltip'
@@ -42,8 +46,8 @@ setWorkerUrl(maplibreWorkerUrl)
 const INCIDENT_COLOR = '#E69F00'
 
 const PALETTE = {
-  light: { territory: '#3b4a5a', incidentStroke: '#7a4f00' },
-  dark: { territory: '#a9bccf', incidentStroke: '#1b1b1b' },
+  light: { territory: '#3b4a5a', county: '#b3b3b3', incidentStroke: '#7a4f00' },
+  dark: { territory: '#a9bccf', county: '#4a4a4a', incidentStroke: '#1b1b1b' },
 }
 
 // Circle radius grows with sqrt(customers), so circle *area* tracks
@@ -85,29 +89,43 @@ function usePrefersDark(): boolean {
   return useSyncExternalStore(subscribeToColorScheme, () => window.matchMedia(DARK_QUERY).matches)
 }
 
-type TerritoryState = { status: 'loading' } | { status: 'unavailable' } | { status: 'ready'; data: FeatureCollection }
+// OpenFreeMap's tiles include county lines from this zoom, in more detail than
+// ours, so ours stop there. Positron draws the tiles' lines itself; the dark
+// style doesn't, so we add a layer for them (see tileCountyLine).
+const TILE_COUNTY_ZOOM = 9
 
-// The outline is a committed static file that may not have been built yet
-// (see docs/maps.md), so a missing file just means no outline, not an error.
-function useTerritory(): TerritoryState {
-  const [state, setState] = useState<TerritoryState>({ status: 'loading' })
+const MAX_ZOOM = 22
+
+// Replaces MapLibre's own limits, so it has to apply the zoom range too.
+const constrainToArea: TransformConstrainFunction = (center, zoom) => ({
+  center: new LngLat(...clampCenter(center, MAP_AREA)),
+  zoom: Math.min(Math.max(zoom, MAP_MIN_ZOOM), MAX_ZOOM),
+})
+
+const EMPTY: FeatureCollection = { type: 'FeatureCollection', features: [] }
+
+// Outlines are committed static files that may not have been built yet (see
+// docs/maps.md), so a missing file just means no outline, not an error.
+// Returns null until (and unless) the file loads.
+function useOutline(path: string): FeatureCollection | null {
+  const [outline, setOutline] = useState<FeatureCollection | null>(null)
 
   useEffect(() => {
     let cancelled = false
-    fetch(`${SITE_ROOT}/${TERRITORY_GEOJSON_PATH}`)
+    fetch(`${SITE_ROOT}/${path}`)
       .then((response) => (response.ok ? response.json() : null))
       .then((data: FeatureCollection | null) => {
-        if (!cancelled) setState(data ? { status: 'ready', data } : { status: 'unavailable' })
+        if (!cancelled) setOutline(data)
       })
       .catch(() => {
-        if (!cancelled) setState({ status: 'unavailable' })
+        if (!cancelled) setOutline(null)
       })
     return () => {
       cancelled = true
     }
-  }, [])
+  }, [path])
 
-  return state
+  return outline
 }
 
 const numberFormat = new Intl.NumberFormat('en-US')
@@ -127,7 +145,8 @@ interface IncidentMapProps {
 export default function IncidentMap({ dbState, moments, selectedIndex, onSelectIndex }: IncidentMapProps) {
   const dark = usePrefersDark()
   const palette = dark ? PALETTE.dark : PALETTE.light
-  const territory = useTerritory()
+  const territory = useOutline(TERRITORY_GEOJSON_PATH)
+  const countyLines = useOutline(COUNTY_LINES_GEOJSON_PATH)
 
   const moment = moments[selectedIndex] as Moment | undefined
   const incidents = useMemo(
@@ -150,14 +169,39 @@ export default function IncidentMap({ dbState, moments, selectedIndex, onSelectI
     return <p className={styles.status}>No incident data yet.</p>
   }
 
+  // The outlines' layers exist from the start, hidden until their data loads,
+  // so they always stay beneath the incidents whatever order files arrive in.
+  // Hidden layers also keep their source's credit out of the attribution.
+  const countyLine: LayerProps = {
+    id: 'county-line',
+    type: 'line',
+    maxzoom: TILE_COUNTY_ZOOM,
+    layout: { visibility: SHOW_COUNTIES && countyLines ? 'visible' : 'none' },
+    paint: { 'line-color': palette.county, 'line-width': 1 },
+  }
+  // The basemap's own county lines, for the dark style. Same source and layer
+  // names as Positron's equivalent.
+  const tileCountyLine: LayerProps = {
+    id: 'tile-county-line',
+    type: 'line',
+    source: 'openmaptiles',
+    'source-layer': 'boundary',
+    minzoom: TILE_COUNTY_ZOOM,
+    filter: ['all', ['==', ['get', 'admin_level'], 6], ['!=', ['get', 'maritime'], 1]],
+    layout: { visibility: SHOW_COUNTIES && dark ? 'visible' : 'none' },
+    paint: { 'line-color': palette.county, 'line-width': 1 },
+  }
+  const territoryVisibility = { visibility: territory ? 'visible' : 'none' } as const
   const territoryFill: LayerProps = {
     id: 'territory-fill',
     type: 'fill',
+    layout: territoryVisibility,
     paint: { 'fill-color': palette.territory, 'fill-opacity': 0.06 },
   }
   const territoryLine: LayerProps = {
     id: 'territory-line',
     type: 'line',
+    layout: territoryVisibility,
     paint: { 'line-color': palette.territory, 'line-width': 1.5, 'line-opacity': 0.8 },
   }
   const incidentCircles: LayerProps = {
@@ -198,25 +242,30 @@ export default function IncidentMap({ dbState, moments, selectedIndex, onSelectI
 
       <div className={styles.mapWrap}>
         <Map
-          initialViewState={{ bounds: MAP_INITIAL_BOUNDS, fitBoundsOptions: { padding: 12 } }}
+          initialViewState={{ bounds: MAP_AREA, fitBoundsOptions: { padding: 12 } }}
           mapStyle={dark ? BASEMAP_STYLE_URL.dark : BASEMAP_STYLE_URL.light}
+          minZoom={MAP_MIN_ZOOM}
+          maxZoom={MAX_ZOOM}
+          transformConstrain={constrainToArea}
           // The map sits in a scrolling page: plain scroll/one-finger drag
           // scroll the page, ctrl/cmd+scroll or two fingers move the map.
           cooperativeGestures
           attributionControl={{ compact: true }}
           style={{ width: '100%', height: '100%' }}
         >
-          {territory.status === 'ready' && (
-            <Source
-              id="territory"
-              type="geojson"
-              data={territory.data}
-              attribution='Territory: <a href="https://puco.ohio.gov/">PUCO</a>'
-            >
-              <Layer {...territoryFill} />
-              <Layer {...territoryLine} />
-            </Source>
-          )}
+          <Source id="counties" type="geojson" data={countyLines ?? EMPTY} attribution="Counties: US Census Bureau">
+            <Layer {...countyLine} />
+          </Source>
+          <Layer {...tileCountyLine} />
+          <Source
+            id="territory"
+            type="geojson"
+            data={territory ?? EMPTY}
+            attribution='Territory: <a href="https://puco.ohio.gov/">PUCO</a>'
+          >
+            <Layer {...territoryFill} />
+            <Layer {...territoryLine} />
+          </Source>
           <Source id="incidents" type="geojson" data={features} attribution="Outages: AES Ohio">
             <Layer {...incidentCircles} />
           </Source>

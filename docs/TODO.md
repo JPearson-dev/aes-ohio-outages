@@ -3,11 +3,16 @@
 ## Upcoming
 
 ### Map
-* [ ] ~~Need underlying map tiles~~ OpenFreeMap Positron (Dark in dark mode)
-* [ ] Need county boundaries
+* [x] ~~Need underlying map tiles~~ OpenFreeMap Positron (Dark in dark mode)
+  * Usage terms checked 2026-12-28: nothing further needed. The required attribution is added automatically by MapLibre. Don't bulk-download or pre-fetch tiles. Sponsoring is optional.
+* [x] Need county boundaries
   * This appears to be included already in OpenFreeMap's visualization
-* [ ] AES area boundary: script and workflow are in place (see [docs/maps.md](docs/maps.md)); run **Build Map Boundaries** to produce the outline
-* [ ] ~~Show incidents at a chosen moment~~ (shares the size distribution chart's moment and arrows)
+  * Partly (checked 2026-12-28): the tiles around Dayton have county lines at zoom 9 but not at 6-8, and the map opens at about zoom 7. The Dark style doesn't draw county lines at any zoom. So the Census layer from [maps.md](maps.md) is now built and on by default.
+  * Covers every county the map can show, now that panning and zooming out are limited (see [maps.md](maps.md))
+  * [ ] Decide when to show it (`SHOW_COUNTIES` in `site/src/config.ts`)
+* [x] AES area boundary: script and workflow are in place (see [docs/maps.md](docs/maps.md)); run **Build Map Boundaries** to produce the outline
+  * Built locally 2026-12-28 with `npm run build-geo`, which is what that workflow runs. Commit `site/public/geo/` to publish it.
+* [x] ~~Show incidents at a chosen moment~~ (shares the size distribution chart's moment and arrows)
 * [ ] A real time-travel scrub-bar rather than the step arrows
 * [ ] Events not displayed on the map due to issues should be accessible somehow
 * [ ] Events off the edge of the current map should be indicated somehow, such as "accumulating" or "projecting" them onto the edge of the map. They might or might not be interactive there.
