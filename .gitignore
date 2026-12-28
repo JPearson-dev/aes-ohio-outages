@@ -15,5 +15,9 @@ test-output/
 __pycache__/
 *.py[cod]
 
+# Dev
+.devcontainer/
+.claude/settings.local.json
+
 # macOS
 .DS_Store
