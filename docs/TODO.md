@@ -2,45 +2,65 @@
 
 ## Upcoming
 
-* Incident-size distribution chart
-  * Might want a time-picker component that can be reused, that uses the known time divisions. Then that can be used with the chart or it can key off another chart or control, like a scrub-bar.
-    * Could have a variant for time range picker that supports choosing two endpoints (probably last two dates clicked) or dragging a range.
-    * Might need to handle different scales of selection, such as times within a day vs days in a month or two vs months in a year.
-    * Might just be a zoomable timeline, not a standard "picker"? Or combined?
-  * Support selecting a time range? What rule would even be used for defining the size of outages correctly? And they might duplicate customers affected if a new incident is a subset of an older, larger one.
-  * Do anything to make the arrows more usable? Specifically, do something to keep buckets more stable across adjacent times? Or do something to preview what happened befoe or after that time? And are those previews only on hover of the arrows, or always visible? And how far ahead/back does it look?
-* The AES server returns 502 at 1:23am on Saturdays. The fetch-data Github workflow now retries a few times. We should double check if it actually fetches data in that 15min window now, or if it is being delayed into the next 15min window. If the retries don't help, we can back them off or just exit gracefully on 502.
-  * This wasn't an issue on Oct 25.
-* Incident map with time-travel scrub-bar
-  * ~~Need underlying map tiles~~ OpenFreeMap Positron (Dark in dark mode)
-  * Need county boundaries
-  * AES area boundary: script and workflow are in place (see [docs/maps.md](docs/maps.md)); run **Build Map Boundaries** to produce the outline
-  * ~~Show incidents at a chosen moment~~ (shares the size distribution chart's moment and arrows)
-  * A real scrub-bar rather than the step arrows; clicking an incident for its history
-* Scan forwards/backwards to see data for a specific event, such as changes to estimated completion time, find the completion time, or see if customers impacted changed.
-  * In what ways can a specific event be accessed in the UI?
-* Detect and list recent outage periods, since we assume that most major outages are detectable by a minimum, rapidly created size. This might or might not be a precomputed property. Sqlite can probably handle this. Might use customer-minutes as the metric for detecting an outage. Or require a minimum width of 4 hours above some threshold of customers impacted. Occassional spikes to 3-5k for 1 hour aren't very interesting, generally. They might belong in a second category though?
-* An auto-playing loop of an outage period, with highlighting of incidents as they are about to be resolved.
-* Combine visualization settings
-  * Apply regional and time filters to charts and queries
-  * Perhaps allow building a custom dashboard? Or at least differentiate different views.
-  * Visually distinguish the different charts better
+### Map
+* [ ] ~~Need underlying map tiles~~ OpenFreeMap Positron (Dark in dark mode)
+* [ ] Need county boundaries
+  * This appears to be included already in OpenFreeMap's visualization
+* [ ] AES area boundary: script and workflow are in place (see [docs/maps.md](docs/maps.md)); run **Build Map Boundaries** to produce the outline
+* [ ] ~~Show incidents at a chosen moment~~ (shares the size distribution chart's moment and arrows)
+* [ ] A real time-travel scrub-bar rather than the step arrows
+* [ ] Events not displayed on the map due to issues should be accessible somehow
+* [ ] Events off the edge of the current map should be indicated somehow, such as "accumulating" or "projecting" them onto the edge of the map. They might or might not be interactive there.
+
+### Incidents
+
+* [ ] Clicking an incident on the map for its history
+  * This might be panel that opens from the side and goes over the main page content.
+  * History includes size, location, expected completion time, etc. Some of this might belong in a table, but location would be better shown on a map. This might include a minimap with a scrubbar, possibly with autoplay available or on by default.
+* [ ] Top-level values should include things like current (either hide or show zero if resolved) and peak impacted customers, actual or current expected resolution time, etc. Impacted customers over time may be a sparkline or minichart somewhere.
+* [ ] If relevant, show how a resolved outage might have split into smaller related outages.
+  * If attribution is confident enough, this might be included by default in the other features, like tables, graphs, headline numbers, etc. This feature could be disabled by a toggle to limit to strictly just the one incident ID.
+* Consider: In what ways can a specific event be accessed in the UI? Solely through the map or also elsewhere?
+  * Ability to search for an incident ID?
+
+### Outage periods
+
+* [ ] Detect and list recent outage periods, since we assume that most major outages are detectable by a minimum, rapidly created size. This might or might not be a precomputed property. Sqlite can probably handle this. Might use customer-minutes as the metric for detecting an outage. Or require a minimum width of 4 hours above some threshold of customers impacted. Occassional spikes to 3-5k for 1 hour aren't very interesting, generally. They might belong in a second category though?
+  * Maybe for now, just use peak outage customers and extend to earlier and later times while the outage affects over 200 customers? That might not be quite right, but it's probably close. The main issue might be locating an outage within a region of the area and treating that as separate from outages that progress with separate beginning and end in a different region. For instance, a north Dayton incident that starts half a day after a south Dayton incident should maybe be kept siloed.
+  * We might have a couple scales of "incident" that we style separately in a single list or timeline. By peak customers (or other metric): >500, >2k, >5k (or >10k). The sparklines can have height normalized by category.
+  * Outage periods might have stats. Total incidents. Total customer outage days. Something about how fast the incidents came in and then how fast they were resolved.
+* [ ] An auto-playing loop of an outage period, with highlighting of incidents as they are about to be resolved.
+
+### Other
+
+* [ ] Incident-size distribution chart
+  * [ ] Might want a time-picker component that can be reused, that uses the known time divisions. Then that can be used with the chart or it can key off another chart or control, like a scrub-bar.
+    * [ ] Could have a variant for time range picker that supports choosing two endpoints (probably last two dates clicked) or dragging a range.
+    * [ ] Might need to handle different scales of selection, such as times within a day vs days in a month or two vs months in a year.
+    * [ ] Might just be a zoomable timeline, not a standard "picker"? Or combined?
+  * [ ] Support selecting a time range? What rule would even be used for defining the size of outages correctly? And they might duplicate customers affected if a new incident is a subset of an older, larger one.
+  * [ ] Do anything to make the arrows more usable? Specifically, do something to keep buckets more stable across adjacent times? Or do something to preview what happened befoe or after that time? And are those previews only on hover of the arrows, or always visible? And how far ahead/back does it look?
+  * [ ] Better label the vertical line that indicates the selected time
+* [ ] Scan forwards/backwards to see data for a specific event, such as changes to estimated completion time, find the completion time, or see if customers impacted changed. (Is this the same as
+* [ ] Ability to apply regional and time filters to charts and queries. Settings should be reusable as components across different charts or able to control multiple charts.
+* [ ] Perhaps allow building a custom dashboard? Or at least differentiate different views.
+* [ ] Visually distinguish the different charts better
 
 ## Low Priority
-* Consider normalizing times to absolute time (e.g. UTC), when possible. Only impacts one hour per year. UTC access time information is already in the commit messages generated by the Action.
-* A report component (or set of components) as a sort of health dashboard that checks for missed updates in the dataset. Maybe a calendar? Show a color for each day depending on how many updates were missed. Then allowing clicking on a day to see a list of missing updates.
-  * Heartbeat gaps are the source of truth for missed updates, regardless of cause (fetch errors, push errors, missed cron triggers). Workflow error emails undercount them.
+* [ ] Consider normalizing stored times to absolute time (e.g. UTC), when possible. Only impacts one hour per year. UTC access time information is already in the commit messages generated by the Action.
+* [ ] A report component (or set of components) as a sort of health dashboard that checks for missed updates in the dataset. Maybe a calendar? Show a color for each day depending on how many updates were missed. Then allowing clicking on a day to see a list of missing updates.
+  * Heartbeat gaps are the source of truth for missed updates, regardless of cause (fetch errors, push errors, missed cron triggers). Workflow error emails undercount them. This could change if heartbeat is truncated.
   * Also flag stale data: the feed can keep serving the same timestamp while the fetch succeeds, e.g. Nov 5, 2026 from 12:20am to 4:35am (then a 0/0 snapshot, then intermittent 404s until about 2pm). Could also add a warning in the fetch workflow when the upstream timestamp hasn't advanced in about an hour.
   * We may need a way to label likely or known erroneous data.
   * --allow-empty could enable empty commits to exist when the served data is stale
-* Calendar view with peak affected customers per day determining size/brightness of color behind the day?
-* Other datasette features, such as SpatiaLite for SQLite and [geospatial plugins](https://datasette.io/for/geospatial)
-* Understand how an event might move as it is updated. Might clarify the precision. See incident `1805707` as an example with 35 updates that adjusted its location.
-* (Likely pre-empted.) Improve db updates. Currently: only on code push or GH Actions daily cron job.
+* [ ] Calendar view with peak affected customers per day determining size/brightness of color behind the day?
+* [ ] Consider using other datasette features, such as SpatiaLite for SQLite and [geospatial plugins](https://datasette.io/for/geospatial)
+* [ ] Understand how an event might move as it is updated. This might clarify the precision. See incident `1805707` as an example with 35 updates that adjusted its location.
+* [ ] (Likely pre-empted.) Improve db updates. Currently: only on code push or GH Actions daily cron job.
   * Rebuild more often, e.g. hourly, gated by recency of last build and level of current outages, rather than a flat daily cadence.
   * Keep some older versions of the db around for anyone who loaded recently and hasn't refreshed?
   * Show a warning if the old db is missing? Maybe suggest refresh in a red banner and disable new queries until then?
-* Change the sqlite pattern to be inverted? Provide a base sqlite image, updated on some cadence for new visitors, then have the browser replay events up to the current one and keep it in OPFS. manifest.json tracks the latest file available. Use CSV, JSON, or sql .patch to hold new data. This would preserve offline querying, but require using up some visitor disk space. It's the browser's job to decide caching strategy, so that isn't really an issue.
+* [ ] Change the sqlite pattern to be inverted? Provide a base sqlite image, updated on some cadence for new visitors, then have the browser replay events up to the current one and keep it in OPFS. manifest.json tracks the latest file available. Use CSV, JSON, or sql .patch to hold new data. This would preserve offline querying, but require using up some visitor disk space. It's the browser's job to decide caching strategy, so that isn't really an issue.
   * Using a gh-pages branch for this makes the update much smoother for GitHub, because it can use git diff to natively do cache invalidation and CDN updates, instead of needing a full tarball of the site. An update to site code only touches the site, and an update to built data only touches the data. In fact, we can just use a patch commit via the API instead of checking out the whole branch to make the commit. We also don't need an action cache, keeping the actions as simple as possible.
   * Rely on webapp polling for updated data availability.
   * This also lets the full heartbeat file exist only in the built gh-pages branch, avoiding steady bloat of the data branch.
@@ -48,6 +68,7 @@
   * After some years, we'd need to stop assuming a visitor wants all data and make that slightly more opt-in. Which is its own challenge for managing what is or isn't in the dataset, and occurs separately from how the data is delivered and kept up to date.
   * Note that this shift would improve many things: cleaner data branch, reduced build complexity (cleanly separate app and data updates without maintaining a pair of Actions caches), lower load on Actions (especially if GitHub modernizes the runner to make it lighter weight), respect visitor bandwidth, remove the need for jsdelivr (or even stop the separate usage of heartbeat.json and the db), reduce latency for data updates, and enable offline app usage. The main motivations for allowing latency were a) politeness to the build resources and b) avoiding competition with the official dashboard. This will provide an improvement on (a). And (b) is still philosophically the case, but introducing an arbitrary delay isn't necessary; we should still keep the current outage map off of the front page and any outage map should be focused on things the official dashboard doesn't do, like show the evolution of events over time.
   * This can be split between 1) the simplified gh-pages build, data branch, and cache-invalidation and 2) in-browser patching. The latter introduces new browser compatibility and cache invalidation issues. Probably still worth it. May want to add some kind of telemetry for errors, if feasible.
+* Pull in weather data or accurate day/night info in order to annotate charts
 
 ## Out of Scope
 
