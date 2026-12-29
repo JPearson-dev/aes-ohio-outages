@@ -93,6 +93,8 @@ export function IncidentEdgeMarkers({ incidents, color, outlineColor }: Incident
     }
     // MapLibre doesn't report a drag as a click.
     const onClick = (event: MapMouseEvent) => {
+      // The click was already used, to open an incident.
+      if (event.defaultPrevented) return
       const { band, incidents } = latest.current
       const segment = band && segmentNear(band, [event.point.x, event.point.y], HIT_SLACK)
       const touch = (event.originalEvent as PointerEvent).pointerType === 'touch'

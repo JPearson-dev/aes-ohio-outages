@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import {
   Chart as ChartJS,
   TimeScale,
@@ -94,6 +94,54 @@ export function HeartbeatChart({ selectedMs, onSelect }: HeartbeatChartProps) {
     }
   }, [])
 
+  // Kept between renders, with timestamps already parsed: otherwise Chart.js
+  // parses every one again each time the selected-moment marker moves.
+  const data = useMemo(() => {
+    const rows = (state.status === 'ready' ? state.rows : []).map((row) => ({
+      ...row,
+      ms: new Date(row.timestamp).getTime(),
+    }))
+    return {
+      datasets: [
+        {
+          label: 'Customers affected',
+          data: rows.map((row) => ({ x: row.ms, y: row.totalCustomersAffected })),
+          borderColor: '#E69F00',
+          backgroundColor: '#E69F00',
+          yAxisID: 'y',
+          pointRadius: 0,
+          tension: 0.15,
+          hidden: hidden.has('customers'),
+        },
+        {
+          label: 'Incident count',
+          data: rows.map((row) => ({ x: row.ms, y: row.incidentCount })),
+          borderColor: '#0072B2',
+          backgroundColor: '#0072B2',
+          borderDash: [6, 3],
+          yAxisID: 'y1',
+          pointRadius: 0,
+          tension: 0.15,
+          hidden: hidden.has('incidents'),
+        },
+        {
+          label: 'Avg customers/incident',
+          data: rows.map((row) => ({
+            x: row.ms,
+            y: row.incidentCount === 0 ? null : row.totalCustomersAffected / row.incidentCount,
+          })),
+          borderColor: '#009E73',
+          backgroundColor: '#009E73',
+          borderDash: [2, 2],
+          yAxisID: 'y2',
+          pointRadius: 0,
+          tension: 0.15,
+          hidden: hidden.has('avg'),
+        },
+      ],
+    }
+  }, [state, hidden])
+
   if (state.status === 'loading') {
     return <p className={styles.status}>Loading heartbeat data…</p>
   }
@@ -101,8 +149,6 @@ export function HeartbeatChart({ selectedMs, onSelect }: HeartbeatChartProps) {
   if (state.status === 'error') {
     return <p className={styles.status}>Couldn't load heartbeat data: {state.message}</p>
   }
-
-  const { rows } = state
 
   function toggleSeries(key: string) {
     setHidden((prev) => toggleLegendItem(prev, key, SERIES.length))
@@ -116,45 +162,7 @@ export function HeartbeatChart({ selectedMs, onSelect }: HeartbeatChartProps) {
 
       <Line
         plugins={[momentMarker]}
-        data={{
-          datasets: [
-            {
-              label: 'Customers affected',
-              data: rows.map((row) => ({ x: row.timestamp, y: row.totalCustomersAffected })),
-              borderColor: '#E69F00',
-              backgroundColor: '#E69F00',
-              yAxisID: 'y',
-              pointRadius: 0,
-              tension: 0.15,
-              hidden: hidden.has('customers'),
-            },
-            {
-              label: 'Incident count',
-              data: rows.map((row) => ({ x: row.timestamp, y: row.incidentCount })),
-              borderColor: '#0072B2',
-              backgroundColor: '#0072B2',
-              borderDash: [6, 3],
-              yAxisID: 'y1',
-              pointRadius: 0,
-              tension: 0.15,
-              hidden: hidden.has('incidents'),
-            },
-            {
-              label: 'Avg customers/incident',
-              data: rows.map((row) => ({
-                x: row.timestamp,
-                y: row.incidentCount === 0 ? null : row.totalCustomersAffected / row.incidentCount,
-              })),
-              borderColor: '#009E73',
-              backgroundColor: '#009E73',
-              borderDash: [2, 2],
-              yAxisID: 'y2',
-              pointRadius: 0,
-              tension: 0.15,
-              hidden: hidden.has('avg'),
-            },
-          ],
-        }}
+        data={data}
         options={{
           responsive: true,
           maintainAspectRatio: false,

@@ -1,0 +1,225 @@
+.panel {
+  position: fixed;
+  z-index: 10;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 360px;
+  padding: 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-left: 1px solid var(--border);
+  background: var(--bg);
+  box-shadow: 0 0 24px rgb(0 0 0 / 20%);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* On phones, a sheet along the bottom, so the map can stay in view above. */
+@media (max-width: 640px) {
+  .panel {
+    top: auto;
+    width: 100%;
+    max-height: 55vh;
+    border-top: 1px solid var(--border);
+    border-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .panel {
+    animation: appear 0.15s ease-out;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* Stays put while the rest scrolls, so the close button is always at hand.
+     Reaches over the panel's padding to cover what scrolls under it. */
+  position: sticky;
+  z-index: 1;
+  top: -16px;
+  margin: -16px -16px 0;
+  padding: 12px 16px 4px;
+  background: var(--bg);
+}
+
+.heading h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.close {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--text);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.close:hover {
+  background: color-mix(in srgb, var(--text) 10%, transparent);
+}
+
+.panel h3 {
+  margin: 20px 0 8px;
+  font-size: 14px;
+}
+
+.status {
+  margin: 0;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 16px 0 0;
+}
+
+.stat {
+  position: relative;
+}
+
+.stats dt,
+.note,
+.ends,
+.footnote,
+.status {
+  color: color-mix(in srgb, var(--text) 75%, transparent);
+}
+
+.stats dt {
+  font-size: 12px;
+}
+
+.stats dd {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.note {
+  display: block;
+  font-size: 11.5px;
+  font-weight: normal;
+}
+
+.timeline {
+  position: relative;
+}
+
+/* When the selected time is outside the incident's life: fade the chart and
+   slider, and point towards where the selected time is. */
+.timeline[data-outside] svg,
+.timeline[data-outside] input {
+  opacity: 0.45;
+  filter: grayscale(1);
+}
+
+.outside {
+  position: absolute;
+  top: 24px;
+  padding: 2px 8px;
+  border: 1px dashed var(--text);
+  border-radius: 4px;
+  background: var(--bg);
+  font-size: 12px;
+}
+
+.timeline[data-outside='before'] .outside {
+  left: 8px;
+}
+
+.timeline[data-outside='after'] .outside {
+  right: 8px;
+}
+
+.timeline svg {
+  display: block;
+  /* Lines the chart up with the slider: a thumb's center stops half its width
+     short of each end. */
+  width: calc(100% - 16px);
+  height: 72px;
+  margin: 0 8px;
+}
+
+.timeline path {
+  vector-effect: non-scaling-stroke;
+}
+
+.area {
+  fill: #e69f00;
+  fill-opacity: 0.2;
+}
+
+.line {
+  fill: none;
+  stroke: #e69f00;
+  stroke-width: 2;
+}
+
+.cursor {
+  stroke: var(--text);
+  stroke-width: 1;
+}
+
+.timeline input {
+  display: block;
+  width: 100%;
+  margin: 4px 0;
+}
+
+.ends {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+}
+
+.selected {
+  margin: 8px 0 0;
+}
+
+.changes {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.changes th,
+.changes td {
+  padding: 4px 8px 4px 0;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.changes button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.footnote {
+  margin: 12px 0 0;
+  font-size: 12px;
+}

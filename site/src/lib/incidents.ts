@@ -24,21 +24,17 @@ export interface IncidentAt {
 export function queryIncidentsAt(db: Database, commitId: number): IncidentAt[] {
   const result = db.exec(
     `
-    WITH latest_version AS (
-      SELECT
-        _item,
-        lat,
-        lng,
-        customers_affected,
-        ROW_NUMBER() OVER (PARTITION BY _item ORDER BY _commit DESC) AS rn
-      FROM item_version
-      WHERE _commit <= :commit
+    SELECT i.id, v.lat, v.lng, v.customers_affected
+    FROM item i
+    -- Looked up per active incident, using the index on _item, rather than by
+    -- ranking every version in the db: this runs on each step of a scrub bar.
+    JOIN item_version v ON v._id = (
+      SELECT _id FROM item_version
+      WHERE _item = i._id AND _commit <= :commit
+      ORDER BY _commit DESC
+      LIMIT 1
     )
-    SELECT i.id, lv.lat, lv.lng, lv.customers_affected
-    FROM latest_version lv
-    JOIN item i ON i._id = lv._item
-    WHERE lv.rn = 1
-      AND i._first_seen_commit <= :commit
+    WHERE i._first_seen_commit <= :commit
       AND i._last_seen_commit >= :commit
     ORDER BY i.id
   `,

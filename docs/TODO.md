@@ -14,6 +14,8 @@
   * Built locally 2026-12-28 with `npm run build-geo`, which is what that workflow runs. Commit `site/public/geo/` to publish it.
 * [x] ~~Show incidents at a chosen moment~~ (shares the size distribution chart's moment and arrows)
 * [ ] A real time-travel scrub-bar rather than the step arrows
+* [ ] Selected time should persist on page reload, especially for dev. Current time can stay current. There should be a way to copy/paste time in/out to go directly to a relevant time.
+  * [ ] When entering a free-form time, it would be good to preview the exact time that the user will be coerced to. Consider if it should use current time when time is missing or truncate to midnight.
 * [ ] Events not displayed on the map due to issues should be accessible somehow
 * [x] Events off the edge of the current map should be indicated somehow, such as "accumulating" or "projecting" them onto the edge of the map. They might or might not be interactive there.
   * Added as a band along the edge: thicker towards more customers, with counts on hover or tap for each thicker spot (see [maps.md](maps.md)).
@@ -27,10 +29,12 @@
 
 ### Incidents
 
-* [ ] Clicking an incident on the map for its history
+* [x] Clicking an incident on the map for its history
   * This might be panel that opens from the side and goes over the main page content.
   * History includes size, location, expected completion time, etc. Some of this might belong in a table, but location would be better shown on a map. This might include a minimap with a scrubbar, possibly with autoplay available or on by default.
-* [ ] Top-level values should include things like current (either hide or show zero if resolved) and peak impacted customers, actual or current expected resolution time, etc. Impacted customers over time may be a sparkline or minichart somewhere.
+  * Added as a side panel. Its scrub bar moves the main map and charts instead of a minimap. No location history or autoplay: positions shift on most polls without the incident moving (see [schema.md](schema.md)), so it would animate noise.
+* [x] Top-level values should include things like current (either hide or show zero if resolved) and peak impacted customers, actual or current expected resolution time, etc. Impacted customers over time may be a sparkline or minichart somewhere.
+  * Included: customers now (hidden once it's gone), peak, start, how long it lasted, latest estimate, and when it left the list, plus a chart of customers over time.
 * [ ] If relevant, show how a resolved outage might have split into smaller related outages.
   * If attribution is confident enough, this might be included by default in the other features, like tables, graphs, headline numbers, etc. This feature could be disabled by a toggle to limit to strictly just the one incident ID.
 * Consider: In what ways can a specific event be accessed in the UI? Solely through the map or also elsewhere?
@@ -69,6 +73,7 @@
 * [ ] Calendar view with peak affected customers per day determining size/brightness of color behind the day?
 * [ ] Consider using other datasette features, such as SpatiaLite for SQLite and [geospatial plugins](https://datasette.io/for/geospatial)
 * [ ] Understand how an event might move as it is updated. This might clarify the precision. See incident `1805707` as an example with 35 updates that adjusted its location.
+  * Mostly answered: these updates are AES's approximation shifting, not the incident moving. Some incidents may also really be relocated now and then.
 * [ ] (Likely pre-empted.) Improve db updates. Currently: only on code push or GH Actions daily cron job.
   * Rebuild more often, e.g. hourly, gated by recency of last build and level of current outages, rather than a flat daily cadence.
   * Keep some older versions of the db around for anyone who loaded recently and hasn't refreshed?

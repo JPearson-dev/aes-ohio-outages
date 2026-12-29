@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { memo, useEffect, useMemo, useState } from 'react'
 import {
   Chart as ChartJS,
   TimeScale,
@@ -37,7 +37,9 @@ const BUCKET_COLORS = [
 
 type LoadState = { status: 'loading' } | { status: 'error'; message: string } | { status: 'ready'; db: Database }
 
-export function SizeBucketCharts() {
+// Memoized: it covers all of history, so there's nothing to redraw when the
+// page's selected moment changes.
+export const SizeBucketCharts = memo(function SizeBucketCharts() {
   const [state, setState] = useState<LoadState>({ status: 'loading' })
   const [breakpoints, setBreakpoints] = useState<number[]>(DEFAULT_BREAKPOINTS)
   const [hidden, setHidden] = useState<ReadonlySet<string>>(new Set())
@@ -144,4 +146,4 @@ export function SizeBucketCharts() {
       </div>
     </div>
   )
-}
+})

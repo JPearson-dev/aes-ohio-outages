@@ -7,14 +7,15 @@
  * * Data: one circle per incident, area proportional to customers affected,
  *   at the moment shared with the size distribution chart. Incidents outside
  *   the view show as a band along the map's edge (IncidentEdgeMarkers)
+ * * Clicking an incident opens its history in a side panel (IncidentPanel)
  * * Deliberately not here (yet): clustering/aggregation, zoom-dependent
- *   styling, clicking an incident for details
+ *   styling
  *
  * Default-exported and lazy-loaded from App, so MapLibre (by far the largest
  * dependency) doesn't hold up the charts above it.
  */
-import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
-import { Layer, Map, Source, type LayerProps } from '@vis.gl/react-maplibre'
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+import { Layer, Map, Marker, Source, type LayerProps, type MapLayerMouseEvent } from '@vis.gl/react-maplibre'
 import { LngLat, setWorkerUrl, type ExpressionSpecification, type TransformConstrainFunction } from 'maplibre-gl'
 import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 import 'maplibre-gl/dist/maplibre-gl.css'
@@ -29,11 +30,13 @@ import {
   SITE_ROOT,
   TERRITORY_GEOJSON_PATH,
 } from '../config'
+import { queryIncidentHistory, reportAt } from '../lib/incidentHistory'
 import { incidentFeatures, partitionByLocation, queryIncidentsAt } from '../lib/incidents'
 import { clampCenter } from '../lib/mapLimits'
 import type { Moment } from '../lib/moments'
 import type { HistoryDbState } from '../lib/useHistoryDb'
 import { IncidentEdgeMarkers } from './IncidentEdgeMarkers'
+import { IncidentPanel } from './IncidentPanel'
 import { InfoTooltip } from './InfoTooltip'
 import { MomentStepper } from './MomentStepper'
 import styles from './IncidentMap.module.css'
@@ -48,8 +51,8 @@ setWorkerUrl(maplibreWorkerUrl)
 const INCIDENT_COLOR = '#E69F00'
 
 const PALETTE = {
-  light: { territory: '#3b4a5a', county: '#b3b3b3', incidentStroke: '#7a4f00' },
-  dark: { territory: '#a9bccf', county: '#4a4a4a', incidentStroke: '#1b1b1b' },
+  light: { territory: '#3b4a5a', county: '#b3b3b3', incidentStroke: '#7a4f00', selected: '#0b5fff' },
+  dark: { territory: '#a9bccf', county: '#4a4a4a', incidentStroke: '#1b1b1b', selected: '#6cb6ff' },
 }
 
 // Circle radius grows with sqrt(customers), so circle *area* tracks
@@ -76,6 +79,45 @@ const RADIUS_EXPRESSION: ExpressionSpecification = [
   SQRT_CUSTOMERS_AT_MAX,
   RADIUS_MAX_PX,
 ]
+
+// A ring just outside the circle.
+const SELECTED_RADIUS_EXPRESSION: ExpressionSpecification = ['+', RADIUS_EXPRESSION, 3]
+
+const INTERACTIVE_LAYERS = ['incidents']
+
+// How far from a circle a click can be and still count: the smallest ones are
+// only a few pixels across.
+const CLICK_SLACK_PX = 8
+// Space to leave between a just-opened incident and the panel.
+const PANEL_CLEARANCE_PX = 60
+
+// The incident under a click: the topmost circle there, or else the nearest
+// one within the slack.
+function incidentAtClick({ target: map, point }: MapLayerMouseEvent): { id: number; x: number; y: number } | null {
+  const hits = map.queryRenderedFeatures(point, { layers: INTERACTIVE_LAYERS })
+  const candidates =
+    hits.length > 0
+      ? hits.slice(0, 1)
+      : map.queryRenderedFeatures(
+          [
+            [point.x - CLICK_SLACK_PX, point.y - CLICK_SLACK_PX],
+            [point.x + CLICK_SLACK_PX, point.y + CLICK_SLACK_PX],
+          ],
+          { layers: INTERACTIVE_LAYERS },
+        )
+  let nearest: { id: number; x: number; y: number } | null = null
+  let nearestDistance = Infinity
+  for (const { geometry, properties } of candidates) {
+    if (geometry.type !== 'Point') continue
+    const { x, y } = map.project(geometry.coordinates as [number, number])
+    const distance = Math.hypot(x - point.x, y - point.y)
+    if (distance < nearestDistance) {
+      nearest = { id: properties.id as number, x, y }
+      nearestDistance = distance
+    }
+  }
+  return nearest
+}
 
 const LEGEND_SIZES = [1, 100, 1000]
 
@@ -147,10 +189,61 @@ interface IncidentMapProps {
 export default function IncidentMap({ dbState, moments, selectedIndex, onSelectIndex }: IncidentMapProps) {
   const dark = usePrefersDark()
   const palette = dark ? PALETTE.dark : PALETTE.light
+  const [openIncidentId, setOpenIncidentId] = useState<number | null>(null)
+  const closeIncident = useCallback(() => setOpenIncidentId(null), [])
+  const [overIncident, setOverIncident] = useState(false)
+  const panel = useRef<HTMLElement>(null)
+  // Where the clicked incident was, until the panel it opened has been laid out.
+  const justClicked = useRef<{ map: MapLayerMouseEvent['target']; x: number; y: number } | null>(null)
+
+  // If the panel opened on top of the incident, slide the map to uncover it.
+  useEffect(() => {
+    const clicked = justClicked.current
+    justClicked.current = null
+    if (!clicked || !panel.current) return
+    const { map } = clicked
+    const { left, top } = map.getContainer().getBoundingClientRect()
+    // From its size, not its position, which is still animating.
+    const { offsetWidth, offsetHeight } = panel.current
+    const isSheet = offsetWidth >= document.documentElement.clientWidth
+    const pastPanel = isSheet
+      ? top + clicked.y - (window.innerHeight - offsetHeight - PANEL_CLEARANCE_PX)
+      : left + clicked.x - (document.documentElement.clientWidth - offsetWidth - PANEL_CLEARANCE_PX)
+    const room = isSheet ? clicked.y : clicked.x
+    if (pastPanel > 0 && pastPanel < room) map.panBy(isSheet ? [0, pastPanel] : [pastPanel, 0])
+  }, [openIncidentId])
+
+  const openHistory = useMemo(
+    () => (dbState.status === 'ready' && openIncidentId !== null ? queryIncidentHistory(dbState.db, openIncidentId) : null),
+    [dbState, openIncidentId],
+  )
+  const onMapClick = (event: MapLayerMouseEvent) => {
+    const clicked = incidentAtClick(event)
+    if (!clicked) return
+    // Tells IncidentEdgeMarkers not to act on this click too.
+    event.preventDefault()
+    justClicked.current = { map: event.target, x: clicked.x, y: clicked.y }
+    setOpenIncidentId(clicked.id)
+  }
+
   const territory = useOutline(TERRITORY_GEOJSON_PATH)
   const countyLines = useOutline(COUNTY_LINES_GEOJSON_PATH)
 
   const moment = moments[selectedIndex] as Moment | undefined
+
+  // Where to mark the open incident at a moment it isn't listed: its first
+  // reported location if that's still to come, or else its last.
+  let absent: { lat: number; lng: number; label: string } | null = null
+  if (openHistory && moment && !reportAt(openHistory, moment.commitId)) {
+    const { reports, firstCommit } = openHistory
+    const upcoming = moment.commitId < firstCommit
+    const { lat, lng } = upcoming ? reports[0] : reports[reports.length - 1]
+    const { west, south, east, north } = PLAUSIBLE_INCIDENT_BOUNDS
+    if (lng >= west && lng <= east && lat >= south && lat <= north) {
+      absent = { lat, lng, label: upcoming ? 'Not listed yet' : 'No longer listed' }
+    }
+  }
+
   const incidents = useMemo(
     () => (dbState.status === 'ready' && moment ? queryIncidentsAt(dbState.db, moment.commitId) : []),
     [dbState, moment],
@@ -222,11 +315,23 @@ export default function IncidentMap({ dbState, moments, selectedIndex, onSelectI
     },
   }
 
+  const selectedIncident: LayerProps = {
+    id: 'incident-selected',
+    type: 'circle',
+    filter: ['==', ['get', 'id'], openIncidentId ?? -1],
+    paint: {
+      'circle-radius': SELECTED_RADIUS_EXPRESSION,
+      'circle-opacity': 0,
+      'circle-stroke-color': palette.selected,
+      'circle-stroke-width': 3,
+    },
+  }
+
   return (
     <div className={styles.wrap}>
       <div className={styles.heading}>
         <h2>Incident Map</h2>
-        <InfoTooltip text="Each circle is one incident as of the selected moment, sized by customers affected. Locations are approximate: AES Ohio offsets them on its own map. Click the heartbeat chart or use the arrows to change the moment; the outline is AES Ohio's certified service territory." />
+        <InfoTooltip text="Each circle is one incident as of the selected moment, sized by customers affected. Click one for its history. Locations are approximate: AES Ohio offsets them on its own map. Click the heartbeat chart or use the arrows to change the moment; the outline is AES Ohio's certified service territory." />
       </div>
 
       <MomentStepper moments={moments} selectedIndex={selectedIndex} onSelectIndex={onSelectIndex} />
@@ -253,6 +358,11 @@ export default function IncidentMap({ dbState, moments, selectedIndex, onSelectI
           // scroll the page, ctrl/cmd+scroll or two fingers move the map.
           cooperativeGestures
           attributionControl={{ compact: true }}
+          interactiveLayerIds={INTERACTIVE_LAYERS}
+          onClick={onMapClick}
+          onMouseEnter={() => setOverIncident(true)}
+          onMouseLeave={() => setOverIncident(false)}
+          cursor={overIncident ? 'pointer' : ''}
           style={{ width: '100%', height: '100%' }}
         >
           <Source id="counties" type="geojson" data={countyLines ?? EMPTY} attribution="Counties: US Census Bureau">
@@ -270,7 +380,15 @@ export default function IncidentMap({ dbState, moments, selectedIndex, onSelectI
           </Source>
           <Source id="incidents" type="geojson" data={features} attribution="Outages: AES Ohio">
             <Layer {...incidentCircles} />
+            <Layer {...selectedIncident} />
           </Source>
+          {absent && (
+            <Marker longitude={absent.lng} latitude={absent.lat} className={styles.absentMarker}>
+              <div className={styles.absent}>
+                <span>{absent.label}</span>
+              </div>
+            </Marker>
+          )}
           <IncidentEdgeMarkers incidents={located} color={INCIDENT_COLOR} outlineColor={palette.incidentStroke} />
         </Map>
       </div>
@@ -307,6 +425,18 @@ export default function IncidentMap({ dbState, moments, selectedIndex, onSelectI
           Incidents past the map's edge (thicker = more customers)
         </span>
       </div>
+
+      {openIncidentId !== null && (
+        <IncidentPanel
+          ref={panel}
+          incidentId={openIncidentId}
+          history={openHistory}
+          moments={moments}
+          selectedIndex={selectedIndex}
+          onSelectIndex={onSelectIndex}
+          onClose={closeIncident}
+        />
+      )}
     </div>
   )
 }

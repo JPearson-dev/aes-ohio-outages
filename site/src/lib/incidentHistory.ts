@@ -1,0 +1,114 @@
+import type { Database } from 'sql.js'
+import type { Moment } from './moments'
+
+// What AES reported about one incident from a given commit until the next
+// report.
+export interface IncidentReport {
+  commitId: number
+  customersAffected: number
+  // The feed's naive Eastern wall-clock times, e.g. "2026-09-05T09:26:00".
+  outageTime: string | null
+  estimateTime: string | null
+  // Approximate, and changes on most polls without the incident moving (see
+  // docs/schema.md), so not something to compare between reports.
+  lat: number
+  lng: number
+}
+
+export interface IncidentHistory {
+  id: number
+  county: string | null
+  firstCommit: number
+  lastCommit: number
+  reports: IncidentReport[]
+}
+
+export function queryIncidentHistory(db: Database, id: number): IncidentHistory | null {
+  const item = db.exec('SELECT county, _first_seen_commit, _last_seen_commit FROM item WHERE id = :id', { ':id': id })[0]
+  const versions = db.exec(
+    `
+    SELECT v._commit, v.customers_affected, v.outage_time, v.estimate_time, v.lat, v.lng
+    FROM item_version v
+    JOIN item i ON i._id = v._item
+    WHERE i.id = :id
+    ORDER BY v._commit
+  `,
+    { ':id': id },
+  )[0]
+  if (!item || !versions) return null
+  const [county, firstCommit, lastCommit] = item.values[0]
+  return {
+    id,
+    county: county as string | null,
+    firstCommit: firstCommit as number,
+    lastCommit: lastCommit as number,
+    reports: versions.values.map(([commitId, customers, outageTime, estimateTime, lat, lng]) => ({
+      commitId: commitId as number,
+      customersAffected: customers as number,
+      outageTime: outageTime as string | null,
+      estimateTime: estimateTime as string | null,
+      lat: lat as number,
+      lng: lng as number,
+    })),
+  }
+}
+
+// The report in effect at a commit, or null if the incident wasn't listed.
+export function reportAt(history: IncidentHistory, commitId: number): IncidentReport | null {
+  if (commitId < history.firstCommit || commitId > history.lastCommit) return null
+  return history.reports.findLast((report) => report.commitId <= commitId) ?? null
+}
+
+// Just the reports where something other than the location changed.
+export function meaningfulReports(reports: IncidentReport[]): IncidentReport[] {
+  return reports.filter((report, i) => {
+    const previous = reports[i - 1]
+    return (
+      !previous ||
+      report.customersAffected !== previous.customersAffected ||
+      report.outageTime !== previous.outageTime ||
+      report.estimateTime !== previous.estimateTime
+    )
+  })
+}
+
+export interface IncidentSpan {
+  // Indexes into moments of the first and last moments it was listed.
+  firstIndex: number
+  lastIndex: number
+  // The first moment it was gone, or null if it's in the latest data.
+  goneIndex: number | null
+}
+
+export function incidentSpan(history: IncidentHistory, moments: Moment[]): IncidentSpan | null {
+  const firstIndex = moments.findIndex((moment) => moment.commitId === history.firstCommit)
+  const lastIndex = moments.findIndex((moment) => moment.commitId === history.lastCommit)
+  if (firstIndex === -1 || lastIndex === -1) return null
+  return { firstIndex, lastIndex, goneIndex: lastIndex < moments.length - 1 ? lastIndex + 1 : null }
+}
+
+// A naive Eastern time as a chart x value, comparable to Moment.chartMs (see
+// easternWallClockMs).
+export function naiveMs(time: string): number {
+  return new Date(time).getTime()
+}
+
+const DISPLAY = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })
+
+// e.g. "Sep 9, 6:23 PM", Eastern: chartMs already reads as Eastern wall-clock
+// time in the viewer's timezone.
+export function formatChartMs(chartMs: number): string {
+  return DISPLAY.format(chartMs)
+}
+
+// e.g. "45 min", "8 h 36 min", "2 days 3 h". Rounds down, so it agrees with
+// the difference between two times shown to the minute.
+export function formatDuration(ms: number): string {
+  const minutes = Math.max(Math.floor(ms / 60_000), 0)
+  if (minutes < 60) return `${minutes} min`
+  const hours = Math.floor(minutes / 60)
+  if (hours < 24) return minutes % 60 === 0 ? `${hours} h` : `${hours} h ${minutes % 60} min`
+  const days = Math.floor(hours / 24)
+  const dayText = `${days} day${days === 1 ? '' : 's'}`
+  return hours % 24 === 0 ? dayText : `${dayText} ${hours % 24} h`
+}
