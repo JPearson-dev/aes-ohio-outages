@@ -5,7 +5,8 @@
  * * Context: county lines and AES Ohio's certified-territory outline, if
  *   built (see docs/maps.md); the map works without them
  * * Data: one circle per incident, area proportional to customers affected,
- *   at the moment shared with the size distribution chart
+ *   at the moment shared with the size distribution chart. Incidents outside
+ *   the view show as bars along the map's edge (IncidentEdgeMarkers)
  * * Deliberately not here (yet): clustering/aggregation, zoom-dependent
  *   styling, clicking an incident for details
  *
@@ -32,6 +33,7 @@ import { incidentFeatures, partitionByLocation, queryIncidentsAt } from '../lib/
 import { clampCenter } from '../lib/mapLimits'
 import type { Moment } from '../lib/moments'
 import type { HistoryDbState } from '../lib/useHistoryDb'
+import { EDGE_MARKER_THICKNESS, IncidentEdgeMarkers } from './IncidentEdgeMarkers'
 import { InfoTooltip } from './InfoTooltip'
 import { MomentStepper } from './MomentStepper'
 import styles from './IncidentMap.module.css'
@@ -269,6 +271,7 @@ export default function IncidentMap({ dbState, moments, selectedIndex, onSelectI
           <Source id="incidents" type="geojson" data={features} attribution="Outages: AES Ohio">
             <Layer {...incidentCircles} />
           </Source>
+          <IncidentEdgeMarkers incidents={located} color={INCIDENT_COLOR} outlineColor={palette.incidentStroke} />
         </Map>
       </div>
 
@@ -293,6 +296,20 @@ export default function IncidentMap({ dbState, moments, selectedIndex, onSelectI
             </span>
           )
         })}
+        <span className={styles.legendItem}>
+          <svg width={30} height={EDGE_MARKER_THICKNESS + 2} aria-hidden="true">
+            <rect
+              x={0.5}
+              y={0.5}
+              width={29}
+              height={EDGE_MARKER_THICKNESS + 1}
+              rx={(EDGE_MARKER_THICKNESS + 1) / 2}
+              fill={INCIDENT_COLOR}
+              stroke={palette.incidentStroke}
+            />
+          </svg>
+          Incidents past the map's edge (longer = more customers)
+        </span>
       </div>
     </div>
   )

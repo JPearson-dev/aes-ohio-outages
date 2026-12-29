@@ -9,13 +9,15 @@
   * This appears to be included already in OpenFreeMap's visualization
   * Partly (checked 2026-12-28): the tiles around Dayton have county lines at zoom 9 but not at 6-8, and the map opens at about zoom 7. The Dark style doesn't draw county lines at any zoom. So the Census layer from [maps.md](maps.md) is now built and on by default.
   * Covers every county the map can show, now that panning and zooming out are limited (see [maps.md](maps.md))
-  * [ ] Decide when to show it (`SHOW_COUNTIES` in `site/src/config.ts`)
+  * [ ] Decide when to show it (`SHOW_COUNTIES` in `site/src/config.ts`). This might be a setting for the map component. Or we just always show it.
 * [x] AES area boundary: script and workflow are in place (see [docs/maps.md](docs/maps.md)); run **Build Map Boundaries** to produce the outline
   * Built locally 2026-12-28 with `npm run build-geo`, which is what that workflow runs. Commit `site/public/geo/` to publish it.
 * [x] ~~Show incidents at a chosen moment~~ (shares the size distribution chart's moment and arrows)
 * [ ] A real time-travel scrub-bar rather than the step arrows
 * [ ] Events not displayed on the map due to issues should be accessible somehow
-* [ ] Events off the edge of the current map should be indicated somehow, such as "accumulating" or "projecting" them onto the edge of the map. They might or might not be interactive there.
+* [x] Events off the edge of the current map should be indicated somehow, such as "accumulating" or "projecting" them onto the edge of the map. They might or might not be interactive there.
+  * Added as bars along the edge: longer for more customers, merged when they'd overlap, with counts on hover or tap (see [maps.md](maps.md)). Not clickable.
+  * [ ] Consider making them clickable, to pan to the incidents they stand for
 
 ### Incidents
 

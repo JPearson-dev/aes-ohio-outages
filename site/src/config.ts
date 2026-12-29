@@ -21,9 +21,9 @@ export const BASEMAP_STYLE_URL = {
 }
 
 // Bounding box of the AES Ohio area, not its actual outline, as
-// [[west, south], [east, north]]: the territory's extent (lat 39.207-40.809, lng -84.815 to -83.150), rounded outward, which also
-// covers everywhere incidents have appeared as of Nov 2026. It's the map's
-// opening view, and the map's center can't leave it, so at any zoom at most
+// [[west, south], [east, north]]: the territory's extent (lat 39.207-40.809,
+// lng -84.815 to -83.150), rounded outward, which also covers everywhere
+// incidents have appeared as of Nov 2026. It's the map's opening view, and the map's center can't leave it, so at any zoom at most
 // half of the view is past the area's edge.
 export const MAP_AREA: [[number, number], [number, number]] = [
   [-84.85, 39.2],

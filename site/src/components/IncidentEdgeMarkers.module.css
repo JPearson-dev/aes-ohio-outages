@@ -1,0 +1,30 @@
+/* Above the map canvas, below MapLibre's controls (z-index 2). Ignores the
+   pointer, so the map can be dragged from anywhere, bars included. */
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.overlay polyline {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Matches InfoTooltip. Above MapLibre's controls, since it can overlap the
+   attribution. */
+.tooltip {
+  position: absolute;
+  z-index: 3;
+  width: max-content;
+  max-width: min(300px, calc(100% - 32px));
+  padding: 6px 8px;
+  border-radius: 4px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 12px;
+  line-height: 1.4;
+  pointer-events: none;
+}
