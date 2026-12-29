@@ -16,8 +16,11 @@
 * [ ] A real time-travel scrub-bar rather than the step arrows
 * [ ] Events not displayed on the map due to issues should be accessible somehow
 * [x] Events off the edge of the current map should be indicated somehow, such as "accumulating" or "projecting" them onto the edge of the map. They might or might not be interactive there.
-  * Added as bars along the edge: longer for more customers, merged when they'd overlap, with counts on hover or tap (see [maps.md](maps.md)). Not clickable.
-  * [ ] Consider making them clickable, to pan to the incidents they stand for
+  * Added as a band along the edge: thicker towards more customers, with counts on hover or tap for each thicker spot (see [maps.md](maps.md)).
+  * [x] Consider making them clickable, to pan to the incidents they stand for
+    * Clicking pans to the largest incident in that spot, or the closest if tied. Zoom stays the same.
+    * [ ] In the future, this could be improved, but it is solid right now. The clickable region could be more continuous and reasonably centered on the mouse. The relations between incident count, customer count, distance to incidents/customers, line thickness, line color/intensity, etc are not clear. Number of customers is likely more important than number of incidents, though incidents are the locations of those events. Smooth joining and splitting is already implemented, but points entering the edge and bars going around the corner could be more "satisfying" in a future version.
+      * This is similar to a video game minimap showing more-distant activity. But those often aren't great. Sometimes they are intentionally limited. And they often aren't handling large numbers of points with large variations in size.
 
 ### Incidents
 

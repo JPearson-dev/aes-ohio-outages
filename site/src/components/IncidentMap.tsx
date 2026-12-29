@@ -6,7 +6,7 @@
  *   built (see docs/maps.md); the map works without them
  * * Data: one circle per incident, area proportional to customers affected,
  *   at the moment shared with the size distribution chart. Incidents outside
- *   the view show as bars along the map's edge (IncidentEdgeMarkers)
+ *   the view show as a band along the map's edge (IncidentEdgeMarkers)
  * * Deliberately not here (yet): clustering/aggregation, zoom-dependent
  *   styling, clicking an incident for details
  *
@@ -33,7 +33,7 @@ import { incidentFeatures, partitionByLocation, queryIncidentsAt } from '../lib/
 import { clampCenter } from '../lib/mapLimits'
 import type { Moment } from '../lib/moments'
 import type { HistoryDbState } from '../lib/useHistoryDb'
-import { EDGE_MARKER_THICKNESS, IncidentEdgeMarkers } from './IncidentEdgeMarkers'
+import { IncidentEdgeMarkers } from './IncidentEdgeMarkers'
 import { InfoTooltip } from './InfoTooltip'
 import { MomentStepper } from './MomentStepper'
 import styles from './IncidentMap.module.css'
@@ -297,18 +297,14 @@ export default function IncidentMap({ dbState, moments, selectedIndex, onSelectI
           )
         })}
         <span className={styles.legendItem}>
-          <svg width={30} height={EDGE_MARKER_THICKNESS + 2} aria-hidden="true">
-            <rect
-              x={0.5}
-              y={0.5}
-              width={29}
-              height={EDGE_MARKER_THICKNESS + 1}
-              rx={(EDGE_MARKER_THICKNESS + 1) / 2}
+          <svg width={54} height={16} aria-hidden="true">
+            <path
+              d="M0.5,0.5C2,7 6,7 12,7C22,7 24,15 32,15C40,15 42,7 47,7C51,7 53,5 53.5,0.5Z"
               fill={INCIDENT_COLOR}
               stroke={palette.incidentStroke}
             />
           </svg>
-          Incidents past the map's edge (longer = more customers)
+          Incidents past the map's edge (thicker = more customers)
         </span>
       </div>
     </div>

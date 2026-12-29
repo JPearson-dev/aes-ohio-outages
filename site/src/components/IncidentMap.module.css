@@ -25,6 +25,12 @@
   overflow: hidden;
 }
 
+/* Leaves room for the band of off-view incidents along the edge, up to 30px
+   thick (EDGE_MAX_THICKNESS), so the attribution never covers it. */
+.mapWrap :global(.maplibregl-ctrl-bottom-right) :global(.maplibregl-ctrl) {
+  margin: 0 34px 34px 0;
+}
+
 .legend {
   display: flex;
   flex-wrap: wrap;

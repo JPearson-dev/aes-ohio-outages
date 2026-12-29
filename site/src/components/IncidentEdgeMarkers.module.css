@@ -1,5 +1,5 @@
 /* Above the map canvas, below MapLibre's controls (z-index 2). Ignores the
-   pointer, so the map can be dragged from anywhere, bars included. */
+   pointer, so the map can be dragged from anywhere, the band included. */
 .overlay {
   position: absolute;
   inset: 0;
@@ -7,10 +7,14 @@
   pointer-events: none;
 }
 
-.overlay polyline {
-  fill: none;
-  stroke-linecap: round;
+.overlay path {
   stroke-linejoin: round;
+}
+
+/* Lightens the thicker spot the tooltip is about. */
+.overlay .active {
+  fill: #fff;
+  fill-opacity: 0.4;
 }
 
 /* Matches InfoTooltip. Above MapLibre's controls, since it can overlap the
@@ -27,4 +31,8 @@
   font-size: 12px;
   line-height: 1.4;
   pointer-events: none;
+}
+
+.hint {
+  opacity: 0.75;
 }

@@ -63,5 +63,9 @@ This is the outage data; see [schema.md](schema.md)
 * **Color:** the heartbeat chart's "Customers affected" orange; context layers (territory) stay neutral so the data is the only color on the map.
 * **Location as of the moment:** `--full-versions` gives every version row its own lat/lng, so an incident that AES moved between polls is drawn where it was at the time.
 * **Incidents with no usable location** (see schema.md quirk #8) are counted in the summary line above the map and explicitly called out there, but not drawn — plotting them would put real outages off the coast of Africa.
-* **Incidents outside the view** show as bars along the map's edge (`IncidentEdgeMarkers.tsx`, geometry in `lib/edgeMarkers.ts`), where a line from the center of the view to the incident crosses the border, so a bar points the way to pan. Only length varies: it grows with the square root of customers, from 18px to a 110px cap reached at ~4,900 customers. Thickness and color are fixed so even one customer is unmistakable. Bars that would overlap merge into one with the combined total; hovering or tapping gives the counts.
+* **Incidents outside the view** show as a band along the map's edge (`IncidentEdgeMarkers.tsx`, geometry in `lib/edgeMarkers.ts`), thickest in the directions with the most customers affected.
+  * Each incident adds a smooth bump where a line from the center of the view to it crosses the border, and bumps add up. Because everything varies continuously, spots merge and split gradually as the map moves.
+  * Thickness grows with the square root of customers in that direction, from 7px (so even one customer is unmistakable) to a 30px cap at ~1,600. Color is fixed.
+  * The band is divided at clear dips into segments. Hovering or tapping a segment shows its totals; clicking (or tapping again) pans to its largest incident, or the closest of equally large ones, without changing the zoom.
+  * No library: a search of npm (Dec 2026) found only clustering plugins, nothing maintained for off-view indicators in MapLibre.
 * **Not yet:** clustering/aggregation of the circles, zoom-dependent styling, or clicking an incident for its details or history.
