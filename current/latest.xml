@@ -1,46 +1,57 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.64822467</LAT>
-    <LNG>-84.257156864074</LNG>
+    <LAT>40.05294062</LAT>
+    <LNG>-84.327869311026</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1827970</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MIAMI</COUNTY>
+    <total>34</total>
+    <OutageTime>12/29/2026 12:36 PM</OutageTime>
+    <EstimateTime>12/29/2026 03:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.65103707</LAT>
+    <LNG>-84.2534371235783</LNG>
     <TOTALCUSTS>29</TOTALCUSTS>
     <INCIDENTID>1827950</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>33</total>
+    <total>34</total>
     <OutageTime>12/29/2026 10:25 AM</OutageTime>
     <EstimateTime>12/29/2026 02:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.8333456</LAT>
-    <LNG>-84.2739985163018</LNG>
+    <LAT>39.836158</LAT>
+    <LNG>-84.2702679945914</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1827969</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>33</total>
+    <total>34</total>
     <OutageTime>12/29/2026 12:25 PM</OutageTime>
-    <EstimateTime>null</EstimateTime>
+    <EstimateTime>12/29/2026 02:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>40.29709312</LAT>
-    <LNG>-84.1404085944376</LNG>
+    <LAT>40.29990552</LAT>
+    <LNG>-84.136650603995</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1827953</INCIDENTID>
     <IND>D</IND>
     <COUNTY>SHELBY</COUNTY>
-    <total>33</total>
+    <total>34</total>
     <OutageTime>12/29/2026 10:49 AM</OutageTime>
     <EstimateTime>12/29/2026 01:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.57729349</LAT>
-    <LNG>-84.1702735814677</LNG>
+    <LAT>39.58010589</LAT>
+    <LNG>-84.1665579445081</LNG>
     <TOTALCUSTS>2</TOTALCUSTS>
     <INCIDENTID>1827957</INCIDENTID>
     <IND>D</IND>
     <COUNTY>WARREN</COUNTY>
-    <total>33</total>
+    <total>34</total>
     <OutageTime>12/29/2026 11:10 AM</OutageTime>
     <EstimateTime>12/29/2026 01:00 PM</EstimateTime>
   </Markers>
@@ -106,7 +117,7 @@
   </Counties>
   <Counties>
     <County>MIAMI</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
@@ -143,7 +154,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>33</TotalOut>
-    <Outageat>12/29/2026 12:35:35 PM</Outageat>
+    <TotalOut>34</TotalOut>
+    <Outageat>12/29/2026 12:50:33 PM</Outageat>
   </Message>
 </Incidents>
