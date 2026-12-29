@@ -8,7 +8,7 @@ This document outlines the data source, upstream XML format, and the normalized 
 
 - **Endpoint**: `https://myprofile.aes-ohio.com/DATA/DPLOMSDATA.xml`
 - **Format**: XML (`<Incidents>` root element)
-- **Refresh Frequency**: The utility updates this file approximately every 15 minutes.
+- **Refresh Frequency**: The utility updates this file every 15 minutes, stamped about 30 seconds after :05, :20, :35 and :50, in storms and quiet times alike. See "Timing and missing data" below.
 - **Context**: This is the unauthenticated endpoint queried directly by AES Ohio's official outage map dashboard (formerly Dayton Power & Light / DP&L).
 
 ---
@@ -164,7 +164,7 @@ The exact raw XML payload from the latest poll, saved for auditability and verif
 
 Built with `git-history file ... --id id --full-versions --ignore-duplicate-ids`:
 
-- **`commits`** — one row per commit that changed `current/incidents.json` (`id`, `hash`, `commit_at`, ...).
+- **`commits`** — one row per commit that changed `current/incidents.json` (`id`, `hash`, `commit_at`, ...). `commit_at` is when we fetched the data; `source_at`, which we add (below), is when AES Ohio says it's from.
 - **`item`** — one row per distinct incident `id` ever observed, holding its most recent known column values.
 - **`item_version`** — one row per *distinct state* an incident has taken on (not one row per poll), each linked to the `item` it belongs to (`_item`) and the commit it first appeared at (`_commit`). An incident that sits unchanged for two hours costs one row here, not eight.
 
@@ -177,6 +177,21 @@ Built with `git-history file ... --id id --full-versions --ignore-duplicate-ids`
 `git-history`'s schema only ever records value *changes* — it has no way to express that an id disappeared from the tracked file, since a resolved incident just stops getting new `item_version` rows (indistinguishable, from the schema alone, from "unchanged"). But "which incidents were active as of commit C" is exactly what a point-in-time query (like the by-size chart, below) needs to answer.
 
 `build_history_db.py` closes that gap with its own pass after `git-history` runs: it adds `_first_seen_commit`/`_last_seen_commit` integer columns to `item`, then walks any commits not yet processed (tracked via a `_presence_cursor` table stored in the db itself, so reruns are incremental), reading `current/incidents.json` directly from git at each one (`git show <hash>:<path>`) to see which ids were present and bump their `_last_seen_commit`. This keeps the db self-sufficient — "was this incident active, and at what size, as of commit C" is answerable from the db alone, with no need to re-parse JSON history at query time.
+
+### Source time enrichment: `commits.source_at`
+
+`build_history_db.py` also adds `source_at` to `commits`: the `updated_at` from the `current/status.json` committed with the same snapshot, a naive Eastern time like the feed's others. Use it, not `commit_at`, for anything shown to people. We usually fetch about 3 minutes after the source time, but it has been as much as 33. The step only reads commits that don't have a value yet, so it also backfills dbs built before the column existed.
+
+### Timing and missing data
+
+`heartbeat.csv` has a row for every update we got, so a hole in it is missing data. As of 2026-12-28:
+
+* **September 5-6, 2026** has many gaps of 30 minutes to 4.5 hours. The feed itself was on schedule; our fetching was still manual or on GitHub's unreliable cron.
+* **Since September 7**, about 4% of updates are missing, mostly in long gaps in November (the longest is 33 hours from November 15). Causes vary, and include the feed being down or serving stale data (see the November 5 note in [TODO.md](TODO.md)).
+* **Storms aren't worse.** Since September 7 we missed 0.8% of updates with over 2,000 customers out, against 4.3% with 500 or fewer.
+* Very rarely the source time steps backward by one update (November 6 and 14), besides the repeated hour when daylight saving time ends. `heartbeat.csv` skips those rows; `commits` keeps them.
+
+The site shades gaps faintly on the heartbeat chart and on each incident's timeline (`site/src/lib/dataGaps.ts`).
 
 ### Example: point-in-time queries
 

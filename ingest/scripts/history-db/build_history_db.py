@@ -24,6 +24,9 @@ current/incidents.json content at each one directly from git, and maintains
 self-sufficient - anything that needs "was this incident active, and what
 size, as of commit C" can answer it from the db alone, without re-parsing
 JSON at query time.
+
+A second pass adds `commits.source_at`: when AES Ohio says the snapshot is
+from, as opposed to `commit_at`, when we happened to fetch it.
 """
 
 import argparse
@@ -157,6 +160,52 @@ def enrich_presence(db_path: Path, repo: Path, filepath: str, id_column: str) ->
         conn.close()
 
 
+def enrich_source_times(db_path: Path, repo: Path, status_path: str) -> None:
+    """Fill in commits.source_at from the status file committed with each snapshot.
+
+    The value is the feed's own naive Eastern time ("2026-09-05T20:35:32"),
+    like the other upstream times in the db. Only rows without one are read,
+    so this is incremental, and also backfills dbs from before the column.
+    """
+    conn = sqlite3.connect(db_path)
+    try:
+        if "source_at" not in {row[1] for row in conn.execute("PRAGMA table_info(commits)")}:
+            conn.execute("ALTER TABLE commits ADD COLUMN source_at TEXT")
+        pending = conn.execute("SELECT id, hash FROM commits WHERE source_at IS NULL").fetchall()
+
+        # One git process for all of them: a backfill covers thousands.
+        result = subprocess.run(
+            ["git", "-C", str(repo), "cat-file", "--batch"],
+            input="".join(f"{commit_hash}:{status_path}\n" for _, commit_hash in pending).encode(),
+            capture_output=True,
+            check=True,
+        )
+        output = result.stdout
+        position = 0
+        updates = []
+        for commit_id, _ in pending:
+            # "<object> <type> <size>\n<content>\n", or "<name> missing\n".
+            header_end = output.index(b"\n", position)
+            header = output[position:header_end].split()
+            position = header_end + 1
+            if header[-1] == b"missing":
+                continue
+            size = int(header[-1])
+            source_at = json.loads(output[position : position + size]).get("updated_at")
+            position += size + 1
+            if source_at:
+                updates.append((source_at, commit_id))
+        conn.executemany("UPDATE commits SET source_at = ? WHERE id = ?", updates)
+        conn.commit()
+        if len(updates) < len(pending):
+            print(
+                f"Warning: no source time for {len(pending) - len(updates)} commit(s)",
+                file=sys.stderr,
+            )
+    finally:
+        conn.close()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--db", type=Path, default=DEFAULT_DB, help="Output SQLite file")
@@ -217,6 +266,7 @@ def main():
         )
     else:
         enrich_presence(args.db, repo, args.filepath, args.id_column)
+        enrich_source_times(args.db, repo, str(Path(args.filepath).with_name("status.json")))
 
     print(f"Wrote {args.db}")
 

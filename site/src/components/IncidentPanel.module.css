@@ -165,6 +165,11 @@
   fill-opacity: 0.2;
 }
 
+/* Faint: worth noticing, but not the point of the chart. */
+.gap {
+  fill: rgb(128 128 128 / 16%);
+}
+
 .line {
   fill: none;
   stroke: #e69f00;

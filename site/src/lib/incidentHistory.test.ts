@@ -31,7 +31,7 @@ beforeAll(async () => {
   history = queryIncidentHistory(db, 100)!
 })
 
-const moments: Moment[] = Array.from({ length: 9 }, (_, i) => ({ commitId: i + 1, at: new Date(i), chartMs: i }))
+const moments: Moment[] = Array.from({ length: 9 }, (_, i) => ({ commitId: i + 1, fetchedAt: new Date(i), chartMs: i }))
 
 describe('queryIncidentHistory', () => {
   it('returns only the asked-for incident, in order', () => {

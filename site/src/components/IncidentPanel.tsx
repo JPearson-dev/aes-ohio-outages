@@ -7,6 +7,7 @@
  * approximate and shift from poll to poll, so there's no path to show.
  */
 import { useEffect, useMemo, useRef, type KeyboardEvent, type Ref } from 'react'
+import { gapBetween, missedUpdates, useDataGaps, type DataGap } from '../lib/dataGaps'
 import {
   formatChartMs,
   formatDuration,
@@ -108,6 +109,9 @@ function IncidentDetails({ history, span, moments, selectedIndex, onSelectIndex 
   const startMs = last.outageTime ? naiveMs(last.outageTime) : null
   const estimate = last.estimateTime ? formatChartMs(naiveMs(last.estimateTime)) : 'None given'
   const lasted = startMs === null ? 'Unknown' : formatDuration(lastSeenMs - startMs)
+  const gaps = useDataGaps()
+  // Whether it left the list during a stretch we have no data for.
+  const endGap = goneIndex === null ? null : gapBetween(gaps, lastSeenMs, moments[goneIndex].chartMs)
   const indexOf = (commitId: number) => moments.findIndex((moment) => moment.commitId === commitId)
 
   const selected = moments[selectedIndex]
@@ -130,7 +134,9 @@ function IncidentDetails({ history, span, moments, selectedIndex, onSelectIndex 
             info={
               startMs === null
                 ? 'AES Ohio gave no start time for this incident.'
-                : `From the start AES Ohio reported (${formatChartMs(startMs)}) to when we last saw it listed (${formatChartMs(lastSeenMs)}). It was gone at our next check (${formatChartMs(moments[goneIndex].chartMs)}), so it ended somewhere between those two.`
+                : `From the start AES Ohio reported (${formatChartMs(startMs)}) to when we last saw it listed (${formatChartMs(lastSeenMs)}). It was gone in the next data we have (${formatChartMs(moments[goneIndex].chartMs)}), so it ended somewhere between those two.${
+                    endGap ? ` We're missing ${missedUpdates(endGap)} update${missedUpdates(endGap) === 1 ? '' : 's'} in between.` : ''
+                  }`
             }
           />
         )}
@@ -159,6 +165,7 @@ function IncidentDetails({ history, span, moments, selectedIndex, onSelectIndex 
         firstIndex={firstIndex}
         endIndex={goneIndex ?? lastIndex}
         moments={moments}
+        gaps={gaps}
         selectedIndex={selectedIndex}
         onSelectIndex={onSelectIndex}
       />
@@ -216,7 +223,7 @@ function IncidentDetails({ history, span, moments, selectedIndex, onSelectIndex 
         </tbody>
       </table>
       <p className={styles.footnote}>
-        Times are Eastern and as precise as our checks, usually every 15 minutes. An incident leaving AES Ohio's list
+        Times are Eastern, from AES Ohio's updates every 15 minutes. Gray stripes on the chart are updates we're missing. An incident leaving AES Ohio's list
         usually means power is back, but it could also have been merged into another one.
       </p>
     </>
@@ -232,6 +239,7 @@ interface CustomersTimelineProps {
   // The first moment it was gone, or the latest moment if it's ongoing.
   endIndex: number
   moments: Moment[]
+  gaps: DataGap[]
   selectedIndex: number
   onSelectIndex: (index: number) => void
 }
@@ -242,6 +250,7 @@ function CustomersTimeline({
   firstIndex,
   endIndex,
   moments,
+  gaps,
   selectedIndex,
   onSelectIndex,
 }: CustomersTimelineProps) {
@@ -282,6 +291,20 @@ function CustomersTimeline({
     <div className={styles.timeline} data-outside={outside ?? undefined}>
       <svg viewBox={`0 0 ${CHART_WIDTH} ${CHART_HEIGHT}`} preserveAspectRatio="none" aria-hidden="true">
         <path className={styles.area} d={`${line}V${CHART_HEIGHT}H0Z`} />
+        {gaps
+          .filter((gap) => gap.end > start && gap.start < end)
+          .map((gap) => {
+            const left = x(Math.max(gap.start, start))
+            return (
+              <rect
+                key={gap.start}
+                className={styles.gap}
+                x={left}
+                width={x(Math.min(gap.end, end)) - left}
+                height={CHART_HEIGHT}
+              />
+            )
+          })}
         <path className={styles.line} d={line} />
         {!outside && <path className={styles.cursor} d={`M${x(selectedMs)},0V${CHART_HEIGHT}`} />}
       </svg>

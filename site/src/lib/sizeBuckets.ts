@@ -1,4 +1,5 @@
 import type { Database } from 'sql.js'
+import { queryMoments } from './moments'
 
 // Default breakpoints (upper bound of each bucket, last one open-ended).
 // Adjustable via a future settings modal - the query below is parameterized
@@ -7,7 +8,8 @@ import type { Database } from 'sql.js'
 export const DEFAULT_BREAKPOINTS = [10, 50, 200]
 
 export interface SizeBucketRow {
-  timestamp: string
+  // See Moment.chartMs.
+  chartMs: number
   counts: Record<string, number>
   customers: Record<string, number>
 }
@@ -114,7 +116,6 @@ function buildQuery(breakpoints: number[]): string {
     )
     SELECT
       c.id AS commit_id,
-      c.commit_at,
       CASE
         ${bucketCases}
         ELSE '${lastBucket}'
@@ -137,12 +138,12 @@ export function querySizeBuckets(db: Database, breakpoints: number[] = DEFAULT_B
   const zeroed = () => Object.fromEntries(bucketNames.map((name) => [name, 0]))
 
   const byCommit = new Map<number, SizeBucketRow>()
-  for (const [id, commit_at] of db.exec('SELECT id, commit_at FROM commits ORDER BY id')[0]?.values ?? []) {
-    byCommit.set(id as number, { timestamp: commit_at as string, counts: zeroed(), customers: zeroed() })
+  for (const { commitId, chartMs } of queryMoments(db)) {
+    byCommit.set(commitId, { chartMs, counts: zeroed(), customers: zeroed() })
   }
 
   const result = db.exec(buildQuery(breakpoints))[0]
-  for (const [commitId, , bucket, count, customers] of result?.values ?? []) {
+  for (const [commitId, bucket, count, customers] of result?.values ?? []) {
     const row = byCommit.get(commitId as number)
     if (!row) continue
     row.counts[bucket as string] = count as number

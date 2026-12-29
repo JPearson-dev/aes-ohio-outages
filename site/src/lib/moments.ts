@@ -5,16 +5,24 @@ import type { Database } from 'sql.js'
 // roughly every 15 minutes during outages and sparser when nothing changes.
 export interface Moment {
   commitId: number
-  at: Date
-  // `at` as heartbeat-chart x value - see easternWallClockMs.
+  // When AES Ohio says this data is from, as an x value on the charts: the
+  // feed's naive Eastern wall-clock time read as the viewer's local time, the
+  // same way Chart.js reads the heartbeat's timestamps.
   chartMs: number
+  // When we fetched it, usually about 3 minutes later. Only for telling EDT
+  // from EST, which chartMs can't; show chartMs instead.
+  fetchedAt: Date
 }
 
 export function queryMoments(db: Database): Moment[] {
-  const result = db.exec('SELECT id, commit_at FROM commits ORDER BY id')[0]
-  return (result?.values ?? []).map(([id, commitAt]) => {
-    const at = new Date(commitAt as string)
-    return { commitId: id as number, at, chartMs: easternWallClockMs(at) }
+  // Dbs built before source_at was added (say, an old local copy) fall back to
+  // the fetch time.
+  const hasSourceTime = db.exec("SELECT 1 FROM pragma_table_info('commits') WHERE name = 'source_at'").length > 0
+  const result = db.exec(`SELECT id, commit_at, ${hasSourceTime ? 'source_at' : 'NULL'} FROM commits ORDER BY id`)[0]
+  return (result?.values ?? []).map(([id, commitAt, sourceAt]) => {
+    const fetchedAt = new Date(commitAt as string)
+    const chartMs = sourceAt ? new Date(sourceAt as string).getTime() : easternWallClockMs(fetchedAt)
+    return { commitId: id as number, chartMs, fetchedAt }
   })
 }
 
@@ -29,12 +37,9 @@ const EASTERN_PARTS = new Intl.DateTimeFormat('en-US', {
   hourCycle: 'h23',
 })
 
-// heartbeat.csv timestamps are the feed's own naive Eastern wall-clock times
-// (no offset), which Chart.js parses as the viewer's local time. To place a
-// real instant on that same axis, take its Eastern wall-clock reading and
-// parse that as local time too - so a commit at 20:08 UTC lands at "16:08"
-// on the chart, next to the 16:05 heartbeat row it belongs with, whatever
-// the viewer's own timezone.
+// A real instant as a chart x value: its Eastern wall-clock reading, parsed as
+// the viewer's local time, whatever their timezone. So 20:08 UTC lands at
+// "16:08" on the chart, next to the feed's own 16:05.
 export function easternWallClockMs(instant: Date): number {
   const parts = Object.fromEntries(EASTERN_PARTS.formatToParts(instant).map((p) => [p.type, Number(p.value)]))
   return new Date(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute, parts.second).getTime()
@@ -55,18 +60,19 @@ export function nearestMomentIndex(moments: Moment[], chartMs: number): number {
   return lo
 }
 
-const EASTERN_DISPLAY = new Intl.DateTimeFormat('en-US', {
-  timeZone: 'America/New_York',
+const DISPLAY = new Intl.DateTimeFormat('en-US', {
   month: 'short',
   day: 'numeric',
   year: 'numeric',
   hour: 'numeric',
   minute: '2-digit',
-  timeZoneName: 'short',
 })
 
-// e.g. "Sep 20, 2026, 4:08 PM EDT" - always Eastern, matching the heartbeat
-// chart's axis, rather than the viewer's local time.
-export function formatMoment(moment: Moment): string {
-  return EASTERN_DISPLAY.format(moment.at)
+const EASTERN_ZONE = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', timeZoneName: 'short' })
+
+// e.g. "Sep 20, 2026, 4:05 PM EDT" - always Eastern, matching the charts'
+// axes, rather than the viewer's local time.
+export function formatMoment({ chartMs, fetchedAt }: Moment): string {
+  const zone = EASTERN_ZONE.formatToParts(fetchedAt).find((part) => part.type === 'timeZoneName')?.value ?? 'ET'
+  return `${DISPLAY.format(chartMs)} ${zone}`
 }

@@ -1,8 +1,9 @@
+import initSqlJs from 'sql.js'
 import { describe, expect, it } from 'vitest'
-import { easternWallClockMs, formatMoment, nearestMomentIndex, type Moment } from './moments'
+import { easternWallClockMs, formatMoment, nearestMomentIndex, queryMoments, type Moment } from './moments'
 
 function moment(commitId: number, chartMs: number): Moment {
-  return { commitId, at: new Date(chartMs), chartMs }
+  return { commitId, fetchedAt: new Date(chartMs), chartMs }
 }
 
 describe('easternWallClockMs', () => {
@@ -48,9 +49,42 @@ describe('nearestMomentIndex', () => {
   })
 })
 
+describe('queryMoments', () => {
+  async function dbWith(sql: string) {
+    const SQL = await initSqlJs()
+    const db = new SQL.Database()
+    db.run(sql)
+    return db
+  }
+
+  it("uses the feed's own time, not when it was fetched", async () => {
+    const db = await dbWith(`
+      CREATE TABLE commits (id INTEGER PRIMARY KEY, commit_at TEXT, source_at TEXT);
+      INSERT INTO commits VALUES (1, '2026-09-06T21:26:29+00:00', '2026-09-06T17:20:29');
+    `)
+    expect(queryMoments(db)).toEqual([
+      { commitId: 1, chartMs: new Date('2026-09-06T17:20:29').getTime(), fetchedAt: new Date('2026-09-06T21:26:29Z') },
+    ])
+  })
+
+  it('falls back to the fetch time, in Eastern, for dbs without the source time', async () => {
+    const db = await dbWith(`
+      CREATE TABLE commits (id INTEGER PRIMARY KEY, commit_at TEXT);
+      INSERT INTO commits VALUES (1, '2026-09-06T21:26:29+00:00');
+    `)
+    expect(queryMoments(db)[0].chartMs).toBe(new Date('2026-09-06T17:26:29').getTime())
+  })
+})
+
 describe('formatMoment', () => {
-  it('formats in Eastern time with the zone abbreviation', () => {
-    const at = new Date('2026-09-17T00:05:00Z')
-    expect(formatMoment({ commitId: 1, at, chartMs: 0 })).toBe('Sep 16, 2026, 8:05 PM EDT')
+  it("shows the feed's time with the Eastern zone abbreviation", () => {
+    const summer = { commitId: 1, chartMs: new Date('2026-09-16T20:05:31').getTime(), fetchedAt: new Date('2026-09-17T00:08:00Z') }
+    expect(formatMoment(summer)).toBe('Sep 16, 2026, 8:05 PM EDT')
+  })
+
+  it('tells the repeated hour in autumn apart by when it was fetched', () => {
+    const chartMs = new Date('2026-11-01T01:05:31').getTime()
+    expect(formatMoment({ commitId: 1, chartMs, fetchedAt: new Date('2026-11-01T05:08:00Z') })).toMatch(/1:05 AM EDT$/)
+    expect(formatMoment({ commitId: 2, chartMs, fetchedAt: new Date('2026-11-01T06:08:00Z') })).toMatch(/1:05 AM EST$/)
   })
 })

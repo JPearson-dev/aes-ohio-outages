@@ -95,7 +95,7 @@ export const SizeBucketCharts = memo(function SizeBucketCharts() {
   const datasetsFor = (field: 'counts' | 'customers') =>
     bucketNames.map((name, i) => ({
       label: bucketLabels[i],
-      data: rows.map((row) => ({ x: row.timestamp, y: row[field][name] })),
+      data: rows.map((row) => ({ x: row.chartMs, y: row[field][name] })),
       borderColor: BUCKET_COLORS[i % BUCKET_COLORS.length],
       backgroundColor: BUCKET_COLORS[i % BUCKET_COLORS.length],
       pointRadius: 0,
