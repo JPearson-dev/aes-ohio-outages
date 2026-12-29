@@ -16,14 +16,17 @@
 * [ ] A real time-travel scrub-bar rather than the step arrows
 * [ ] Selected time should persist on page reload, especially for dev. Current time can stay current. There should be a way to copy/paste time in/out to go directly to a relevant time.
   * [ ] When entering a free-form time, it would be good to preview the exact time that the user will be coerced to. Consider if it should use current time when time is missing or truncate to midnight.
+* [ ] Allow loading/sharing page at a time, incident, or map location? #incident=[id] could work.
 * [ ] Events not displayed on the map due to issues should be accessible somehow
 * [x] Events off the edge of the current map should be indicated somehow, such as "accumulating" or "projecting" them onto the edge of the map. They might or might not be interactive there.
   * Added as a band along the edge: thicker towards more customers, with counts on hover or tap for each thicker spot (see [maps.md](maps.md)).
   * [x] Consider making them clickable, to pan to the incidents they stand for
     * Clicking pans to the largest incident in that spot, or the closest if tied. Zoom stays the same.
     * [ ] In the future, this could be improved, but it is solid right now. The clickable region could be more continuous and reasonably centered on the mouse. The relations between incident count, customer count, distance to incidents/customers, line thickness, line color/intensity, etc are not clear. Number of customers is likely more important than number of incidents, though incidents are the locations of those customers. Perhaps the color's thickness could correspond to distance?
-      * Points are currently located according to angle, not projected to the nearest border point. This preserves angle but might be causing some of the variable or potentially unexpected level of movement along the border. Projecting directly to the viewport's edge would cause points to pile up at the border. A blend that considers distnace might or might not be an improvement.
+      * Points are currently projected along a line to the viewport's center and caught at the border, not projected to the nearest border point. This preserves angle but might be causing some of the variable or potentially unexpected level of movement along the border. Projecting directly to the viewport's edge would cause points to pile up at the corner. A blend that considers distnace might or might not be an improvement.
+        * The issue is that the further away a point is, the more distance dominates the lateral offset from the viewport. The user effectively sees parallax from the "wrong" angle: top down. And they need to use parallax to infer distance, rather than distance allowing the prediction of parallax while both remain visible.
       * Smooth joining and splitting is already implemented, but points entering the edge and bars going around the corner could be more "satisfying" in a future version.
+      * Maybe the minimum width of incidents along the border should be reduced?
       * This is similar to a video game minimap showing more-distant activity. But those often aren't great. Sometimes they are intentionally limited. And they often aren't handling large numbers of points with large variations in size.
       * Many people may lack an intuitive grasp of this kind of projection onto a viewport's edge, and how to expect it to change as they scroll around; this includes how fast points at different distances move along the sides or top or switch from side to top over increasing distances. That's not to suggest that a circular viewport would help for that phenomenon. And a rectangle remains the better use of screen space.
 
@@ -87,6 +90,7 @@
   * Note that this shift would improve many things: cleaner data branch, reduced build complexity (cleanly separate app and data updates without maintaining a pair of Actions caches), lower load on Actions (especially if GitHub modernizes the runner to make it lighter weight), respect visitor bandwidth, remove the need for jsdelivr (or even stop the separate usage of heartbeat.json and the db), reduce latency for data updates, and enable offline app usage. The main motivations for allowing latency were a) politeness to the build resources and b) avoiding competition with the official dashboard. This will provide an improvement on (a). And (b) is still philosophically the case, but introducing an arbitrary delay isn't necessary; we should still keep the current outage map off of the front page and any outage map should be focused on things the official dashboard doesn't do, like show the evolution of events over time.
   * This can be split between 1) the simplified gh-pages build, data branch, and cache-invalidation and 2) in-browser patching. The latter introduces new browser compatibility and cache invalidation issues. Probably still worth it. May want to add some kind of telemetry for errors, if feasible.
 * Pull in weather data or accurate day/night info in order to annotate charts
+* As of 2026-12-29, only one incident without a location is known to have previously had a location. None went from no location to having a location. No location means (0,0) with a small offset. A data cleanup could carry a location forward or backward in time.
 
 ## Out of Scope
 
