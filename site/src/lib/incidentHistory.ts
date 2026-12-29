@@ -59,6 +59,13 @@ export function reportAt(history: IncidentHistory, commitId: number): IncidentRe
   return history.reports.findLast((report) => report.commitId <= commitId) ?? null
 }
 
+// The report that says where to show the incident at a commit: the one in
+// effect, or its first or last if it wasn't listed yet or any more.
+export function nearestReport(history: IncidentHistory, commitId: number): IncidentReport {
+  const { reports, firstCommit } = history
+  return reportAt(history, commitId) ?? (commitId < firstCommit ? reports[0] : reports[reports.length - 1])
+}
+
 // Just the reports where something other than the location changed.
 export function meaningfulReports(reports: IncidentReport[]): IncidentReport[] {
   return reports.filter((report, i) => {
@@ -85,6 +92,31 @@ export function incidentSpan(history: IncidentHistory, moments: Moment[]): Incid
   const lastIndex = moments.findIndex((moment) => moment.commitId === history.lastCommit)
   if (firstIndex === -1 || lastIndex === -1) return null
   return { firstIndex, lastIndex, goneIndex: lastIndex < moments.length - 1 ? lastIndex + 1 : null }
+}
+
+export interface IncidentTotals {
+  peak: number
+  // As last reported, as a chart x value. Null if AES gave no start time.
+  startMs: number | null
+  // From the reported start until it was last seen.
+  durationMs: number | null
+}
+
+export function incidentTotals(history: IncidentHistory, span: IncidentSpan, moments: Moment[]): IncidentTotals {
+  const { outageTime } = history.reports[history.reports.length - 1]
+  const startMs = outageTime ? naiveMs(outageTime) : null
+  return {
+    peak: Math.max(...history.reports.map((report) => report.customersAffected)),
+    startMs,
+    durationMs: startMs === null ? null : moments[span.lastIndex].chartMs - startMs,
+  }
+}
+
+// e.g. "Van Wert County". The feed's names are all capitals, and sometimes
+// missing.
+export function countyLabel({ county }: IncidentHistory): string | null {
+  if (!county) return null
+  return `${county.toLowerCase().replace(/\b\w/g, (letter) => letter.toUpperCase())} County`
 }
 
 // A naive Eastern time as a chart x value, comparable to Moment.chartMs (see

@@ -17,7 +17,8 @@
 * [ ] Selected time should persist on page reload, especially for dev. Current time can stay current. There should be a way to copy/paste time in/out to go directly to a relevant time.
   * [ ] When entering a free-form time, it would be good to preview the exact time that the user will be coerced to. Consider if it should use current time when time is missing or truncate to midnight.
 * [ ] Allow loading/sharing page at a time, incident, or map location? #incident=[id] could work.
-* [ ] Events not displayed on the map due to issues should be accessible somehow
+* [x] Events not displayed on the map due to issues should be accessible somehow
+  * The line above the map now opens the incident, or a list if there's more than one at that time (see [maps.md](maps.md)).
 * [x] Events off the edge of the current map should be indicated somehow, such as "accumulating" or "projecting" them onto the edge of the map. They might or might not be interactive there.
   * Added as a band along the edge: thicker towards more customers, with counts on hover or tap for each thicker spot (see [maps.md](maps.md)).
   * [x] Consider making them clickable, to pan to the incidents they stand for

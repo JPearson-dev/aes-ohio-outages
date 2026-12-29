@@ -56,13 +56,17 @@ export interface LngLatBox {
   north: number
 }
 
-// Splits incidents into those with a usable location inside box and those
-// without one. The upstream feed has carried incidents whose coordinates
+// Whether a reported location could be real. The upstream feed has carried incidents whose coordinates
 // are a few hundredths of a degree from (0, 0) - lat and lng equal and
 // jittering between polls, as if a location offset were applied to a
 // missing coordinate. Plotting those would put real outages in the Gulf of
-// Guinea, so they're kept out of the map but still counted, rather than
-// dropped silently.
+// Guinea.
+export function hasUsableLocation({ lat, lng }: { lat: number; lng: number }, box: LngLatBox): boolean {
+  return lng >= box.west && lng <= box.east && lat >= box.south && lat <= box.north
+}
+
+// Splits incidents by whether they can go on the map. Those that can't are
+// still counted and listed, rather than dropped silently.
 export function partitionByLocation(
   incidents: IncidentAt[],
   box: LngLatBox,
@@ -70,9 +74,7 @@ export function partitionByLocation(
   const located: IncidentAt[] = []
   const unlocated: IncidentAt[] = []
   for (const incident of incidents) {
-    const inBox =
-      incident.lng >= box.west && incident.lng <= box.east && incident.lat >= box.south && incident.lat <= box.north
-    ;(inBox ? located : unlocated).push(incident)
+    ;(hasUsableLocation(incident, box) ? located : unlocated).push(incident)
   }
   return { located, unlocated }
 }

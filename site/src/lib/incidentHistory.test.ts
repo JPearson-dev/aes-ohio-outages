@@ -1,9 +1,13 @@
 import initSqlJs, { type Database } from 'sql.js'
 import { beforeAll, describe, expect, it } from 'vitest'
 import {
+  countyLabel,
   formatDuration,
   incidentSpan,
+  incidentTotals,
   meaningfulReports,
+  naiveMs,
+  nearestReport,
   queryIncidentHistory,
   reportAt,
   type IncidentHistory,
@@ -85,5 +89,34 @@ describe('formatDuration', () => {
 
   it('rounds down, to match times shown to the minute', () => {
     expect(formatDuration(48.9 * 60_000)).toBe('48 min')
+  })
+})
+
+describe('nearestReport', () => {
+  it('is the report in effect, or the first or last outside its life', () => {
+    const at = (commitId: number) => nearestReport(history, commitId).commitId
+    expect([1, 2, 5, 6, 9].map(at)).toEqual([2, 2, 4, 6, 6])
+  })
+})
+
+describe('incidentTotals', () => {
+  const start = naiveMs('2026-09-09T09:47:00')
+  const timed = moments.map((moment, i) => ({ ...moment, chartMs: start + i * 60_000 }))
+
+  it('has the peak, and the time from the reported start until last seen', () => {
+    const span = incidentSpan(history, timed)!
+    expect(incidentTotals(history, span, timed)).toEqual({ peak: 25, startMs: start, durationMs: 5 * 60_000 })
+  })
+
+  it('has no duration without a start time', () => {
+    const noStart = { ...history, reports: history.reports.map((report) => ({ ...report, outageTime: null })) }
+    expect(incidentTotals(noStart, incidentSpan(noStart, timed)!, timed)).toMatchObject({ startMs: null, durationMs: null })
+  })
+})
+
+describe('countyLabel', () => {
+  it('capitalizes each word, and is null if there is no county', () => {
+    expect(countyLabel(history)).toBe('Van Wert County')
+    expect(countyLabel({ ...history, county: null })).toBeNull()
   })
 })

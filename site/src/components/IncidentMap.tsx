@@ -7,7 +7,8 @@
  * * Data: one circle per incident, area proportional to customers affected,
  *   at the moment shared with the size distribution chart. Incidents outside
  *   the view show as a band along the map's edge (IncidentEdgeMarkers)
- * * Clicking an incident opens its history in a side panel (IncidentPanel)
+ * * Clicking an incident opens its history in a side panel (IncidentPanel).
+ *   Incidents with no usable location open from the line above the map
  * * Deliberately not here (yet): clustering/aggregation, zoom-dependent
  *   styling
  *
@@ -30,8 +31,8 @@ import {
   SITE_ROOT,
   TERRITORY_GEOJSON_PATH,
 } from '../config'
-import { queryIncidentHistory, reportAt } from '../lib/incidentHistory'
-import { incidentFeatures, partitionByLocation, queryIncidentsAt } from '../lib/incidents'
+import { countyLabel, nearestReport, queryIncidentHistory, reportAt, type IncidentHistory } from '../lib/incidentHistory'
+import { hasUsableLocation, incidentFeatures, partitionByLocation, queryIncidentsAt } from '../lib/incidents'
 import { clampCenter } from '../lib/mapLimits'
 import type { Moment } from '../lib/moments'
 import type { HistoryDbState } from '../lib/useHistoryDb'
@@ -39,6 +40,8 @@ import { IncidentEdgeMarkers } from './IncidentEdgeMarkers'
 import { IncidentPanel } from './IncidentPanel'
 import { InfoTooltip } from './InfoTooltip'
 import { MomentStepper } from './MomentStepper'
+import { SidePanel } from './SidePanel'
+import { UnlocatedIncidents } from './UnlocatedIncidents'
 import styles from './IncidentMap.module.css'
 
 // MapLibre's ESM build looks for its worker next to its own module URL,
@@ -178,6 +181,10 @@ function plural(count: number, noun: string): string {
   return `${numberFormat.format(count)} ${noun}${count === 1 ? '' : 's'}`
 }
 
+// What the side panel shows: one incident, or the list of those that can't be
+// on the map.
+type PanelView = { type: 'incident'; id: number; fromList: boolean } | { type: 'unlocated' }
+
 interface IncidentMapProps {
   dbState: HistoryDbState
   moments: Moment[]
@@ -189,8 +196,9 @@ interface IncidentMapProps {
 export default function IncidentMap({ dbState, moments, selectedIndex, onSelectIndex }: IncidentMapProps) {
   const dark = usePrefersDark()
   const palette = dark ? PALETTE.dark : PALETTE.light
-  const [openIncidentId, setOpenIncidentId] = useState<number | null>(null)
-  const closeIncident = useCallback(() => setOpenIncidentId(null), [])
+  const [panelView, setPanelView] = useState<PanelView | null>(null)
+  const openIncidentId = panelView?.type === 'incident' ? panelView.id : null
+  const closePanel = useCallback(() => setPanelView(null), [])
   const [overIncident, setOverIncident] = useState(false)
   const panel = useRef<HTMLElement>(null)
   // Where the clicked incident was, until the panel it opened has been laid out.
@@ -223,7 +231,7 @@ export default function IncidentMap({ dbState, moments, selectedIndex, onSelectI
     // Tells IncidentEdgeMarkers not to act on this click too.
     event.preventDefault()
     justClicked.current = { map: event.target, x: clicked.x, y: clicked.y }
-    setOpenIncidentId(clicked.id)
+    setPanelView({ type: 'incident', id: clicked.id, fromList: false })
   }
 
   const territory = useOutline(TERRITORY_GEOJSON_PATH)
@@ -235,12 +243,10 @@ export default function IncidentMap({ dbState, moments, selectedIndex, onSelectI
   // reported location if that's still to come, or else its last.
   let absent: { lat: number; lng: number; label: string } | null = null
   if (openHistory && moment && !reportAt(openHistory, moment.commitId)) {
-    const { reports, firstCommit } = openHistory
-    const upcoming = moment.commitId < firstCommit
-    const { lat, lng } = upcoming ? reports[0] : reports[reports.length - 1]
-    const { west, south, east, north } = PLAUSIBLE_INCIDENT_BOUNDS
-    if (lng >= west && lng <= east && lat >= south && lat <= north) {
-      absent = { lat, lng, label: upcoming ? 'Not listed yet' : 'No longer listed' }
+    const report = nearestReport(openHistory, moment.commitId)
+    if (hasUsableLocation(report, PLAUSIBLE_INCIDENT_BOUNDS)) {
+      const { lat, lng } = report
+      absent = { lat, lng, label: moment.commitId < openHistory.firstCommit ? 'Not listed yet' : 'No longer listed' }
     }
   }
 
@@ -249,6 +255,16 @@ export default function IncidentMap({ dbState, moments, selectedIndex, onSelectI
     [dbState, moment],
   )
   const { located, unlocated } = useMemo(() => partitionByLocation(incidents, PLAUSIBLE_INCIDENT_BOUNDS), [incidents])
+  // There's rarely more than one, so looking up each one's history is cheap.
+  const unlocatedHistories = useMemo(
+    () =>
+      dbState.status === 'ready'
+        ? unlocated
+            .map((incident) => queryIncidentHistory(dbState.db, incident.id))
+            .filter((history): history is IncidentHistory => history !== null)
+        : [],
+    [dbState, unlocated],
+  )
   const features = useMemo(() => incidentFeatures(located), [located])
   const customersTotal = incidents.reduce((sum, incident) => sum + incident.customersAffected, 0)
 
@@ -263,6 +279,10 @@ export default function IncidentMap({ dbState, moments, selectedIndex, onSelectI
   if (!moment) {
     return <p className={styles.status}>No incident data yet.</p>
   }
+
+  const unlocatedCounty = unlocatedHistories.length === 1 ? countyLabel(unlocatedHistories[0]) : null
+  const unlocatedCustomers = unlocated.reduce((sum, incident) => sum + incident.customersAffected, 0)
+  const unlocatedDetails = [plural(unlocatedCustomers, 'customer'), unlocatedCounty].filter(Boolean).join(', ')
 
   // The outlines' layers exist from the start, hidden until their data loads,
   // so they always stay beneath the incidents whatever order files arrive in.
@@ -341,8 +361,21 @@ export default function IncidentMap({ dbState, moments, selectedIndex, onSelectI
         {unlocated.length > 0 && (
           <>
             {' '}
-            · {plural(unlocated.length, 'incident')} without a usable location {unlocated.length === 1 ? 'is' : 'are'}{' '}
-            counted but not shown
+            ·{' '}
+            <button
+              type="button"
+              className={styles.unlocated}
+              onClick={() =>
+                setPanelView(
+                  unlocated.length === 1
+                    ? { type: 'incident', id: unlocated[0].id, fromList: false }
+                    : { type: 'unlocated' },
+                )
+              }
+            >
+              {plural(unlocated.length, 'incident')} ({unlocatedDetails}) {unlocated.length === 1 ? 'has' : 'have'} no
+              location from AES Ohio
+            </button>
           </>
         )}
       </p>
@@ -426,16 +459,31 @@ export default function IncidentMap({ dbState, moments, selectedIndex, onSelectI
         </span>
       </div>
 
-      {openIncidentId !== null && (
-        <IncidentPanel
+      {panelView && (
+        <SidePanel
           ref={panel}
-          incidentId={openIncidentId}
-          history={openHistory}
-          moments={moments}
-          selectedIndex={selectedIndex}
-          onSelectIndex={onSelectIndex}
-          onClose={closeIncident}
-        />
+          title={panelView.type === 'incident' ? `Incident ${panelView.id}` : 'Not on the map'}
+          onClose={closePanel}
+          onBack={
+            panelView.type === 'incident' && panelView.fromList ? () => setPanelView({ type: 'unlocated' }) : undefined
+          }
+        >
+          {panelView.type === 'incident' ? (
+            <IncidentPanel
+              history={openHistory}
+              moments={moments}
+              selectedIndex={selectedIndex}
+              onSelectIndex={onSelectIndex}
+            />
+          ) : (
+            <UnlocatedIncidents
+              histories={unlocatedHistories}
+              moments={moments}
+              moment={moment}
+              onOpen={(id) => setPanelView({ type: 'incident', id, fromList: true })}
+            />
+          )}
+        </SidePanel>
       )}
     </div>
   )

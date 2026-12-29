@@ -1,23 +1,28 @@
 /**
- * Side panel with one incident's history: headline numbers, customers over
- * time with a scrub bar, and a table of what changed.
+ * Side panel contents: one incident's history, with headline numbers,
+ * customers over time with a scrub bar, and a table of what changed.
  *
  * The scrub bar moves the page's shared selected moment, so the map and the
  * other charts follow along. There's no map here: reported locations are
  * approximate and shift from poll to poll, so there's no path to show.
  */
-import { useEffect, useMemo, useRef, type KeyboardEvent, type Ref } from 'react'
+import { useMemo, type KeyboardEvent } from 'react'
+import { PLAUSIBLE_INCIDENT_BOUNDS } from '../config'
 import { gapBetween, missedUpdates, useDataGaps, type DataGap } from '../lib/dataGaps'
 import {
+  countyLabel,
   formatChartMs,
   formatDuration,
   incidentSpan,
+  incidentTotals,
   meaningfulReports,
   naiveMs,
+  nearestReport,
   reportAt,
   type IncidentHistory,
   type IncidentSpan,
 } from '../lib/incidentHistory'
+import { hasUsableLocation } from '../lib/incidents'
 import { nearestMomentIndex, type Moment } from '../lib/moments'
 import { InfoTooltip } from './InfoTooltip'
 import styles from './IncidentPanel.module.css'
@@ -25,56 +30,17 @@ import styles from './IncidentPanel.module.css'
 const numberFormat = new Intl.NumberFormat('en-US')
 
 interface IncidentPanelProps {
-  ref: Ref<HTMLElement>
-  incidentId: number
   history: IncidentHistory | null
   moments: Moment[]
   // Index into moments of the page's selected moment.
   selectedIndex: number
   onSelectIndex: (index: number) => void
-  onClose: () => void
 }
 
-export function IncidentPanel({ ref, incidentId, history, onClose, ...rest }: IncidentPanelProps) {
+export function IncidentPanel({ history, ...rest }: IncidentPanelProps) {
   const span = useMemo(() => history && incidentSpan(history, rest.moments), [history, rest.moments])
-  const closeButton = useRef<HTMLButtonElement>(null)
-
-  // Move keyboard users into the panel, and back where they were on close.
-  useEffect(() => {
-    const previous = document.activeElement
-    closeButton.current?.focus({ preventScroll: true })
-    return () => {
-      if (previous instanceof HTMLElement) previous.focus({ preventScroll: true })
-    }
-  }, [])
-
-  useEffect(() => {
-    const onKeyDown = (event: globalThis.KeyboardEvent) => {
-      if (event.key === 'Escape') onClose()
-    }
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
-  }, [onClose])
-
-  return (
-    <aside ref={ref} className={styles.panel} aria-label={`Incident ${incidentId}`}>
-      <div className={styles.heading}>
-        <h2>Incident {incidentId}</h2>
-        <button ref={closeButton} type="button" className={styles.close} aria-label="Close incident" onClick={onClose}>
-          ✕
-        </button>
-      </div>
-      {history && span ? (
-        <IncidentDetails history={history} span={span} {...rest} />
-      ) : (
-        <p>No history found for this incident.</p>
-      )}
-    </aside>
-  )
-}
-
-function countyName(county: string): string {
-  return county.toLowerCase().replace(/\b\w/g, (letter) => letter.toUpperCase())
+  if (!history || !span) return <p>No history found for this incident.</p>
+  return <IncidentDetails history={history} span={span} {...rest} />
 }
 
 function Stat({ label, value, note, info }: { label: string; value: string; note?: string; info?: string }) {
@@ -102,13 +68,12 @@ function IncidentDetails({ history, span, moments, selectedIndex, onSelectIndex 
   const { firstIndex, lastIndex, goneIndex } = span
   const ongoing = goneIndex === null
   const last = history.reports[history.reports.length - 1]
-  const peak = Math.max(...history.reports.map((report) => report.customersAffected))
+  const { peak, startMs, durationMs } = incidentTotals(history, span, moments)
   const changes = meaningfulReports(history.reports)
   const firstSeenMs = moments[firstIndex].chartMs
   const lastSeenMs = moments[lastIndex].chartMs
-  const startMs = last.outageTime ? naiveMs(last.outageTime) : null
   const estimate = last.estimateTime ? formatChartMs(naiveMs(last.estimateTime)) : 'None given'
-  const lasted = startMs === null ? 'Unknown' : formatDuration(lastSeenMs - startMs)
+  const lasted = durationMs === null ? 'Unknown' : formatDuration(durationMs)
   const gaps = useDataGaps()
   // Whether it left the list during a stretch we have no data for.
   const endGap = goneIndex === null ? null : gapBetween(gaps, lastSeenMs, moments[goneIndex].chartMs)
@@ -116,13 +81,22 @@ function IncidentDetails({ history, span, moments, selectedIndex, onSelectIndex 
 
   const selected = moments[selectedIndex]
   const report = reportAt(history, selected.commitId)
+  const onMap = hasUsableLocation(nearestReport(history, selected.commitId), PLAUSIBLE_INCIDENT_BOUNDS)
+  const everOnMap = history.reports.some((each) => hasUsableLocation(each, PLAUSIBLE_INCIDENT_BOUNDS))
 
   return (
     <>
       <p className={styles.status}>
-        {history.county ? `${countyName(history.county)} County` : 'County not given'} ·{' '}
+        {countyLabel(history) ?? 'County not given'} ·{' '}
         {ongoing ? `ongoing as of ${formatChartMs(lastSeenMs)}` : 'no longer listed'}
       </p>
+      {!onMap && (
+        <p className={styles.noLocation}>
+          {everOnMap
+            ? "AES Ohio's location for this incident wasn't usable at this time, so it's missing from the map."
+            : "AES Ohio didn't give a usable location for this incident, so it isn't on the map."}
+        </p>
+      )}
 
       <dl className={styles.stats}>
         {ongoing && <Stat label="Customers now" value={numberFormat.format(last.customersAffected)} />}
