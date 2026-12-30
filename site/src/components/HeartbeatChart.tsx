@@ -70,7 +70,7 @@ const dataGapBands: Plugin<'line', DataGapsOptions> = {
 
 const MIN_BAND_PX = 3
 
-// Colors the background during outages. Brief ones would be under a pixel wide
+// Colors the background during outages. Short ones would be under a pixel wide
 // here, so they get a minimum width.
 const outageBands: Plugin<'line', OutagesOptions> = {
   id: 'outages',
@@ -192,7 +192,7 @@ export function HeartbeatChart({ selectedMs, onSelect }: HeartbeatChartProps) {
 
   return (
     <div className={styles.chartWrap}>
-      <InfoTooltip text="Shows roughly up-to-date data (expected staleness less than 20 min). Faint gray bands are times we have no data for." />
+      <InfoTooltip text="Shows roughly up-to-date data (expected staleness less than 20 min). Faint gray bands are times we have no data for. Customers affected is AES Ohio's own total, which leaves out incidents it gives no county for." />
 
       <ChartLegend items={SERIES} hidden={hidden} onToggle={toggleSeries} />
 

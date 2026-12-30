@@ -366,7 +366,7 @@ export default function IncidentMap({
     <div className={styles.wrap}>
       <div className={styles.heading}>
         <h2>Incident Map</h2>
-        <InfoTooltip text="Each circle is one incident as of the selected moment, sized by customers affected. Click one for its history. Locations are approximate: AES Ohio offsets them on its own map. The outline is AES Ohio's certified service territory." />
+        <InfoTooltip text="Each circle is one incident as of the selected moment, sized by customers affected. Click one for its history. Locations are approximate: AES Ohio offsets them on its own map. The customer count adds up every incident, so it can be slightly more than AES Ohio's own total on the timeline, which leaves out incidents with no county. The outline is AES Ohio's certified service territory." />
       </div>
 
       <div className={styles.summaryRow}>

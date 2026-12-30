@@ -64,7 +64,7 @@ export const OUTAGE_RULES = {
   // It has to reach this. Also how big a new spike has to be to count as
   // another outage rather than more of the same one.
   minPeak: 2000,
-  // Major if it adds up to this many customers times hours. Otherwise brief.
+  // Major if it adds up to this many customers times hours. Otherwise smaller.
   // Not how long it lasted, since a small total can linger for hours before or
   // after a short spike.
   majorCustomerHours: 10_000,

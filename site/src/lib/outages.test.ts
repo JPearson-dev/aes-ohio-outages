@@ -33,9 +33,9 @@ describe('findOutages', () => {
 
   it('calls it major by customer-hours, not by length or peak alone', () => {
     const kinds = (...values: number[]) => findOutages(points(...values)).map(({ kind }) => kind)
-    expect(kinds(0, 3000, 0)).toEqual(['brief'])
-    expect(kinds(0, 15_000, 0)).toEqual(['brief'])
-    expect(kinds(0, 3000, ...Array<number>(12).fill(500), 0)).toEqual(['brief'])
+    expect(kinds(0, 3000, 0)).toEqual(['smaller'])
+    expect(kinds(0, 15_000, 0)).toEqual(['smaller'])
+    expect(kinds(0, 3000, ...Array<number>(12).fill(500), 0)).toEqual(['smaller'])
     expect(kinds(0, 15_000, 15_000, 15_000, 15_000, 0)).toEqual(['major'])
   })
 

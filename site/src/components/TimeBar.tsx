@@ -19,7 +19,7 @@ import styles from './TimeBar.module.css'
 
 const NO_POINTS: TimePoint[] = []
 const WIDTH = 1000
-// So a brief outage can still be seen on a long range.
+// So a short outage can still be seen on a long range.
 const MIN_BAND_WIDTH = 3
 const HEIGHT = 48
 // About one per pixel on a phone, two pixels on a desktop.
@@ -230,8 +230,8 @@ export function TimeBar({ moments, selectedIndex, onSelectIndex, range, extent, 
             {line && <path className={styles.line} d={line} />}
           </svg>
           {points.length > 0 && (
-            <span className={styles.peak} title="Most customers affected at once in this range">
-              {numberFormat.format(peak)} max
+            <span className={styles.peak}>
+              Max {numberFormat.format(peak)} {peak === 1 ? 'customer' : 'customers'}
             </span>
           )}
           <div className={styles.cursor} style={{ left: `${(x(moment.chartMs) / WIDTH) * 100}%` }} />

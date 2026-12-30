@@ -46,7 +46,7 @@ export function OutagesPage({ dbState, moments, hrefFor }: OutagesPageProps) {
       title: 'Major outages',
       about: `${numberFormat.format(OUTAGE_RULES.majorCustomerHours)} customer-hours or more: customers out, multiplied by how long.`,
     },
-    { kind: 'brief' as const, title: 'Brief outages', about: 'Fewer customer-hours than that.' },
+    { kind: 'smaller' as const, title: 'Smaller outages', about: 'Fewer customer-hours than that.' },
   ]
 
   return (

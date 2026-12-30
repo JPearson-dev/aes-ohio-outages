@@ -5,9 +5,9 @@
 
   /* Outages on the timelines. */
   --band-major-solid: #d55e00;
-  --band-brief-solid: #56b4e9;
+  --band-smaller-solid: #56b4e9;
   --band-major: rgb(213 94 0 / 25%);
-  --band-brief: rgb(86 180 233 / 35%);
+  --band-smaller: rgb(86 180 233 / 35%);
 
   color-scheme: light dark;
   font: 16px/1.5 system-ui, 'Segoe UI', Roboto, sans-serif;

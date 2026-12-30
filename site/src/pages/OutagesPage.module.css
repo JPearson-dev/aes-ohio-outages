@@ -26,8 +26,8 @@
   font-size: 18px;
 }
 
-.group h3[data-band='brief'] {
-  border-left-color: var(--band-brief-solid);
+.group h3[data-band='smaller'] {
+  border-left-color: var(--band-smaller-solid);
 }
 
 .list {

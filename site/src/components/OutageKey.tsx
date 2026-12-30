@@ -6,7 +6,7 @@ export function OutageKey() {
     <p className={styles.key}>
       Background:
       <span data-band="major">major outage</span>
-      <span data-band="brief">brief outage</span>
+      <span data-band="smaller">smaller outage</span>
       <span data-band="gap">missing data</span>
     </p>
   )

@@ -11,8 +11,8 @@ export interface Outage extends TimeRange {
   peakMs: number
   // Customers out multiplied by how long, estimated across missing updates.
   customerHours: number
-  // By customer-hours, so 'brief' can also be long but small.
-  kind: 'major' | 'brief'
+  // By customer-hours, so 'smaller' can still be long or have a high peak.
+  kind: 'major' | 'smaller'
   // Whether we have the updates just before and after it. If not, it may have
   // started earlier or ended later than this.
   startKnown: boolean
@@ -79,7 +79,7 @@ function describe(points: TimePoint[], first: number, last: number): Outage {
     peak: top.value,
     peakMs: top.ms,
     customerHours,
-    kind: customerHours >= OUTAGE_RULES.majorCustomerHours ? 'major' : 'brief',
+    kind: customerHours >= OUTAGE_RULES.majorCustomerHours ? 'major' : 'smaller',
     startKnown: adjoins(first - 1, first),
     endKnown: adjoins(last, last + 1),
   }

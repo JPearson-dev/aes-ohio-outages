@@ -21,8 +21,8 @@
   background: var(--band-major);
 }
 
-.key [data-band='brief']::before {
-  background: var(--band-brief);
+.key [data-band='smaller']::before {
+  background: var(--band-smaller);
 }
 
 .key [data-band='gap']::before {

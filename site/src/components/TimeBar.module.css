@@ -95,8 +95,8 @@
   fill: var(--band-major);
 }
 
-.outage[data-band='brief'] {
-  fill: var(--band-brief);
+.outage[data-band='smaller'] {
+  fill: var(--band-smaller);
 }
 
 .gap {
