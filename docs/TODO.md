@@ -59,10 +59,13 @@
   * Maybe for now, just use peak outage customers and extend to earlier and later times while the outage affects over 200 customers? That might not be quite right, but it's probably close. The main issue might be locating an outage within a region of the area and treating that as separate from outages that progress with separate beginning and end in a different region. For instance, a north Dayton incident that starts half a day after a south Dayton incident should maybe be kept siloed.
   * We might have a couple scales of "incident" that we style separately in a single list or timeline. By peak customers (or other metric): >500, >2k, >5k (or >10k). The sparklines can have height normalized by category.
   * Outage periods might have stats. Total incidents. Total customer outage days. Something about how fast the incidents came in and then how fast they were resolved.
-* [ ] An auto-playing loop of an outage period, with highlighting of incidents as they are about to be resolved.
+* [x] An auto-playing loop of an outage period, with highlighting of incidents as they are about to be resolved.
+  * Play button on the time bar. Plays any range once and stops, rather than looping.
+  * [x] Keep the "about to leave" highlights while paused: they now always show, for incidents gone within the next 30 minutes.
 
 ### Other
 
+* [ ] Incidents Grouped By Customers Affected chart: Needs a zoom capability.
 * [ ] Incident-size distribution chart
   * [ ] Might want a time-picker component that can be reused, that uses the known time divisions. Then that can be used with the chart or it can key off another chart or control, like a scrub-bar.
     * [ ] Could have a variant for time range picker that supports choosing two endpoints (probably last two dates clicked) or dragging a range.

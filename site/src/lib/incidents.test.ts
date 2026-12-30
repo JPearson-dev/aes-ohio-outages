@@ -1,6 +1,6 @@
 import initSqlJs, { type Database } from 'sql.js'
 import { beforeAll, describe, expect, it } from 'vitest'
-import { boundsAround, countIncidentsDuring, incidentFeatures, partitionByLocation, queryIncidentsAt, type IncidentAt } from './incidents'
+import { boundsAround, countIncidentsDuring, incidentFeatures, partitionByLocation, queryIncidentsAt, queryLeavingIds, type IncidentAt } from './incidents'
 import { querySizeBuckets } from './sizeBuckets'
 import { queryCustomersAffectedAt } from './sizeDistribution'
 
@@ -93,6 +93,25 @@ describe('incidents that leave the list and come back', () => {
     for (const id of [1, 2, 3, 4, 5, 6]) db.run('INSERT INTO commits VALUES (?, ?)', [id, `2026-09-06T0${id}:00:00Z`])
     const totals = querySizeBuckets(db).map(({ counts }) => Object.values(counts).reduce((a, b) => a + b))
     expect(totals).toEqual([1, 1, 0, 2, 2, 1])
+
+    // An update that changed nothing gets a row too.
+    db.run('CREATE TABLE feed_update (id INTEGER, _commit INTEGER, source_at TEXT, commit_at TEXT)')
+    for (const [id, commit] of [2, 3, 3, 4].entries()) {
+      db.run('INSERT INTO feed_update VALUES (?, ?, ?, ?)', [id, commit, `2026-09-06T0${id}:00:00`, `2026-09-06T0${id}:03:00Z`])
+    }
+    expect(querySizeBuckets(db).map(({ counts }) => Object.values(counts).reduce((a, b) => a + b))).toEqual([1, 0, 0, 2])
+  })
+})
+
+describe('queryLeavingIds', () => {
+  it('has those listed now but gone by the later commit, for good or not', () => {
+    const db = makeDb()
+    expect([...queryLeavingIds(db, 2, 3)]).toEqual([200])
+    expect([...queryLeavingIds(db, 4, 5)]).toEqual([])
+    expect([...queryLeavingIds(db, 4, 6)]).toEqual([100])
+    db.run('CREATE TABLE absence (_item INTEGER, _from_commit INTEGER, _to_commit INTEGER)')
+    db.run('INSERT INTO absence VALUES (1, 3, 3)')
+    expect([...queryLeavingIds(db, 1, 3)]).toEqual([100])
   })
 })
 
@@ -133,7 +152,7 @@ describe('incidentFeatures', () => {
         {
           type: 'Feature',
           geometry: { type: 'Point', coordinates: [-84.19, 39.76] },
-          properties: { id: 7, customers: 12 },
+          properties: { id: 7, customers: 12, leaving: false },
         },
       ],
     })

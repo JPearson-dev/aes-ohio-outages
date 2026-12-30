@@ -129,7 +129,8 @@ export interface IncidentSpan {
 
 export function incidentSpan(history: IncidentHistory, moments: Moment[]): IncidentSpan | null {
   const firstIndex = moments.findIndex((moment) => moment.commitId === history.firstCommit)
-  const lastIndex = moments.findIndex((moment) => moment.commitId === history.lastCommit)
+  // Moments can share a commit, and it was still listed at all of them.
+  const lastIndex = moments.findLastIndex((moment) => moment.commitId === history.lastCommit)
   if (firstIndex === -1 || lastIndex === -1) return null
   return { firstIndex, lastIndex, goneIndex: lastIndex < moments.length - 1 ? lastIndex + 1 : null }
 }

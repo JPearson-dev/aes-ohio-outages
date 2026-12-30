@@ -1,9 +1,10 @@
 import type { Database } from 'sql.js'
 
-// A moment the history db can show: one commit to the data branch. Only
-// commits that changed current/incidents.json are in the db, so these are
-// roughly every 15 minutes during outages and sparser when nothing changes.
+// A moment the history db can show: one update from AES Ohio, normally every 15
+// minutes.
 export interface Moment {
+  // The commit with the incidents as of then. Moments share one if nothing
+  // changed between them, mostly while there are no incidents.
   commitId: number
   // When AES Ohio says this data is from, as an x value on the charts: the
   // feed's naive Eastern wall-clock time read as the viewer's local time, the
@@ -15,8 +16,17 @@ export interface Moment {
 }
 
 export function queryMoments(db: Database): Moment[] {
-  // Dbs built before source_at was added (say, an old local copy) fall back to
-  // the fetch time.
+  const hasTable = db.exec("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'feed_update'").length > 0
+  if (hasTable) {
+    const updates = db.exec('SELECT _commit, commit_at, source_at FROM feed_update ORDER BY id')[0]
+    return (updates?.values ?? []).map(([commitId, commitAt, sourceAt]) => ({
+      commitId: commitId as number,
+      chartMs: new Date(sourceAt as string).getTime(),
+      fetchedAt: new Date(commitAt as string),
+    }))
+  }
+  // Dbs built before that table was added (say, an old local copy) only have
+  // the updates that changed something, and maybe only when we fetched them.
   const hasSourceTime = db.exec("SELECT 1 FROM pragma_table_info('commits') WHERE name = 'source_at'").length > 0
   const result = db.exec(`SELECT id, commit_at, ${hasSourceTime ? 'source_at' : 'NULL'} FROM commits ORDER BY id`)[0]
   return (result?.values ?? []).map(([id, commitAt, sourceAt]) => {

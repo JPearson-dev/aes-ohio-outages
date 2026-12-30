@@ -61,6 +61,16 @@
   padding: 0;
 }
 
+/* Set apart from the buttons that move the bar. */
+.timeline .play {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-color: transparent;
+  background: #0072b2;
+  color: #fff;
+}
+
 .track {
   position: relative;
   flex: 1;
@@ -125,6 +135,19 @@
   pointer-events: none;
 }
 
+/* Where playback has reached. The cursor stays at the last update we have. */
+.playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -10px;
+  width: 2px;
+  margin-left: -1px;
+  background: #cc79a7;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
 /* A grip, to look draggable. */
 .cursor::before {
   content: '';
@@ -142,7 +165,7 @@
   position: relative;
   height: 18px;
   /* The width of the buttons beside the track. */
-  margin: 0 34px;
+  margin: 0 34px 0 68px;
   color: color-mix(in srgb, var(--text) 75%, transparent);
   font-size: 11.5px;
 }

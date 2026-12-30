@@ -8,15 +8,21 @@
 import { lazy, Suspense, useState } from 'react'
 import { IncidentSizeDistribution } from '../components/IncidentSizeDistribution'
 import { TimeBar } from '../components/TimeBar'
+import { UPDATE_INTERVAL_MS } from '../lib/dataGaps'
 import type { MomentSelection } from '../lib/moments'
 import type { TimeRange } from '../lib/timeRange'
 import type { HistoryDbState } from '../lib/useHistoryDb'
+import { usePlayback } from '../lib/usePlayback'
 import { useCompactLayout } from '../lib/useMediaQuery'
 import styles from './ExplorePage.module.css'
 
 // MapLibre is most of the bundle's weight, so the map loads as its own chunk
 // rather than holding up everything else.
 const IncidentMap = lazy(() => import('../components/IncidentMap'))
+
+// How far ahead to mark incidents that are about to leave AES's list: two
+// updates.
+const LEAVING_SOON_MS = 2 * UPDATE_INTERVAL_MS
 
 type View = 'map' | 'sizes'
 
@@ -49,6 +55,7 @@ export function ExplorePage({
 }: ExplorePageProps) {
   const { moments, selectedIndex } = selection
   const compact = useCompactLayout()
+  const playback = usePlayback(selection, range)
   const [tab, setTab] = useState<View>('map')
   return (
     <>
@@ -69,6 +76,8 @@ export function ExplorePage({
               dbState={dbState}
               openIncidentId={openIncidentId}
               onOpenIncident={onOpenIncident}
+              // While playing, long enough to be seen: at least a second.
+              markLeavingWithinMs={Math.max(LEAVING_SOON_MS, playback.playing ? playback.msPerSecond : 0)}
               {...selection}
             />
           </Suspense>
@@ -78,7 +87,16 @@ export function ExplorePage({
         </div>
       </div>
       {range && extent && (
-        <TimeBar {...selection} range={range} extent={extent} onChangeRange={onChangeRange} shareHash={shareHash} />
+        <TimeBar
+          {...selection}
+          range={range}
+          extent={extent}
+          onChangeRange={onChangeRange}
+          shareHash={shareHash}
+          playing={playback.playing}
+          onTogglePlay={playback.toggle}
+          playhead={playback.playhead}
+        />
       )}
     </>
   )

@@ -247,7 +247,14 @@ function CustomersTimeline({
   const end = moments[endIndex].chartMs
   if (end <= start) return <p className={styles.status}>Only seen once, so there's no timeline yet.</p>
 
-  const msOf = new Map(moments.slice(firstIndex, endIndex + 1).map((moment) => [moment.commitId, moment.chartMs]))
+  // Moments can share a commit. Things changed at the first of them, which goes
+  // last here to win.
+  const msOf = new Map(
+    moments
+      .slice(firstIndex, endIndex + 1)
+      .reverse()
+      .map((moment) => [moment.commitId, moment.chartMs]),
+  )
   const peak = Math.max(...history.reports.map((report) => report.customersAffected), 1)
   const x = (ms: number) => ((ms - start) / (end - start)) * CHART_WIDTH
   const y = (customers: number) => CHART_HEIGHT - 1 - (customers / peak) * (CHART_HEIGHT - 4)

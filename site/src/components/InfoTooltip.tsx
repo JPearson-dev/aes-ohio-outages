@@ -2,14 +2,15 @@ import { useId } from 'react'
 import styles from './InfoTooltip.module.css'
 
 interface InfoTooltipProps {
-  text: string
+  // Separate points go in a list, each led by what it's about.
+  text: string | { label: string; text: string }[]
 }
 
 export function InfoTooltip({ text }: InfoTooltipProps) {
   const id = useId()
 
   return (
-    <span className={styles.wrap}>
+    <div className={styles.wrap}>
       <button type="button" className={styles.icon} aria-label="More information" aria-describedby={id}>
         {/* Bootstrap Icons info-circle, v1.13.1; license in THIRD-PARTY-NOTICES.txt. */}
         <svg
@@ -24,9 +25,19 @@ export function InfoTooltip({ text }: InfoTooltipProps) {
           <path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0" />
         </svg>
       </button>
-      <span className={styles.tooltip} role="tooltip" id={id}>
-        {text}
-      </span>
-    </span>
+      <div className={styles.tooltip} role="tooltip" id={id}>
+        {typeof text === 'string' ? (
+          text
+        ) : (
+          <ul className={styles.list}>
+            {text.map((item) => (
+              <li key={item.label}>
+                <strong>{item.label}:</strong> {item.text}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </div>
   )
 }

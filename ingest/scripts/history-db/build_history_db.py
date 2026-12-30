@@ -27,7 +27,8 @@ size, as of commit C" can answer it from the db alone, without re-parsing
 JSON at query time.
 
 A second pass adds `commits.source_at`: when AES Ohio says the snapshot is
-from, as opposed to `commit_at`, when we happened to fetch it.
+from, as opposed to `commit_at`, when we happened to fetch it. A third adds
+`feed_update`, with every update including those that changed nothing.
 """
 
 import argparse
@@ -238,6 +239,49 @@ def enrich_source_times(db_path: Path, repo: Path, status_path: str) -> None:
         conn.close()
 
 
+def record_updates(db_path: Path, repo: Path, branch: str, status_path: str) -> None:
+    """Fill `feed_update` with a row for every update fetched, changed or not.
+
+    git-history only records commits that changed the tracked file, which
+    leaves out most updates while there are no incidents. Each row points at
+    the commit whose incidents were still current then. Refilled every time,
+    since even years of updates take a second or two.
+    """
+    conn = sqlite3.connect(db_path)
+    try:
+        log = subprocess.run(
+            ["git", "-C", str(repo), "log", "--reverse", "--format=%H %cI", branch],
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout
+        fetches = [line.split() for line in log.splitlines()]
+        commit_ids = dict(conn.execute("SELECT hash, id FROM commits"))
+        rows = []
+        current = None
+        previous_source_at = None
+        contents = read_at_commits(repo, [commit_hash for commit_hash, _ in fetches], status_path)
+        for (commit_hash, commit_at), content in zip(fetches, contents):
+            changed = commit_hash in commit_ids
+            current = commit_ids.get(commit_hash, current)
+            source_at = json.loads(content).get("updated_at") if content else None
+            # Fetching the same update twice isn't another update.
+            if current and source_at and (changed or source_at != previous_source_at):
+                rows.append((current, source_at, commit_at))
+                previous_source_at = source_at
+        conn.execute("DROP TABLE IF EXISTS feed_update")
+        conn.execute(
+            "CREATE TABLE feed_update (id INTEGER PRIMARY KEY, "
+            "_commit INTEGER REFERENCES commits(id), source_at TEXT, commit_at TEXT)"
+        )
+        conn.executemany(
+            "INSERT INTO feed_update (_commit, source_at, commit_at) VALUES (?, ?, ?)", rows
+        )
+        conn.commit()
+    finally:
+        conn.close()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--db", type=Path, default=DEFAULT_DB, help="Output SQLite file")
@@ -298,7 +342,9 @@ def main():
         )
     else:
         enrich_presence(args.db, repo, args.filepath, args.id_column)
-        enrich_source_times(args.db, repo, str(Path(args.filepath).with_name("status.json")))
+        status_path = str(Path(args.filepath).with_name("status.json"))
+        enrich_source_times(args.db, repo, status_path)
+        record_updates(args.db, repo, args.branch, status_path)
 
     print(f"Wrote {args.db}")
 

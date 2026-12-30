@@ -5,7 +5,7 @@
  * One bar that zooms, rather than a second one for picking the range: that one
  * would need to cover every year we have.
  */
-import { useMemo, useRef, useState, type FormEvent, type KeyboardEvent, type PointerEvent } from 'react'
+import { useMemo, useRef, useState, type FormEvent, type KeyboardEvent, type PointerEvent, type RefObject } from 'react'
 import { SHOW_OUTAGE_BANDS } from '../config'
 import { findDataGaps } from '../lib/dataGaps'
 import { formatChartMs } from '../lib/incidentHistory'
@@ -44,9 +44,24 @@ interface TimeBarProps extends MomentSelection {
   onChangeRange: (range: TimeRange, index?: number) => void
   // Link to exactly what's on screen.
   shareHash: string
+  playing: boolean
+  onTogglePlay: () => void
+  // See usePlayback.
+  playhead: RefObject<HTMLDivElement | null>
 }
 
-export function TimeBar({ moments, selectedIndex, onSelectIndex, range, extent, onChangeRange, shareHash }: TimeBarProps) {
+export function TimeBar({
+  moments,
+  selectedIndex,
+  onSelectIndex,
+  range,
+  extent,
+  onChangeRange,
+  shareHash,
+  playing,
+  onTogglePlay,
+  playhead,
+}: TimeBarProps) {
   const heartbeat = useHeartbeat()
   // Without them there's still a bar to drag, just nothing drawn on it.
   const points = heartbeat.status === 'ready' ? heartbeat.points : NO_POINTS
@@ -87,6 +102,11 @@ export function TimeBar({ moments, selectedIndex, onSelectIndex, range, extent, 
   }
 
   const onKeyDown = (event: KeyboardEvent) => {
+    if (event.key === ' ') {
+      event.preventDefault()
+      onTogglePlay()
+      return
+    }
     const day = 24 * 60 * 60_000
     const target = {
       ArrowLeft: selectedIndex - 1,
@@ -129,7 +149,7 @@ export function TimeBar({ moments, selectedIndex, onSelectIndex, range, extent, 
           disabled={selectedIndex === 0}
           onClick={() => onSelectIndex(selectedIndex - 1)}
         >
-          ◀
+          ‹
         </button>
         <button
           type="button"
@@ -148,7 +168,7 @@ export function TimeBar({ moments, selectedIndex, onSelectIndex, range, extent, 
           disabled={selectedIndex === latestIndex}
           onClick={() => onSelectIndex(selectedIndex + 1)}
         >
-          ▶
+          ›
         </button>
         {!compact && latest}
         <label className={styles.zoom}>
@@ -185,6 +205,17 @@ export function TimeBar({ moments, selectedIndex, onSelectIndex, range, extent, 
       )}
 
       <div className={styles.timeline}>
+        <button
+          type="button"
+          className={styles.play}
+          aria-label={playing ? 'Pause' : 'Play'}
+          title={playing ? 'Pause' : 'Play through this range'}
+          onClick={onTogglePlay}
+        >
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <path d={playing ? 'M3 2h4v12H3zM9 2h4v12H9z' : 'M4 2l10 6-10 6z'} />
+          </svg>
+        </button>
         <button type="button" aria-label="Earlier" title="Earlier" disabled={start <= extent.start} onClick={() => shift(-1)}>
           «
         </button>
@@ -234,6 +265,7 @@ export function TimeBar({ moments, selectedIndex, onSelectIndex, range, extent, 
               Max {numberFormat.format(peak)} {peak === 1 ? 'customer' : 'customers'}
             </span>
           )}
+          {playing && <div ref={playhead} className={styles.playhead} />}
           <div className={styles.cursor} style={{ left: `${(x(moment.chartMs) / WIDTH) * 100}%` }} />
         </div>
         <button type="button" aria-label="Later" title="Later" disabled={end >= extent.end} onClick={() => shift(1)}>

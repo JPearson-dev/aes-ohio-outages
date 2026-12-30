@@ -56,6 +56,25 @@ export function queryIncidentsAt(db: Database, commitId: number): IncidentAt[] {
   }))
 }
 
+// Which of the incidents active at a commit will be gone from the list at some
+// point by a later one. Those still there at the end of the data never count.
+export function queryLeavingIds(db: Database, commitId: number, byCommit: number): Set<number> {
+  const absences = hasAbsences(db)
+    ? 'OR EXISTS (SELECT 1 FROM absence a WHERE a._item = i._id AND a._from_commit > :commit AND a._from_commit <= :by)'
+    : ''
+  const result = db.exec(
+    `
+    SELECT i.id
+    FROM item i
+    WHERE i._first_seen_commit <= :commit
+      AND i._last_seen_commit >= :commit
+      AND (i._last_seen_commit < :by ${absences})
+  `,
+    { ':commit': commitId, ':by': byCommit },
+  )[0]
+  return new Set((result?.values ?? []).map(([id]) => id as number))
+}
+
 // How many incidents were active at some point from one commit to another,
 // inclusive.
 export function countIncidentsDuring(db: Database, fromCommit: number, toCommit: number): number {
@@ -118,15 +137,20 @@ export function boundsAround(incidents: { lat: number; lng: number }[]): [[numbe
 export interface IncidentFeatureProperties {
   id: number
   customers: number
+  // About to leave the list (see queryLeavingIds).
+  leaving: boolean
 }
 
-export function incidentFeatures(incidents: IncidentAt[]): FeatureCollection<Point, IncidentFeatureProperties> {
+export function incidentFeatures(
+  incidents: IncidentAt[],
+  leaving: ReadonlySet<number> = new Set(),
+): FeatureCollection<Point, IncidentFeatureProperties> {
   return {
     type: 'FeatureCollection',
     features: incidents.map((incident) => ({
       type: 'Feature',
       geometry: { type: 'Point', coordinates: [incident.lng, incident.lat] },
-      properties: { id: incident.id, customers: incident.customersAffected },
+      properties: { id: incident.id, customers: incident.customersAffected, leaving: leaving.has(incident.id) },
     })),
   }
 }

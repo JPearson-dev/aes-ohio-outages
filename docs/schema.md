@@ -186,6 +186,10 @@ Now and then an incident leaves the list and comes back: 17 of 7,264 as of 2026-
 
 `build_history_db.py` also adds `source_at` to `commits`: the `updated_at` from the `current/status.json` committed with the same snapshot, a naive Eastern time like the feed's others. Use it, not `commit_at`, for anything shown to people. We usually fetch about 3 minutes after the source time, but it has been as much as 33. The step only reads commits that don't have a value yet, so it also backfills dbs built before the column existed.
 
+### Every update: `feed_update`
+
+`commits` only has commits that changed `current/incidents.json`. While there are no incidents the file stays the same, so as of 2026-12-28 that leaves out 1,463 of 10,402 updates, nearly all with nothing out. `build_history_db.py` adds `feed_update` with one row for each update we got: `source_at`, `commit_at`, and `_commit`, the commit whose incidents were still current then. Several rows can share a `_commit`. Use this table for a list of times, or a quiet spell looks like missing data. It's refilled on each build.
+
 ### Timing and missing data
 
 `heartbeat.csv` has a row for every update we got, so a hole in it is missing data. As of 2026-12-28:

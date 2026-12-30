@@ -63,7 +63,8 @@ export function formatHash({ page, time, range, incident }: ViewState): string {
 // Dragging a scrub bar changes the time many times a second, and browsers
 // limit how often the URL can change (Safari throws an error), so replacing
 // the URL waits for a pause. The page itself updates right away.
-const REPLACE_DELAY_MS = 300
+// Long enough that playing through time can't reach the limit either.
+const REPLACE_DELAY_MS = 500
 
 let current = parseHash(window.location.hash)
 let pendingReplace: ReturnType<typeof setTimeout> | null = null

@@ -11,9 +11,13 @@
   margin: 0;
 }
 
+/* Always tall enough for both lines of the summary, which sits at the bottom:
+   the note coming and going moves the line above it, never the map. */
 .summaryRow {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
+  height: 46px;
+  margin-bottom: 8px;
   justify-content: space-between;
   gap: 12px;
 }
@@ -30,13 +34,23 @@
 }
 
 .summary {
-  margin: 8px 0;
+  min-width: 0;
+  line-height: 1.5;
+  white-space: nowrap;
   font-size: 14px;
   font-variant-numeric: tabular-nums;
   color: var(--text);
 }
 
+.summary p {
+  margin: 0;
+}
+
 .unlocated {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
   padding: 0;
   border: 0;
   background: none;
@@ -50,6 +64,7 @@
 }
 
 .mapWrap {
+  position: relative;
   height: 480px;
   border: 1px solid var(--border);
   border-radius: 4px;
@@ -135,18 +150,23 @@
   }
 
   .summaryRow {
+    height: 38px;
+    margin-bottom: 4px;
     /* Beside the info button. */
     padding-right: 24px;
   }
 
   .heading > span {
-    top: 10px;
+    top: 18px;
   }
 
   .summary {
-    margin: 4px 0;
     font-size: 13px;
     line-height: 1.35;
+  }
+
+  .affected {
+    display: none;
   }
 
   .fit {

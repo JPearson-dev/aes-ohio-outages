@@ -93,6 +93,13 @@ describe('formatDuration', () => {
   })
 })
 
+describe('incidentSpan with moments that share a commit', () => {
+  it('counts all of them as listed', () => {
+    const shared = [1, 2, 2, 3, 4, 5, 6, 6, 7].map((commitId, i) => ({ commitId, fetchedAt: new Date(i), chartMs: i }))
+    expect(incidentSpan(history, shared)).toEqual({ firstIndex: 1, lastIndex: 7, goneIndex: 8 })
+  })
+})
+
 describe('nearestReport', () => {
   it('is the report in effect, or the first or last outside its life', () => {
     const at = (commitId: number) => nearestReport(history, commitId).commitId

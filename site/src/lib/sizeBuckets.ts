@@ -144,18 +144,18 @@ export function querySizeBuckets(db: Database, breakpoints: number[] = DEFAULT_B
   const bucketNames = bucketNamesFor(breakpoints)
   const zeroed = () => Object.fromEntries(bucketNames.map((name) => [name, 0]))
 
-  const byCommit = new Map<number, SizeBucketRow>()
-  for (const { commitId, chartMs } of queryMoments(db)) {
-    byCommit.set(commitId, { chartMs, counts: zeroed(), customers: zeroed() })
-  }
+  const byCommit = new Map<number, Omit<SizeBucketRow, 'chartMs'>>()
 
   const result = db.exec(buildQuery(breakpoints, hasAbsences(db)))[0]
   for (const [commitId, bucket, count, customers] of result?.values ?? []) {
-    const row = byCommit.get(commitId as number)
-    if (!row) continue
+    const row = byCommit.get(commitId as number) ?? { counts: zeroed(), customers: zeroed() }
+    byCommit.set(commitId as number, row)
     row.counts[bucket as string] = count as number
     row.customers[bucket as string] = customers as number
   }
 
-  return [...byCommit.values()]
+  return queryMoments(db).map(({ commitId, chartMs }) => ({
+    chartMs,
+    ...(byCommit.get(commitId) ?? { counts: zeroed(), customers: zeroed() }),
+  }))
 }

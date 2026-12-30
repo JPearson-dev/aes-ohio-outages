@@ -32,10 +32,18 @@ import {
   SITE_ROOT,
   TERRITORY_GEOJSON_PATH,
 } from '../config'
+import { UPDATE_INTERVAL_MS } from '../lib/dataGaps'
 import { countyLabel, nearestReport, queryIncidentHistory, reportAt, type IncidentHistory } from '../lib/incidentHistory'
-import { boundsAround, hasUsableLocation, incidentFeatures, partitionByLocation, queryIncidentsAt } from '../lib/incidents'
+import {
+  boundsAround,
+  hasUsableLocation,
+  incidentFeatures,
+  partitionByLocation,
+  queryIncidentsAt,
+  queryLeavingIds,
+} from '../lib/incidents'
 import { clampCenter } from '../lib/mapLimits'
-import type { Moment, MomentSelection } from '../lib/moments'
+import { nearestMomentIndex, type Moment, type MomentSelection } from '../lib/moments'
 import type { HistoryDbState } from '../lib/useHistoryDb'
 import { useCompactLayout, useMediaQuery } from '../lib/useMediaQuery'
 import { CollapsibleCredits } from './CollapsibleCredits'
@@ -54,6 +62,9 @@ setWorkerUrl(maplibreWorkerUrl)
 // Same orange as "Customers affected" on the heartbeat chart: these circles
 // are that quantity, split out per incident.
 const INCIDENT_COLOR = '#E69F00'
+// For incidents about to leave the list. From the same
+// colorblind-safe palette.
+const LEAVING_COLOR = '#009E73'
 
 const PALETTE = {
   light: { territory: '#3b4a5a', county: '#b3b3b3', incidentStroke: '#7a4f00', selected: '#0b5fff' },
@@ -179,11 +190,29 @@ function plural(count: number, noun: string): string {
   return `${numberFormat.format(count)} ${noun}${count === 1 ? '' : 's'}`
 }
 
+const MAP_INFO = [
+  { label: 'Circles', text: 'one incident each, sized by customers affected. Click one for its history.' },
+  {
+    label: 'Green',
+    text: "off AES Ohio's list within 30 minutes, or a bit longer while playing. Usually means power is back.",
+  },
+  { label: 'Locations', text: 'approximate. AES Ohio offsets them on its own map.' },
+  { label: 'Outline', text: "AES Ohio's certified service territory." },
+  {
+    label: 'Customer count',
+    text: "can be slightly more than on the timeline, where AES Ohio's own total leaves out incidents with no county.",
+  },
+]
+
 interface IncidentMapProps extends MomentSelection {
   dbState: HistoryDbState
   // The incident whose history is in the side panel.
   openIncidentId: number | null
   onOpenIncident: (id: number | null) => void
+  // Marks incidents that will leave the list within this much time. This is
+  // known from later data, not predicted, so there are none at the latest
+  // moment or just before a hole in the data.
+  markLeavingWithinMs: number
 }
 
 export default function IncidentMap({
@@ -193,6 +222,7 @@ export default function IncidentMap({
   onSelectIndex,
   openIncidentId,
   onOpenIncident,
+  markLeavingWithinMs,
 }: IncidentMapProps) {
   const dark = useMediaQuery('(prefers-color-scheme: dark)')
   const palette = dark ? PALETTE.dark : PALETTE.light
@@ -285,7 +315,16 @@ export default function IncidentMap({
         : [],
     [dbState, unlocated],
   )
-  const features = useMemo(() => incidentFeatures(located), [located])
+  const leaving = useMemo(() => {
+    if (dbState.status !== 'ready' || !moment) return undefined
+    const until = moment.chartMs + markLeavingWithinMs
+    let by = nearestMomentIndex(moments, until)
+    // Updates drift by a minute or two, but one well past the limit is on the
+    // far side of a hole, and doesn't say when an incident left.
+    if (moments[by].chartMs > until + UPDATE_INTERVAL_MS / 2) by--
+    return queryLeavingIds(dbState.db, moment.commitId, moments[Math.max(by, selectedIndex)].commitId)
+  }, [dbState, moments, moment, selectedIndex, markLeavingWithinMs])
+  const features = useMemo(() => incidentFeatures(located, leaving), [located, leaving])
   const customersTotal = incidents.reduce((sum, incident) => sum + incident.customersAffected, 0)
 
   if (dbState.status === 'loading') {
@@ -347,7 +386,7 @@ export default function IncidentMap({
     layout: { 'circle-sort-key': ['-', ['get', 'customers']] },
     paint: {
       'circle-radius': RADIUS_EXPRESSION,
-      'circle-color': INCIDENT_COLOR,
+      'circle-color': ['case', ['get', 'leaving'], LEAVING_COLOR, INCIDENT_COLOR],
       'circle-opacity': 0.75,
       'circle-stroke-color': palette.incidentStroke,
       'circle-stroke-width': 1,
@@ -371,36 +410,35 @@ export default function IncidentMap({
     <div className={styles.wrap}>
       <div className={styles.heading}>
         <h2>Incident Map</h2>
-        <InfoTooltip text="Each circle is one incident as of the selected moment, sized by customers affected. Click one for its history. Locations are approximate: AES Ohio offsets them on its own map. The customer count adds up every incident, so it can be slightly more than AES Ohio's own total on the timeline, which leaves out incidents with no county. The outline is AES Ohio's certified service territory." />
+        <InfoTooltip text={MAP_INFO} />
       </div>
 
       <div className={styles.summaryRow}>
-        <p className={styles.summary}>
-          {plural(incidents.length, 'incident')}, {plural(customersTotal, 'customer')} affected
+        <div className={styles.summary}>
+          <p>
+            {plural(incidents.length, 'incident')}, {plural(customersTotal, 'customer')}
+            <span className={styles.affected}> affected</span>
+          </p>
           {unlocated.length > 0 && (
-            <>
-              {' '}
-              ·{' '}
-              <button
-                type="button"
-                className={styles.unlocated}
-                onClick={() => {
-                  setListOpen(unlocated.length > 1)
-                  onOpenIncident(unlocated.length === 1 ? unlocated[0].id : null)
-                }}
-              >
-                {plural(unlocated.length, 'incident')} ({unlocatedDetails}) {unlocated.length === 1 ? 'has' : 'have'} no
-                location from AES Ohio
-              </button>
-            </>
+            <button
+              type="button"
+              className={styles.unlocated}
+              title="AES Ohio gave no usable location"
+              onClick={() => {
+                setListOpen(unlocated.length > 1)
+                onOpenIncident(unlocated.length === 1 ? unlocated[0].id : null)
+              }}
+            >
+              {numberFormat.format(unlocated.length)} not on the map ({unlocatedDetails})
+            </button>
           )}
-        </p>
+        </div>
         <button
           type="button"
           className={styles.fit}
           onClick={() => mapRef.current?.fitBounds(boundsAround(located) ?? MAP_AREA, FIT_OPTIONS)}
         >
-          {located.length > 0 ? 'Zoom to incidents' : 'Show whole area'}
+          {located.length === 0 ? 'Show whole area' : compact ? 'Zoom to fit' : 'Zoom to incidents'}
         </button>
       </div>
 
@@ -480,6 +518,12 @@ export default function IncidentMap({
             </span>
           )
         })}
+        <span className={styles.legendItem}>
+          <svg width={12} height={12} aria-hidden="true">
+            <circle cx={6} cy={6} r={5} fill={LEAVING_COLOR} stroke={palette.incidentStroke} />
+          </svg>
+          Leaving the list soon
+        </span>
         <span className={`${styles.legendItem} ${styles.edgeLegend}`}>
           <svg width={54} height={16} aria-hidden="true">
             <path

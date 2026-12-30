@@ -44,6 +44,21 @@
   pointer-events: none;
 }
 
+.tooltip:has(.list) {
+  max-width: 300px;
+  padding: 14px 16px;
+}
+
+.list {
+  margin: 0;
+  padding-left: 16px;
+  text-align: left;
+}
+
+.list li + li {
+  margin-top: 10px;
+}
+
 .icon:hover ~ .tooltip,
 .icon:focus-visible ~ .tooltip {
   visibility: visible;
