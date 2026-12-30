@@ -1,13 +1,24 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.66151323</LAT>
-    <LNG>-84.1833659948847</LNG>
+    <LAT>40.13393494</LAT>
+    <LNG>-84.6232890752956</LNG>
+    <TOTALCUSTS>19</TOTALCUSTS>
+    <INCIDENTID>1828042</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>DARKE</COUNTY>
+    <total>20</total>
+    <OutageTime>12/30/2026 12:42 PM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.66204723</LAT>
+    <LNG>-84.1826595783592</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1828037</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>1</total>
+    <total>20</total>
     <OutageTime>12/30/2026 09:04 AM</OutageTime>
     <EstimateTime>12/30/2026 03:00 PM</EstimateTime>
   </Markers>
@@ -37,7 +48,7 @@
   </Counties>
   <Counties>
     <County>DARKE</County>
-    <TotOut>0</TotOut>
+    <TotOut>19</TotOut>
   </Counties>
   <Counties>
     <County>DELAWARE</County>
@@ -110,7 +121,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>1</TotalOut>
-    <Outageat>12/30/2026 12:50:32 PM</Outageat>
+    <TotalOut>20</TotalOut>
+    <Outageat>12/30/2026 1:05:32 PM</Outageat>
   </Message>
 </Incidents>
