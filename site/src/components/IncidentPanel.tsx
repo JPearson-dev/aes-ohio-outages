@@ -69,7 +69,7 @@ interface MergeNoteProps {
 function MergeNote({ lead, incidents, onOpen }: MergeNoteProps) {
   if (incidents.length === 0) return null
   return (
-    <p className={styles.merge}>
+    <p className={styles.aside}>
       {lead}{' '}
       {incidents.map(({ id, customersAffected }, i) => (
         <Fragment key={id}>
@@ -134,6 +134,9 @@ function IncidentDetails({
             ? "AES Ohio's location for this incident wasn't usable at this time, so it's missing from the map."
             : "AES Ohio didn't give a usable location for this incident, so it isn't on the map."}
         </p>
+      )}
+      {history.likelyTransmission && (
+        <p className={styles.aside}>Believed to be a problem with a transmission line, which can affect a wide area.</p>
       )}
       <MergeNote
         lead={merges.into.length === 1 ? 'Probably became incident' : 'Probably became one of'}

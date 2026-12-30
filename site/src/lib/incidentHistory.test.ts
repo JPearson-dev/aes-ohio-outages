@@ -22,10 +22,10 @@ beforeAll(async () => {
   const SQL = await initSqlJs()
   db = new SQL.Database()
   db.run(`
-    CREATE TABLE item (_id INTEGER PRIMARY KEY, id INTEGER, county TEXT, _first_seen_commit INTEGER, _last_seen_commit INTEGER);
+    CREATE TABLE item (_id INTEGER PRIMARY KEY, id INTEGER, county TEXT, indicator TEXT, _first_seen_commit INTEGER, _last_seen_commit INTEGER);
     CREATE TABLE item_version (_id INTEGER PRIMARY KEY, _item INTEGER, _commit INTEGER, lat REAL, lng REAL,
       customers_affected INTEGER, outage_time TEXT, estimate_time TEXT);
-    INSERT INTO item VALUES (1, 100, 'VAN WERT', 2, 6), (2, 200, NULL, 1, 9);
+    INSERT INTO item VALUES (1, 100, 'VAN WERT', 'D', 2, 6), (2, 200, NULL, 'T', 1, 9);
     INSERT INTO item_version VALUES
       (1, 1, 2, 39.1, -84.2, 25, '2026-09-09T09:47:00', NULL),
       (2, 1, 3, 39.2, -84.2, 25, '2026-09-09T09:47:00', NULL),
@@ -42,6 +42,11 @@ describe('queryIncidentHistory', () => {
   it('returns only the asked-for incident, in order', () => {
     expect(history).toMatchObject({ id: 100, county: 'VAN WERT', firstCommit: 2, lastCommit: 6 })
     expect(history.reports.map((report) => report.commitId)).toEqual([2, 3, 4, 6])
+  })
+
+  it('tells transmission incidents from the rest', () => {
+    expect(history.likelyTransmission).toBe(false)
+    expect(queryIncidentHistory(db, 200)?.likelyTransmission).toBe(true)
   })
 
   it('is null for an unknown incident', () => {

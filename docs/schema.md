@@ -8,7 +8,7 @@ This document outlines the data source, upstream XML format, and the normalized 
 
 - **Endpoint**: `https://myprofile.aes-ohio.com/DATA/DPLOMSDATA.xml`
 - **Format**: XML (`<Incidents>` root element)
-- **Refresh Frequency**: The utility updates this file every 15 minutes, stamped about 30 seconds after :05, :20, :35 and :50, in storms and quiet times alike. See "Timing and missing data" below.
+- **Refresh Frequency**: The utility updates this file every 15 minutes, stamped about 30 seconds after :05, :20, :35 and :50, in storms and quiet times alike. That stamp is `<Outageat>`, near the end of the file: when AES made this version of it, not when an outage began. See "Timing and missing data" below.
 - **Context**: This is the unauthenticated endpoint queried directly by AES Ohio's official outage map dashboard (formerly Dayton Power & Light / DP&L).
 
 ---
@@ -25,9 +25,9 @@ The raw XML file contains three distinct child elements under the root `<Inciden
     <LNG>-84.0257880732199</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1807441</INCIDENTID>
-    <IND>D</IND>
+    <IND>D</IND> <!-- D or T: probably distribution or transmission -->
     <COUNTY>CLARK</COUNTY>
-    <total>5498</total>
+    <total>5498</total> <!-- All incidents, the same in every marker -->
     <OutageTime>09/05/2026 09:26 AM</OutageTime>
     <EstimateTime>09/06/2026 01:30 AM</EstimateTime>
   </Markers>
@@ -42,8 +42,8 @@ The raw XML file contains three distinct child elements under the root `<Inciden
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>5495</TotalOut>
-    <Outageat>9/5/2026 8:35:32 PM</Outageat>
+    <TotalOut>5495</TotalOut> <!-- Only incidents with a county -->
+    <Outageat>9/5/2026 8:35:32 PM</Outageat> <!-- When this file was made -->
   </Message>
 </Incidents>
 ```
@@ -52,14 +52,22 @@ The raw XML file contains three distinct child elements under the root `<Inciden
 1. **`UMessage` and `UMTime`**: Inferred to represent **Utility Message** (or User Message) and its posting timestamp. During severe storm events or IT maintenance, outage map dashboards display a prominent banner across the top of the map. During normal operations, both elements contain the literal string `"null"`. Note: This expansion is an inference based on outage dashboard conventions, not official AES Ohio API documentation.
 2. **Missing County Fields**: In some incidents (e.g. border areas or unassigned circuits), the `<COUNTY>` tag is completely omitted.
 3. **String Literals for Null**: Null values appear as literal `"null"` strings (e.g., `<EstimateTime>null</EstimateTime>`, `<UMessage>null</UMessage>`).
-4. **Duplicate Totals**: Each `<Markers>` entry includes a `<total>` tag duplicating the utility-wide count.
+4. **Two Totals**: Each `<Markers>` entry repeats the same `<total>`, the sum of every incident's customers. `<TotalOut>` in `<Message>` is the sum of the county totals instead, so it can be lower (see quirk #10). In the sample above, three customers are in incidents with no county.
 5. **Naive Timestamps & Timezones**: Timestamps are naive local clock times (America/New_York) without time zone offsets (`09/05/2026 09:26 AM` and `9/5/2026 8:35:32 PM`). Consequently, during the annual autumn Daylight Saving Time "fall-back" transition (when 2:00 AM becomes 1:00 AM), the 1:00 AM–1:59 AM hour repeats without EDT vs. EST disambiguation in the raw data.
 6. **Inconsistent Precision**: Lattitude is sometimes unusually precise, with 13 decimal places instead of the more common 8.
 7. **Multiple Copies of an Incident**: incident ID `298734` appeared multiple times in each of the times it was observed, with independently decreasing affected-customer counts. This might be an artifact of separate streams feeding the same incident and disagreeing on customers affected. Since it wasn't just a single status file, it's not likely to be an artifact of the number changing while the file was created. All instances had the same coordinates. We're using `git-history`'s `--ignore-duplicate-ids` flag to handle this for historical data. Going forward (as of 2026-09-13), `incidents.json` consolidates to a single entry for the ID using the sum of customers affected. This matches the summation logic in a different field; either the numbers are supposed to sum or we're making the same mistake as the data source.
 8. **Incidents Near (0, 0)**: a few incidents carry coordinates about a hundredth of a degree from (0, 0), with `lat` exactly equal to `lng`, and both values change on nearly every poll (e.g. incident `1806223`, `0.0119082, 0.0119082` then `0.01157, 0.01157`, ...). As of 2026-11-13 the history db had 10 such incidents across 97 version rows, `lat == lng` in every one and all values between 0.0089 and 0.0134; their counties and customer counts look ordinary. This reads like a location offset being applied to a missing coordinate, but that's an inference. These are kept as-is in the data; the site's map counts them but doesn't plot them (see `partitionByLocation` in `site/src/lib/incidents.ts`).
 9. **Locations Shift on Most Polls**: an incident's `lat`/`lng` usually change a little on every poll even though nothing about it has moved. This is part of how AES Ohio keeps locations approximate, not movement, so don't chart it as a path. Please also don't combine positions to estimate a more exact one; that would work against the reason they're approximate.
    - This effect is very visible on the map when stepping through one frame at a time. The translations appear to be, at least primarily, along a NE-SW diagonal. Most points in a frame receive the same offset, but sometimes a region of incidents will receive a separate offset. The shared offset and the per-sample application of the offset are both defects in AES's anonymity approach.
-10. **AES's Total Leaves Out Incidents With No County**: when some incidents have no county (quirk #2), the feed's `<total>` is lower than the sum of its incidents by exactly their customers. As of 2026-12-28 this explains every one of the 512 updates where the two differ. `status.json` and `heartbeat.csv` use the feed's total, while the site's map adds up the incidents, so the map can show slightly more.
+10. **AES's Total Leaves Out Incidents With No County**: when some incidents have no county (quirk #2), the feed's `<TotalOut>` is lower than the sum of its incidents by exactly their customers. As of 2026-12-28 this explains every one of the 512 updates where the two differ. `<total>` does include them, and matched the sum of incidents in every update that had any. `status.json` and `heartbeat.csv` use `<TotalOut>`, while the site's map adds up the incidents, so the map can show slightly more.
+11. **`IND` Is Probably Distribution or Transmission**: it's always `D` or `T`, and never changes during an incident. AES doesn't explain it, so this is inferred from 7,264 incidents as of 2026-12-28:
+    - **`T` is rare and usually large.** Only 49 incidents are `T`, with a median peak of 1,069 customers, against 1 for `D`. They're 25 of the 47 incidents that reached 1,000 customers.
+    - **They're numbered separately.** `T` IDs run from `298710` to `300031`, and `D` IDs from `1805496` to `1827886`. That suggests two systems, and means a `T` incident's lower ID doesn't make it older than a `D` one.
+    - **Both sequences have gaps.** We've seen 32% of the `D` numbers in that range (49% during the September 20-22 storm) and 4% of the `T` ones. They're used up at about 200 and 12 a day, so most numbers never reach the public list. We can't tell why. They might be work orders or other jobs that aren't public, or the numbering might be shared with systems outside AES Ohio. A missing number doesn't mean we missed an incident. Within each series, later numbers mostly have later start times.
+    - **`T` incidents can start together over a wide area.** On November 5, six in Shelby and Logan counties all started at 2:41 PM, with about 15,000 customers between them. One transmission line failing could do that.
+    - **`T` for transformer is less likely.** The transformer on a neighborhood pole serves a handful of homes, so those outages would be small and common, and `T` is the opposite. A large substation transformer could explain some `T` incidents, but not six at once across two counties.
+    - The site's incident panel says a `T` incident is believed to be a transmission line problem.
+    - It isn't only a label for size: a few `T` incidents are as small as 10 customers, and 22 `D` incidents reached 1,000.
 
 ---
 

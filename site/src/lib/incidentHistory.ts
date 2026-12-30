@@ -19,6 +19,9 @@ export interface IncidentReport {
 export interface IncidentHistory {
   id: number
   county: string | null
+  // The feed's "T", which we take to mean transmission rather than
+  // distribution. AES doesn't say (see docs/schema.md).
+  likelyTransmission: boolean
   firstCommit: number
   lastCommit: number
   // Commits in between that it wasn't listed at, as inclusive ranges in order.
@@ -27,7 +30,9 @@ export interface IncidentHistory {
 }
 
 export function queryIncidentHistory(db: Database, id: number): IncidentHistory | null {
-  const item = db.exec('SELECT county, _first_seen_commit, _last_seen_commit FROM item WHERE id = :id', { ':id': id })[0]
+  const item = db.exec('SELECT county, indicator, _first_seen_commit, _last_seen_commit FROM item WHERE id = :id', {
+    ':id': id,
+  })[0]
   const versions = db.exec(
     `
     SELECT v._commit, v.customers_affected, v.outage_time, v.estimate_time, v.lat, v.lng
@@ -39,7 +44,7 @@ export function queryIncidentHistory(db: Database, id: number): IncidentHistory 
     { ':id': id },
   )[0]
   if (!item || !versions) return null
-  const [county, firstCommit, lastCommit] = item.values[0]
+  const [county, indicator, firstCommit, lastCommit] = item.values[0]
   const absences = hasAbsences(db)
     ? db.exec(
         `
@@ -55,6 +60,7 @@ export function queryIncidentHistory(db: Database, id: number): IncidentHistory 
   return {
     id,
     county: county as string | null,
+    likelyTransmission: indicator === 'T',
     firstCommit: firstCommit as number,
     lastCommit: lastCommit as number,
     absences: (absences?.values ?? []).map(([from, to]) => ({ from: from as number, to: to as number })),

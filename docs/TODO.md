@@ -48,8 +48,9 @@
 * [x] Top-level values should include things like current (either hide or show zero if resolved) and peak impacted customers, actual or current expected resolution time, etc. Impacted customers over time may be a sparkline or minichart somewhere.
   * Included: customers now (hidden once it's gone), peak, start, how long it lasted, latest estimate, and when it left the list, plus a chart of customers over time.
 * [ ] If relevant, show how a resolved outage might have split into smaller related outages.
-  * Checked 2026-12-28 (see [incident-links.md](incident-links.md)): splits are too rare and uncertain to track. Merges, where small incidents are replaced by a larger one, can be found with about 9 in 10 right.
+  * Checked 2026-12-28 (see [incident-links.md](incident-links.md)): splits of ordinary (`D`) incidents are too rare and uncertain to track. Merges, where small incidents are replaced by a larger one, can be found with about 9 in 10 right.
   * [x] Show probable merges in the incident panel. They still turn green on the map as they leave, since that shows what AES reported.
+  * [ ] Show what a `T` incident left behind when it ended? These splits can be found reliably so far, but only 10 `T` incidents have had any.
   * If attribution is confident enough, this might be included by default in the other features, like tables, graphs, headline numbers, etc. This feature could be disabled by a toggle to limit to strictly just the one incident ID.
 * Consider: In what ways can a specific event be accessed in the UI? Solely through the map or also elsewhere?
   * Ability to search for an incident ID?

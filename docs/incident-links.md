@@ -5,10 +5,12 @@ Checked 2026-12-28 against `history.db`: 7,264 incidents from September 5 to Dec
 **Short answer**
 
 * **Merging is real and trackable.** When a larger incident appears, smaller ones next to it often leave the list in the same update. A simple rule finds 227 of these, about 9 in 10 of them genuine.
-* **Splitting isn't trackable in general.** There are some believable cases, but most can't be told apart from unrelated incidents nearby.
+* **Splitting is only trackable for `T` incidents** (probably transmission, see quirk #11 in [schema.md](schema.md)). When one ends, small `D` incidents sometimes appear around it. For ordinary `D` incidents, most possible splits can't be told apart from unrelated incidents nearby. Not built yet.
 * **Neither is common.** Merges explain about 4% of the times an incident leaves the list.
 
 The feed never says that two incidents are related. Its only per-incident fields are ID, location, customers, county, indicator, start and estimate, so any link is inferred.
+
+Checked again on 2026-12-30 with `D` and `T` incidents separated, which is where the `T` findings come from.
 
 ## How this was checked
 
@@ -52,6 +54,11 @@ Limits:
 * **27 of the 227 fit more than one new incident**, so those links are less certain.
 * **Merging into an incident that's already listed** is rarer. In 29 cases a neighbor within 2 km took over the start time of an incident that was leaving, against about 2 by chance. A neighbor growing by exactly the leaving incident's customers mostly happens by chance when only one customer is involved.
 
+### By type
+
+* **Nearly all merges are `D` into `D`:** 231 of the 237 incidents have a `D` match, and 7 have a `T` one (one incident has both). No `T` incident merged into anything. So the figures above are really about `D`, and separating the types doesn't change them.
+* **A new `T` incident can replace `D` ones much farther away than 1 km, but that has clearly happened only once.** On November 5 at 3:05 PM, 83 `D` incidents (1,100 customers) left as five `T` ones appeared. 79 were within 10 km of one, but only 5 within 1 km, so the rule misses most of them. One event isn't enough to base a wider rule on.
+
 ### What it means for the site
 
 * **"Leaving the list soon"** (green) usually means power is back, but not for these, about 4% of all departures.
@@ -73,12 +80,39 @@ The clearest example is October 2, 7:20 AM: `1815158` went from 422 customers to
 
 Partial restoration mostly shows up as **the same incident shrinking**. The incident panel's customer chart already shows that.
 
+That table includes both types, and mostly describes `D`.
+
+### When a `T` incident ends
+
+This is the exception. After a `T` incident is fixed, the places still without power can show up as new `D` incidents.
+
+**The rule:** a `D` incident appears in the same update that a `T` one leaves, and
+
+* is within 5 km,
+* has a start 0 to 5 minutes *before* the `T` incident's, and
+* that start is over 30 minutes old.
+
+It finds 52 new incidents, from 10 of the 48 `T` incidents that ended. By chance there would be about 1. Outside the September storm it's 41 new incidents from 8, with no chance matches at all.
+
+| `T` incident ended | Customers just before | New `D` incidents | Their customers |
+| --- | --- | --- | --- |
+| September 20, 10:35 PM (`298899`) | 123 | 10 | 68 |
+| November 13, 12:05 AM (`299511`) | 387 | 15 | 1,148 |
+| November 24, 10:50 AM (`299629`) | 1,452 | 16 | 2,259 |
+
+The other seven each left 1 to 3 small incidents behind.
+
+* **The first check missed these** because it mostly looked for identical start times. These starts are usually 1 to 3 minutes earlier, perhaps from when customers' meters or calls first reported it.
+* **Customers don't add up here either.** In two of the three large cases, the new incidents have more customers than the `T` one had left.
+* **Many are brief.** In the two November cases, every new incident was gone by the next update. AES may have been closing the `T` incident by confirming its last areas one at a time, but that is a guess.
+* **Most of these come from three events**, so the rule needs more data before its accuracy is certain.
+* **It doesn't carry over to large `D` incidents.** With the same rule, `D` incidents that had reached 100 customers left 9 new ones behind outside the storm, against up to 3 by chance. During the storm, chance matches were as common as real ones.
+
 ## Other things that were ruled out
 
 * **Matching start times alone.** Neighbors often start in the same minute because one event caused both. It only means something when one leaves or shrinks as the other appears.
 * **Old and new listed together for an update.** This would have meant customers were counted twice during a handover. It looked common at first, but nearly all of those were pairs that had appeared together.
 * **A new incident with an old start time** isn't enough either. Of the 454 whose start was over 45 minutes old, about 6 in 10 had no earlier incident with the same start within 1 km.
-* **The indicator (`D` or `T`)** never changes during an incident, and only 3 of the 183 merged incidents are `T`.
 
 ## What's built
 
