@@ -3,6 +3,7 @@ import { beforeAll, describe, expect, it } from 'vitest'
 import {
   countyLabel,
   formatDuration,
+  incidentChanges,
   incidentSpan,
   incidentTotals,
   meaningfulReports,
@@ -118,5 +119,27 @@ describe('countyLabel', () => {
   it('capitalizes each word, and is null if there is no county', () => {
     expect(countyLabel(history)).toBe('Van Wert County')
     expect(countyLabel({ ...history, county: null })).toBeNull()
+  })
+})
+
+describe('an incident that left the list and came back', () => {
+  // Gone at commits 4 and 5, back at 6 with a new value.
+  const returning = () => ({ ...history, absences: [{ from: 4, to: 5 }] })
+
+  it('has no report while it was gone, but keeps its latest location', () => {
+    expect([3, 4, 5, 6].map((commit) => reportAt(returning(), commit)?.commitId ?? null)).toEqual([3, null, null, 6])
+    expect(nearestReport(returning(), 5).commitId).toBe(4)
+  })
+
+  it('lists leaving and coming back among its changes, once each', () => {
+    expect(incidentChanges(returning()).map((c) => [c.commitId, c.report?.customersAffected ?? null, c.returned])).toEqual([
+      [2, 25, false],
+      [4, null, false],
+      [6, 4, true],
+    ])
+  })
+
+  it('has just its new values if it never left', () => {
+    expect(incidentChanges(history).map((c) => c.commitId)).toEqual([2, 4, 6])
   })
 })

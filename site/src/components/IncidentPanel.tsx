@@ -13,9 +13,9 @@ import {
   countyLabel,
   formatChartMs,
   formatDuration,
+  incidentChanges,
   incidentSpan,
   incidentTotals,
-  meaningfulReports,
   naiveMs,
   nearestReport,
   reportAt,
@@ -69,7 +69,7 @@ function IncidentDetails({ history, span, moments, selectedIndex, onSelectIndex 
   const ongoing = goneIndex === null
   const last = history.reports[history.reports.length - 1]
   const { peak, startMs, durationMs } = incidentTotals(history, span, moments)
-  const changes = meaningfulReports(history.reports)
+  const changes = incidentChanges(history)
   const firstSeenMs = moments[firstIndex].chartMs
   const lastSeenMs = moments[lastIndex].chartMs
   const estimate = last.estimateTime ? formatChartMs(naiveMs(last.estimateTime)) : 'None given'
@@ -151,7 +151,9 @@ function IncidentDetails({ history, span, moments, selectedIndex, onSelectIndex 
             }`
           : selectedIndex < firstIndex
             ? `not listed yet, first seen ${formatDuration(firstSeenMs - selected.chartMs)} later`
-            : `no longer listed, last seen ${formatDuration(selected.chartMs - lastSeenMs)} earlier`}
+            : selectedIndex < lastIndex
+              ? 'not listed at this time, but it came back later'
+              : `no longer listed, last seen ${formatDuration(selected.chartMs - lastSeenMs)} earlier`}
       </p>
 
       <h3>Changes</h3>
@@ -166,7 +168,9 @@ function IncidentDetails({ history, span, moments, selectedIndex, onSelectIndex 
         <tbody>
           {changes.map((change, i) => {
             const index = indexOf(change.commitId)
-            const startRevised = i > 0 && change.outageTime !== changes[i - 1].outageTime
+            const { report: changed, returned } = change
+            const previous = changes.slice(0, i).findLast((earlier) => earlier.report)?.report
+            const startRevised = changed && previous && changed.outageTime !== previous.outageTime
             return (
               <tr key={change.commitId}>
                 <td>
@@ -174,13 +178,24 @@ function IncidentDetails({ history, span, moments, selectedIndex, onSelectIndex 
                     {formatChartMs(moments[index].chartMs)}
                   </button>
                 </td>
-                <td>{numberFormat.format(change.customersAffected)}</td>
-                <td>
-                  {change.estimateTime ? formatChartMs(naiveMs(change.estimateTime)) : '–'}
-                  {startRevised && change.outageTime && (
-                    <span className={styles.note}>Start changed to {formatChartMs(naiveMs(change.outageTime))}</span>
-                  )}
-                </td>
+                {changed ? (
+                  <>
+                    <td>
+                      {numberFormat.format(changed.customersAffected)}
+                      {returned && <span className={styles.note}>Listed again</span>}
+                    </td>
+                    <td>
+                      {changed.estimateTime ? formatChartMs(naiveMs(changed.estimateTime)) : '–'}
+                      {startRevised && changed.outageTime && (
+                        <span className={styles.note}>
+                          Start changed to {formatChartMs(naiveMs(changed.outageTime))}
+                        </span>
+                      )}
+                    </td>
+                  </>
+                ) : (
+                  <td colSpan={2}>Not listed for a while</td>
+                )}
               </tr>
             )
           })}
@@ -237,11 +252,12 @@ function CustomersTimeline({
   const x = (ms: number) => ((ms - start) / (end - start)) * CHART_WIDTH
   const y = (customers: number) => CHART_HEIGHT - 1 - (customers / peak) * (CHART_HEIGHT - 4)
   // Step to each new value at the moment it was reported, hold, then drop to
-  // zero if it's gone by the end.
-  const steps = history.reports
-    .map((report, i) => {
-      const at = x(msOf.get(report.commitId) ?? start).toFixed(1)
-      return i === 0 ? `M${at},${y(report.customersAffected)}` : `H${at}V${y(report.customersAffected)}`
+  // zero while it's off the list and if it's gone by the end.
+  const steps = incidentChanges(history)
+    .map(({ commitId, report }, i) => {
+      const at = x(msOf.get(commitId) ?? start).toFixed(1)
+      const customers = y(report?.customersAffected ?? 0)
+      return i === 0 ? `M${at},${customers}` : `H${at}V${customers}`
     })
     .join('')
   const gone = moments[endIndex].commitId > history.lastCommit

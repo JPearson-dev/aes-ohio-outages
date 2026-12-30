@@ -1,4 +1,5 @@
 import type { Database } from 'sql.js'
+import { hasAbsences } from './absences'
 import { queryMoments } from './moments'
 
 // Default breakpoints (upper bound of each bucket, last one open-ended).
@@ -98,7 +99,8 @@ export function parseBreakpoints(raw: string): ParseBreakpointsResult {
 //     each version into one row per commit it was the current value for -
 //     i.e. exactly the set of (commit, item, value-as-of-that-commit)
 //     triples, computed by the database rather than walked by hand.
-function buildQuery(breakpoints: number[]): string {
+//   - minus the commits an item was missing from before it came back.
+function buildQuery(breakpoints: number[], withAbsences: boolean): string {
   const bucketCases = breakpoints.map((bp) => `WHEN v.customers_affected <= ${bp} THEN 'le${bp}'`).join('\n        ')
   const lastBucket = `gt${breakpoints[breakpoints.length - 1]}`
 
@@ -124,6 +126,11 @@ function buildQuery(breakpoints: number[]): string {
       SUM(v.customers_affected) AS customers
     FROM commits c
     JOIN versions v ON c.id BETWEEN v.valid_from AND v.valid_to
+    ${
+      withAbsences
+        ? 'WHERE NOT EXISTS (SELECT 1 FROM absence a WHERE a._item = v._item AND c.id BETWEEN a._from_commit AND a._to_commit)'
+        : ''
+    }
     GROUP BY c.id, bucket
     ORDER BY c.id
   `
@@ -142,7 +149,7 @@ export function querySizeBuckets(db: Database, breakpoints: number[] = DEFAULT_B
     byCommit.set(commitId, { chartMs, counts: zeroed(), customers: zeroed() })
   }
 
-  const result = db.exec(buildQuery(breakpoints))[0]
+  const result = db.exec(buildQuery(breakpoints, hasAbsences(db)))[0]
   for (const [commitId, bucket, count, customers] of result?.values ?? []) {
     const row = byCommit.get(commitId as number)
     if (!row) continue

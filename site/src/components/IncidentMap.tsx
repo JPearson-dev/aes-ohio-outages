@@ -124,6 +124,11 @@ function incidentAtClick({ target: map, point }: MapLayerMouseEvent): { id: numb
   return nearest
 }
 
+function absentLabel({ firstCommit, lastCommit }: IncidentHistory, commitId: number): string {
+  if (commitId < firstCommit) return 'Not listed yet'
+  return commitId > lastCommit ? 'No longer listed' : 'Not listed at this time'
+}
+
 const LEGEND_SIZES = [1, 100, 1000]
 
 // OpenFreeMap's tiles include county lines from this zoom, in more detail than
@@ -255,13 +260,13 @@ export default function IncidentMap({
   const moment = moments[selectedIndex] as Moment | undefined
 
   // Where to mark the open incident at a moment it isn't listed: its first
-  // reported location if that's still to come, or else its last.
+  // reported location if that's still to come, or else its latest by then.
   let absent: { lat: number; lng: number; label: string } | null = null
   if (openHistory && moment && !reportAt(openHistory, moment.commitId)) {
     const report = nearestReport(openHistory, moment.commitId)
     if (hasUsableLocation(report, PLAUSIBLE_INCIDENT_BOUNDS)) {
       const { lat, lng } = report
-      absent = { lat, lng, label: moment.commitId < openHistory.firstCommit ? 'Not listed yet' : 'No longer listed' }
+      absent = { lat, lng, label: absentLabel(openHistory, moment.commitId) }
     }
   }
 

@@ -1,5 +1,6 @@
 import type { FeatureCollection, Point } from 'geojson'
 import type { Database } from 'sql.js'
+import { hasAbsences } from './absences'
 
 // One incident as it stood at a given commit.
 export interface IncidentAt {
@@ -11,7 +12,8 @@ export interface IncidentAt {
 
 // Every incident active at a given commit, with its values as they stood
 // then. "Active" means _first_seen_commit and _last_seen_commit straddle the
-// commit. "As they stood" means the item_version row with the greatest
+// commit, and it wasn't missing from the list then (see the absence table in
+// docs/schema.md). "As they stood" means the item_version row with the greatest
 // _commit not after that commit - its most recent recorded snapshot as of
 // then, whether or not that commit itself introduced a new version row.
 // --full-versions (see docs/schema.md) is what makes every version row carry
@@ -36,6 +38,11 @@ export function queryIncidentsAt(db: Database, commitId: number): IncidentAt[] {
     )
     WHERE i._first_seen_commit <= :commit
       AND i._last_seen_commit >= :commit
+      ${
+        hasAbsences(db)
+          ? 'AND NOT EXISTS (SELECT 1 FROM absence a WHERE a._item = i._id AND :commit BETWEEN a._from_commit AND a._to_commit)'
+          : ''
+      }
     ORDER BY i.id
   `,
     { ':commit': commitId },

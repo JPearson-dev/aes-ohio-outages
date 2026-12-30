@@ -1,4 +1,5 @@
 import type { Database } from 'sql.js'
+import { hasAbsences } from './absences'
 import type { Moment } from './moments'
 
 // What AES reported about one incident from a given commit until the next
@@ -20,6 +21,8 @@ export interface IncidentHistory {
   county: string | null
   firstCommit: number
   lastCommit: number
+  // Commits in between that it wasn't listed at, as inclusive ranges in order.
+  absences: { from: number; to: number }[]
   reports: IncidentReport[]
 }
 
@@ -37,11 +40,24 @@ export function queryIncidentHistory(db: Database, id: number): IncidentHistory 
   )[0]
   if (!item || !versions) return null
   const [county, firstCommit, lastCommit] = item.values[0]
+  const absences = hasAbsences(db)
+    ? db.exec(
+        `
+    SELECT a._from_commit, a._to_commit
+    FROM absence a
+    JOIN item i ON i._id = a._item
+    WHERE i.id = :id
+    ORDER BY a._from_commit
+  `,
+        { ':id': id },
+      )[0]
+    : undefined
   return {
     id,
     county: county as string | null,
     firstCommit: firstCommit as number,
     lastCommit: lastCommit as number,
+    absences: (absences?.values ?? []).map(([from, to]) => ({ from: from as number, to: to as number })),
     reports: versions.values.map(([commitId, customers, outageTime, estimateTime, lat, lng]) => ({
       commitId: commitId as number,
       customersAffected: customers as number,
@@ -56,14 +72,16 @@ export function queryIncidentHistory(db: Database, id: number): IncidentHistory 
 // The report in effect at a commit, or null if the incident wasn't listed.
 export function reportAt(history: IncidentHistory, commitId: number): IncidentReport | null {
   if (commitId < history.firstCommit || commitId > history.lastCommit) return null
+  if (history.absences.some(({ from, to }) => commitId >= from && commitId <= to)) return null
   return history.reports.findLast((report) => report.commitId <= commitId) ?? null
 }
 
 // The report that says where to show the incident at a commit: the one in
-// effect, or its first or last if it wasn't listed yet or any more.
+// effect, or the last before it if it wasn't listed then, or its first if it
+// wasn't listed yet.
 export function nearestReport(history: IncidentHistory, commitId: number): IncidentReport {
-  const { reports, firstCommit } = history
-  return reportAt(history, commitId) ?? (commitId < firstCommit ? reports[0] : reports[reports.length - 1])
+  const { reports } = history
+  return reports.findLast((report) => report.commitId <= commitId) ?? reports[0]
 }
 
 // Just the reports where something other than the location changed.
@@ -77,6 +95,28 @@ export function meaningfulReports(reports: IncidentReport[]): IncidentReport[] {
       report.estimateTime !== previous.estimateTime
     )
   })
+}
+
+export interface IncidentChange {
+  commitId: number
+  // Null if it left the list.
+  report: IncidentReport | null
+  // Whether it came back to the list here.
+  returned: boolean
+}
+
+// What changed and when, in order, other than its location: new values, and
+// leaving the list or coming back. Doesn't include leaving for good.
+export function incidentChanges(history: IncidentHistory): IncidentChange[] {
+  const changes = new Map<number, IncidentChange>()
+  for (const report of meaningfulReports(history.reports)) {
+    changes.set(report.commitId, { commitId: report.commitId, report, returned: false })
+  }
+  for (const { from, to } of history.absences) {
+    changes.set(from, { commitId: from, report: null, returned: false })
+    changes.set(to + 1, { commitId: to + 1, report: reportAt(history, to + 1), returned: true })
+  }
+  return [...changes.values()].sort((a, b) => a.commitId - b.commitId)
 }
 
 export interface IncidentSpan {

@@ -1,6 +1,7 @@
 import initSqlJs, { type Database } from 'sql.js'
 import { beforeAll, describe, expect, it } from 'vitest'
 import { boundsAround, countIncidentsDuring, incidentFeatures, partitionByLocation, queryIncidentsAt, type IncidentAt } from './incidents'
+import { querySizeBuckets } from './sizeBuckets'
 import { queryCustomersAffectedAt } from './sizeDistribution'
 
 // Just the columns queryIncidentsAt reads, in the shape git-history plus
@@ -74,6 +75,24 @@ describe('queryIncidentsAt', () => {
     for (const commit of [1, 2, 3, 4, 5, 6, 7]) {
       expect(queryCustomersAffectedAt(db, commit)).toEqual(queryIncidentsAt(db, commit).map((i) => i.customersAffected))
     }
+  })
+})
+
+describe('incidents that leave the list and come back', () => {
+  it('are left out while they were gone, in every query', () => {
+    const db = makeDb()
+    db.run('CREATE TABLE absence (_item INTEGER, _from_commit INTEGER, _to_commit INTEGER)')
+    db.run('INSERT INTO absence VALUES (1, 2, 3)')
+    expect([1, 2, 3, 4].map((commit) => queryIncidentsAt(db, commit).map((i) => i.id))).toEqual([
+      [100],
+      [200],
+      [],
+      [100, 300],
+    ])
+    db.run('CREATE TABLE commits (id INTEGER, commit_at TEXT)')
+    for (const id of [1, 2, 3, 4, 5, 6]) db.run('INSERT INTO commits VALUES (?, ?)', [id, `2026-09-06T0${id}:00:00Z`])
+    const totals = querySizeBuckets(db).map(({ counts }) => Object.values(counts).reduce((a, b) => a + b))
+    expect(totals).toEqual([1, 1, 0, 2, 2, 1])
   })
 })
 

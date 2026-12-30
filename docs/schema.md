@@ -178,7 +178,9 @@ Built with `git-history file ... --id id --full-versions --ignore-duplicate-ids`
 
 `git-history`'s schema only ever records value *changes* — it has no way to express that an id disappeared from the tracked file, since a resolved incident just stops getting new `item_version` rows (indistinguishable, from the schema alone, from "unchanged"). But "which incidents were active as of commit C" is exactly what a point-in-time query (like the by-size chart, below) needs to answer.
 
-`build_history_db.py` closes that gap with its own pass after `git-history` runs: it adds `_first_seen_commit`/`_last_seen_commit` integer columns to `item`, then walks any commits not yet processed (tracked via a `_presence_cursor` table stored in the db itself, so reruns are incremental), reading `current/incidents.json` directly from git at each one (`git show <hash>:<path>`) to see which ids were present and bump their `_last_seen_commit`. This keeps the db self-sufficient — "was this incident active, and at what size, as of commit C" is answerable from the db alone, with no need to re-parse JSON history at query time.
+`build_history_db.py` closes that gap with its own pass after `git-history` runs: it adds `_first_seen_commit`/`_last_seen_commit` integer columns to `item`, then walks any commits not yet processed (tracked via a `_presence_cursor` table stored in the db itself, so reruns are incremental), reading `current/incidents.json` directly from git at each one (`git cat-file --batch`) to see which ids were present and bump their `_last_seen_commit`. This keeps the db self-sufficient — "was this incident active, and at what size, as of commit C" is answerable from the db alone, with no need to re-parse JSON history at query time.
+
+Now and then an incident leaves the list and comes back: 17 of 7,264 as of 2026-12-28, for up to 16 updates. First and last seen alone would count it as active in between, so the same pass records those commits in an `absence` table (`_item`, `_from_commit`, `_to_commit`, inclusive), once the incident is back. To be active at commit C, an incident needs C between its first and last commits and in none of its absences. Checked against `current/incidents.json` at every commit, that's exact. If the table is missing, the build walks every commit again to fill it in, so older cached dbs upgrade themselves.
 
 ### Source time enrichment: `commits.source_at`
 
@@ -197,7 +199,7 @@ The site shades gaps faintly on the heartbeat chart and on each incident's timel
 
 ### Example: point-in-time queries
 
-The by-size chart (`site/src/lib/sizeBuckets.ts`) is the first consumer of this schema. It turns each `item_version` row into a `[valid_from, valid_to]` commit range (the next version's commit minus one, or `_last_seen_commit` for an item's final version), then joins `commits` against those ranges to expand into one row per `(commit, item, value-as-of-that-commit)` triple — computed entirely in SQL, with no client-side traversal reimplementing what the query already expresses.
+The by-size chart (`site/src/lib/sizeBuckets.ts`) is the first consumer of this schema. It turns each `item_version` row into a `[valid_from, valid_to]` commit range (the next version's commit minus one, or `_last_seen_commit` for an item's final version), then joins `commits` against those ranges, minus any absences, to expand into one row per `(commit, item, value-as-of-that-commit)` triple — computed entirely in SQL, with no client-side traversal reimplementing what the query already expresses.
 
 ---
 

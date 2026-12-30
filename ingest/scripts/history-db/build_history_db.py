@@ -20,7 +20,8 @@ getting new item_version rows, indistinguishable from "unchanged"). Since
 its own enrichment pass after git-history runs: it walks any commits not yet
 processed (tracked via a cursor stored in the db itself), reads the actual
 current/incidents.json content at each one directly from git, and maintains
-`_first_seen_commit`/`_last_seen_commit` columns on `item`. That keeps the db
+`_first_seen_commit`/`_last_seen_commit` columns on `item`, plus an `absence`
+table for the few that leave the file and come back. That keeps the db
 self-sufficient - anything that needs "was this incident active, and what
 size, as of commit C" can answer it from the db alone, without re-parsing
 JSON at query time.
@@ -34,6 +35,7 @@ import json
 import sqlite3
 import subprocess
 import sys
+from collections.abc import Iterator
 from pathlib import Path
 
 import git_history.cli as ghcli
@@ -100,7 +102,41 @@ def _patched_get_versions_and_hashes(db, namespace):
 ghcli.get_versions_and_hashes = _patched_get_versions_and_hashes
 
 
+def read_at_commits(repo: Path, commit_hashes: list[str], path: str) -> Iterator[bytes | None]:
+    """The content of a file at each commit, in order, or None where it doesn't exist.
+
+    Uses one git process per few hundred commits, since a backfill covers
+    thousands and starting one for each would take minutes.
+    """
+    batch_size = 500
+    for start in range(0, len(commit_hashes), batch_size):
+        batch = commit_hashes[start : start + batch_size]
+        output = subprocess.run(
+            ["git", "-C", str(repo), "cat-file", "--batch"],
+            input="".join(f"{commit_hash}:{path}\n" for commit_hash in batch).encode(),
+            capture_output=True,
+            check=True,
+        ).stdout
+        position = 0
+        for _ in batch:
+            # "<object> <type> <size>\n<content>\n", or "<name> missing\n".
+            header_end = output.index(b"\n", position)
+            header = output[position:header_end].split()
+            position = header_end + 1
+            if header[-1] == b"missing":
+                yield None
+                continue
+            size = int(header[-1])
+            yield output[position : position + size]
+            position += size + 1
+
+
 def enrich_presence(db_path: Path, repo: Path, filepath: str, id_column: str) -> None:
+    """Record when each item was in the tracked file.
+
+    Its first and last commits go on `item`. Commits in between that it was
+    missing from go in `absence`, as inclusive ranges, once it comes back.
+    """
     conn = sqlite3.connect(db_path)
     try:
         cols = {row[1] for row in conn.execute("PRAGMA table_info(item)")}
@@ -115,6 +151,16 @@ def enrich_presence(db_path: Path, repo: Path, filepath: str, id_column: str) ->
         )
         conn.execute("INSERT OR IGNORE INTO _presence_cursor (id, last_commit) VALUES (1, 0)")
 
+        # Dbs from before this table (CI caches them) need every commit walked
+        # again to fill it in.
+        if not conn.execute("SELECT 1 FROM sqlite_master WHERE name = 'absence'").fetchone():
+            conn.execute(
+                "CREATE TABLE absence (_item INTEGER REFERENCES item(_id), _from_commit INTEGER, "
+                "_to_commit INTEGER, PRIMARY KEY (_item, _from_commit))"
+            )
+            conn.execute("UPDATE item SET _last_seen_commit = NULL")
+            conn.execute("UPDATE _presence_cursor SET last_commit = 0")
+
         conn.execute(
             "UPDATE item SET _first_seen_commit = "
             "(SELECT MIN(_commit) FROM item_version WHERE item_version._item = item._id) "
@@ -122,39 +168,41 @@ def enrich_presence(db_path: Path, repo: Path, filepath: str, id_column: str) ->
         )
 
         (last_processed,) = conn.execute("SELECT last_commit FROM _presence_cursor").fetchone()
-
         new_commits = conn.execute(
             "SELECT id, hash FROM commits WHERE id > ? ORDER BY id", (last_processed,)
         ).fetchall()
 
-        max_processed = last_processed
-        for commit_id, commit_hash in new_commits:
-            result = subprocess.run(
-                ["git", "-C", str(repo), "show", f"{commit_hash}:{filepath}"],
-                capture_output=True,
-                text=True,
-            )
+        items = {}
+        last_seen = {}
+        for item, item_id, seen in conn.execute(
+            f"SELECT _id, {id_column}, _last_seen_commit FROM item"
+        ):
+            items[item_id] = item
+            last_seen[item_id] = seen
+
+        # The commit before each one, to tell whether an item was in it.
+        previous = last_processed
+        updated = set()
+        absences = []
+        contents = read_at_commits(repo, [commit_hash for _, commit_hash in new_commits], filepath)
+        for (commit_id, _), content in zip(new_commits, contents):
             # The tracked file may not exist yet at very early commits.
-            ids_present = (
-                [item[id_column] for item in json.loads(result.stdout)]
-                if result.returncode == 0
-                else []
-            )
+            for item_id in {row[id_column] for row in json.loads(content or b"[]")}:
+                seen = last_seen[item_id]
+                if seen is not None and seen < previous:
+                    absences.append((items[item_id], seen + 1, previous))
+                last_seen[item_id] = commit_id
+                updated.add(item_id)
+            previous = commit_id
 
-            if ids_present:
-                conn.execute("CREATE TEMP TABLE IF NOT EXISTS _seen_ids (val)")
-                conn.execute("DELETE FROM _seen_ids")
-                conn.executemany(
-                    "INSERT INTO _seen_ids (val) VALUES (?)", [(i,) for i in ids_present]
-                )
-                conn.execute(
-                    f"UPDATE item SET _last_seen_commit = ? "
-                    f"WHERE {id_column} IN (SELECT val FROM _seen_ids)",
-                    (commit_id,),
-                )
-            max_processed = commit_id
-
-        conn.execute("UPDATE _presence_cursor SET last_commit = ?", (max_processed,))
+        conn.executemany(
+            "INSERT INTO absence (_item, _from_commit, _to_commit) VALUES (?, ?, ?)", absences
+        )
+        conn.executemany(
+            "UPDATE item SET _last_seen_commit = ? WHERE _id = ?",
+            [(last_seen[item_id], items[item_id]) for item_id in updated],
+        )
+        conn.execute("UPDATE _presence_cursor SET last_commit = ?", (previous,))
         conn.commit()
     finally:
         conn.close()
@@ -173,26 +221,10 @@ def enrich_source_times(db_path: Path, repo: Path, status_path: str) -> None:
             conn.execute("ALTER TABLE commits ADD COLUMN source_at TEXT")
         pending = conn.execute("SELECT id, hash FROM commits WHERE source_at IS NULL").fetchall()
 
-        # One git process for all of them: a backfill covers thousands.
-        result = subprocess.run(
-            ["git", "-C", str(repo), "cat-file", "--batch"],
-            input="".join(f"{commit_hash}:{status_path}\n" for _, commit_hash in pending).encode(),
-            capture_output=True,
-            check=True,
-        )
-        output = result.stdout
-        position = 0
+        contents = read_at_commits(repo, [commit_hash for _, commit_hash in pending], status_path)
         updates = []
-        for commit_id, _ in pending:
-            # "<object> <type> <size>\n<content>\n", or "<name> missing\n".
-            header_end = output.index(b"\n", position)
-            header = output[position:header_end].split()
-            position = header_end + 1
-            if header[-1] == b"missing":
-                continue
-            size = int(header[-1])
-            source_at = json.loads(output[position : position + size]).get("updated_at")
-            position += size + 1
+        for (commit_id, _), content in zip(pending, contents):
+            source_at = json.loads(content).get("updated_at") if content else None
             if source_at:
                 updates.append((source_at, commit_id))
         conn.executemany("UPDATE commits SET source_at = ? WHERE id = ?", updates)
