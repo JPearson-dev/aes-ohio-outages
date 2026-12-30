@@ -91,6 +91,14 @@
   vector-effect: non-scaling-stroke;
 }
 
+.outage {
+  fill: var(--band-major);
+}
+
+.outage[data-band='brief'] {
+  fill: var(--band-brief);
+}
+
 .gap {
   fill: rgb(128 128 128 / 16%);
 }

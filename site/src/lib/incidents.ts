@@ -49,6 +49,16 @@ export function queryIncidentsAt(db: Database, commitId: number): IncidentAt[] {
   }))
 }
 
+// How many incidents were active at some point from one commit to another,
+// inclusive.
+export function countIncidentsDuring(db: Database, fromCommit: number, toCommit: number): number {
+  const result = db.exec('SELECT count(*) FROM item WHERE _first_seen_commit <= :to AND _last_seen_commit >= :from', {
+    ':from': fromCommit,
+    ':to': toCommit,
+  })[0]
+  return result.values[0][0] as number
+}
+
 export interface LngLatBox {
   west: number
   south: number

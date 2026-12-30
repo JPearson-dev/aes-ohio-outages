@@ -13,8 +13,10 @@ import {
 import 'chartjs-adapter-date-fns'
 import { Line } from 'react-chartjs-2'
 import { fetchHeartbeat, type HeartbeatRow } from '../api/heartbeat'
+import { SHOW_OUTAGE_BANDS } from '../config'
 import { findDataGaps, heartbeatMs, type DataGap } from '../lib/dataGaps'
 import { momentMarker } from '../lib/momentMarker'
+import { findOutages, type Outage } from '../lib/outages'
 import { ChartLegend, toggleLegendItem, type ChartLegendItem } from './ChartLegend'
 import { InfoTooltip } from './InfoTooltip'
 import styles from './HeartbeatChart.module.css'
@@ -34,6 +36,10 @@ interface HeartbeatChartProps {
   onSelect?: (chartMs: number) => void
 }
 
+interface OutagesOptions {
+  outages?: Outage[]
+}
+
 interface DataGapsOptions {
   gaps?: DataGap[]
 }
@@ -41,6 +47,7 @@ interface DataGapsOptions {
 declare module 'chart.js' {
   interface PluginOptionsByType<TType extends ChartType> {
     dataGaps?: DataGapsOptions
+    outages?: OutagesOptions
   }
 }
 
@@ -61,7 +68,27 @@ const dataGapBands: Plugin<'line', DataGapsOptions> = {
   },
 }
 
-const PLUGINS = [momentMarker, dataGapBands]
+const MIN_BAND_PX = 3
+
+// Colors the background during outages. Brief ones would be under a pixel wide
+// here, so they get a minimum width.
+const outageBands: Plugin<'line', OutagesOptions> = {
+  id: 'outages',
+  beforeDatasetsDraw(chart, _args, options) {
+    const { ctx, chartArea, scales } = chart
+    const colors = getComputedStyle(chart.canvas)
+    ctx.save()
+    for (const { start, end, kind } of options.outages ?? []) {
+      const [from, to] = [scales.x.getPixelForValue(start), scales.x.getPixelForValue(end)]
+      const width = Math.max(to - from, MIN_BAND_PX)
+      ctx.fillStyle = colors.getPropertyValue(`--band-${kind}`)
+      ctx.fillRect(Math.max((from + to - width) / 2, chartArea.left), chartArea.top, width, chartArea.height)
+    }
+    ctx.restore()
+  },
+}
+
+const PLUGINS = [momentMarker, dataGapBands, outageBands]
 
 type LoadState =
   | { status: 'loading' }
@@ -143,6 +170,14 @@ export function HeartbeatChart({ selectedMs, onSelect }: HeartbeatChartProps) {
 
   const gaps = useMemo(() => (state.status === 'ready' ? findDataGaps(state.rows.map(heartbeatMs)) : []), [state])
 
+  const outages = useMemo(
+    () =>
+      SHOW_OUTAGE_BANDS && state.status === 'ready'
+        ? findOutages(state.rows.map((row) => ({ ms: heartbeatMs(row), value: row.totalCustomersAffected })))
+        : [],
+    [state],
+  )
+
   if (state.status === 'loading') {
     return <p className={styles.status}>Loading heartbeat data…</p>
   }
@@ -178,7 +213,7 @@ export function HeartbeatChart({ selectedMs, onSelect }: HeartbeatChartProps) {
             onHover: (_event, _elements, chart) => {
               chart.canvas.style.cursor = onSelect ? 'pointer' : ''
             },
-            plugins: { legend: { display: false }, momentMarker: { at: selectedMs }, dataGaps: { gaps } },
+            plugins: { legend: { display: false }, momentMarker: { at: selectedMs }, dataGaps: { gaps }, outages: { outages } },
             scales: {
               x: {
                 type: 'time',

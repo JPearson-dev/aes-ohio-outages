@@ -2,12 +2,16 @@ import { useCallback, useEffect, useMemo, useRef } from 'react'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
 import { formatMinute, momentKeys, nearestMomentIndex, queryMoments, resolveMomentKey } from './lib/moments'
+import { rangeForOutage } from './lib/outages'
 import { rangeShowing, type TimeRange } from './lib/timeRange'
 import { useHistoryDb } from './lib/useHistoryDb'
-import { formatHash, navigate, useViewState } from './lib/viewState'
+import { formatHash, navigate, useViewState, type Page } from './lib/viewState'
 import { ExplorePage } from './pages/ExplorePage'
+import { OutagesPage } from './pages/OutagesPage'
 import { OverviewPage } from './pages/OverviewPage'
 import styles from './App.module.css'
+
+const TITLES: Record<Page, string> = { overview: '', outages: 'Outages · ', explore: 'Explore · ' }
 
 const linkRange = ({ start, end }: TimeRange) => ({ from: formatMinute(start), to: formatMinute(end) })
 
@@ -61,7 +65,7 @@ function App() {
 
   const lastPage = useRef(page)
   useEffect(() => {
-    document.title = `${page === 'explore' ? 'Explore · ' : ''}AES Ohio Outage Tracker`
+    document.title = `${TITLES[page]}AES Ohio Outage Tracker`
     if (lastPage.current !== page) window.scrollTo(0, 0)
     lastPage.current = page
   }, [page])
@@ -70,7 +74,21 @@ function App() {
   return (
     <main className={styles.app} data-page={page}>
       <Header view={view} />
-      {page === 'explore' ? (
+      {page === 'outages' && (
+        <OutagesPage
+          dbState={dbState}
+          moments={moments}
+          hrefFor={(outage) =>
+            formatHash({
+              page: 'explore',
+              time: formatMinute(outage.peakMs),
+              range: linkRange(rangeForOutage(outage)),
+              incident: null,
+            })
+          }
+        />
+      )}
+      {page === 'explore' && (
         <ExplorePage
           {...shared}
           range={range}
@@ -80,7 +98,8 @@ function App() {
           onOpenIncident={onOpenIncident}
           shareHash={formatHash({ ...view, time: keys[selectedIndex] ?? time })}
         />
-      ) : (
+      )}
+      {page === 'overview' && (
         <OverviewPage {...shared} onSelectMs={onSelectMs} exploreHref={formatHash({ ...view, page: 'explore' })} />
       )}
       <Footer />

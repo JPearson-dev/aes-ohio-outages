@@ -1,6 +1,6 @@
 import initSqlJs, { type Database } from 'sql.js'
 import { beforeAll, describe, expect, it } from 'vitest'
-import { boundsAround, incidentFeatures, partitionByLocation, queryIncidentsAt, type IncidentAt } from './incidents'
+import { boundsAround, countIncidentsDuring, incidentFeatures, partitionByLocation, queryIncidentsAt, type IncidentAt } from './incidents'
 import { queryCustomersAffectedAt } from './sizeDistribution'
 
 // Just the columns queryIncidentsAt reads, in the shape git-history plus
@@ -74,6 +74,15 @@ describe('queryIncidentsAt', () => {
     for (const commit of [1, 2, 3, 4, 5, 6, 7]) {
       expect(queryCustomersAffectedAt(db, commit)).toEqual(queryIncidentsAt(db, commit).map((i) => i.customersAffected))
     }
+  })
+})
+
+describe('countIncidentsDuring', () => {
+  it('counts any active at some point in the span, once each', () => {
+    const db = makeDb()
+    expect(countIncidentsDuring(db, 1, 6)).toBe(3)
+    expect(countIncidentsDuring(db, 3, 3)).toBe(1)
+    expect(countIncidentsDuring(db, 5, 6)).toBe(2)
   })
 })
 

@@ -8,7 +8,9 @@
  */
 import { useSyncExternalStore } from 'react'
 
-export type Page = 'overview' | 'explore'
+const PATHS = { overview: '/', outages: '/outages', explore: '/explore' }
+
+export type Page = keyof typeof PATHS
 
 export interface ViewState {
   page: Page
@@ -35,7 +37,7 @@ function parseMinute(time: string | null): number | null {
 export function parseHash(hash: string): ViewState {
   const [path, query = ''] = hash.replace(/^#/, '').split('?')
   const params = new URLSearchParams(query)
-  const page: Page = path === '/explore' ? 'explore' : 'overview'
+  const page = (Object.keys(PATHS) as Page[]).find((each) => PATHS[each] === path) ?? 'overview'
   const time = params.get('t')
   const [from, to] = [params.get('from'), params.get('to')]
   const [fromMs, toMs] = [parseMinute(from), parseMinute(to)]
@@ -55,7 +57,7 @@ export function formatHash({ page, time, range, incident }: ViewState): string {
     page === 'explore' && range !== null && `from=${range.from}&to=${range.to}`,
     page === 'explore' && incident !== null && `incident=${incident}`,
   ].filter(Boolean)
-  return `#/${page === 'explore' ? 'explore' : ''}${params.length > 0 ? `?${params.join('&')}` : ''}`
+  return `#${PATHS[page]}${params.length > 0 ? `?${params.join('&')}` : ''}`
 }
 
 // Dragging a scrub bar changes the time many times a second, and browsers

@@ -15,7 +15,7 @@
 * [x] ~~Show incidents at a chosen moment~~ (shares the size distribution chart's moment and arrows)
 * [x] A real time-travel scrub-bar rather than the step arrows
   * Built as one bar pinned to the bottom of Explore, with zoom levels (day to year, or all) and arrows to move by one span, not a second bar for picking the range: that one would have to cover years eventually. Opens on a week either side.
-  * [ ] Outage periods will be preset ranges on it. Base each range on the outage itself: from its start until customers affected sinks back to near zero or a new large spike hits.
+  * [x] Outage periods will be preset ranges on it. Base each range on the outage itself: from its start until customers affected sinks back to near zero or a new large spike hits.
   * [ ] Cap at about a year of data, with an action to load older data?
 * [ ] Selected time should persist on page reload, especially for dev. Current time can stay current. There should be a way to copy/paste time in/out to go directly to a relevant time.
   * [x] Persists on reload, through the URL.
@@ -54,7 +54,8 @@
 
 ### Outage periods
 
-* [ ] Detect and list recent outage periods, since we assume that most major outages are detectable by a minimum, rapidly created size. This might or might not be a precomputed property. Sqlite can probably handle this. Might use customer-minutes as the metric for detecting an outage. Or require a minimum width of 4 hours above some threshold of customers impacted. Occassional spikes to 3-5k for 1 hour aren't very interesting, generally. They might belong in a second category though?
+* [x] Detect and list recent outage periods, since we assume that most major outages are detectable by a minimum, rapidly created size. This might or might not be a precomputed property. Sqlite can probably handle this. Might use customer-minutes as the metric for detecting an outage. Or require a minimum width of 4 hours above some threshold of customers impacted. Occassional spikes to 3-5k for 1 hour aren't very interesting, generally. They might belong in a second category though?
+  * Added as the Outages page (rules are in [site.md](site.md)). Still open: telling apart outages in different regions, and how fast incidents came in and were resolved.
   * Maybe for now, just use peak outage customers and extend to earlier and later times while the outage affects over 200 customers? That might not be quite right, but it's probably close. The main issue might be locating an outage within a region of the area and treating that as separate from outages that progress with separate beginning and end in a different region. For instance, a north Dayton incident that starts half a day after a south Dayton incident should maybe be kept siloed.
   * We might have a couple scales of "incident" that we style separately in a single list or timeline. By peak customers (or other metric): >500, >2k, >5k (or >10k). The sparklines can have height normalized by category.
   * Outage periods might have stats. Total incidents. Total customer outage days. Something about how fast the incidents came in and then how fast they were resolved.

@@ -17,6 +17,7 @@ describe('parseHash and formatHash', () => {
     for (const hash of [
       '#/',
       '#/?t=2026-09-06T18:35',
+      '#/outages',
       '#/explore',
       '#/explore?t=2026-11-01T01:05.2&incident=1806185',
       '#/explore?t=2026-09-06T18:35&from=2026-09-05T00:00&to=2026-09-08T00:00&incident=1806185',

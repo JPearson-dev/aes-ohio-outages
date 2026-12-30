@@ -5,17 +5,22 @@
  * One bar that zooms, rather than a second one for picking the range: that one
  * would need to cover every year we have.
  */
-import { useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent, type PointerEvent } from 'react'
-import { fetchHeartbeat } from '../api/heartbeat'
-import { findDataGaps, heartbeatMs } from '../lib/dataGaps'
+import { useMemo, useRef, useState, type FormEvent, type KeyboardEvent, type PointerEvent } from 'react'
+import { SHOW_OUTAGE_BANDS } from '../config'
+import { findDataGaps } from '../lib/dataGaps'
 import { formatChartMs } from '../lib/incidentHistory'
 import { formatMinute, formatMoment, nearestMomentIndex, type Moment, type MomentSelection } from '../lib/moments'
-import { SPANS, clampRange, peaksInRange, rangeAround, spanOf, timeTicks, type TimePoint, type TimeRange } from '../lib/timeRange'
+import { findOutages } from '../lib/outages'
+import { SPANS, clampRange, linePaths, peaksInRange, rangeAround, spanOf, timeTicks, type TimePoint, type TimeRange } from '../lib/timeRange'
+import { useHeartbeat } from '../lib/useHeartbeat'
 import { useCompactLayout } from '../lib/useMediaQuery'
 import { CopyLinkButton } from './CopyLinkButton'
 import styles from './TimeBar.module.css'
 
+const NO_POINTS: TimePoint[] = []
 const WIDTH = 1000
+// So a brief outage can still be seen on a long range.
+const MIN_BAND_WIDTH = 3
 const HEIGHT = 48
 // About one per pixel on a phone, two pixels on a desktop.
 const STEPS = 500
@@ -42,43 +47,26 @@ interface TimeBarProps extends MomentSelection {
 }
 
 export function TimeBar({ moments, selectedIndex, onSelectIndex, range, extent, onChangeRange, shareHash }: TimeBarProps) {
-  const [points, setPoints] = useState<TimePoint[]>([])
+  const heartbeat = useHeartbeat()
+  // Without them there's still a bar to drag, just nothing drawn on it.
+  const points = heartbeat.status === 'ready' ? heartbeat.points : NO_POINTS
   const [jumping, setJumping] = useState(false)
   const track = useRef<HTMLDivElement>(null)
   const compact = useCompactLayout()
-
-  // Without it there's still a bar to drag, just nothing drawn on it.
-  useEffect(() => {
-    let cancelled = false
-    fetchHeartbeat()
-      .then((rows) => {
-        if (!cancelled) setPoints(rows.map((row) => ({ ms: heartbeatMs(row), value: row.totalCustomersAffected })))
-      })
-      .catch(() => {})
-    return () => {
-      cancelled = true
-    }
-  }, [])
 
   const { start, end } = range
   const span = spanOf(range)
   const x = (ms: number) => ((ms - start) / span) * WIDTH
 
   const { line, area, peak } = useMemo(() => {
-    const shown = peaksInRange(points, { start, end }, STEPS)
+    const visible = { start, end }
+    const shown = peaksInRange(points, visible, STEPS)
     const highest = Math.max(...shown.filter(({ ms }) => ms >= start && ms <= end).map(({ value }) => value), 1)
-    const px = (ms: number) => (((ms - start) / (end - start)) * WIDTH).toFixed(1)
-    const path = shown
-      .map(({ ms, value }) => `${px(ms)},${(HEIGHT - 1 - (value / highest) * (HEIGHT - 4)).toFixed(1)}`)
-      .join('L')
-    return {
-      line: path && `M${path}`,
-      // The same, closed along the bottom.
-      area: path && `M${path}L${px(shown[shown.length - 1].ms)},${HEIGHT}L${px(shown[0].ms)},${HEIGHT}Z`,
-      peak: highest,
-    }
+    return { ...linePaths(shown, visible, highest, WIDTH, HEIGHT), peak: highest }
   }, [points, start, end])
   const allGaps = useMemo(() => findDataGaps(points.map(({ ms }) => ms)), [points])
+  const allOutages = useMemo(() => (SHOW_OUTAGE_BANDS ? findOutages(points) : []), [points])
+  const outages = allOutages.filter((outage) => outage.end > start && outage.start < end)
   const gaps = allGaps.filter((gap) => gap.end > start && gap.start < end)
 
   const moment = moments[selectedIndex]
@@ -221,6 +209,20 @@ export function TimeBar({ moments, selectedIndex, onSelectIndex, range, extent, 
           }}
         >
           <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio="none" aria-hidden="true">
+            {outages.map((outage) => {
+              const width = Math.max(x(outage.end) - x(outage.start), MIN_BAND_WIDTH)
+              const middle = (x(outage.start) + x(outage.end)) / 2
+              return (
+                <rect
+                  key={outage.start}
+                  className={styles.outage}
+                  data-band={outage.kind}
+                  x={middle - width / 2}
+                  width={width}
+                  height={HEIGHT}
+                />
+              )
+            })}
             {gaps.map((gap) => (
               <rect key={gap.start} className={styles.gap} x={x(gap.start)} width={x(gap.end) - x(gap.start)} height={HEIGHT} />
             ))}

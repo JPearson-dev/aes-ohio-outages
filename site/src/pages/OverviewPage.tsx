@@ -5,6 +5,8 @@
 import { HeartbeatChart } from '../components/HeartbeatChart'
 import { MomentSummary } from '../components/MomentSummary'
 import { SizeBucketCharts } from '../components/SizeBucketCharts'
+import { OutageKey } from '../components/OutageKey'
+import { SHOW_OUTAGE_BANDS } from '../config'
 import type { MomentSelection } from '../lib/moments'
 import type { HistoryDbState } from '../lib/useHistoryDb'
 
@@ -21,6 +23,7 @@ export function OverviewPage({ dbState, moments, selectedIndex, onSelectMs, expl
     <>
       <h2>Outages over time</h2>
       <HeartbeatChart selectedMs={selectedMs} onSelect={onSelect} />
+      {SHOW_OUTAGE_BANDS && <OutageKey />}
       <MomentSummary
         dbState={dbState}
         moment={moments[selectedIndex]}

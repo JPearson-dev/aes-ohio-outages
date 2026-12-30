@@ -72,6 +72,21 @@ export function peaksInRange(points: TimePoint[], { start, end }: TimeRange, ste
   return before ? [before, ...peaks] : peaks
 }
 
+// SVG paths for a line through points, and the area under it.
+export function linePaths(
+  points: TimePoint[],
+  { start, end }: TimeRange,
+  highest: number,
+  width: number,
+  height: number,
+): { line: string; area: string } {
+  if (points.length === 0) return { line: '', area: '' }
+  const x = (ms: number) => (((ms - start) / (end - start)) * width).toFixed(1)
+  const y = (value: number) => (height - 1 - (value / highest) * (height - 4)).toFixed(1)
+  const line = `M${points.map(({ ms, value }) => `${x(ms)},${y(value)}`).join('L')}`
+  return { line, area: `${line}L${x(points[points.length - 1].ms)},${height}L${x(points[0].ms)},${height}Z` }
+}
+
 // Round times to label along a range: midnights, or every few hours for a
 // short one, with no more than about max of them.
 export function timeTicks({ start, end }: TimeRange, max: number): number[] {

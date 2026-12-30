@@ -54,3 +54,22 @@ export const TERRITORY_GEOJSON_PATH = 'geo/aes-ohio-territory.geojson'
 // committed. Set SHOW_COUNTIES to false to leave them off the map.
 export const COUNTY_LINES_GEOJSON_PATH = 'geo/county-lines.geojson'
 export const SHOW_COUNTIES = true
+
+// What counts as an outage, by customers affected across all of AES Ohio (see
+// lib/outages.ts). Chosen from the data for September to December 2026: over
+// 90% of the time fewer than 200 customers are out, so that's "near zero".
+export const OUTAGE_RULES = {
+  // It starts and ends as the total passes this.
+  low: 200,
+  // It has to reach this. Also how big a new spike has to be to count as
+  // another outage rather than more of the same one.
+  minPeak: 2000,
+  // Major if it adds up to this many customers times hours. Otherwise brief.
+  // Not how long it lasted, since a small total can linger for hours before or
+  // after a short spike.
+  majorCustomerHours: 10_000,
+}
+
+// Colors the background of timelines during outages, to show what's being
+// detected. Maybe not permanent.
+export const SHOW_OUTAGE_BANDS = true

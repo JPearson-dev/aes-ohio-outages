@@ -13,7 +13,7 @@ Each page answers one question. They live in `site/src/pages/` and only arrange 
 
 * **Overview** (`#/`): how have outages changed over time? The all-time charts. Clicking one picks a time, summarized under the first chart with a link to Explore. It has no current outage map, on purpose: that's the official dashboard's job.
 * **Explore** (`#/explore`): what was happening at one time? The map and size distribution, with a time bar pinned at the bottom. Incidents open in a side panel here rather than on a page of their own. On phones, either way up, it's one screen that doesn't scroll, with Map and Sizes as tabs, so one finger can move the map (`useCompactLayout`).
-* **Outages** (planned): a list of detected outage periods. Opening one will go to Explore with its time range already set; periods get no other special treatment there.
+* **Outages** (`#/outages`): when were the big ones? A list of detected outages, split into major and brief. Opening one goes to Explore at its peak, with the time bar's range set to it; it gets no other special treatment there.
 
 What's on screen is in the URL (`site/src/lib/viewState.ts`), e.g. `#/explore?t=2026-09-06T18:35&incident=1806185`, so reloading, sharing and the back button work.
 
@@ -22,6 +22,17 @@ What's on screen is in the URL (`site/src/lib/viewState.ts`), e.g. `#/explore?t=
 * `from` and `to` are the time bar's range. Without them it's a week either side of the selected time. The page fills them in, so the bar holds still while the cursor moves. If the selected time leaves the range, the range follows it, keeping its length.
 * Changing the time or range replaces the current history entry, so scrubbing doesn't bury the back button. Changing page or incident adds one.
 * This is the app's only shared state so far, and small enough not to need Zustand yet.
+
+### Detecting outages
+
+`site/src/lib/outages.ts` finds them in the browser from the heartbeat's total customers affected, with the thresholds in `OUTAGE_RULES` (`site/src/config.ts`):
+
+* An outage lasts while at least 200 customers are out, and counts if it reaches 2,000. Over 90% of the time fewer than 200 are out. Changing the 200 to 100 or 500 finds the same outages (as of December 2026), but the 2,000 matters: 1,000 finds about twice as many.
+* If the total halves and then rises by 2,000 or more before it's over, that's a new outage.
+* It's major if it adds up to 10,000 customer-hours (customers out, multiplied by how long), or else brief. As of December 2026 there's a wide gap there: the major ones have 32,000 or more, and the rest 7,300 or less. Length alone misleads, since a few hundred customers can stay out for hours around a short spike.
+* Links use an outage's times, not a number for it, so changing the rules doesn't break them.
+* Only the total is used, so separate outages in different places at the same time count as one.
+* Outages color the background of the heartbeat chart and time bar, to show what's detected. Set `SHOW_OUTAGE_BANDS` to false to turn that off.
 
 ## Decisions
 

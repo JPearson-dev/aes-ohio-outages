@@ -3,6 +3,7 @@ import styles from './Header.module.css'
 
 const PAGES: { page: Page; label: string }[] = [
   { page: 'overview', label: 'Overview' },
+  { page: 'outages', label: 'Outages' },
   { page: 'explore', label: 'Explore' },
 ]
 
