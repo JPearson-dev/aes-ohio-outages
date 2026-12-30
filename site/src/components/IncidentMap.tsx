@@ -43,6 +43,7 @@ import {
   queryLeavingIds,
 } from '../lib/incidents'
 import { clampCenter } from '../lib/mapLimits'
+import { queryProbableMerges } from '../lib/merges'
 import { nearestMomentIndex, type Moment, type MomentSelection } from '../lib/moments'
 import type { HistoryDbState } from '../lib/useHistoryDb'
 import { useCompactLayout, useMediaQuery } from '../lib/useMediaQuery'
@@ -272,6 +273,13 @@ export default function IncidentMap({
 
   const openHistory = useMemo(
     () => (dbState.status === 'ready' && openIncidentId !== null ? queryIncidentHistory(dbState.db, openIncidentId) : null),
+    [dbState, openIncidentId],
+  )
+  const openMerges = useMemo(
+    () =>
+      dbState.status === 'ready' && openIncidentId !== null
+        ? queryProbableMerges(dbState.db, openIncidentId)
+        : { into: [], from: [] },
     [dbState, openIncidentId],
   )
   const onMapClick = (event: MapLayerMouseEvent) => {
@@ -546,6 +554,8 @@ export default function IncidentMap({
           {openIncidentId !== null ? (
             <IncidentPanel
               history={openHistory}
+              merges={openMerges}
+              onOpenIncident={onOpenIncident}
               moments={moments}
               selectedIndex={selectedIndex}
               onSelectIndex={onSelectIndex}

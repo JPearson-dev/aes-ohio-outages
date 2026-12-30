@@ -28,15 +28,20 @@ JSON at query time.
 
 A second pass adds `commits.source_at`: when AES Ohio says the snapshot is
 from, as opposed to `commit_at`, when we happened to fetch it. A third adds
-`feed_update`, with every update including those that changed nothing.
+`feed_update`, with every update including those that changed nothing. A
+fourth adds `probable_merge`, a guess at which incidents were replaced by a
+larger one.
 """
 
 import argparse
 import json
+import math
 import sqlite3
 import subprocess
 import sys
+from collections import defaultdict
 from collections.abc import Iterator
+from datetime import datetime, timedelta
 from pathlib import Path
 
 import git_history.cli as ghcli
@@ -44,6 +49,12 @@ import git_history.cli as ghcli
 REPO_ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_REPO = REPO_ROOT / "ingest" / ".data-branch"
 DEFAULT_DB = REPO_ROOT / "ingest" / "history.db"
+
+# For probable_merge. How these were chosen, and how often they're wrong, is in
+# docs/incident-links.md.
+MERGE_MAX_KM = 1
+# Updates come every 15 minutes. Any further apart and there's one missing.
+MERGE_MAX_UPDATE_GAP = timedelta(minutes=25)
 
 _original_get_versions_and_hashes = ghcli.get_versions_and_hashes
 
@@ -282,6 +293,64 @@ def record_updates(db_path: Path, repo: Path, branch: str, status_path: str) -> 
         conn.close()
 
 
+def record_probable_merges(db_path: Path) -> None:
+    """Fill `probable_merge` with incidents that a larger one seems to replace.
+
+    The feed never links incidents, so this is inferred: one leaves for good in
+    the same update that a larger one appears close by, with a start no later
+    than its own. An incident can match more than one. Refilled every time,
+    since an incident that comes back wasn't merged after all.
+    """
+    conn = sqlite3.connect(db_path)
+    try:
+        # When each commit's incidents were first and last current.
+        spans = conn.execute(
+            "SELECT _commit, MIN(source_at), MAX(source_at) FROM feed_update "
+            "GROUP BY _commit ORDER BY _commit"
+        ).fetchall()
+        next_commit = {
+            before: after
+            for (before, _, ended), (after, began, _) in zip(spans, spans[1:])
+            if datetime.fromisoformat(began) - datetime.fromisoformat(ended) <= MERGE_MAX_UPDATE_GAP
+        }
+        arrivals = defaultdict(list)
+        for commit, *values in conn.execute(
+            """
+            SELECT i._first_seen_commit, i._id, v.lat, v.lng, v.customers_affected, v.outage_time
+            FROM item i
+            JOIN item_version v ON v._item = i._id AND v._commit = i._first_seen_commit
+            """
+        ):
+            arrivals[commit].append(values)
+
+        merges = []
+        # An item's own columns are its latest values.
+        for last_seen, old, lat, lng, customers, start in conn.execute(
+            "SELECT _last_seen_commit, _id, lat, lng, customers_affected, outage_time FROM item"
+        ).fetchall():
+            commit = next_commit.get(last_seen)
+            for new, new_lat, new_lng, new_customers, new_start in arrivals.get(commit, ()):
+                if not start or not new_start or new_start > start or new_customers <= customers:
+                    continue
+                # Both near (0, 0) means neither has a real location.
+                if abs(lat) < 1 or abs(new_lat) < 1:
+                    continue
+                north = (new_lat - lat) * 111.2
+                east = (new_lng - lng) * 111.2 * math.cos(math.radians(lat))
+                if math.hypot(north, east) < MERGE_MAX_KM:
+                    merges.append((old, new, commit))
+        conn.execute("DROP TABLE IF EXISTS probable_merge")
+        conn.execute(
+            "CREATE TABLE probable_merge (_from_item INTEGER REFERENCES item(_id), "
+            "_into_item INTEGER REFERENCES item(_id), _commit INTEGER REFERENCES commits(id), "
+            "PRIMARY KEY (_from_item, _into_item))"
+        )
+        conn.executemany("INSERT INTO probable_merge VALUES (?, ?, ?)", merges)
+        conn.commit()
+    finally:
+        conn.close()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--db", type=Path, default=DEFAULT_DB, help="Output SQLite file")
@@ -345,6 +414,7 @@ def main():
         status_path = str(Path(args.filepath).with_name("status.json"))
         enrich_source_times(args.db, repo, status_path)
         record_updates(args.db, repo, args.branch, status_path)
+        record_probable_merges(args.db)
 
     print(f"Wrote {args.db}")
 

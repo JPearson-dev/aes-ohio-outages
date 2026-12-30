@@ -6,7 +6,7 @@
  * other charts follow along. There's no map here: reported locations are
  * approximate and shift from poll to poll, so there's no path to show.
  */
-import { useMemo, type KeyboardEvent } from 'react'
+import { Fragment, useMemo, type KeyboardEvent } from 'react'
 import { PLAUSIBLE_INCIDENT_BOUNDS } from '../config'
 import { gapBetween, missedUpdates, useDataGaps, type DataGap } from '../lib/dataGaps'
 import {
@@ -23,6 +23,7 @@ import {
   type IncidentSpan,
 } from '../lib/incidentHistory'
 import { hasUsableLocation } from '../lib/incidents'
+import type { MergedIncident, ProbableMerges } from '../lib/merges'
 import { nearestMomentIndex, type Moment } from '../lib/moments'
 import { InfoTooltip } from './InfoTooltip'
 import styles from './IncidentPanel.module.css'
@@ -31,6 +32,8 @@ const numberFormat = new Intl.NumberFormat('en-US')
 
 interface IncidentPanelProps {
   history: IncidentHistory | null
+  merges: ProbableMerges
+  onOpenIncident: (id: number) => void
   moments: Moment[]
   // Index into moments of the page's selected moment.
   selectedIndex: number
@@ -56,16 +59,51 @@ function Stat({ label, value, note, info }: { label: string; value: string; note
   )
 }
 
-interface IncidentDetailsProps {
-  history: IncidentHistory
-  span: IncidentSpan
-  moments: Moment[]
-  selectedIndex: number
-  onSelectIndex: (index: number) => void
+interface MergeNoteProps {
+  lead: string
+  incidents: MergedIncident[]
+  onOpen: (id: number) => void
 }
 
-function IncidentDetails({ history, span, moments, selectedIndex, onSelectIndex }: IncidentDetailsProps) {
+// e.g. "Probably became incident 1823093 (323 customers)."
+function MergeNote({ lead, incidents, onOpen }: MergeNoteProps) {
+  if (incidents.length === 0) return null
+  return (
+    <p className={styles.merge}>
+      {lead}{' '}
+      {incidents.map(({ id, customersAffected }, i) => (
+        <Fragment key={id}>
+          {i > 0 && ', '}
+          <button type="button" onClick={() => onOpen(id)}>
+            {id}
+          </button>{' '}
+          ({numberFormat.format(customersAffected)}
+          {/* Once is enough: there can be over a dozen. */}
+          {i === 0 && (customersAffected === 1 ? ' customer' : ' customers')})
+        </Fragment>
+      ))}
+      .
+    </p>
+  )
+}
+
+interface IncidentDetailsProps extends Omit<IncidentPanelProps, 'history'> {
+  history: IncidentHistory
+  span: IncidentSpan
+}
+
+function IncidentDetails({
+  history,
+  span,
+  merges,
+  onOpenIncident,
+  moments,
+  selectedIndex,
+  onSelectIndex,
+}: IncidentDetailsProps) {
   const { firstIndex, lastIndex, goneIndex } = span
+  const includes = merges.from.filter((other) => other.onlyMatch)
+  const mightInclude = merges.from.filter((other) => !other.onlyMatch)
   const ongoing = goneIndex === null
   const last = history.reports[history.reports.length - 1]
   const { peak, startMs, durationMs } = incidentTotals(history, span, moments)
@@ -97,6 +135,21 @@ function IncidentDetails({ history, span, moments, selectedIndex, onSelectIndex 
             : "AES Ohio didn't give a usable location for this incident, so it isn't on the map."}
         </p>
       )}
+      <MergeNote
+        lead={merges.into.length === 1 ? 'Probably became incident' : 'Probably became one of'}
+        incidents={merges.into}
+        onOpen={onOpenIncident}
+      />
+      <MergeNote
+        lead={`Probably includes earlier ${includes.length === 1 ? 'incident' : 'incidents'}`}
+        incidents={includes}
+        onOpen={onOpenIncident}
+      />
+      <MergeNote
+        lead={`Might include earlier ${mightInclude.length === 1 ? 'incident' : 'incidents'}`}
+        incidents={mightInclude}
+        onOpen={onOpenIncident}
+      />
 
       <dl className={styles.stats}>
         {ongoing && <Stat label="Customers now" value={numberFormat.format(last.customersAffected)} />}
@@ -213,7 +266,8 @@ function IncidentDetails({ history, span, moments, selectedIndex, onSelectIndex 
       </table>
       <p className={styles.footnote}>
         Times are Eastern, from AES Ohio's updates every 15 minutes. Gray stripes on the chart are updates we're missing. An incident leaving AES Ohio's list
-        usually means power is back, but it could also have been merged into another one.
+        usually means power is back, but it could also have been merged into another one. AES Ohio doesn't say which
+        incidents merged, so that's our guess from their times and places.
       </p>
     </>
   )

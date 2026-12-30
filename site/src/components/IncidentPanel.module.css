@@ -131,6 +131,11 @@
   vertical-align: top;
 }
 
+.merge {
+  margin: 8px 0 0;
+}
+
+.merge button,
 .changes button {
   padding: 0;
   border: 0;
