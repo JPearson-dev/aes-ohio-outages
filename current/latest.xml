@@ -1,24 +1,13 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>40.50629053</LAT>
-    <LNG>-83.6216259528252</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1828057</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>LOGAN</COUNTY>
-    <total>2</total>
-    <OutageTime>12/30/2026 11:13 AM</OutageTime>
-    <EstimateTime>null</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.66216293</LAT>
-    <LNG>-84.1825065214453</LNG>
+    <LAT>39.66229643</LAT>
+    <LNG>-84.1823299173139</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1828037</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>2</total>
+    <total>1</total>
     <OutageTime>12/30/2026 09:04 AM</OutageTime>
     <EstimateTime>12/30/2026 03:00 PM</EstimateTime>
   </Markers>
@@ -72,7 +61,7 @@
   </Counties>
   <Counties>
     <County>LOGAN</County>
-    <TotOut>1</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>MADISON</County>
@@ -121,7 +110,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>2</TotalOut>
-    <Outageat>12/30/2026 11:20:32 AM</Outageat>
+    <TotalOut>1</TotalOut>
+    <Outageat>12/30/2026 11:35:32 AM</Outageat>
   </Message>
 </Incidents>
