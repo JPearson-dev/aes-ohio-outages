@@ -51,3 +51,28 @@
   border-bottom-color: #0072b2;
   font-weight: 600;
 }
+
+/* On phones, Explore needs the height more than the title: hidden from view,
+   but not from screen readers. */
+@media (max-width: 640px), (max-height: 500px) {
+  .header[data-page='explore'] {
+    flex-wrap: nowrap;
+    margin-bottom: 6px;
+  }
+
+  .header[data-page='explore'] h1 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .header[data-page='explore'] .logo {
+    height: 28px;
+  }
+
+  .header[data-page='explore'] .nav {
+    width: auto;
+  }
+}

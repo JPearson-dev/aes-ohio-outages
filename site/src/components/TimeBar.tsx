@@ -11,6 +11,7 @@ import { findDataGaps, heartbeatMs } from '../lib/dataGaps'
 import { formatChartMs } from '../lib/incidentHistory'
 import { formatMinute, formatMoment, nearestMomentIndex, type Moment, type MomentSelection } from '../lib/moments'
 import { SPANS, clampRange, peaksInRange, rangeAround, spanOf, timeTicks, type TimePoint, type TimeRange } from '../lib/timeRange'
+import { useCompactLayout } from '../lib/useMediaQuery'
 import { CopyLinkButton } from './CopyLinkButton'
 import styles from './TimeBar.module.css'
 
@@ -44,6 +45,7 @@ export function TimeBar({ moments, selectedIndex, onSelectIndex, range, extent, 
   const [points, setPoints] = useState<TimePoint[]>([])
   const [jumping, setJumping] = useState(false)
   const track = useRef<HTMLDivElement>(null)
+  const compact = useCompactLayout()
 
   // Without it there's still a bar to drag, just nothing drawn on it.
   useEffect(() => {
@@ -124,6 +126,12 @@ export function TimeBar({ moments, selectedIndex, onSelectIndex, range, extent, 
   const zoom = (value: string) =>
     onChangeRange(value === 'all' ? extent : rangeAround(moment.chartMs, Number(value), extent))
 
+  const latest = (
+    <button type="button" disabled={selectedIndex === latestIndex} onClick={() => onSelectIndex(latestIndex)}>
+      Latest
+    </button>
+  )
+
   return (
     <div className={styles.bar} role="group" aria-label="Time">
       <div className={styles.controls}>
@@ -138,11 +146,13 @@ export function TimeBar({ moments, selectedIndex, onSelectIndex, range, extent, 
         <button
           type="button"
           className={styles.moment}
-          title="Go to a date and time"
+          title={compact ? 'More time options' : 'Go to a date and time'}
           aria-expanded={jumping}
+          aria-label={compact ? `${formatMoment(moment)}, more time options` : undefined}
           onClick={() => setJumping(!jumping)}
         >
-          {formatMoment(moment)}
+          {/* Always Eastern; the zone is left off where space is short. */}
+          {compact ? formatMoment(moment).replace(/ \w+$/, '') : formatMoment(moment)}
         </button>
         <button
           type="button"
@@ -152,12 +162,10 @@ export function TimeBar({ moments, selectedIndex, onSelectIndex, range, extent, 
         >
           ▶
         </button>
-        <button type="button" disabled={selectedIndex === latestIndex} onClick={() => onSelectIndex(latestIndex)}>
-          Latest
-        </button>
+        {!compact && latest}
         <label className={styles.zoom}>
-          Show{' '}
-          <select value={preset ?? 'custom'} onChange={(event) => zoom(event.target.value)}>
+          <span>Show </span>
+          <select aria-label="Time range to show" value={preset ?? 'custom'} onChange={(event) => zoom(event.target.value)}>
             {preset === undefined && <option value="custom">Custom</option>}
             {SPANS.filter(({ ms }) => ms < spanOf(extent)).map(({ label, ms }) => (
               <option key={ms} value={ms}>
@@ -167,9 +175,15 @@ export function TimeBar({ moments, selectedIndex, onSelectIndex, range, extent, 
             <option value="all">All</option>
           </select>
         </label>
-        <CopyLinkButton hash={shareHash} />
+        {!compact && <CopyLinkButton hash={shareHash} />}
       </div>
 
+      {jumping && compact && (
+        <div className={styles.controls}>
+          {latest}
+          <CopyLinkButton hash={shareHash} />
+        </div>
+      )}
       {jumping && (
         <JumpForm
           moments={moments}
@@ -225,7 +239,7 @@ export function TimeBar({ moments, selectedIndex, onSelectIndex, range, extent, 
         </button>
       </div>
       <div className={styles.ticks} aria-hidden="true">
-        {timeTicks(range, 7).map((ms) => (
+        {timeTicks(range, compact ? 4 : 7).map((ms) => (
           <span key={ms} style={{ left: `${(x(ms) / WIDTH) * 100}%` }}>
             {tickLabel(ms)}
           </span>

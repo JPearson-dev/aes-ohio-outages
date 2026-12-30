@@ -9,7 +9,7 @@ const PAGES: { page: Page; label: string }[] = [
 // Moving between pages keeps the selected time.
 export function Header({ view }: { view: ViewState }) {
   return (
-    <header className={styles.header}>
+    <header className={styles.header} data-page={view.page}>
       <img src="favicon.svg" alt="" className={styles.logo} />
       <h1>AES Ohio Outage Tracker</h1>
       <nav className={styles.nav} aria-label="Pages">

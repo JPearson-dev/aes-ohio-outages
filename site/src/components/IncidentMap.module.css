@@ -115,3 +115,64 @@
   text-align: center;
   color: var(--text);
 }
+
+/* On phones (see useCompactLayout), the map fills what's left of the screen. */
+@media (max-width: 640px), (max-height: 500px) {
+  .wrap {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 0 0 6px;
+  }
+
+  /* The tab already says it's the map. */
+  .heading {
+    margin: 0;
+  }
+
+  .heading h2 {
+    display: none;
+  }
+
+  .summaryRow {
+    /* Beside the info button. */
+    padding-right: 24px;
+  }
+
+  .heading > span {
+    top: 10px;
+  }
+
+  .summary {
+    margin: 4px 0;
+    font-size: 13px;
+    line-height: 1.35;
+  }
+
+  .fit {
+    font-size: 13px;
+  }
+
+  .mapWrap {
+    flex: 1;
+    height: auto;
+    min-height: 0;
+  }
+
+  .legend {
+    gap: 4px 8px;
+    margin-top: 4px;
+    font-size: 11.5px;
+  }
+
+  /* Tapping the band explains it. */
+  .edgeLegend {
+    display: none;
+  }
+}
+
+@media (max-height: 500px) {
+  .legend {
+    display: none;
+  }
+}

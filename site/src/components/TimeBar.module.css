@@ -144,3 +144,81 @@
   white-space: nowrap;
   transform: translateX(-50%);
 }
+
+/* On phones (see useCompactLayout), one row of controls. The rest open from
+   the time. */
+@media (max-width: 640px), (max-height: 500px) {
+  .bar {
+    padding: 6px 16px 2px;
+    font-size: 13px;
+  }
+
+  .controls {
+    gap: 6px;
+  }
+
+  .controls:first-child {
+    flex-wrap: nowrap;
+  }
+
+  .controls:first-child > button {
+    flex: none;
+  }
+
+  .zoom {
+    min-width: 0;
+  }
+
+  .zoom select {
+    width: 100%;
+    padding: 2px 4px;
+  }
+
+  .controls + .controls {
+    margin-top: 6px;
+  }
+
+  .controls .moment {
+    min-width: 0;
+    padding: 2px 6px;
+  }
+
+  .moment::after {
+    content: ' ▾';
+  }
+
+  .zoom span {
+    display: none;
+  }
+
+  .bar button,
+  .bar select {
+    min-height: 32px;
+  }
+
+  /* iOS zooms the page in on smaller ones. */
+  .bar input {
+    font-size: 16px;
+  }
+
+  .timeline {
+    margin-top: 6px;
+  }
+
+  .track {
+    height: 38px;
+  }
+}
+
+/* The smallest phones: just enough for the longest date. */
+@media (max-width: 380px) {
+  .controls:first-child {
+    gap: 4px;
+  }
+
+  .controls:first-child > button,
+  .zoom select {
+    padding: 2px 4px;
+    font-size: 12px;
+  }
+}

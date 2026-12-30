@@ -12,7 +12,7 @@ Data access: **jsDelivr GitHub CDN**, purged on write. This is specifically for 
 Each page answers one question. They live in `site/src/pages/` and only arrange components, which take everything through props, so layouts are cheap to change.
 
 * **Overview** (`#/`): how have outages changed over time? The all-time charts. Clicking one picks a time, summarized under the first chart with a link to Explore. It has no current outage map, on purpose: that's the official dashboard's job.
-* **Explore** (`#/explore`): what was happening at one time? The map and size distribution, with a time bar pinned at the bottom. Incidents open in a side panel here rather than on a page of their own.
+* **Explore** (`#/explore`): what was happening at one time? The map and size distribution, with a time bar pinned at the bottom. Incidents open in a side panel here rather than on a page of their own. On phones, either way up, it's one screen that doesn't scroll, with Map and Sizes as tabs, so one finger can move the map (`useCompactLayout`).
 * **Outages** (planned): a list of detected outage periods. Opening one will go to Explore with its time range already set; periods get no other special treatment there.
 
 What's on screen is in the URL (`site/src/lib/viewState.ts`), e.g. `#/explore?t=2026-09-06T18:35&incident=1806185`, so reloading, sharing and the back button work.

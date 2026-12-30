@@ -15,7 +15,7 @@
  * Default-exported and lazy-loaded by its page, so MapLibre (by far the largest
  * dependency) doesn't hold up everything else.
  */
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Layer, Map, Marker, Source, type LayerProps, type MapLayerMouseEvent, type MapRef } from '@vis.gl/react-maplibre'
 import { LngLat, setWorkerUrl, type ExpressionSpecification, type TransformConstrainFunction } from 'maplibre-gl'
 import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
@@ -37,6 +37,7 @@ import { boundsAround, hasUsableLocation, incidentFeatures, partitionByLocation,
 import { clampCenter } from '../lib/mapLimits'
 import type { Moment, MomentSelection } from '../lib/moments'
 import type { HistoryDbState } from '../lib/useHistoryDb'
+import { useCompactLayout, useMediaQuery } from '../lib/useMediaQuery'
 import { CollapsibleCredits } from './CollapsibleCredits'
 import { IncidentEdgeMarkers } from './IncidentEdgeMarkers'
 import { IncidentPanel } from './IncidentPanel'
@@ -125,18 +126,6 @@ function incidentAtClick({ target: map, point }: MapLayerMouseEvent): { id: numb
 
 const LEGEND_SIZES = [1, 100, 1000]
 
-const DARK_QUERY = '(prefers-color-scheme: dark)'
-
-function subscribeToColorScheme(onChange: () => void): () => void {
-  const query = window.matchMedia(DARK_QUERY)
-  query.addEventListener('change', onChange)
-  return () => query.removeEventListener('change', onChange)
-}
-
-function usePrefersDark(): boolean {
-  return useSyncExternalStore(subscribeToColorScheme, () => window.matchMedia(DARK_QUERY).matches)
-}
-
 // OpenFreeMap's tiles include county lines from this zoom, in more detail than
 // ours, so ours stop there. Positron draws the tiles' lines itself; the dark
 // style doesn't, so we add a layer for them (see tileCountyLine).
@@ -200,7 +189,7 @@ export default function IncidentMap({
   openIncidentId,
   onOpenIncident,
 }: IncidentMapProps) {
-  const dark = usePrefersDark()
+  const dark = useMediaQuery('(prefers-color-scheme: dark)')
   const palette = dark ? PALETTE.dark : PALETTE.light
   // Whether the list of incidents that can't be on the map is open. An
   // incident opened from it covers it, and goes back to it.
@@ -212,6 +201,17 @@ export default function IncidentMap({
   const [overIncident, setOverIncident] = useState(false)
   const panel = useRef<HTMLElement>(null)
   const mapRef = useRef<MapRef>(null)
+
+  // Where the map sits in a scrolling page, plain scrolling and one-finger
+  // drags scroll the page, and ctrl/cmd+scroll or two fingers move the map. In
+  // the compact layout nothing else scrolls, so they all move the map.
+  const compact = useCompactLayout()
+  useEffect(() => {
+    // The map's prop only counts when it's created.
+    const gestures = mapRef.current?.getMap().cooperativeGestures
+    if (compact) gestures?.disable()
+    else gestures?.enable()
+  }, [compact])
   // Where the clicked incident was, until the panel it opened has been laid out.
   const justClicked = useRef<{ map: MapLayerMouseEvent['target']; x: number; y: number } | null>(null)
 
@@ -416,9 +416,7 @@ export default function IncidentMap({
           minZoom={MAP_MIN_ZOOM}
           maxZoom={MAX_ZOOM}
           transformConstrain={constrainToArea}
-          // The map sits in a scrolling page: plain scroll/one-finger drag
-          // scroll the page, ctrl/cmd+scroll or two fingers move the map.
-          cooperativeGestures
+          cooperativeGestures={!compact}
           attributionControl={{ compact: true }}
           interactiveLayerIds={INTERACTIVE_LAYERS}
           onClick={onMapClick}
@@ -477,7 +475,7 @@ export default function IncidentMap({
             </span>
           )
         })}
-        <span className={styles.legendItem}>
+        <span className={`${styles.legendItem} ${styles.edgeLegend}`}>
           <svg width={54} height={16} aria-hidden="true">
             <path
               d="M0.5,0.5C2,7 6,7 12,7C22,7 24,15 32,15C40,15 42,7 47,7C51,7 53,5 53.5,0.5Z"

@@ -12,6 +12,21 @@
   max-width: 1440px;
 }
 
+/* On phones, one screen that doesn't scroll (see useCompactLayout). */
+@media (max-width: 640px), (max-height: 500px) {
+  .app[data-page='explore'] {
+    height: 100dvh;
+    min-height: 0;
+    padding: 8px 16px 0;
+    overflow: hidden;
+  }
+
+  /* Still at the bottom of the overview. */
+  .app[data-page='explore'] footer {
+    display: none;
+  }
+}
+
 .app h2 {
   margin: 0;
 }
