@@ -5,6 +5,13 @@
   z-index: 1;
 }
 
+/* While open, over the map's credits, which are at 2. Otherwise the icon would
+   cover the settings menus. */
+.wrap:has(.icon:hover),
+.wrap:has(.icon:focus-visible) {
+  z-index: 3;
+}
+
 .icon {
   display: flex;
   align-items: center;

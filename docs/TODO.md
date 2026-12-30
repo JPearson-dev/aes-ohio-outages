@@ -47,6 +47,7 @@
   * Added as a side panel. Its scrub bar moves the main map and charts instead of a minimap. No location history or autoplay: positions shift on most polls without the incident moving (see [schema.md](schema.md)), so it would animate noise.
 * [x] Top-level values should include things like current (either hide or show zero if resolved) and peak impacted customers, actual or current expected resolution time, etc. Impacted customers over time may be a sparkline or minichart somewhere.
   * Included: customers now (hidden once it's gone), peak, start, how long it lasted, latest estimate, and when it left the list, plus a chart of customers over time.
+  * [ ] Say how much to trust "Expected back"? It doesn't predict when an incident ends (see [estimates.md](estimates.md)).
 * [ ] If relevant, show how a resolved outage might have split into smaller related outages.
   * Checked 2026-12-28 (see [incident-links.md](incident-links.md)): splits of ordinary (`D`) incidents are too rare and uncertain to track. Merges, where small incidents are replaced by a larger one, can be found with about 9 in 10 right.
   * [x] Show probable merges in the incident panel. They still turn green on the map as they leave, since that shows what AES reported.
@@ -111,3 +112,6 @@
 ## Out of Scope
 
 * Real-time parity with the official dashboard. Implementing this feature could count as creating a substitute for the official dashboard. This project is focused on understanding historical facts. While data refresh is handy, any such feature should be focused on ease of use and historical context, not attempting to provide the most up-to-date data possible.
+* Deanonymization of incident location
+  * We could remove the current bad and changing anonymization, then add a better per-incident, once-per-incident, in-any-direction shift.
+  * Or keep each incident at its first reported spot, which stops the wandering without deanonymizing anything (see quirk #9 in [schema.md](schema.md)).
