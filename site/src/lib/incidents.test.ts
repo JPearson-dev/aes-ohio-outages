@@ -1,6 +1,6 @@
 import initSqlJs, { type Database } from 'sql.js'
 import { beforeAll, describe, expect, it } from 'vitest'
-import { incidentFeatures, partitionByLocation, queryIncidentsAt, type IncidentAt } from './incidents'
+import { boundsAround, incidentFeatures, partitionByLocation, queryIncidentsAt, type IncidentAt } from './incidents'
 import { queryCustomersAffectedAt } from './sizeDistribution'
 
 // Just the columns queryIncidentsAt reads, in the shape git-history plus
@@ -109,5 +109,23 @@ describe('incidentFeatures', () => {
         },
       ],
     })
+  })
+})
+
+describe('boundsAround', () => {
+  it('has every incident, with a margin that grows with their spread', () => {
+    const [[west, south], [east, north]] = boundsAround([
+      { lat: 39.6, lng: -84.3 },
+      { lat: 40.6, lng: -84.1 },
+      { lat: 40.0, lng: -84.2 },
+    ])!
+    expect(south).toBeCloseTo(39.4)
+    expect(north).toBeCloseTo(40.8)
+    expect(west).toBeCloseTo(-84.34)
+    expect(east).toBeCloseTo(-84.06)
+  })
+
+  it('is null without incidents', () => {
+    expect(boundsAround([])).toBeNull()
   })
 })

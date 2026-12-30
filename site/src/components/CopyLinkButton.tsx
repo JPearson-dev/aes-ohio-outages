@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import styles from './MomentStepper.module.css'
 
 // hash is worked out by the caller, since the address bar's own link can mean
 // "the latest" rather than the time on screen.
@@ -22,7 +21,7 @@ export function CopyLinkButton({ hash }: { hash: string }) {
   }
 
   return (
-    <button type="button" className={styles.copy} onClick={copy} aria-live="polite">
+    <button type="button" onClick={copy} aria-live="polite">
       {result === 'copied' ? 'Copied' : result === 'failed' ? "Couldn't copy" : 'Copy link'}
     </button>
   )

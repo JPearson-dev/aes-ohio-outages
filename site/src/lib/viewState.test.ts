@@ -19,13 +19,14 @@ describe('parseHash and formatHash', () => {
       '#/?t=2026-09-06T18:35',
       '#/explore',
       '#/explore?t=2026-11-01T01:05.2&incident=1806185',
+      '#/explore?t=2026-09-06T18:35&from=2026-09-05T00:00&to=2026-09-08T00:00&incident=1806185',
     ]) {
       expect(formatHash(parseHash(hash))).toBe(hash)
     }
   })
 
   it('fall back to defaults for anything missing or malformed', () => {
-    const overview = { page: 'overview', time: null, incident: null }
+    const overview = { page: 'overview', time: null, range: null, incident: null }
     expect(parseHash('')).toEqual(overview)
     expect(parseHash('#/nowhere?t=soon')).toEqual(overview)
     expect(parseHash('#/explore?t=2026-99-99T00:00&incident=1e9')).toEqual({ ...overview, page: 'explore' })
@@ -37,7 +38,12 @@ describe('parseHash and formatHash', () => {
 
   it('leave incidents off the overview', () => {
     expect(parseHash('#/?incident=5').incident).toBeNull()
-    expect(formatHash({ page: 'overview', time: null, incident: 5 })).toBe('#/')
+    expect(formatHash({ page: 'overview', time: null, range: null, incident: 5 })).toBe('#/')
+  })
+
+  it('ignore half a range, or a backward one', () => {
+    expect(parseHash('#/explore?from=2026-09-05T00:00').range).toBeNull()
+    expect(parseHash('#/explore?from=2026-09-05T00:00&to=2026-09-04T00:00').range).toBeNull()
   })
 })
 

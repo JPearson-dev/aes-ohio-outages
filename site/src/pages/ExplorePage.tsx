@@ -1,16 +1,12 @@
 /**
  * What was happening at one moment: where the incidents were and how big, with
  * the controls for changing the moment always in reach.
- *
- * The heartbeat chart is here only until there's a time bar that can move
- * further than one update at a time.
  */
 import { lazy, Suspense } from 'react'
-import { CopyLinkButton } from '../components/CopyLinkButton'
-import { HeartbeatChart } from '../components/HeartbeatChart'
 import { IncidentSizeDistribution } from '../components/IncidentSizeDistribution'
-import { MomentStepper } from '../components/MomentStepper'
+import { TimeBar } from '../components/TimeBar'
 import type { MomentSelection } from '../lib/moments'
+import type { TimeRange } from '../lib/timeRange'
 import type { HistoryDbState } from '../lib/useHistoryDb'
 import styles from './ExplorePage.module.css'
 
@@ -20,7 +16,10 @@ const IncidentMap = lazy(() => import('../components/IncidentMap'))
 
 interface ExplorePageProps extends MomentSelection {
   dbState: HistoryDbState
-  onSelectMs: (chartMs: number) => void
+  // Null until there's data to have a range of.
+  range: TimeRange | null
+  extent: TimeRange | null
+  onChangeRange: (range: TimeRange, index?: number) => void
   openIncidentId: number | null
   onOpenIncident: (id: number | null) => void
   // Link to exactly what's on screen.
@@ -29,7 +28,9 @@ interface ExplorePageProps extends MomentSelection {
 
 export function ExplorePage({
   dbState,
-  onSelectMs,
+  range,
+  extent,
+  onChangeRange,
   openIncidentId,
   onOpenIncident,
   shareHash,
@@ -38,10 +39,6 @@ export function ExplorePage({
   const { moments, selectedIndex } = selection
   return (
     <>
-      <HeartbeatChart
-        selectedMs={moments[selectedIndex]?.chartMs}
-        onSelect={moments.length > 0 ? onSelectMs : undefined}
-      />
       <div className={styles.views}>
         <Suspense fallback={<p className={styles.loading}>Loading map…</p>}>
           <IncidentMap
@@ -53,11 +50,8 @@ export function ExplorePage({
         </Suspense>
         <IncidentSizeDistribution dbState={dbState} moment={moments[selectedIndex]} />
       </div>
-      {moments.length > 0 && (
-        <div className={styles.timeBar}>
-          <MomentStepper {...selection} />
-          <CopyLinkButton hash={shareHash} />
-        </div>
+      {range && extent && (
+        <TimeBar {...selection} range={range} extent={extent} onChangeRange={onChangeRange} shareHash={shareHash} />
       )}
     </>
   )

@@ -1,18 +1,21 @@
 import { useCallback, useEffect, useMemo, useRef } from 'react'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
-import { momentKeys, nearestMomentIndex, queryMoments, resolveMomentKey } from './lib/moments'
+import { formatMinute, momentKeys, nearestMomentIndex, queryMoments, resolveMomentKey } from './lib/moments'
+import { rangeShowing, type TimeRange } from './lib/timeRange'
 import { useHistoryDb } from './lib/useHistoryDb'
 import { formatHash, navigate, useViewState } from './lib/viewState'
 import { ExplorePage } from './pages/ExplorePage'
 import { OverviewPage } from './pages/OverviewPage'
 import styles from './App.module.css'
 
+const linkRange = ({ start, end }: TimeRange) => ({ from: formatMinute(start), to: formatMinute(end) })
+
 // Turns the view in the URL into props for its page. Pages and components
 // don't read the URL themselves, so they can be rearranged freely.
 function App() {
   const view = useViewState()
-  const { page, time, incident } = view
+  const { page, time, range: linkedRange, incident } = view
   const dbState = useHistoryDb()
   const moments = useMemo(() => (dbState.status === 'ready' ? queryMoments(dbState.db) : []), [dbState])
   const keys = useMemo(() => momentKeys(moments), [moments])
@@ -22,9 +25,33 @@ function App() {
     [moments, keys, time, latestIndex],
   )
 
-  const onSelectIndex = useCallback(
-    (index: number) => navigate({ time: index === keys.length - 1 ? null : keys[index] }, { replace: true }),
-    [keys],
+  // To whole minutes, like the ranges in links.
+  const extent = useMemo<TimeRange | null>(() => {
+    if (moments.length === 0) return null
+    const minute = 60_000
+    return {
+      start: Math.floor(moments[0].chartMs / minute) * minute,
+      end: Math.ceil(moments[moments.length - 1].chartMs / minute) * minute,
+    }
+  }, [moments])
+  const selectedMs = moments[selectedIndex]?.chartMs
+  const range = useMemo(() => {
+    if (!extent || selectedMs === undefined) return null
+    const linked = linkedRange && { start: new Date(linkedRange.from).getTime(), end: new Date(linkedRange.to).getTime() }
+    return rangeShowing(linked, selectedMs, extent)
+  }, [linkedRange, selectedMs, extent])
+  // Keep it in the URL once it's been worked out, or a default range would
+  // slide along with the cursor instead of the cursor moving along it.
+  useEffect(() => {
+    if (page === 'explore' && range) navigate({ range: linkRange(range) }, { replace: true })
+  }, [page, range])
+
+  const timeFor = useCallback((index: number) => (index === keys.length - 1 ? null : keys[index]), [keys])
+  const onSelectIndex = useCallback((index: number) => navigate({ time: timeFor(index) }, { replace: true }), [timeFor])
+  const onChangeRange = useCallback(
+    (next: TimeRange, index?: number) =>
+      navigate({ range: linkRange(next), ...(index !== undefined && { time: timeFor(index) }) }, { replace: true }),
+    [timeFor],
   )
   const onSelectMs = useCallback(
     (chartMs: number) => onSelectIndex(nearestMomentIndex(moments, chartMs)),
@@ -39,19 +66,22 @@ function App() {
     lastPage.current = page
   }, [page])
 
-  const shared = { dbState, moments, selectedIndex, onSelectIndex, onSelectMs }
+  const shared = { dbState, moments, selectedIndex, onSelectIndex }
   return (
     <main className={styles.app} data-page={page}>
       <Header view={view} />
       {page === 'explore' ? (
         <ExplorePage
           {...shared}
+          range={range}
+          extent={extent}
+          onChangeRange={onChangeRange}
           openIncidentId={incident}
           onOpenIncident={onOpenIncident}
           shareHash={formatHash({ ...view, time: keys[selectedIndex] ?? time })}
         />
       ) : (
-        <OverviewPage {...shared} exploreHref={formatHash({ ...view, page: 'explore' })} />
+        <OverviewPage {...shared} onSelectMs={onSelectMs} exploreHref={formatHash({ ...view, page: 'explore' })} />
       )}
       <Footer />
     </main>

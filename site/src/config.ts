@@ -34,6 +34,11 @@ export const MAP_AREA: [[number, number], [number, number]] = [
 // more of the surroundings: widen BOX in scripts/build-counties.mjs to match.
 export const MAP_MIN_ZOOM = 6.5
 
+// Opening the map, or its Zoom to incidents button, zooms to where the incidents are, but no closer than this:
+// about 25 miles top to bottom, enough to recognize the area around a single
+// incident. Locations are approximate anyway.
+export const MAP_MAX_FIT_ZOOM = 9.5
+
 // Incidents whose coordinates fall outside this box are treated as having
 // no usable location - see partitionByLocation. Deliberately generous (well
 // past Ohio's borders) so it only catches coordinates that are clearly

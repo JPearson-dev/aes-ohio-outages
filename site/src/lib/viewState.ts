@@ -15,11 +15,20 @@ export interface ViewState {
   // The selected moment, as its key (see momentKeys), or null for the latest,
   // whatever that is when the page is opened.
   time: string | null
+  // The time bar's range, to the minute, or null for the default around the
+  // selected moment. Only the Explore page has one.
+  range: { from: string; to: string } | null
   // The incident open in the side panel. Only the Explore page has one.
   incident: number | null
 }
 
 const TIME = /^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2})(\.\d+)?$/
+
+function parseMinute(time: string | null): number | null {
+  const minute = time?.match(TIME)?.[1]
+  const ms = minute ? new Date(minute).getTime() : NaN
+  return Number.isNaN(ms) ? null : ms
+}
 
 // Anything missing or malformed falls back to its default, rather than leaving
 // a mistyped link with a broken page.
@@ -28,19 +37,22 @@ export function parseHash(hash: string): ViewState {
   const params = new URLSearchParams(query)
   const page: Page = path === '/explore' ? 'explore' : 'overview'
   const time = params.get('t')
-  const minute = time?.match(TIME)?.[1]
+  const [from, to] = [params.get('from'), params.get('to')]
+  const [fromMs, toMs] = [parseMinute(from), parseMinute(to)]
   const incident = params.get('incident')
   return {
     page,
-    time: minute && !Number.isNaN(new Date(minute).getTime()) ? time : null,
+    time: parseMinute(time) === null ? null : time,
+    range: page === 'explore' && from && to && fromMs !== null && toMs !== null && fromMs < toMs ? { from, to } : null,
     incident: page === 'explore' && incident && /^\d+$/.test(incident) ? Number(incident) : null,
   }
 }
 
-export function formatHash({ page, time, incident }: ViewState): string {
+export function formatHash({ page, time, range, incident }: ViewState): string {
   // Not URLSearchParams, which would escape the colon in the time.
   const params = [
     time !== null && `t=${time}`,
+    page === 'explore' && range !== null && `from=${range.from}&to=${range.to}`,
     page === 'explore' && incident !== null && `incident=${incident}`,
   ].filter(Boolean)
   return `#/${page === 'explore' ? 'explore' : ''}${params.length > 0 ? `?${params.join('&')}` : ''}`

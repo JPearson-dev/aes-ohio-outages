@@ -16,7 +16,7 @@ export function Header({ view }: { view: ViewState }) {
         {PAGES.map(({ page, label }) => (
           <a
             key={page}
-            href={formatHash({ page, time: view.time, incident: null })}
+            href={formatHash({ page, time: view.time, range: page === view.page ? view.range : null, incident: null })}
             aria-current={page === view.page ? 'page' : undefined}
           >
             {label}

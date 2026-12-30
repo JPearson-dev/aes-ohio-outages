@@ -68,6 +68,14 @@ export interface MomentSelection {
   onSelectIndex: (index: number) => void
 }
 
+// A chart x value as e.g. "2026-09-06T18:35", for links and date inputs.
+export function formatMinute(chartMs: number): string {
+  const date = new Date(chartMs)
+  const pad = (value: number) => String(value).padStart(2, '0')
+  const day = `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`
+  return `${day}T${pad(date.getHours())}:${pad(date.getMinutes())}`
+}
+
 // A stable name for each moment, for links: its Eastern time to the minute,
 // e.g. "2026-09-06T18:35". Where a time comes up again (the hour repeated each
 // autumn, or the feed stepping backward), later ones get ".2" and so on.
@@ -75,10 +83,7 @@ export interface MomentSelection {
 export function momentKeys(moments: Moment[]): string[] {
   const seen = new Map<string, number>()
   return moments.map(({ chartMs }) => {
-    const date = new Date(chartMs)
-    const pad = (value: number) => String(value).padStart(2, '0')
-    const day = `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`
-    const minute = `${day}T${pad(date.getHours())}:${pad(date.getMinutes())}`
+    const minute = formatMinute(chartMs)
     const count = (seen.get(minute) ?? 0) + 1
     seen.set(minute, count)
     return count === 1 ? minute : `${minute}.${count}`

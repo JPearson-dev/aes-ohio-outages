@@ -16,7 +16,7 @@
  * dependency) doesn't hold up everything else.
  */
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
-import { Layer, Map, Marker, Source, type LayerProps, type MapLayerMouseEvent } from '@vis.gl/react-maplibre'
+import { Layer, Map, Marker, Source, type LayerProps, type MapLayerMouseEvent, type MapRef } from '@vis.gl/react-maplibre'
 import { LngLat, setWorkerUrl, type ExpressionSpecification, type TransformConstrainFunction } from 'maplibre-gl'
 import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 import 'maplibre-gl/dist/maplibre-gl.css'
@@ -25,6 +25,7 @@ import {
   BASEMAP_STYLE_URL,
   COUNTY_LINES_GEOJSON_PATH,
   MAP_AREA,
+  MAP_MAX_FIT_ZOOM,
   MAP_MIN_ZOOM,
   PLAUSIBLE_INCIDENT_BOUNDS,
   SHOW_COUNTIES,
@@ -32,10 +33,11 @@ import {
   TERRITORY_GEOJSON_PATH,
 } from '../config'
 import { countyLabel, nearestReport, queryIncidentHistory, reportAt, type IncidentHistory } from '../lib/incidentHistory'
-import { hasUsableLocation, incidentFeatures, partitionByLocation, queryIncidentsAt } from '../lib/incidents'
+import { boundsAround, hasUsableLocation, incidentFeatures, partitionByLocation, queryIncidentsAt } from '../lib/incidents'
 import { clampCenter } from '../lib/mapLimits'
 import type { Moment, MomentSelection } from '../lib/moments'
 import type { HistoryDbState } from '../lib/useHistoryDb'
+import { CollapsibleCredits } from './CollapsibleCredits'
 import { IncidentEdgeMarkers } from './IncidentEdgeMarkers'
 import { IncidentPanel } from './IncidentPanel'
 import { InfoTooltip } from './InfoTooltip'
@@ -142,6 +144,9 @@ const TILE_COUNTY_ZOOM = 9
 
 const MAX_ZOOM = 22
 
+// For zooming to the incidents.
+const FIT_OPTIONS = { padding: 12, maxZoom: MAP_MAX_FIT_ZOOM }
+
 // Replaces MapLibre's own limits, so it has to apply the zoom range too.
 const constrainToArea: TransformConstrainFunction = (center, zoom) => ({
   center: new LngLat(...clampCenter(center, MAP_AREA)),
@@ -206,15 +211,14 @@ export default function IncidentMap({
   }, [onOpenIncident])
   const [overIncident, setOverIncident] = useState(false)
   const panel = useRef<HTMLElement>(null)
+  const mapRef = useRef<MapRef>(null)
   // Where the clicked incident was, until the panel it opened has been laid out.
   const justClicked = useRef<{ map: MapLayerMouseEvent['target']; x: number; y: number } | null>(null)
 
-  // If the panel opened on top of the incident, slide the map to uncover it.
-  useEffect(() => {
-    const clicked = justClicked.current
-    justClicked.current = null
-    if (!clicked || !panel.current) return
-    const { map } = clicked
+  // If the panel is on top of the incident at a point, slide the map to
+  // uncover it.
+  const uncover = (map: MapLayerMouseEvent['target'], clicked: { x: number; y: number }) => {
+    if (!panel.current) return
     const { left, top } = map.getContainer().getBoundingClientRect()
     // From its size, not its position, which is still animating.
     const { offsetWidth, offsetHeight } = panel.current
@@ -224,6 +228,11 @@ export default function IncidentMap({
       : left + clicked.x - (document.documentElement.clientWidth - offsetWidth - PANEL_CLEARANCE_PX)
     const room = isSheet ? clicked.y : clicked.x
     if (pastPanel > 0 && pastPanel < room) map.panBy(isSheet ? [0, pastPanel] : [pastPanel, 0])
+  }
+  useEffect(() => {
+    const clicked = justClicked.current
+    justClicked.current = null
+    if (clicked) uncover(clicked.map, clicked)
   }, [openIncidentId])
 
   const openHistory = useMemo(
@@ -360,30 +369,49 @@ export default function IncidentMap({
         <InfoTooltip text="Each circle is one incident as of the selected moment, sized by customers affected. Click one for its history. Locations are approximate: AES Ohio offsets them on its own map. The outline is AES Ohio's certified service territory." />
       </div>
 
-      <p className={styles.summary}>
-        {plural(incidents.length, 'incident')}, {plural(customersTotal, 'customer')} affected
-        {unlocated.length > 0 && (
-          <>
-            {' '}
-            ·{' '}
-            <button
-              type="button"
-              className={styles.unlocated}
-              onClick={() => {
-                setListOpen(unlocated.length > 1)
-                onOpenIncident(unlocated.length === 1 ? unlocated[0].id : null)
-              }}
-            >
-              {plural(unlocated.length, 'incident')} ({unlocatedDetails}) {unlocated.length === 1 ? 'has' : 'have'} no
-              location from AES Ohio
-            </button>
-          </>
-        )}
-      </p>
+      <div className={styles.summaryRow}>
+        <p className={styles.summary}>
+          {plural(incidents.length, 'incident')}, {plural(customersTotal, 'customer')} affected
+          {unlocated.length > 0 && (
+            <>
+              {' '}
+              ·{' '}
+              <button
+                type="button"
+                className={styles.unlocated}
+                onClick={() => {
+                  setListOpen(unlocated.length > 1)
+                  onOpenIncident(unlocated.length === 1 ? unlocated[0].id : null)
+                }}
+              >
+                {plural(unlocated.length, 'incident')} ({unlocatedDetails}) {unlocated.length === 1 ? 'has' : 'have'} no
+                location from AES Ohio
+              </button>
+            </>
+          )}
+        </p>
+        <button
+          type="button"
+          className={styles.fit}
+          onClick={() => mapRef.current?.fitBounds(boundsAround(located) ?? MAP_AREA, FIT_OPTIONS)}
+        >
+          {located.length > 0 ? 'Zoom to incidents' : 'Show whole area'}
+        </button>
+      </div>
 
       <div className={styles.mapWrap}>
         <Map
-          initialViewState={{ bounds: MAP_AREA, fitBoundsOptions: { padding: 12 } }}
+          ref={mapRef}
+          // Only on opening: moving the map while time changes would make it
+          // hard to follow, and undo the viewer's own panning and zooming.
+          initialViewState={{
+            bounds: boundsAround(absent ? [...located, absent] : located) ?? MAP_AREA,
+            fitBoundsOptions: FIT_OPTIONS,
+          }}
+          onLoad={({ target: map }) => {
+            const open = absent ?? located.find((incident) => incident.id === openIncidentId)
+            if (open) uncover(map, map.project([open.lng, open.lat]))
+          }}
           mapStyle={dark ? BASEMAP_STYLE_URL.dark : BASEMAP_STYLE_URL.light}
           minZoom={MAP_MIN_ZOOM}
           maxZoom={MAX_ZOOM}
@@ -399,6 +427,7 @@ export default function IncidentMap({
           cursor={overIncident ? 'pointer' : ''}
           style={{ width: '100%', height: '100%' }}
         >
+          <CollapsibleCredits />
           <Source id="counties" type="geojson" data={countyLines ?? EMPTY} attribution="Counties: US Census Bureau">
             <Layer {...countyLine} />
           </Source>

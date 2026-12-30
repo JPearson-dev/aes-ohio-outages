@@ -13,12 +13,16 @@
 * [x] AES area boundary: script and workflow are in place (see [docs/maps.md](docs/maps.md)); run **Build Map Boundaries** to produce the outline
   * Built locally 2026-12-28 with `npm run build-geo`, which is what that workflow runs. Commit `site/public/geo/` to publish it.
 * [x] ~~Show incidents at a chosen moment~~ (shares the size distribution chart's moment and arrows)
-* [ ] A real time-travel scrub-bar rather than the step arrows
-  * Plan (2026-12-29): one bar pinned to the bottom of Explore, with zoom levels (day to year, or custom) and arrows to move by one span, not a second bar for picking the range: that one would have to cover years eventually. Outage periods are just preset ranges on it. Then Explore's heartbeat chart can go.
+* [x] A real time-travel scrub-bar rather than the step arrows
+  * Built as one bar pinned to the bottom of Explore, with zoom levels (day to year, or all) and arrows to move by one span, not a second bar for picking the range: that one would have to cover years eventually. Opens on a week either side.
+  * [ ] Outage periods will be preset ranges on it. Base each range on the outage itself: from its start until customers affected sinks back to near zero or a new large spike hits.
+  * [ ] Cap at about a year of data, with an action to load older data?
 * [ ] Selected time should persist on page reload, especially for dev. Current time can stay current. There should be a way to copy/paste time in/out to go directly to a relevant time.
   * [x] Persists on reload, through the URL.
-  * [ ] Typing or pasting a time.
-  * [ ] When typing in a free-form time, it would be good to preview the exact time that the user will be coerced to. Consider if it should use current time when time is missing or truncate to midnight.
+  * [x] Typing a time: click the time on the time bar.
+    * Shows the nearest update before going to it. The browser's field asks for both a date and a time, so there's no missing time to fill in.
+  * [ ] Pasting a time: browsers don't generally allow that in their date and time fields.
+  * [x] When typing in a free-form time, it would be good to preview the exact time that the user will be coerced to. Consider if it should use current time when time is missing or truncate to midnight.
 * [x] Allow loading/sharing page at a time, incident, or map location? #incident=[id] could work.
   * Time and incident are in the URL (see "Pages and URLs" in [site.md](site.md)), with a Copy link button on Explore. Map location isn't, for now.
 * [x] Events not displayed on the map due to issues should be accessible somehow

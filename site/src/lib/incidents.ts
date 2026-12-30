@@ -79,6 +79,25 @@ export function partitionByLocation(
   return { located, unlocated }
 }
 
+// Room to leave around the incidents when zooming to them, as a share of their
+// spread on each side.
+const FIT_MARGIN = 0.2
+
+// The box to show to have every incident in view with some surroundings, as
+// [[west, south], [east, north]], or null if there are none.
+export function boundsAround(incidents: { lat: number; lng: number }[]): [[number, number], [number, number]] | null {
+  if (incidents.length === 0) return null
+  const lats = incidents.map(({ lat }) => lat)
+  const lngs = incidents.map(({ lng }) => lng)
+  const [south, north, west, east] = [Math.min(...lats), Math.max(...lats), Math.min(...lngs), Math.max(...lngs)]
+  const x = (east - west) * FIT_MARGIN
+  const y = (north - south) * FIT_MARGIN
+  return [
+    [west - x, south - y],
+    [east + x, north + y],
+  ]
+}
+
 export interface IncidentFeatureProperties {
   id: number
   customers: number

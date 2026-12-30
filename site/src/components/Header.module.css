@@ -10,6 +10,21 @@
   margin: 0;
 }
 
+/* Keeps the logo beside the title, and the title on one line. */
+@media (max-width: 640px) {
+  .header h1 {
+    flex: 1;
+    min-width: 0;
+    font-size: clamp(16px, 5.4vw, 28px);
+    white-space: nowrap;
+  }
+
+  .header .nav {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+
 .logo {
   height: 36px;
   width: auto;
