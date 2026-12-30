@@ -7,6 +7,21 @@ Chart components: **Chart.js** (via `react-chartjs-2`)
 Hosting: GitHub Pages (automated deploy via GitHub Actions on push to `main`)
 Data access: **jsDelivr GitHub CDN**, purged on write. This is specifically for the heartbeat and current data, not for the accumulated historical data. If serving it from GitHub, it would either rapidly go stale or need a full rebuild on every update.
 
+## Pages and URLs
+
+Each page answers one question. They live in `site/src/pages/` and only arrange components, which take everything through props, so layouts are cheap to change.
+
+* **Overview** (`#/`): how have outages changed over time? The all-time charts. Clicking one picks a time, summarized under the first chart with a link to Explore. It has no current outage map, on purpose: that's the official dashboard's job.
+* **Explore** (`#/explore`): what was happening at one time? The map and size distribution, with the time controls pinned at the bottom. Incidents open in a side panel here rather than on a page of their own.
+* **Outages** (planned): a list of detected outage periods. Opening one will go to Explore with its time range already set; periods get no other special treatment there.
+
+What's on screen is in the URL (`site/src/lib/viewState.ts`), e.g. `#/explore?t=2026-09-06T18:35&incident=1806185`, so reloading, sharing and the back button work.
+
+* It's after the hash because Pages serves static files, with no way to send other paths to the app.
+* `t` is AES's own Eastern time. Without it, the link means "the latest". It's never a commit id, since those may change when the db is rebuilt. When a time comes up twice (the end of daylight saving time, or the feed stepping backward), the second gets `.2`.
+* Changing the time replaces the current history entry, so scrubbing doesn't bury the back button. Changing page or incident adds one.
+* This is the app's only shared state so far, and small enough not to need Zustand yet.
+
 ## Decisions
 
 **Framework — React + Zustand**, over Vue 3.

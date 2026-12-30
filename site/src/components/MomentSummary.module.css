@@ -1,0 +1,30 @@
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin: 8px 0 16px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.summary p {
+  margin: 0;
+}
+
+.summary a {
+  padding: 4px 12px;
+  border-radius: 4px;
+  background: #0072b2;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.summary a:hover {
+  background: #005a8e;
+}

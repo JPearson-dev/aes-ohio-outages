@@ -2,7 +2,7 @@
  * * Chart configuration
  *   * Moment in time
  *     * Defaults to most recent data
- *     * Can be passed moments to control the time
+ *     * Passed the moment to show
  *     * In the future, might support time ranges
  *   * Y-axis: customers vs incidents
  *   * Cummulative vs bar chart for x-axis
@@ -32,7 +32,6 @@ import {
   type SizeDistributionBucket,
 } from '../lib/sizeDistribution'
 import { InfoTooltip } from './InfoTooltip'
-import { MomentStepper } from './MomentStepper'
 import { DistributionSettings, type DistributionMetric, type DistributionOptions } from './DistributionSettings'
 import styles from './IncidentSizeDistribution.module.css'
 
@@ -193,25 +192,16 @@ function CumulativeDistribution({
 
 interface IncidentSizeDistributionProps {
   dbState: HistoryDbState
-  moments: Moment[]
-  // Index into moments of the moment to show.
-  selectedIndex: number
-  onSelectIndex: (index: number) => void
+  moment: Moment | undefined
 }
 
-export function IncidentSizeDistribution({
-  dbState,
-  moments,
-  selectedIndex,
-  onSelectIndex,
-}: IncidentSizeDistributionProps) {
+export function IncidentSizeDistribution({ dbState, moment }: IncidentSizeDistributionProps) {
   const [options, setOptions] = useState<DistributionOptions>({
     metric: 'incidents',
     aggregation: 'bucketed',
     xScale: 'linear',
   })
 
-  const moment = moments[selectedIndex] as Moment | undefined
   const values = useMemo(
     () => (dbState.status === 'ready' && moment ? queryCustomersAffectedAt(dbState.db, moment.commitId) : []),
     [dbState, moment],
@@ -241,10 +231,8 @@ export function IncidentSizeDistribution({
         <DistributionSettings options={options} onChange={setOptions} />
       </div>
 
-      <MomentStepper moments={moments} selectedIndex={selectedIndex} onSelectIndex={onSelectIndex} />
-
       <div className={styles.chartWrap}>
-        <InfoTooltip text="Click the heartbeat chart to pick a moment, then use the arrows to step between updates. Updates come from the history database, which is rebuilt about daily, so the latest one can lag the heartbeat chart." />
+        <InfoTooltip text="How many incidents of each size there were at the selected time. Updates come from the history database, which is rebuilt about daily, so the latest one can lag the heartbeat chart." />
         {options.aggregation === 'bucketed' ? (
           <BarDistribution buckets={buckets} metric={options.metric} />
         ) : (

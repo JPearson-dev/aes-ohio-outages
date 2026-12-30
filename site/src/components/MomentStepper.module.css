@@ -6,7 +6,8 @@
   color: var(--text);
 }
 
-.stepper button {
+.stepper button,
+.copy {
   padding: 2px 8px;
   border: 1px solid var(--border);
   border-radius: 4px;
@@ -19,6 +20,11 @@
 .stepper button:disabled {
   opacity: 0.4;
   cursor: default;
+}
+
+.copy {
+  min-width: 8em;
+  font-size: 14px;
 }
 
 .momentLabel {

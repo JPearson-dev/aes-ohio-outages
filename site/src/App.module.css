@@ -7,23 +7,11 @@
   padding: 24px 16px;
 }
 
-.header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+/* Room for the map and size chart side by side. */
+.app[data-page='explore'] {
+  max-width: 1440px;
 }
 
-.header h1 {
-  margin: 0 0 16px;
-}
-
-.logo {
-  height: 36px;
-  width: auto;
-  margin-bottom: 16px;
-}
-
-.loading {
-  padding: 48px 16px;
-  text-align: center;
+.app h2 {
+  margin: 0;
 }

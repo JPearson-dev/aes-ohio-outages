@@ -5,15 +5,15 @@
  * * Context: county lines and AES Ohio's certified-territory outline, if
  *   built (see docs/maps.md); the map works without them
  * * Data: one circle per incident, area proportional to customers affected,
- *   at the moment shared with the size distribution chart. Incidents outside
+ *   at the page's selected moment. Incidents outside
  *   the view show as a band along the map's edge (IncidentEdgeMarkers)
  * * Clicking an incident opens its history in a side panel (IncidentPanel).
  *   Incidents with no usable location open from the line above the map
  * * Deliberately not here (yet): clustering/aggregation, zoom-dependent
  *   styling
  *
- * Default-exported and lazy-loaded from App, so MapLibre (by far the largest
- * dependency) doesn't hold up the charts above it.
+ * Default-exported and lazy-loaded by its page, so MapLibre (by far the largest
+ * dependency) doesn't hold up everything else.
  */
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { Layer, Map, Marker, Source, type LayerProps, type MapLayerMouseEvent } from '@vis.gl/react-maplibre'
@@ -34,12 +34,11 @@ import {
 import { countyLabel, nearestReport, queryIncidentHistory, reportAt, type IncidentHistory } from '../lib/incidentHistory'
 import { hasUsableLocation, incidentFeatures, partitionByLocation, queryIncidentsAt } from '../lib/incidents'
 import { clampCenter } from '../lib/mapLimits'
-import type { Moment } from '../lib/moments'
+import type { Moment, MomentSelection } from '../lib/moments'
 import type { HistoryDbState } from '../lib/useHistoryDb'
 import { IncidentEdgeMarkers } from './IncidentEdgeMarkers'
 import { IncidentPanel } from './IncidentPanel'
 import { InfoTooltip } from './InfoTooltip'
-import { MomentStepper } from './MomentStepper'
 import { SidePanel } from './SidePanel'
 import { UnlocatedIncidents } from './UnlocatedIncidents'
 import styles from './IncidentMap.module.css'
@@ -181,24 +180,30 @@ function plural(count: number, noun: string): string {
   return `${numberFormat.format(count)} ${noun}${count === 1 ? '' : 's'}`
 }
 
-// What the side panel shows: one incident, or the list of those that can't be
-// on the map.
-type PanelView = { type: 'incident'; id: number; fromList: boolean } | { type: 'unlocated' }
-
-interface IncidentMapProps {
+interface IncidentMapProps extends MomentSelection {
   dbState: HistoryDbState
-  moments: Moment[]
-  // Index into moments of the moment to show.
-  selectedIndex: number
-  onSelectIndex: (index: number) => void
+  // The incident whose history is in the side panel.
+  openIncidentId: number | null
+  onOpenIncident: (id: number | null) => void
 }
 
-export default function IncidentMap({ dbState, moments, selectedIndex, onSelectIndex }: IncidentMapProps) {
+export default function IncidentMap({
+  dbState,
+  moments,
+  selectedIndex,
+  onSelectIndex,
+  openIncidentId,
+  onOpenIncident,
+}: IncidentMapProps) {
   const dark = usePrefersDark()
   const palette = dark ? PALETTE.dark : PALETTE.light
-  const [panelView, setPanelView] = useState<PanelView | null>(null)
-  const openIncidentId = panelView?.type === 'incident' ? panelView.id : null
-  const closePanel = useCallback(() => setPanelView(null), [])
+  // Whether the list of incidents that can't be on the map is open. An
+  // incident opened from it covers it, and goes back to it.
+  const [listOpen, setListOpen] = useState(false)
+  const closePanel = useCallback(() => {
+    setListOpen(false)
+    onOpenIncident(null)
+  }, [onOpenIncident])
   const [overIncident, setOverIncident] = useState(false)
   const panel = useRef<HTMLElement>(null)
   // Where the clicked incident was, until the panel it opened has been laid out.
@@ -231,7 +236,8 @@ export default function IncidentMap({ dbState, moments, selectedIndex, onSelectI
     // Tells IncidentEdgeMarkers not to act on this click too.
     event.preventDefault()
     justClicked.current = { map: event.target, x: clicked.x, y: clicked.y }
-    setPanelView({ type: 'incident', id: clicked.id, fromList: false })
+    setListOpen(false)
+    onOpenIncident(clicked.id)
   }
 
   const territory = useOutline(TERRITORY_GEOJSON_PATH)
@@ -351,10 +357,8 @@ export default function IncidentMap({ dbState, moments, selectedIndex, onSelectI
     <div className={styles.wrap}>
       <div className={styles.heading}>
         <h2>Incident Map</h2>
-        <InfoTooltip text="Each circle is one incident as of the selected moment, sized by customers affected. Click one for its history. Locations are approximate: AES Ohio offsets them on its own map. Click the heartbeat chart or use the arrows to change the moment; the outline is AES Ohio's certified service territory." />
+        <InfoTooltip text="Each circle is one incident as of the selected moment, sized by customers affected. Click one for its history. Locations are approximate: AES Ohio offsets them on its own map. The outline is AES Ohio's certified service territory." />
       </div>
-
-      <MomentStepper moments={moments} selectedIndex={selectedIndex} onSelectIndex={onSelectIndex} />
 
       <p className={styles.summary}>
         {plural(incidents.length, 'incident')}, {plural(customersTotal, 'customer')} affected
@@ -365,13 +369,10 @@ export default function IncidentMap({ dbState, moments, selectedIndex, onSelectI
             <button
               type="button"
               className={styles.unlocated}
-              onClick={() =>
-                setPanelView(
-                  unlocated.length === 1
-                    ? { type: 'incident', id: unlocated[0].id, fromList: false }
-                    : { type: 'unlocated' },
-                )
-              }
+              onClick={() => {
+                setListOpen(unlocated.length > 1)
+                onOpenIncident(unlocated.length === 1 ? unlocated[0].id : null)
+              }}
             >
               {plural(unlocated.length, 'incident')} ({unlocatedDetails}) {unlocated.length === 1 ? 'has' : 'have'} no
               location from AES Ohio
@@ -459,16 +460,14 @@ export default function IncidentMap({ dbState, moments, selectedIndex, onSelectI
         </span>
       </div>
 
-      {panelView && (
+      {(openIncidentId !== null || listOpen) && (
         <SidePanel
           ref={panel}
-          title={panelView.type === 'incident' ? `Incident ${panelView.id}` : 'Not on the map'}
+          title={openIncidentId !== null ? `Incident ${openIncidentId}` : 'Not on the map'}
           onClose={closePanel}
-          onBack={
-            panelView.type === 'incident' && panelView.fromList ? () => setPanelView({ type: 'unlocated' }) : undefined
-          }
+          onBack={openIncidentId !== null && listOpen ? () => onOpenIncident(null) : undefined}
         >
-          {panelView.type === 'incident' ? (
+          {openIncidentId !== null ? (
             <IncidentPanel
               history={openHistory}
               moments={moments}
@@ -480,7 +479,7 @@ export default function IncidentMap({ dbState, moments, selectedIndex, onSelectI
               histories={unlocatedHistories}
               moments={moments}
               moment={moment}
-              onOpen={(id) => setPanelView({ type: 'incident', id, fromList: true })}
+              onOpen={onOpenIncident}
             />
           )}
         </SidePanel>

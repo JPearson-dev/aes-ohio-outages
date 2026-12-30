@@ -1,0 +1,34 @@
+/* Children can shrink below their content's width: charts and maps would
+   otherwise hold the column open at whatever size they first drew. */
+.views {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 32px;
+}
+
+@media (min-width: 1200px) {
+  .views {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}
+
+.loading {
+  padding: 48px 16px;
+  text-align: center;
+}
+
+.timeBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  position: sticky;
+  /* Over the map's controls, under the side panel. */
+  z-index: 5;
+  bottom: 0;
+  margin: 0 -16px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+}

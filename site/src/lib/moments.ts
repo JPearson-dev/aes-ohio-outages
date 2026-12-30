@@ -60,6 +60,38 @@ export function nearestMomentIndex(moments: Moment[], chartMs: number): number {
   return lo
 }
 
+// The props for anything that shows and changes the page's selected moment.
+export interface MomentSelection {
+  moments: Moment[]
+  // Index into moments of the selected moment.
+  selectedIndex: number
+  onSelectIndex: (index: number) => void
+}
+
+// A stable name for each moment, for links: its Eastern time to the minute,
+// e.g. "2026-09-06T18:35". Where a time comes up again (the hour repeated each
+// autumn, or the feed stepping backward), later ones get ".2" and so on.
+// Without that, stepping forward onto a repeat would jump back to the first.
+export function momentKeys(moments: Moment[]): string[] {
+  const seen = new Map<string, number>()
+  return moments.map(({ chartMs }) => {
+    const date = new Date(chartMs)
+    const pad = (value: number) => String(value).padStart(2, '0')
+    const day = `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`
+    const minute = `${day}T${pad(date.getHours())}:${pad(date.getMinutes())}`
+    const count = (seen.get(minute) ?? 0) + 1
+    seen.set(minute, count)
+    return count === 1 ? minute : `${minute}.${count}`
+  })
+}
+
+// Index of the moment with a key, or the nearest in time if there's none (a
+// time typed by hand, or a rebuilt db).
+export function resolveMomentKey(moments: Moment[], keys: string[], key: string): number {
+  const exact = keys.indexOf(key)
+  return exact !== -1 ? exact : nearestMomentIndex(moments, new Date(key.split('.')[0]).getTime())
+}
+
 const DISPLAY = new Intl.DateTimeFormat('en-US', {
   month: 'short',
   day: 'numeric',

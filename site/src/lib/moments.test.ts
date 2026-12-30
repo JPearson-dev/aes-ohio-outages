@@ -1,6 +1,14 @@
 import initSqlJs from 'sql.js'
 import { describe, expect, it } from 'vitest'
-import { easternWallClockMs, formatMoment, nearestMomentIndex, queryMoments, type Moment } from './moments'
+import {
+  easternWallClockMs,
+  formatMoment,
+  momentKeys,
+  nearestMomentIndex,
+  queryMoments,
+  resolveMomentKey,
+  type Moment,
+} from './moments'
 
 function moment(commitId: number, chartMs: number): Moment {
   return { commitId, fetchedAt: new Date(chartMs), chartMs }
@@ -86,5 +94,26 @@ describe('formatMoment', () => {
     const chartMs = new Date('2026-11-01T01:05:31').getTime()
     expect(formatMoment({ commitId: 1, chartMs, fetchedAt: new Date('2026-11-01T05:08:00Z') })).toMatch(/1:05 AM EDT$/)
     expect(formatMoment({ commitId: 2, chartMs, fetchedAt: new Date('2026-11-01T06:08:00Z') })).toMatch(/1:05 AM EST$/)
+  })
+})
+
+describe('momentKeys and resolveMomentKey', () => {
+  const at = (time: string) => new Date(time).getTime()
+  // The autumn hour that comes up twice.
+  const times = ['2026-11-01T01:05:31', '2026-11-01T01:50:31', '2026-11-01T01:05:32', '2026-11-01T02:05:31']
+  const moments = times.map((time, i) => moment(i + 1, at(time)))
+  const keys = momentKeys(moments)
+
+  it('names each moment by its time, telling repeats apart', () => {
+    expect(keys).toEqual(['2026-11-01T01:05', '2026-11-01T01:50', '2026-11-01T01:05.2', '2026-11-01T02:05'])
+  })
+
+  it('finds every moment from its own key', () => {
+    expect(keys.map((key) => resolveMomentKey(moments, keys, key))).toEqual([0, 1, 2, 3])
+  })
+
+  it('finds the nearest moment to a time there is none for', () => {
+    expect(resolveMomentKey(moments, keys, '2026-11-01T02:00')).toBe(3)
+    expect(resolveMomentKey(moments, keys, '2027-01-01T00:00')).toBe(3)
   })
 })

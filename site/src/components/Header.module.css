@@ -1,0 +1,38 @@
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 16px;
+}
+
+.header h1 {
+  margin: 0;
+}
+
+.logo {
+  height: 36px;
+  width: auto;
+}
+
+.nav {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.nav a {
+  padding: 4px 12px;
+  border-bottom: 2px solid transparent;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.nav a:hover {
+  border-bottom-color: var(--border);
+}
+
+.nav a[aria-current] {
+  border-bottom-color: #0072b2;
+  font-weight: 600;
+}

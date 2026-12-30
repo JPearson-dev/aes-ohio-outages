@@ -1,17 +1,8 @@
-import { formatMoment, type Moment } from '../lib/moments'
+import { formatMoment, type Moment, type MomentSelection } from '../lib/moments'
 import styles from './MomentStepper.module.css'
 
-interface MomentStepperProps {
-  moments: Moment[]
-  // Index into moments of the moment shown.
-  selectedIndex: number
-  onSelectIndex: (index: number) => void
-}
-
-// Previous / next / latest controls for the shared selected moment. Every
-// view of "one moment" (the size distribution chart, the map) renders one,
-// all driving the same App-level selection, so stepping in one moves both.
-export function MomentStepper({ moments, selectedIndex, onSelectIndex }: MomentStepperProps) {
+// Previous / next / latest controls for the page's selected moment.
+export function MomentStepper({ moments, selectedIndex, onSelectIndex }: MomentSelection) {
   const moment = moments[selectedIndex] as Moment | undefined
   if (!moment) return null
   const latestIndex = moments.length - 1

@@ -14,6 +14,7 @@ import 'chartjs-adapter-date-fns'
 import { Line } from 'react-chartjs-2'
 import { fetchHeartbeat, type HeartbeatRow } from '../api/heartbeat'
 import { findDataGaps, heartbeatMs, type DataGap } from '../lib/dataGaps'
+import { momentMarker } from '../lib/momentMarker'
 import { ChartLegend, toggleLegendItem, type ChartLegendItem } from './ChartLegend'
 import { InfoTooltip } from './InfoTooltip'
 import styles from './HeartbeatChart.module.css'
@@ -33,42 +34,15 @@ interface HeartbeatChartProps {
   onSelect?: (chartMs: number) => void
 }
 
-interface MomentMarkerOptions {
-  at?: number
-}
-
 interface DataGapsOptions {
   gaps?: DataGap[]
 }
 
 declare module 'chart.js' {
   interface PluginOptionsByType<TType extends ChartType> {
-    momentMarker?: MomentMarkerOptions
     dataGaps?: DataGapsOptions
   }
 }
-
-// Draws a vertical line at options.plugins.momentMarker.at - the selected
-// moment, on the same x scale as the heartbeat rows.
-const momentMarker: Plugin<'line', MomentMarkerOptions> = {
-  id: 'momentMarker',
-  afterDatasetsDraw(chart, _args, options) {
-    if (options.at === undefined) return
-    const { ctx, chartArea, scales } = chart
-    const x = scales.x.getPixelForValue(options.at)
-    if (x < chartArea.left || x > chartArea.right) return
-    ctx.save()
-    ctx.strokeStyle = MARKER_COLOR
-    ctx.lineWidth = 2
-    ctx.beginPath()
-    ctx.moveTo(x, chartArea.top)
-    ctx.lineTo(x, chartArea.bottom)
-    ctx.stroke()
-    ctx.restore()
-  },
-}
-
-const MARKER_COLOR = '#CC79A7'
 
 // Shades stretches with no data, faintly: at this chart's scale, only gaps of
 // several hours are wide enough to notice.
@@ -187,57 +161,59 @@ export function HeartbeatChart({ selectedMs, onSelect }: HeartbeatChartProps) {
 
       <ChartLegend items={SERIES} hidden={hidden} onToggle={toggleSeries} />
 
-      <Line
-        plugins={PLUGINS}
-        data={data}
-        options={{
-          responsive: true,
-          maintainAspectRatio: false,
-          animation: false,
-          interaction: { mode: 'index', intersect: false },
-          onClick: (event, _elements, chart) => {
-            if (!onSelect || event.x === null) return
-            const chartMs = chart.scales.x.getValueForPixel(event.x)
-            if (chartMs !== undefined) onSelect(chartMs)
-          },
-          onHover: (_event, _elements, chart) => {
-            chart.canvas.style.cursor = onSelect ? 'pointer' : ''
-          },
-          plugins: { legend: { display: false }, momentMarker: { at: selectedMs }, dataGaps: { gaps } },
-          scales: {
-            x: {
-              type: 'time',
-              time: { unit: 'day' },
+      <div className={styles.canvas}>
+        <Line
+          plugins={PLUGINS}
+          data={data}
+          options={{
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: false,
+            interaction: { mode: 'index', intersect: false },
+            onClick: (event, _elements, chart) => {
+              if (!onSelect || event.x === null) return
+              const chartMs = chart.scales.x.getValueForPixel(event.x)
+              if (chartMs !== undefined) onSelect(chartMs)
             },
-            y: {
-              type: 'linear',
-              position: 'left',
-              beginAtZero: true,
-              display: !hidden.has('customers'),
-              title: { display: true, text: 'Customers affected', color: '#ce9c2d' },
-              ticks: { color: '#ce9c2d' },
+            onHover: (_event, _elements, chart) => {
+              chart.canvas.style.cursor = onSelect ? 'pointer' : ''
             },
-            y1: {
-              type: 'linear',
-              position: 'right',
-              beginAtZero: true,
-              display: !hidden.has('incidents'),
-              title: { display: true, text: 'Incident count', color: '#2d7daa' },
-              ticks: { color: '#2d7daa' },
-              grid: { drawOnChartArea: false },
+            plugins: { legend: { display: false }, momentMarker: { at: selectedMs }, dataGaps: { gaps } },
+            scales: {
+              x: {
+                type: 'time',
+                time: { unit: 'day' },
+              },
+              y: {
+                type: 'linear',
+                position: 'left',
+                beginAtZero: true,
+                display: !hidden.has('customers'),
+                title: { display: true, text: 'Customers affected', color: '#ce9c2d' },
+                ticks: { color: '#ce9c2d' },
+              },
+              y1: {
+                type: 'linear',
+                position: 'right',
+                beginAtZero: true,
+                display: !hidden.has('incidents'),
+                title: { display: true, text: 'Incident count', color: '#2d7daa' },
+                ticks: { color: '#2d7daa' },
+                grid: { drawOnChartArea: false },
+              },
+              y2: {
+                type: 'linear',
+                position: 'right',
+                beginAtZero: true,
+                display: !hidden.has('avg'),
+                title: { display: true, text: 'Avg customers/incident', color: '#00785a' },
+                ticks: { color: '#00785a' },
+                grid: { drawOnChartArea: false },
+              },
             },
-            y2: {
-              type: 'linear',
-              position: 'right',
-              beginAtZero: true,
-              display: !hidden.has('avg'),
-              title: { display: true, text: 'Avg customers/incident', color: '#00785a' },
-              ticks: { color: '#00785a' },
-              grid: { drawOnChartArea: false },
-            },
-          },
-        }}
-      />
+          }}
+        />
+      </div>
     </div>
   )
 }

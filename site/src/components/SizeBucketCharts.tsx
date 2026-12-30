@@ -7,11 +7,14 @@ import {
   LineElement,
   Tooltip,
   Legend,
+  type ActiveElement,
+  type ChartEvent,
 } from 'chart.js'
 import 'chartjs-adapter-date-fns'
 import type { Database } from 'sql.js'
 import { Line } from 'react-chartjs-2'
 import { loadHistoryDb } from '../lib/historyDb'
+import { momentMarker } from '../lib/momentMarker'
 import { querySizeBuckets, DEFAULT_BREAKPOINTS, bucketNamesFor } from '../lib/sizeBuckets'
 import { ChartLegend, toggleLegendItem } from './ChartLegend'
 import { InfoTooltip } from './InfoTooltip'
@@ -37,9 +40,16 @@ const BUCKET_COLORS = [
 
 type LoadState = { status: 'loading' } | { status: 'error'; message: string } | { status: 'ready'; db: Database }
 
-// Memoized: it covers all of history, so there's nothing to redraw when the
-// page's selected moment changes.
-export const SizeBucketCharts = memo(function SizeBucketCharts() {
+const PLUGINS = [momentMarker]
+
+interface SizeBucketChartsProps {
+  // x value (see Moment.chartMs) to draw the selected-moment marker at.
+  selectedMs?: number
+  // Called with the clicked x value; omitted while there's nothing to select.
+  onSelect?: (chartMs: number) => void
+}
+
+export const SizeBucketCharts = memo(function SizeBucketCharts({ selectedMs, onSelect }: SizeBucketChartsProps) {
   const [state, setState] = useState<LoadState>({ status: 'loading' })
   const [breakpoints, setBreakpoints] = useState<number[]>(DEFAULT_BREAKPOINTS)
   const [hidden, setHidden] = useState<ReadonlySet<string>>(new Set())
@@ -75,6 +85,24 @@ export const SizeBucketCharts = memo(function SizeBucketCharts() {
     [state, breakpoints],
   )
 
+  // Kept between renders, so moving the selected-moment marker doesn't rebuild
+  // every point.
+  const [customersData, countsData] = useMemo(
+    () =>
+      (['customers', 'counts'] as const).map((field) => ({
+        datasets: bucketNames.map((name, i) => ({
+          label: bucketLabels[i],
+          data: rows.map((row) => ({ x: row.chartMs, y: row[field][name] })),
+          borderColor: BUCKET_COLORS[i % BUCKET_COLORS.length],
+          backgroundColor: BUCKET_COLORS[i % BUCKET_COLORS.length],
+          pointRadius: 0,
+          tension: 0.15,
+          hidden: hidden.has(name),
+        })),
+      })),
+    [rows, bucketNames, bucketLabels, hidden],
+  )
+
   if (state.status === 'loading') {
     return <p className={styles.status}>Loading incident size data…</p>
   }
@@ -92,23 +120,20 @@ export const SizeBucketCharts = memo(function SizeBucketCharts() {
     setHidden(new Set())
   }
 
-  const datasetsFor = (field: 'counts' | 'customers') =>
-    bucketNames.map((name, i) => ({
-      label: bucketLabels[i],
-      data: rows.map((row) => ({ x: row.chartMs, y: row[field][name] })),
-      borderColor: BUCKET_COLORS[i % BUCKET_COLORS.length],
-      backgroundColor: BUCKET_COLORS[i % BUCKET_COLORS.length],
-      pointRadius: 0,
-      tension: 0.15,
-      hidden: hidden.has(name),
-    }))
-
   const commonOptions = {
     responsive: true,
     maintainAspectRatio: false,
     animation: false as const,
     interaction: { mode: 'index' as const, intersect: false },
-    plugins: { legend: { display: false } },
+    onClick: (event: ChartEvent, _elements: ActiveElement[], chart: ChartJS) => {
+      if (!onSelect || event.x === null) return
+      const chartMs = chart.scales.x.getValueForPixel(event.x)
+      if (chartMs !== undefined) onSelect(chartMs)
+    },
+    onHover: (_event: ChartEvent, _elements: ActiveElement[], chart: ChartJS) => {
+      chart.canvas.style.cursor = onSelect ? 'pointer' : ''
+    },
+    plugins: { legend: { display: false }, momentMarker: { at: selectedMs } },
     scales: {
       x: { type: 'time' as const, time: { unit: 'day' as const } },
       y: { type: 'linear' as const, beginAtZero: true },
@@ -136,13 +161,17 @@ export const SizeBucketCharts = memo(function SizeBucketCharts() {
       <div className={styles.chartWrap}>
         <h3>Customers affected</h3>
         <InfoTooltip text="This chart updates roughly once a day (expected staleness less than 1 day)." />
-        <Line data={{ datasets: datasetsFor('customers') }} options={commonOptions} />
+        <div className={styles.canvas}>
+          <Line plugins={PLUGINS} data={customersData} options={commonOptions} />
+        </div>
       </div>
 
       <div className={styles.chartWrap}>
         <h3>Incident count</h3>
         <InfoTooltip text="This chart updates roughly once a day (expected staleness less than 1 day)." />
-        <Line data={{ datasets: datasetsFor('counts') }} options={commonOptions} />
+        <div className={styles.canvas}>
+          <Line plugins={PLUGINS} data={countsData} options={commonOptions} />
+        </div>
       </div>
     </div>
   )

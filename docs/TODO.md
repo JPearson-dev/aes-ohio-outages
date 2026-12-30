@@ -14,9 +14,13 @@
   * Built locally 2026-12-28 with `npm run build-geo`, which is what that workflow runs. Commit `site/public/geo/` to publish it.
 * [x] ~~Show incidents at a chosen moment~~ (shares the size distribution chart's moment and arrows)
 * [ ] A real time-travel scrub-bar rather than the step arrows
+  * Plan (2026-12-29): one bar pinned to the bottom of Explore, with zoom levels (day to year, or custom) and arrows to move by one span, not a second bar for picking the range: that one would have to cover years eventually. Outage periods are just preset ranges on it. Then Explore's heartbeat chart can go.
 * [ ] Selected time should persist on page reload, especially for dev. Current time can stay current. There should be a way to copy/paste time in/out to go directly to a relevant time.
-  * [ ] When entering a free-form time, it would be good to preview the exact time that the user will be coerced to. Consider if it should use current time when time is missing or truncate to midnight.
-* [ ] Allow loading/sharing page at a time, incident, or map location? #incident=[id] could work.
+  * [x] Persists on reload, through the URL.
+  * [ ] Typing or pasting a time.
+  * [ ] When typing in a free-form time, it would be good to preview the exact time that the user will be coerced to. Consider if it should use current time when time is missing or truncate to midnight.
+* [x] Allow loading/sharing page at a time, incident, or map location? #incident=[id] could work.
+  * Time and incident are in the URL (see "Pages and URLs" in [site.md](site.md)), with a Copy link button on Explore. Map location isn't, for now.
 * [x] Events not displayed on the map due to issues should be accessible somehow
   * The line above the map now opens the incident, or a list if there's more than one at that time (see [maps.md](maps.md)).
 * [x] Events off the edge of the current map should be indicated somehow, such as "accumulating" or "projecting" them onto the edge of the map. They might or might not be interactive there.

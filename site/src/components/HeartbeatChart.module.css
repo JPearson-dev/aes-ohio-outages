@@ -2,6 +2,15 @@
   position: relative;
   height: 420px;
   padding: 16px 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* The chart fills this, so it gets what the legend or title leaves. */
+.canvas {
+  position: relative;
+  flex: 1;
+  min-height: 0;
 }
 
 .status {
