@@ -8,6 +8,7 @@
 * Gives the same flat, low-color look we originally wanted from Carto Positron, without a key to manage.
 * If the public instance ever becomes unreliable, OpenFreeMap publishes the same tiles as downloadable PMTiles archives for self-hosting — so switching to the "Self-hosted PMTiles" fallback below is a config change, not a new data source.
 * Required attribution: `© OpenMapTiles © OpenStreetMap contributors` (must stay visible on the map in the eventual site build).
+* **Usage terms** (checked 2026-12-28): nothing is required beyond that attribution. Don't bulk-download or pre-fetch tiles. Sponsoring is optional.
 * **Implemented** in `site/src/components/IncidentMap.tsx`, style URLs in `site/src/config.ts` (`BASEMAP_STYLE_URL`). The attribution comes from the style's own source metadata, so MapLibre's attribution control shows it without the site repeating it.
 * **Dark mode:** when the page is dark (`prefers-color-scheme`), the map uses OpenFreeMap's `dark` style (forked from OpenMapTiles' Dark Matter, the same family as Positron) instead of Positron, so the map doesn't sit as a bright rectangle in a dark page. Same provider, same attribution, no extra decision surface.
 
@@ -27,7 +28,7 @@ Rejected:
 * **Which counties to keep — decision:** every county the map can show, about 380, so the lines don't stop partway across the view. *Changed from the earlier choice of only the ~24 counties in the upstream data.* The area is a box in the script, sized from the map's pan and zoom limits (below).
 * Pipeline: pull the national cartographic boundary file, filter to that box, simplify with `mapshaper`, convert to lines (so shared borders are stored once), commit the resulting GeoJSON.
 * **Implemented** as `site/scripts/build-counties.mjs` (`npm run build-geo:counties` from `site/`), using the 2025 file, 200 m simplification and 0.001° coordinates (~100 m). It fails if the result doesn't cover the box.
-* **Display:** `SHOW_COUNTIES` in `site/src/config.ts` turns our county layers on or off. These lines are used below zoom 9. From there OpenFreeMap's tiles have more detailed ones: Positron draws them itself, and the map adds a layer for them in dark mode, since the dark style doesn't.
+* **Display:** `SHOW_COUNTIES` in `site/src/config.ts` turns our county layers on or off. They're on by default, and there's no setting for viewers. These lines are used below zoom 9. From there OpenFreeMap's tiles have more detailed ones: Positron draws them itself, and the map adds a layer for them in dark mode, since the dark style doesn't.
 
 **Pan and zoom limits — decision:** the map's center can't leave the AES area's bounding box (`MAP_AREA` in `site/src/config.ts`; a plain rectangle, not the territory outline), so at most half the view is past the box's edge at any zoom. `MAP_MIN_ZOOM` (6.5) limits zooming out. Implemented with MapLibre's `transformConstrain`, since `maxBounds` is a fixed box that doesn't scale with zoom.
 
