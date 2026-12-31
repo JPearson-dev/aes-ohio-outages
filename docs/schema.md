@@ -223,10 +223,10 @@ The feed never says that incidents are related, but small ones are often replace
 
 `heartbeat.csv` has a row for every update we got, so a hole in it is missing data. As of 2026-12-28:
 
-* **September 5-6, 2026** has many gaps of 30 minutes to 4.5 hours. The feed itself was on schedule; our fetching was still manual or on GitHub's unreliable cron.
-* **Since September 7**, about 4% of updates are missing, mostly in long gaps in November (the longest is 33 hours from November 15). Causes vary, and include the feed being down or serving stale data (see the November 5 note in [TODO.md](TODO.md)).
-* **Storms aren't worse.** Since September 7 we missed 0.8% of updates with over 2,000 customers out, against 4.3% with 500 or fewer.
-* Very rarely the source time steps backward by one update (November 6 and 14), besides the repeated hour when daylight saving time ends. `heartbeat.csv` skips those rows; `commits` keeps them.
+- **September 5-6, 2026** has many gaps of 30 minutes to 4.5 hours. The feed itself was on schedule; our fetching was still manual or on GitHub's unreliable cron.
+- **Since September 7**, about 4% of updates are missing, mostly in long gaps in November (the longest is 33 hours from November 15). Causes vary, and include the feed being down or serving stale data (see the November 5 note in [TODO.md](TODO.md)).
+- **Storms aren't worse.** Since September 7 we missed 0.8% of updates with over 2,000 customers out, against 4.3% with 500 or fewer.
+- Very rarely the source time steps backward by one update (November 6 and 14), besides the repeated hour when daylight saving time ends. `heartbeat.csv` skips those rows; `commits` keeps them.
 
 The site shades gaps faintly on the heartbeat chart and on each incident's timeline (`site/src/lib/dataGaps.ts`).
 

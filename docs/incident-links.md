@@ -2,7 +2,7 @@
 
 Checked 2026-12-28 against `history.db`: 7,264 incidents from September 5 to December 28, 2026. Merges are now tracked (see [What's built](#whats-built)); splits aren't.
 
-**Short answer**
+## Short answer
 
 * **Merging is real and trackable.** When a larger incident appears, smaller ones next to it often leave the list in the same update. A simple rule finds 227 of these, about 9 in 10 of them genuine.
 * **Splitting is only trackable for `T` incidents** (probably transmission, see quirk #11 in [schema.md](schema.md)). When one ends, small `D` incidents sometimes appear around it. For ordinary `D` incidents, most possible splits can't be told apart from unrelated incidents nearby. Not built yet.
