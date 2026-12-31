@@ -1,8 +1,8 @@
 [
   {
     "id": 1828190,
-    "lat": 40.32156355,
-    "lng": -83.902003761345,
+    "lat": 40.32169705,
+    "lng": -83.9018253127099,
     "customers_affected": 2,
     "county": "LOGAN",
     "indicator": "D",
@@ -11,12 +11,22 @@
   },
   {
     "id": 1828214,
-    "lat": 39.75455843,
-    "lng": -84.0487673483569,
+    "lat": 39.75469193,
+    "lng": -84.0485904915144,
     "customers_affected": 1,
     "county": "GREENE",
     "indicator": "D",
     "outage_time": "2026-12-31T15:43:00",
+    "estimate_time": "2026-12-31T18:00:00"
+  },
+  {
+    "id": 1828217,
+    "lat": 39.88680502,
+    "lng": -84.1658717174472,
+    "customers_affected": 1,
+    "county": "MONTGOMERY",
+    "indicator": "D",
+    "outage_time": "2026-12-31T16:26:00",
     "estimate_time": "2026-12-31T18:00:00"
   }
 ]
