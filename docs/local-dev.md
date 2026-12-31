@@ -25,6 +25,7 @@ Without the files the map still works, just with no outlines.
 ## Ingest (`ingest/`)
 
 * **Python:** 3.9+ covers `fetch.py` and `update-data.sh` (stdlib only). Building the historical db additionally needs **Python 3.10+** (see below).
+* **Linting Python:** `pip install -r ingest/requirements-lint.txt`, in any virtual environment, then `ruff check ingest`. Add `--fix` for the simple ones. The rules are in `ingest/ruff.toml`.
 * **Shell:** bash (for `update-data.sh`).
 
 ### Fetching data locally

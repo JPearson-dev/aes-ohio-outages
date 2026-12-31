@@ -86,11 +86,9 @@ def _reconstruct_versions_and_hashes(db, namespace):
     item_id_to_version = {}
     item_id_to_last_full_hash = {}
     rows = db.query(
-        "select {namespace}._item_id as _item_id_value, {version_table}.* "
-        "from {version_table} join {namespace} on {version_table}._item = {namespace}._id "
-        "order by {namespace}._item_id, {version_table}._version".format(
-            namespace=namespace, version_table=version_table
-        )
+        f"select {namespace}._item_id as _item_id_value, {version_table}.* "
+        f"from {version_table} join {namespace} on {version_table}._item = {namespace}._id "
+        f"order by {namespace}._item_id, {version_table}._version"
     )
     for row in rows:
         item_id = row["_item_id_value"]

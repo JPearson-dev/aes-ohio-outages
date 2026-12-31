@@ -9,15 +9,16 @@ and saves the latest raw XML.
 
 import argparse
 import csv
-from datetime import datetime
 import json
-from pathlib import Path
 import shutil
 import sys
 import time
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
+from datetime import datetime, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
 
 DEFAULT_URL = "https://myprofile.aes-ohio.com/DATA/DPLOMSDATA.xml"
 USER_AGENT = "Mozilla/5.0 (AES-Ohio-Outage-Tracker; +https://github.com/JPearson-dev/aes-ohio-outages)"
@@ -62,6 +63,16 @@ def parse_datetime(dt_str, date_format="%m/%d/%Y %I:%M %p"):
             return cleaned
 
 
+def eastern_now():
+    """The current time in the feed's format: naive Eastern time, to the second.
+
+    A UTC time here would be hours ahead, and every real update until then
+    would be skipped as older than it.
+    """
+    now = datetime.now(ZoneInfo("America/New_York"))
+    return now.replace(microsecond=0, tzinfo=None).isoformat()
+
+
 def to_datetime(val):
     """Converts an ISO string or raw date string into a datetime object for comparison."""
     if not val:
@@ -80,7 +91,7 @@ def to_datetime(val):
             pass
     try:
         return datetime.fromisoformat(cleaned)
-    except Exception:
+    except ValueError:
         return None
 
 
@@ -260,13 +271,13 @@ def process_data(xml_bytes, out_dir):
 
     # Append to heartbeat.csv only if new timestamp is strictly newer (monotonicity check)
     heartbeat_path = out_path / "heartbeat.csv"
-    ts_for_heartbeat = status_data["updated_at"] or status_data["updated_at_raw"] or datetime.utcnow().isoformat()
+    ts_for_heartbeat = status_data["updated_at"] or status_data["updated_at_raw"] or eastern_now()
     total_out_for_heartbeat = status_data["total_customers_affected"]
     incident_count_for_heartbeat = len(markers)
 
     last_logged_ts = None
     if heartbeat_path.exists():
-        with open(heartbeat_path, "r", encoding="utf-8") as f:
+        with open(heartbeat_path, encoding="utf-8") as f:
             reader = list(csv.reader(f))
             if len(reader) > 1 and reader[-1]:
                 last_logged_ts = reader[-1][0]
@@ -342,7 +353,7 @@ def main():
         except UpstreamUnavailable as e:
             print(f"Upstream unavailable: {e}", file=sys.stderr)
             if args.skip_note:
-                now = datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC")
+                now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
                 Path(args.skip_note).write_text(
                     f"Skipped snapshot: AES Ohio feed unavailable ({now})\n"
                     f"\n"
