@@ -30,7 +30,8 @@ A second pass adds `commits.source_at`: when AES Ohio says the snapshot is
 from, as opposed to `commit_at`, when we happened to fetch it. A third adds
 `feed_update`, with every update including those that changed nothing. A
 fourth adds `probable_merge`, a guess at which incidents were replaced by a
-larger one.
+larger one. A fifth adds `pinned_location`, where to show each incident without
+the constant small shifts in its reported location.
 """
 
 import argparse
@@ -55,6 +56,15 @@ DEFAULT_DB = REPO_ROOT / "ingest" / "history.db"
 MERGE_MAX_KM = 1
 # Updates come every 15 minutes. Any further apart and there's one missing.
 MERGE_MAX_UPDATE_GAP = timedelta(minutes=25)
+
+FEET_PER_DEGREE = 364_567
+# For pinned_location. AES's routine shifts all lie along one diagonal, never
+# span more than about 2,310 ft of it, and stray under 2 ft to either side. The
+# smallest known real move strays 30 ft. See quirk #9 in docs/schema.md.
+SHIFT_MAX_FEET = 2_330
+SHIFT_MAX_SIDEWAYS_FEET = 10
+# How far east a routine shift goes for each foot north.
+SHIFT_EAST_PER_NORTH = 1.0184
 
 _original_get_versions_and_hashes = ghcli.get_versions_and_hashes
 
@@ -351,6 +361,59 @@ def record_probable_merges(db_path: Path) -> None:
         conn.close()
 
 
+def was_relocated(old: tuple[float, float], new: tuple[float, float]) -> bool:
+    """Whether a change of (lat, lng) is more than AES's routine shifting."""
+    lat, lng = old
+    new_lat, new_lng = new
+    north = (new_lat - lat) * FEET_PER_DEGREE
+    east = (new_lng - lng) * FEET_PER_DEGREE * math.cos(math.radians((lat + new_lat) / 2))
+    along = math.hypot(1, SHIFT_EAST_PER_NORTH) * north
+    sideways = east - SHIFT_EAST_PER_NORTH * north
+    return abs(along) > SHIFT_MAX_FEET or abs(sideways) > SHIFT_MAX_SIDEWAYS_FEET
+
+
+def record_pinned_locations(db_path: Path) -> None:
+    """Fill `pinned_location` with where to show each incident, and since when.
+
+    Each incident stays at the first location AES reported until one that its
+    routine shifts can't explain. Always a location AES reported, never one
+    worked out from several. Refilled every time, which takes under a second.
+    """
+    conn = sqlite3.connect(db_path)
+    try:
+        rows = []
+        item = pinned = None
+        for next_item, commit, lat, lng in conn.execute(
+            "SELECT _item, _commit, lat, lng FROM item_version ORDER BY _item, _commit"
+        ):
+            location = (lat, lng)
+            # Near (0, 0) means AES had no location for it.
+            missing = abs(lat) < 1
+            if next_item != item:
+                item, relocated = next_item, False
+            elif missing or abs(pinned[0]) < 1:
+                # Losing or gaining a location isn't a move.
+                if missing and abs(pinned[0]) < 1:
+                    continue
+                relocated = False
+            elif was_relocated(pinned, location):
+                relocated = True
+            else:
+                continue
+            pinned = location
+            rows.append((item, commit, lat, lng, relocated))
+        conn.execute("DROP TABLE IF EXISTS pinned_location")
+        conn.execute(
+            "CREATE TABLE pinned_location (_item INTEGER REFERENCES item(_id), "
+            "_commit INTEGER REFERENCES commits(id), lat REAL, lng REAL, relocated INTEGER, "
+            "PRIMARY KEY (_item, _commit)) WITHOUT ROWID"
+        )
+        conn.executemany("INSERT INTO pinned_location VALUES (?, ?, ?, ?, ?)", rows)
+        conn.commit()
+    finally:
+        conn.close()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--db", type=Path, default=DEFAULT_DB, help="Output SQLite file")
@@ -415,6 +478,7 @@ def main():
         enrich_source_times(args.db, repo, status_path)
         record_updates(args.db, repo, args.branch, status_path)
         record_probable_merges(args.db)
+        record_pinned_locations(args.db)
 
     print(f"Wrote {args.db}")
 

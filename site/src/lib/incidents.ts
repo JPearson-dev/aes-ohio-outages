@@ -1,6 +1,7 @@
 import type { FeatureCollection, Point } from 'geojson'
 import type { Database } from 'sql.js'
 import { hasAbsences } from './absences'
+import { hasPinnedLocations } from './pinnedLocations'
 
 // One incident as it stood at a given commit.
 export interface IncidentAt {
@@ -16,17 +17,18 @@ export interface IncidentAt {
 // docs/schema.md). "As they stood" means the item_version row with the greatest
 // _commit not after that commit - its most recent recorded snapshot as of
 // then, whether or not that commit itself introduced a new version row.
-// --full-versions (see docs/schema.md) is what makes every version row carry
-// lat/lng, so an incident that moved is drawn where it was at the time, not
-// where it ended up.
+//
+// Locations are the exception: AES shifts them on most updates, so they stay
+// where they were first reported until the incident is really relocated.
 //
 // This is the one definition of "what was active at commit C" - the size
 // distribution chart and the map both read through it, so they can't
 // disagree about which incidents existed at a moment.
 export function queryIncidentsAt(db: Database, commitId: number): IncidentAt[] {
+  const pinned = hasPinnedLocations(db)
   const result = db.exec(
     `
-    SELECT i.id, v.lat, v.lng, v.customers_affected
+    SELECT i.id, ${pinned ? 'p.lat, p.lng' : 'v.lat, v.lng'}, v.customers_affected
     FROM item i
     -- Looked up per active incident, using the index on _item, rather than by
     -- ranking every version in the db: this runs on each step of a scrub bar.
@@ -36,6 +38,13 @@ export function queryIncidentsAt(db: Database, commitId: number): IncidentAt[] {
       ORDER BY _commit DESC
       LIMIT 1
     )
+    ${
+      pinned
+        ? `JOIN pinned_location p ON p._item = i._id AND p._commit = (
+      SELECT max(_commit) FROM pinned_location WHERE _item = i._id AND _commit <= :commit
+    )`
+        : ''
+    }
     WHERE i._first_seen_commit <= :commit
       AND i._last_seen_commit >= :commit
       ${

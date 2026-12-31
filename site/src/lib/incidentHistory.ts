@@ -1,6 +1,7 @@
 import type { Database } from 'sql.js'
 import { hasAbsences } from './absences'
 import type { Moment } from './moments'
+import { hasPinnedLocations } from './pinnedLocations'
 
 // What AES reported about one incident from a given commit until the next
 // report.
@@ -10,10 +11,12 @@ export interface IncidentReport {
   // The feed's naive Eastern wall-clock times, e.g. "2026-09-05T09:26:00".
   outageTime: string | null
   estimateTime: string | null
-  // Approximate, and changes on most polls without the incident moving (see
-  // docs/schema.md), so not something to compare between reports.
+  // Approximate. Where to show it, without AES's routine shifts (see
+  // pinnedLocations).
   lat: number
   lng: number
+  // Whether AES really moved it here, rather than shifting it as usual.
+  relocated: boolean
 }
 
 export interface IncidentHistory {
@@ -33,11 +36,20 @@ export function queryIncidentHistory(db: Database, id: number): IncidentHistory 
   const item = db.exec('SELECT county, indicator, _first_seen_commit, _last_seen_commit FROM item WHERE id = :id', {
     ':id': id,
   })[0]
+  const pinned = hasPinnedLocations(db)
   const versions = db.exec(
     `
-    SELECT v._commit, v.customers_affected, v.outage_time, v.estimate_time, v.lat, v.lng
+    SELECT v._commit, v.customers_affected, v.outage_time, v.estimate_time,
+      ${pinned ? 'p.lat, p.lng, p.relocated AND p._commit = v._commit' : 'v.lat, v.lng, 0'}
     FROM item_version v
     JOIN item i ON i._id = v._item
+    ${
+      pinned
+        ? `JOIN pinned_location p ON p._item = v._item AND p._commit = (
+      SELECT max(_commit) FROM pinned_location WHERE _item = v._item AND _commit <= v._commit
+    )`
+        : ''
+    }
     WHERE i.id = :id
     ORDER BY v._commit
   `,
@@ -64,13 +76,14 @@ export function queryIncidentHistory(db: Database, id: number): IncidentHistory 
     firstCommit: firstCommit as number,
     lastCommit: lastCommit as number,
     absences: (absences?.values ?? []).map(([from, to]) => ({ from: from as number, to: to as number })),
-    reports: versions.values.map(([commitId, customers, outageTime, estimateTime, lat, lng]) => ({
+    reports: versions.values.map(([commitId, customers, outageTime, estimateTime, lat, lng, relocated]) => ({
       commitId: commitId as number,
       customersAffected: customers as number,
       outageTime: outageTime as string | null,
       estimateTime: estimateTime as string | null,
       lat: lat as number,
       lng: lng as number,
+      relocated: relocated === 1,
     })),
   }
 }
@@ -90,7 +103,8 @@ export function nearestReport(history: IncidentHistory, commitId: number): Incid
   return reports.findLast((report) => report.commitId <= commitId) ?? reports[0]
 }
 
-// Just the reports where something other than the location changed.
+// Just the reports where something changed, not counting routine shifts in
+// location.
 export function meaningfulReports(reports: IncidentReport[]): IncidentReport[] {
   return reports.filter((report, i) => {
     const previous = reports[i - 1]
@@ -98,7 +112,8 @@ export function meaningfulReports(reports: IncidentReport[]): IncidentReport[] {
       !previous ||
       report.customersAffected !== previous.customersAffected ||
       report.outageTime !== previous.outageTime ||
-      report.estimateTime !== previous.estimateTime
+      report.estimateTime !== previous.estimateTime ||
+      report.relocated
     )
   })
 }
@@ -111,8 +126,8 @@ export interface IncidentChange {
   returned: boolean
 }
 
-// What changed and when, in order, other than its location: new values, and
-// leaving the list or coming back. Doesn't include leaving for good.
+// What changed and when, in order: new values, and leaving the list or coming
+// back. Doesn't include leaving for good.
 export function incidentChanges(history: IncidentHistory): IncidentChange[] {
   const changes = new Map<number, IncidentChange>()
   for (const report of meaningfulReports(history.reports)) {

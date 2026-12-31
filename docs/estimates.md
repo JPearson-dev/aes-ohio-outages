@@ -62,7 +62,7 @@ For the 4,245 normal incidents with a first estimate and a known end:
 
 * **78% ended before it**, typically 77 minutes before.
 * **How far away the estimate was had almost no relationship with how long the incident lasted** (rank correlation 0.04, where 0 is none and 1 is perfect).
-* **Guessing the same time for every incident does better.** Always guessing 67 minutes more is off by 45 minutes in the typical case. The estimate is off by 92.
+* **Guessing the same time for every incident does better.** This counts each incident once, at the update where it first got an estimate. Always guessing that it would end 67 minutes after that update (the median) is typically off by 45 minutes, and by 81 on average. AES's first estimate is typically off by 92, and by 119 on average.
 * **Incidents don't end more often as the estimate gets closer.** About 13-15% leave by the next update, whether there are 3 hours left, 15 minutes, or it has already expired.
 
 | Group | Ended before first estimate |

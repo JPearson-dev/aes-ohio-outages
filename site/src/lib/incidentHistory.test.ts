@@ -155,3 +155,19 @@ describe('an incident that left the list and came back', () => {
     expect(incidentChanges(history).map((c) => c.commitId)).toEqual([2, 4, 6])
   })
 })
+
+describe('an incident with pinned locations', () => {
+  it('only moves, and only lists a move, when it was really relocated', () => {
+    db.run('CREATE TABLE pinned_location (_item INTEGER, _commit INTEGER, lat REAL, lng REAL, relocated INTEGER)')
+    db.run('INSERT INTO pinned_location VALUES (1, 2, 39.1, -84.2, 0), (1, 3, 39.2, -84.2, 1), (2, 1, 39.9, -84.2, 0)')
+    const pinned = queryIncidentHistory(db, 100)!
+    db.run('DROP TABLE pinned_location')
+    expect(pinned.reports.map(({ commitId, lat, relocated }) => [commitId, lat, relocated])).toEqual([
+      [2, 39.1, false],
+      [3, 39.2, true],
+      [4, 39.2, false],
+      [6, 39.2, false],
+    ])
+    expect(incidentChanges(pinned).map((change) => change.commitId)).toEqual([2, 3, 4, 6])
+  })
+})

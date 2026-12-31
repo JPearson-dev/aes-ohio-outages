@@ -48,6 +48,16 @@ function makeDb(): Database {
 }
 
 describe('queryIncidentsAt', () => {
+  it('keeps an incident where it is pinned, if the db says where', () => {
+    const db = makeDb()
+    db.run('CREATE TABLE pinned_location (_item INTEGER, _commit INTEGER, lat REAL, lng REAL, relocated INTEGER)')
+    db.run('INSERT INTO pinned_location VALUES (1, 1, 39.75, -84.19, 0), (1, 5, 39.9, -84.3, 1), (3, 4, 40.1, -84.5, 0)')
+    const at = (commit: number) => queryIncidentsAt(db, commit).find(({ id }) => id === 100)
+    // Reported at 39.76 from commit 4, but that's a routine shift.
+    expect(at(4)).toEqual({ id: 100, lat: 39.75, lng: -84.19, customersAffected: 40 })
+    expect(at(5)).toMatchObject({ lat: 39.9, lng: -84.3 })
+  })
+
   it('returns only incidents active at the commit', () => {
     const db = makeDb()
     expect(queryIncidentsAt(db, 1).map((i) => i.id)).toEqual([100])

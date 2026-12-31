@@ -44,7 +44,7 @@
 * [x] Clicking an incident on the map for its history
   * This might be panel that opens from the side and goes over the main page content.
   * History includes size, location, expected completion time, etc. Some of this might belong in a table, but location would be better shown on a map. This might include a minimap with a scrubbar, possibly with autoplay available or on by default.
-  * Added as a side panel. Its scrub bar moves the main map and charts instead of a minimap. No location history or autoplay: positions shift on most polls without the incident moving (see [schema.md](schema.md)), so it would animate noise.
+  * Added as a side panel. Its scrub bar moves the main map and charts instead of a minimap. No location history or autoplay: incidents almost never really move (see [schema.md](schema.md)). The table says when one does.
 * [x] Top-level values should include things like current (either hide or show zero if resolved) and peak impacted customers, actual or current expected resolution time, etc. Impacted customers over time may be a sparkline or minichart somewhere.
   * Included: customers now (hidden once it's gone), peak, start, how long it lasted, latest estimate, and when it left the list, plus a chart of customers over time.
   * [ ] Say how much to trust "Expected back"? It doesn't predict when an incident ends (see [estimates.md](estimates.md)).
@@ -114,4 +114,4 @@
 * Real-time parity with the official dashboard. Implementing this feature could count as creating a substitute for the official dashboard. This project is focused on understanding historical facts. While data refresh is handy, any such feature should be focused on ease of use and historical context, not attempting to provide the most up-to-date data possible.
 * Deanonymization of incident location
   * We could remove the current bad and changing anonymization, then add a better per-incident, once-per-incident, in-any-direction shift.
-  * Or keep each incident at its first reported spot, which stops the wandering without deanonymizing anything (see quirk #9 in [schema.md](schema.md)).
+  * Done instead: each incident stays at its first reported spot unless it's really relocated, which stops the wandering without deanonymizing anything (see quirk #9 in [schema.md](schema.md)).

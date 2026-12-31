@@ -3,8 +3,8 @@
  * customers over time with a scrub bar, and a table of what changed.
  *
  * The scrub bar moves the page's shared selected moment, so the map and the
- * other charts follow along. There's no map here: reported locations are
- * approximate and shift from poll to poll, so there's no path to show.
+ * other charts follow along. There's no map here: incidents almost never really
+ * move, so there's no path to show. The table says when one did.
  */
 import { Fragment, useMemo, type KeyboardEvent } from 'react'
 import { PLAUSIBLE_INCIDENT_BOUNDS } from '../config'
@@ -242,6 +242,7 @@ function IncidentDetails({
                     </td>
                     <td>
                       {changed.estimateTime ? formatChartMs(naiveMs(changed.estimateTime)) : '–'}
+                      {changed.relocated && <span className={styles.note}>Location changed</span>}
                       {startRevised && changed.outageTime && (
                         <span className={styles.note}>
                           Start changed to {formatChartMs(naiveMs(changed.outageTime))}

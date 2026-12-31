@@ -197,7 +197,7 @@ const MAP_INFO = [
     label: 'Green',
     text: "off AES Ohio's list within 30 minutes, or a bit longer while playing. Usually means power is back.",
   },
-  { label: 'Locations', text: 'approximate. AES Ohio shifts them, so they can wander up to 2,300 feet between updates.' },
+  { label: 'Locations', text: 'approximate. AES Ohio shifts them by a different amount each update. We keep each one where it was first reported unless it really moves.' },
   { label: 'Outline', text: "AES Ohio's certified service territory." },
   {
     label: 'Customer count',
