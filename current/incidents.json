@@ -1,8 +1,8 @@
 [
   {
     "id": 1828190,
-    "lat": 40.32126095,
-    "lng": -83.9024082449181,
+    "lat": 40.32091385,
+    "lng": -83.9028722113696,
     "customers_affected": 2,
     "county": "LOGAN",
     "indicator": "D",
@@ -11,8 +11,8 @@
   },
   {
     "id": 1828192,
-    "lat": 39.56809447,
-    "lng": -83.833310783285,
+    "lat": 39.56774737,
+    "lng": -83.8337692786705,
     "customers_affected": 1,
     "county": "CLINTON",
     "indicator": "D",
@@ -21,8 +21,8 @@
   },
   {
     "id": 1828195,
-    "lat": 40.30655487,
-    "lng": -84.0177730214396,
+    "lat": 40.30620777,
+    "lng": -84.018236878996,
     "customers_affected": 11,
     "county": "SHELBY",
     "indicator": "D",
@@ -31,12 +31,32 @@
   },
   {
     "id": 1828198,
-    "lat": 40.37314946,
-    "lng": -83.7581021303792,
+    "lat": 40.37280236,
+    "lng": -83.7585664817214,
     "customers_affected": 1,
     "county": "LOGAN",
     "indicator": "D",
     "outage_time": "2026-12-31T12:55:00",
+    "estimate_time": "2026-12-31T15:00:00"
+  },
+  {
+    "id": 1828201,
+    "lat": 39.84064391,
+    "lng": -84.1212267898981,
+    "customers_affected": 4,
+    "county": "MONTGOMERY",
+    "indicator": "D",
+    "outage_time": "2026-12-31T13:03:00",
+    "estimate_time": "2026-12-31T15:00:00"
+  },
+  {
+    "id": 1828202,
+    "lat": 39.70779042,
+    "lng": -84.0858749288372,
+    "customers_affected": 1,
+    "county": "GREENE",
+    "indicator": "D",
+    "outage_time": "2026-12-31T13:06:00",
     "estimate_time": "2026-12-31T15:00:00"
   }
 ]
