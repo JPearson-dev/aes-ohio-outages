@@ -1,35 +1,46 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>40.31928515</LAT>
-    <LNG>-83.9050492847187</LNG>
+    <LAT>39.75418463</LAT>
+    <LNG>-84.0492625475157</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1828214</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>GREENE</COUNTY>
+    <total>15</total>
+    <OutageTime>12/31/2026 03:43 PM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>40.32118975</LAT>
+    <LNG>-83.9025034175235</LNG>
     <TOTALCUSTS>2</TOTALCUSTS>
     <INCIDENTID>1828190</INCIDENTID>
     <IND>D</IND>
     <COUNTY>LOGAN</COUNTY>
-    <total>14</total>
+    <total>15</total>
     <OutageTime>12/31/2026 12:08 PM</OutageTime>
     <EstimateTime>12/31/2026 04:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.65448461</LAT>
-    <LNG>-84.3905868612249</LNG>
+    <LAT>39.65638921</LAT>
+    <LNG>-84.3880675531578</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1828213</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>14</total>
+    <total>15</total>
     <OutageTime>12/31/2026 03:05 PM</OutageTime>
     <EstimateTime>12/31/2026 05:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>40.30457907</LAT>
-    <LNG>-84.0204134413766</LNG>
+    <LAT>40.30648367</LAT>
+    <LNG>-84.0178681717076</LNG>
     <TOTALCUSTS>11</TOTALCUSTS>
     <INCIDENTID>1828195</INCIDENTID>
     <IND>D</IND>
     <COUNTY>SHELBY</COUNTY>
-    <total>14</total>
+    <total>15</total>
     <OutageTime>12/31/2026 12:27 PM</OutageTime>
     <EstimateTime>12/31/2026 03:00 PM</EstimateTime>
   </Markers>
@@ -71,7 +82,7 @@
   </Counties>
   <Counties>
     <County>GREENE</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>HARDIN</County>
@@ -132,7 +143,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>14</TotalOut>
-    <Outageat>12/31/2026 3:35:32 PM</Outageat>
+    <TotalOut>15</TotalOut>
+    <Outageat>12/31/2026 3:50:32 PM</Outageat>
   </Message>
 </Incidents>
