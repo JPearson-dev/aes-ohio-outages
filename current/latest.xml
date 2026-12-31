@@ -1,59 +1,59 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.26763144</LAT>
-    <LNG>-83.7703800071568</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1828176</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>CLINTON</COUNTY>
-    <total>231</total>
-    <OutageTime>12/31/2026 10:43 AM</OutageTime>
-    <EstimateTime>null</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>40.05257163</LAT>
-    <LNG>-84.1838712504412</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1828177</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MIAMI</COUNTY>
-    <total>231</total>
-    <OutageTime>12/31/2026 10:45 AM</OutageTime>
-    <EstimateTime>null</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>40.05248148</LAT>
-    <LNG>-84.1839416543481</LNG>
-    <TOTALCUSTS>2</TOTALCUSTS>
-    <INCIDENTID>1828175</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MIAMI</COUNTY>
-    <total>231</total>
-    <OutageTime>12/31/2026 10:43 AM</OutageTime>
-    <EstimateTime>null</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>40.0521612</LAT>
-    <LNG>-84.1838584992822</LNG>
+    <LAT>40.0490551</LAT>
+    <LNG>-84.1879926016342</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1828173</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MIAMI</COUNTY>
-    <total>231</total>
+    <total>456</total>
     <OutageTime>12/31/2026 10:40 AM</OutageTime>
-    <EstimateTime>null</EstimateTime>
+    <EstimateTime>12/31/2026 01:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>40.0524724</LAT>
-    <LNG>-84.183026596756</LNG>
+    <LAT>40.0493663</LAT>
+    <LNG>-84.1871607194482</LNG>
+    <TOTALCUSTS>226</TOTALCUSTS>
+    <INCIDENTID>300072</INCIDENTID>
+    <IND>T</IND>
+    <COUNTY>MIAMI</COUNTY>
+    <total>456</total>
+    <OutageTime>12/31/2026 10:33 AM</OutageTime>
+    <EstimateTime>12/31/2026 01:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>40.04946553</LAT>
+    <LNG>-84.1880053796192</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1828177</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MIAMI</COUNTY>
+    <total>456</total>
+    <OutageTime>12/31/2026 10:45 AM</OutageTime>
+    <EstimateTime>12/31/2026 01:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>40.04937538</LAT>
+    <LNG>-84.1880757776338</LNG>
+    <TOTALCUSTS>2</TOTALCUSTS>
+    <INCIDENTID>1828175</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MIAMI</COUNTY>
+    <total>456</total>
+    <OutageTime>12/31/2026 10:43 AM</OutageTime>
+    <EstimateTime>12/31/2026 01:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>40.0493663</LAT>
+    <LNG>-84.1871607194482</LNG>
     <TOTALCUSTS>226</TOTALCUSTS>
     <INCIDENTID>1828174</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MIAMI</COUNTY>
-    <total>231</total>
+    <total>456</total>
     <OutageTime>12/31/2026 10:33 AM</OutageTime>
-    <EstimateTime>null</EstimateTime>
+    <EstimateTime>12/31/2026 12:00 PM</EstimateTime>
   </Markers>
   <Counties>
     <County>AUGLAIZE</County>
@@ -77,7 +77,7 @@
   </Counties>
   <Counties>
     <County>CLINTON</County>
-    <TotOut>1</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>DARKE</County>
@@ -117,7 +117,7 @@
   </Counties>
   <Counties>
     <County>MIAMI</County>
-    <TotOut>230</TotOut>
+    <TotOut>456</TotOut>
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
@@ -154,7 +154,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>231</TotalOut>
-    <Outageat>12/31/2026 10:50:32 AM</Outageat>
+    <TotalOut>456</TotalOut>
+    <Outageat>12/31/2026 11:05:33 AM</Outageat>
   </Message>
 </Incidents>
