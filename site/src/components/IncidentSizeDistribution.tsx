@@ -228,11 +228,15 @@ export function IncidentSizeDistribution({ dbState, moment }: IncidentSizeDistri
     <div className={styles.wrap}>
       <div className={styles.heading}>
         <h2>Incident Size Distribution</h2>
-        <DistributionSettings options={options} onChange={setOptions} />
+        <div className={styles.controls}>
+          <DistributionSettings options={options} onChange={setOptions} />
+          <div className={styles.info}>
+            <InfoTooltip text="How many incidents of each size there were at the selected time. Updates come from the history database, which is rebuilt about daily, so the latest one can lag the heartbeat chart." />
+          </div>
+        </div>
       </div>
 
       <div className={styles.chartWrap}>
-        <InfoTooltip text="How many incidents of each size there were at the selected time. Updates come from the history database, which is rebuilt about daily, so the latest one can lag the heartbeat chart." />
         {options.aggregation === 'bucketed' ? (
           <BarDistribution buckets={buckets} metric={options.metric} />
         ) : (

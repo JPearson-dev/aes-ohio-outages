@@ -4,19 +4,25 @@
 
 .heading {
   position: relative;
-  margin: 0 0 16px;
+  margin: 0 0 12px;
+}
+
+/* The info button, centered on the title. */
+.heading > div {
+  top: 10px;
 }
 
 .heading h2 {
   margin: 0;
 }
 
-/* Always tall enough for both lines of the summary, which sits at the bottom:
-   the note coming and going moves the line above it, never the map. */
+/* The summary sits at the bottom. Its second line, a note that's rarely there,
+   pushes the first up into the margin under the title, so the map never moves
+   and no space is set aside for it. */
 .summaryRow {
   display: flex;
   align-items: flex-end;
-  height: 46px;
+  height: 28px;
   margin-bottom: 8px;
   justify-content: space-between;
   gap: 12px;
@@ -156,7 +162,7 @@
     padding-right: 24px;
   }
 
-  .heading > span {
+  .heading > div {
     top: 18px;
   }
 

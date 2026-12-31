@@ -10,7 +10,7 @@ declare module 'chart.js' {
   }
 }
 
-const MARKER_COLOR = '#CC79A7'
+export const MOMENT_MARKER_COLOR = '#CC79A7'
 
 // Draws a vertical line at options.plugins.momentMarker.at - the selected
 // moment, as an x value on a time scale (see Moment.chartMs).
@@ -22,7 +22,7 @@ export const momentMarker: Plugin<'line', MomentMarkerOptions> = {
     const x = scales.x.getPixelForValue(options.at)
     if (x < chartArea.left || x > chartArea.right) return
     ctx.save()
-    ctx.strokeStyle = MARKER_COLOR
+    ctx.strokeStyle = MOMENT_MARKER_COLOR
     ctx.lineWidth = 2
     ctx.beginPath()
     ctx.moveTo(x, chartArea.top)

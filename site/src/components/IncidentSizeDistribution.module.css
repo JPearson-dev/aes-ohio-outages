@@ -14,10 +14,23 @@
   margin: 0;
 }
 
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* InfoTooltip is positioned in the corner of its container. */
+.info {
+  position: relative;
+  width: 16px;
+  height: 16px;
+}
+
 .chartWrap {
   position: relative;
-  height: 340px;
-  padding: 16px 0;
+  height: 324px;
+  padding: 0 0 16px;
 }
 
 .status {

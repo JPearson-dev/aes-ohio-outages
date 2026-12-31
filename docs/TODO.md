@@ -4,6 +4,7 @@
 
 ### Map
 * [ ] Support copying & pasting a time? browsers don't generally allow that in their date and time fields.
+* [ ] "Zoom to incidents" button could be styled to better indicate whether it would do anything when clicked (ie disabled). It could also receive a modest highlight such as color or *maybe* (or maybe not) a subtle glow of color moving around its border.
 
 ### Incidents
 

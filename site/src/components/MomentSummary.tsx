@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 import { queryIncidentsAt } from '../lib/incidents'
+import { MOMENT_MARKER_COLOR } from '../lib/momentMarker'
 import { formatMoment, type Moment } from '../lib/moments'
 import type { HistoryDbState } from '../lib/useHistoryDb'
 import styles from './MomentSummary.module.css'
@@ -31,6 +32,8 @@ export function MomentSummary({ dbState, moment, isLatest, exploreHref }: Moment
   return (
     <div className={styles.summary}>
       <p aria-live="polite">
+        {/* Matches the line that marks this time on the charts. */}
+        <span className={styles.marker} style={{ background: MOMENT_MARKER_COLOR }} aria-hidden="true" />
         <strong>
           {isLatest && 'Latest: '}
           {formatMoment(moment)}
