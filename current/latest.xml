@@ -1,48 +1,37 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.75418463</LAT>
-    <LNG>-84.0492625475157</LNG>
+    <LAT>39.75456733</LAT>
+    <LNG>-84.0487555579007</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1828214</INCIDENTID>
     <IND>D</IND>
     <COUNTY>GREENE</COUNTY>
-    <total>15</total>
+    <total>4</total>
     <OutageTime>12/31/2026 03:43 PM</OutageTime>
-    <EstimateTime>null</EstimateTime>
+    <EstimateTime>12/31/2026 06:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>40.32118975</LAT>
-    <LNG>-83.9025034175235</LNG>
+    <LAT>40.32157245</LAT>
+    <LNG>-83.9019918647694</LNG>
     <TOTALCUSTS>2</TOTALCUSTS>
     <INCIDENTID>1828190</INCIDENTID>
     <IND>D</IND>
     <COUNTY>LOGAN</COUNTY>
-    <total>15</total>
+    <total>4</total>
     <OutageTime>12/31/2026 12:08 PM</OutageTime>
-    <EstimateTime>12/31/2026 04:00 PM</EstimateTime>
+    <EstimateTime>12/31/2026 08:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.65638921</LAT>
-    <LNG>-84.3880675531578</LNG>
+    <LAT>39.65677191</LAT>
+    <LNG>-84.3875613370508</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1828213</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>15</total>
+    <total>4</total>
     <OutageTime>12/31/2026 03:05 PM</OutageTime>
     <EstimateTime>12/31/2026 05:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>40.30648367</LAT>
-    <LNG>-84.0178681717076</LNG>
-    <TOTALCUSTS>11</TOTALCUSTS>
-    <INCIDENTID>1828195</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>SHELBY</COUNTY>
-    <total>15</total>
-    <OutageTime>12/31/2026 12:27 PM</OutageTime>
-    <EstimateTime>12/31/2026 03:00 PM</EstimateTime>
   </Markers>
   <Counties>
     <County>AUGLAIZE</County>
@@ -126,7 +115,7 @@
   </Counties>
   <Counties>
     <County>SHELBY</County>
-    <TotOut>11</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>UNION</County>
@@ -143,7 +132,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>15</TotalOut>
-    <Outageat>12/31/2026 3:50:32 PM</Outageat>
+    <TotalOut>4</TotalOut>
+    <Outageat>12/31/2026 4:05:32 PM</Outageat>
   </Message>
 </Incidents>
