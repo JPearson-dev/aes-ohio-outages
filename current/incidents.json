@@ -1,8 +1,8 @@
 [
   {
     "id": 300072,
-    "lat": 40.0491972,
-    "lng": -84.1873857862996,
+    "lat": 40.0506924,
+    "lng": -84.185395721508,
     "customers_affected": 226,
     "county": "MIAMI",
     "indicator": "T",
@@ -10,53 +10,43 @@
     "estimate_time": "2026-12-31T13:00:00"
   },
   {
-    "id": 1828173,
-    "lat": 40.048886,
-    "lng": -84.1882176673784,
-    "customers_affected": 1,
-    "county": "MIAMI",
+    "id": 1828143,
+    "lat": 39.8739589,
+    "lng": -84.1310556648565,
+    "customers_affected": 4,
+    "county": "MONTGOMERY",
     "indicator": "D",
-    "outage_time": "2026-12-31T10:40:00",
-    "estimate_time": "2026-12-31T13:00:00"
-  },
-  {
-    "id": 1828174,
-    "lat": 40.0491972,
-    "lng": -84.1873857862996,
-    "customers_affected": 226,
-    "county": "MIAMI",
-    "indicator": "D",
-    "outage_time": "2026-12-31T10:33:00",
-    "estimate_time": "2026-12-31T12:00:00"
-  },
-  {
-    "id": 1828175,
-    "lat": 40.04920628,
-    "lng": -84.1883008445175,
-    "customers_affected": 2,
-    "county": "MIAMI",
-    "indicator": "D",
-    "outage_time": "2026-12-31T10:43:00",
-    "estimate_time": "2026-12-31T13:00:00"
-  },
-  {
-    "id": 1828177,
-    "lat": 40.04929643,
-    "lng": -84.1882304468237,
-    "customers_affected": 1,
-    "county": "MIAMI",
-    "indicator": "D",
-    "outage_time": "2026-12-31T10:45:00",
+    "outage_time": "2026-12-31T11:08:00",
     "estimate_time": "2026-12-31T13:00:00"
   },
   {
     "id": 1828178,
-    "lat": 39.87569349,
-    "lng": -84.1221608564248,
+    "lat": 39.87718869,
+    "lng": -84.1201762260043,
     "customers_affected": 4,
     "county": "MONTGOMERY",
     "indicator": "D",
     "outage_time": "2026-12-31T11:03:00",
     "estimate_time": "2026-12-31T13:00:00"
+  },
+  {
+    "id": 1828183,
+    "lat": 40.12775592,
+    "lng": -84.3590635963095,
+    "customers_affected": 1,
+    "county": "MIAMI",
+    "indicator": "D",
+    "outage_time": "2026-12-31T11:19:00",
+    "estimate_time": "2026-12-31T13:00:00"
+  },
+  {
+    "id": 1828184,
+    "lat": 39.8726224,
+    "lng": -84.1338360864226,
+    "customers_affected": 2,
+    "county": null,
+    "indicator": "D",
+    "outage_time": "2026-12-31T06:32:00",
+    "estimate_time": "2026-12-31T14:00:00"
   }
 ]
