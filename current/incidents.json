@@ -1,28 +1,8 @@
 [
   {
-    "id": 1828178,
-    "lat": 39.87767819,
-    "lng": -84.1195264958071,
-    "customers_affected": 4,
-    "county": "MONTGOMERY",
-    "indicator": "D",
-    "outage_time": "2026-12-31T11:03:00",
-    "estimate_time": "2026-12-31T13:00:00"
-  },
-  {
-    "id": 1828185,
-    "lat": 40.05686586,
-    "lng": -84.2019625390286,
-    "customers_affected": 1,
-    "county": "MIAMI",
-    "indicator": "D",
-    "outage_time": "2026-12-31T11:30:00",
-    "estimate_time": "2026-12-31T14:00:00"
-  },
-  {
     "id": 1828190,
-    "lat": 40.32133215,
-    "lng": -83.9023130723127,
+    "lat": 40.32126095,
+    "lng": -83.9024082449181,
     "customers_affected": 2,
     "county": "LOGAN",
     "indicator": "D",
@@ -31,8 +11,8 @@
   },
   {
     "id": 1828192,
-    "lat": 39.56816567,
-    "lng": -83.8332167329496,
+    "lat": 39.56809447,
+    "lng": -83.833310783285,
     "customers_affected": 1,
     "county": "CLINTON",
     "indicator": "D",
@@ -41,12 +21,22 @@
   },
   {
     "id": 1828195,
-    "lat": 40.30662607,
-    "lng": -84.0176778711716,
+    "lat": 40.30655487,
+    "lng": -84.0177730214396,
     "customers_affected": 11,
     "county": "SHELBY",
     "indicator": "D",
     "outage_time": "2026-12-31T12:27:00",
+    "estimate_time": "2026-12-31T15:00:00"
+  },
+  {
+    "id": 1828198,
+    "lat": 40.37314946,
+    "lng": -83.7581021303792,
+    "customers_affected": 1,
+    "county": "LOGAN",
+    "indicator": "D",
+    "outage_time": "2026-12-31T12:55:00",
     "estimate_time": "2026-12-31T15:00:00"
   }
 ]

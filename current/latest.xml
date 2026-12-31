@@ -1,57 +1,46 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.56816567</LAT>
-    <LNG>-83.8332167329496</LNG>
+    <LAT>39.56809447</LAT>
+    <LNG>-83.833310783285</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1828192</INCIDENTID>
     <IND>D</IND>
     <COUNTY>CLINTON</COUNTY>
-    <total>19</total>
+    <total>15</total>
     <OutageTime>12/31/2026 12:14 PM</OutageTime>
     <EstimateTime>12/31/2026 03:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>40.32133215</LAT>
-    <LNG>-83.9023130723127</LNG>
+    <LAT>40.37314946</LAT>
+    <LNG>-83.7581021303792</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1828198</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>LOGAN</COUNTY>
+    <total>15</total>
+    <OutageTime>12/31/2026 12:55 PM</OutageTime>
+    <EstimateTime>12/31/2026 03:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>40.32126095</LAT>
+    <LNG>-83.9024082449181</LNG>
     <TOTALCUSTS>2</TOTALCUSTS>
     <INCIDENTID>1828190</INCIDENTID>
     <IND>D</IND>
     <COUNTY>LOGAN</COUNTY>
-    <total>19</total>
+    <total>15</total>
     <OutageTime>12/31/2026 12:08 PM</OutageTime>
     <EstimateTime>12/31/2026 02:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>40.05686586</LAT>
-    <LNG>-84.2019625390286</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1828185</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MIAMI</COUNTY>
-    <total>19</total>
-    <OutageTime>12/31/2026 11:30 AM</OutageTime>
-    <EstimateTime>12/31/2026 02:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.87767819</LAT>
-    <LNG>-84.1195264958071</LNG>
-    <TOTALCUSTS>4</TOTALCUSTS>
-    <INCIDENTID>1828178</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MONTGOMERY</COUNTY>
-    <total>19</total>
-    <OutageTime>12/31/2026 11:03 AM</OutageTime>
-    <EstimateTime>12/31/2026 01:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>40.30662607</LAT>
-    <LNG>-84.0176778711716</LNG>
+    <LAT>40.30655487</LAT>
+    <LNG>-84.0177730214396</LNG>
     <TOTALCUSTS>11</TOTALCUSTS>
     <INCIDENTID>1828195</INCIDENTID>
     <IND>D</IND>
     <COUNTY>SHELBY</COUNTY>
-    <total>19</total>
+    <total>15</total>
     <OutageTime>12/31/2026 12:27 PM</OutageTime>
     <EstimateTime>12/31/2026 03:00 PM</EstimateTime>
   </Markers>
@@ -105,7 +94,7 @@
   </Counties>
   <Counties>
     <County>LOGAN</County>
-    <TotOut>2</TotOut>
+    <TotOut>3</TotOut>
   </Counties>
   <Counties>
     <County>MADISON</County>
@@ -117,11 +106,11 @@
   </Counties>
   <Counties>
     <County>MIAMI</County>
-    <TotOut>1</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
-    <TotOut>4</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>PICKAWAY</County>
@@ -154,7 +143,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>19</TotalOut>
-    <Outageat>12/31/2026 12:50:33 PM</Outageat>
+    <TotalOut>15</TotalOut>
+    <Outageat>12/31/2026 1:05:32 PM</Outageat>
   </Message>
 </Incidents>
