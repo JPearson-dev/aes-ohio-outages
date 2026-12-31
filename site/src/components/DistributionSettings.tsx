@@ -98,7 +98,7 @@ export function DistributionSettings({ options, onChange }: DistributionSettings
             onChange={(aggregation) => onChange({ ...options, aggregation })}
           />
           <RadioGroup
-            label="X-Axis Scale"
+            label="X-axis scale"
             name="distribution-x-scale"
             value={options.xScale}
             choices={[
@@ -108,7 +108,7 @@ export function DistributionSettings({ options, onChange }: DistributionSettings
             onChange={(xScale) => onChange({ ...options, xScale })}
           />
           <RadioGroup
-            label="Measured Value"
+            label="Measured value"
             name="distribution-y-metric"
             value={options.metric}
             choices={[

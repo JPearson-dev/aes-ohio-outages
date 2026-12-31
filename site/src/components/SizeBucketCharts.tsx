@@ -144,7 +144,7 @@ export const SizeBucketCharts = memo(function SizeBucketCharts({ selectedMs, onS
   return (
     <div className={styles.wrap}>
       <div className={styles.heading}>
-        <h2>Incidents Grouped By Customers Affected</h2>
+        <h2>Incidents by Size</h2>
         <BreakpointsSettings breakpoints={breakpoints} onApply={applyBreakpoints} />
       </div>
 

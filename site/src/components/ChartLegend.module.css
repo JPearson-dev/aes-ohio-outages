@@ -1,19 +1,33 @@
 .legend {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-  list-style: none;
+  gap: 14px;
   margin: 0 0 8px;
+  font-size: 14px;
+}
+
+/* Matches OutageKey. As tall as an item, to line up with the first row. */
+.label {
+  color: color-mix(in srgb, var(--text) 75%, transparent);
+  font-size: 13px;
+  line-height: 25px;
+}
+
+.items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  list-style: none;
+  margin: 0;
   padding: 0;
 }
 
 .legendItem {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   gap: 6px;
   border: none;
   background: none;
-  padding: 0;
+  padding: 2px 0;
   font: inherit;
   color: var(--text);
   cursor: pointer;
@@ -30,6 +44,8 @@
 .swatch {
   width: 18px;
   height: 0;
+  /* Up from the baseline, to the middle of the letters. */
+  transform: translateY(-3px);
   border-top-width: 3px;
   border-top-style: solid;
 }

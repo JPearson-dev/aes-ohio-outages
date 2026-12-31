@@ -20,6 +20,7 @@ import { findOutages, type Outage } from '../lib/outages'
 import { toggleLegendItem } from '../lib/legend'
 import { ChartLegend, type ChartLegendItem } from './ChartLegend'
 import { InfoTooltip } from './InfoTooltip'
+import { OutageKey } from './OutageKey'
 import styles from './HeartbeatChart.module.css'
 
 ChartJS.register(TimeScale, LinearScale, PointElement, LineElement, Tooltip, Legend)
@@ -195,7 +196,8 @@ export function HeartbeatChart({ selectedMs, onSelect }: HeartbeatChartProps) {
     <div className={styles.chartWrap}>
       <InfoTooltip text="Shows roughly up-to-date data (expected staleness less than 20 min). Faint gray bands are times we have no data for. Customers affected is AES Ohio's own total, which leaves out incidents it gives no county for." />
 
-      <ChartLegend items={SERIES} hidden={hidden} onToggle={toggleSeries} />
+      <ChartLegend label="Lines" items={SERIES} hidden={hidden} onToggle={toggleSeries} />
+      {SHOW_OUTAGE_BANDS && <OutageKey />}
 
       <div className={styles.canvas}>
         <Line

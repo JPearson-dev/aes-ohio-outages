@@ -2,7 +2,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 2px 14px;
-  margin: 0;
+  margin: 0 0 8px;
   color: color-mix(in srgb, var(--text) 75%, transparent);
   font-size: 13px;
 }
@@ -14,7 +14,7 @@
   height: 12px;
   margin-right: 5px;
   border: 1px solid var(--border);
-  vertical-align: -1px;
+  vertical-align: -2px;
 }
 
 .key [data-band='major']::before {

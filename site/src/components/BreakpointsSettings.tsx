@@ -94,7 +94,7 @@ export function BreakpointsSettings({ breakpoints, onApply }: BreakpointsSetting
       {open && (
         <div className={styles.popover}>
           <label className={styles.label} htmlFor="group-size-breakpoints">
-            Group Size Breakpoints
+            Group size breakpoints
           </label>
           <input
             id="group-size-breakpoints"

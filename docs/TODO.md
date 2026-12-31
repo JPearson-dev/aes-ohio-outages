@@ -17,7 +17,7 @@
 
 ### Other
 
-* [ ] Incidents Grouped By Customers Affected chart: Add a zoom capability?
+* [ ] Incidents by Size chart: Add a zoom capability?
 * [ ] Incident-size distribution chart
   * [ ] Support selecting a time range?
     * What it would show: What rule would even be used for defining the size of incidents correctly? And they might duplicate customers affected if a new incident is a subset of an older, larger one.
