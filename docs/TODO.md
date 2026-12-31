@@ -5,6 +5,7 @@
 ### Map
 * [ ] Support copying & pasting a time? browsers don't generally allow that in their date and time fields.
 * [ ] "Zoom to incidents" button could be styled to better indicate whether it would do anything when clicked (ie disabled). It could also receive a modest highlight such as color or *maybe* (or maybe not) a subtle glow of color moving around its border.
+* [ ] The frame and constant motion ticks should align after a jump. The jump shouldn't go ahead of the continuous one.
 
 ### Incidents
 
@@ -26,6 +27,15 @@
 * [ ] Ability to apply regional and time filters to charts and queries. Settings should be reusable as components across different charts or able to control multiple charts.
 * [ ] Explore adding additional charts, views, or modes. See [feature-discovery](/docs/feature-discovery/prompt.md)
 * [ ] Visually polish the charts?
+* [ ] Do anything special if an outage appears to be currently ongoing?
+* [ ] Place caveats and limitations about the data on the front page.
+  * Maybe more prominently list AES as the data source
+  * Mention that many smaller incidents are believed to be handled between our 15 minute snapshots.
+  * That we don't know what a "customer" is exactly. A meter? Someone who gets billed? Etc.
+* Exploratory topics
+  * Can we show historical messages? Are they useful or not so much?
+  * Do event start times and their inclusion in the 15 minute frames show increased lag at some times, such as during storms?
+  * Do any events appear to be actually outside the boundaries of the service area? (Being careful about anonymization.) Maybe this is the kind of thing that might belong in an audit page for data properties? Probably put it in the footer, not the top of the screen.
 
 ## Low Priority
 
@@ -73,6 +83,7 @@
 
 ### Misc
 
+* [ ] Can we make estimates that we think are better?
 * [ ] Consider using other datasette features, such as SpatiaLite for SQLite and [geospatial plugins](https://datasette.io/for/geospatial)
 
 ### Additional Data Sources
