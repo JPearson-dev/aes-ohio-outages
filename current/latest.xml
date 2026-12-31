@@ -1,24 +1,13 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>40.10734813</LAT>
-    <LNG>-83.7377414926149</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1828106</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>CHAMPAIGN</COUNTY>
-    <total>1604</total>
-    <OutageTime>12/30/2026 10:38 PM</OutageTime>
-    <EstimateTime>12/31/2026 04:00 AM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.6473887486272</LAT>
-    <LNG>-84.1359329937627</LNG>
+    <LAT>39.6499252486272</LAT>
+    <LNG>-84.1325782551986</LNG>
     <TOTALCUSTS>1603</TOTALCUSTS>
     <INCIDENTID>300071</INCIDENTID>
     <IND>T</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>1604</total>
+    <total>1603</total>
     <OutageTime>12/31/2026 03:31 AM</OutageTime>
     <EstimateTime>12/31/2026 05:00 AM</EstimateTime>
   </Markers>
@@ -36,7 +25,7 @@
   </Counties>
   <Counties>
     <County>CHAMPAIGN</County>
-    <TotOut>1</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>CLARK</County>
@@ -121,7 +110,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>1604</TotalOut>
-    <Outageat>12/31/2026 4:05:32 AM</Outageat>
+    <TotalOut>1603</TotalOut>
+    <Outageat>12/31/2026 4:20:32 AM</Outageat>
   </Message>
 </Incidents>
