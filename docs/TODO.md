@@ -2,18 +2,6 @@
 
 ## Upcoming
 
-### Map
-* [ ] Support copying & pasting a time? browsers don't generally allow that in their date and time fields.
-
-### Incidents
-
-* Consider: In what ways can a specific event be accessed in the UI? Solely through the map or also elsewhere?
-  * Ability to search for an incident ID? Currently, a known ID can only be reached via a URL query param
-* [ ] Say how much to trust "Expected back"? It doesn't predict when an incident ends (see [estimates.md](estimates.md)).
-* [ ] Show the smaller `D` incidents that a `T` incident left behind when it ended? These splits can be found reliably so far, but only 10 `T` incidents have had any (see [incident-links.md](incident-links.md)).
-  * Splits of ordinary `D` incidents were checked too, and are too rare and uncertain to track.
-  * If attribution is confident enough, this might be included by default in the other features, like tables, graphs, headline numbers, etc. This feature could be disabled by a toggle to limit to strictly just the one incident ID.
-
 ### Other
 
 * [ ] Incidents by Size chart: Add a zoom capability?
@@ -90,6 +78,15 @@
 * [ ] Consider using other datasette features, such as SpatiaLite for SQLite and [geospatial plugins](https://datasette.io/for/geospatial)
 * [ ] Better label possible gaps, like short outages? These would impact total customer hours during outages, but might not be significant. Still, avoiding the projection of overconfidence would be good. We also don't know exactly when power was restored.
 * [ ] If we have extra reports, such as UMessage lists (if they start being used), feed ingestion health, or similar, they could live behind an "extra analysis/reports" link in the footer, or just be directly listed there.
+
+### Incidents
+
+* Consider: In what ways can a specific event be accessed in the UI? Solely through the map or also elsewhere?
+  * A known ID can be entered from the time bar. To find an unknown one without the map: a sortable list of the incidents at the selected time?
+* [ ] Say how much to trust "Expected back"? It doesn't predict when an incident ends (see [estimates.md](estimates.md)).
+* [ ] Show the smaller `D` incidents that a `T` incident left behind when it ended? These splits can be found reliably so far, but only 10 `T` incidents have had any (see [incident-links.md](incident-links.md)).
+  * Splits of ordinary `D` incidents were checked too, and are too rare and uncertain to track.
+  * If attribution is confident enough, this might be included by default in the other features, like tables, graphs, headline numbers, etc. This feature could be disabled by a toggle to limit to strictly just the one incident ID.
 
 ### Additional Data Sources
 

@@ -297,12 +297,6 @@ export default function IncidentMap({
     const room = isSheet ? clicked.y : clicked.x
     if (pastPanel > 0 && pastPanel < room) map.panBy(isSheet ? [0, pastPanel] : [pastPanel, 0])
   }
-  useEffect(() => {
-    const clicked = justClicked.current
-    justClicked.current = null
-    if (clicked) uncover(clicked.map, clicked)
-  }, [openIncidentId])
-
   const openHistory = useMemo(
     () => (dbState.status === 'ready' && openIncidentId !== null ? queryIncidentHistory(dbState.db, openIncidentId) : null),
     [dbState, openIncidentId],
@@ -346,11 +340,43 @@ export default function IncidentMap({
     }
   }
 
+  // If an incident opened from somewhere else (its ID, or a link in the panel)
+  // is out of view or under the panel, move it to the middle of what's left.
+  const reveal = (map: MapLayerMouseEvent['target'], { lat, lng }: { lat: number; lng: number }) => {
+    if (!panel.current) return
+    // It may have just come back from the other tab.
+    map.resize()
+    const { left, top, width, height } = map.getContainer().getBoundingClientRect()
+    const { offsetWidth, offsetHeight } = panel.current
+    const isSheet = offsetWidth >= document.documentElement.clientWidth
+    const right = isSheet ? width : Math.min(width, document.documentElement.clientWidth - offsetWidth - left)
+    const bottom = isSheet ? Math.min(height, window.innerHeight - offsetHeight - top) : height
+    const { x, y } = map.project([lng, lat])
+    const inside = (at: number, size: number) => at >= PANEL_CLEARANCE_PX && at <= size - PANEL_CLEARANCE_PX
+    if (!inside(x, right) || !inside(y, bottom)) map.panBy([x - right / 2, y - bottom / 2])
+  }
+
   const incidents = useMemo(
     () => (dbState.status === 'ready' && moment ? queryIncidentsAt(dbState.db, moment.commitId) : []),
     [dbState, moment],
   )
   const { located, unlocated } = useMemo(() => partitionByLocation(incidents, PLAUSIBLE_INCIDENT_BOUNDS), [incidents])
+  // Not on every move of the incident or the time, just when opening one.
+  const lastOpenId = useRef(openIncidentId)
+  useEffect(() => {
+    if (openIncidentId === lastOpenId.current) return
+    lastOpenId.current = openIncidentId
+    const clicked = justClicked.current
+    justClicked.current = null
+    if (clicked) {
+      uncover(clicked.map, clicked)
+      return
+    }
+    // Null until the map has loaded, which fits the view to it anyway.
+    const map = mapRef.current?.getMap()
+    const open = absent ?? located.find((incident) => incident.id === openIncidentId)
+    if (map && open) reveal(map, open)
+  })
   // There's rarely more than one, so looking up each one's history is cheap.
   const unlocatedHistories = useMemo(
     () =>

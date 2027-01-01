@@ -11,8 +11,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-.controls,
-.jump {
+.controls {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -20,8 +19,29 @@
   gap: 6px 8px;
 }
 
-.jump {
+/* A row each for the time and the incident. The last column has room for the
+   longest result, so the fields hold still while one appears. */
+.goTo {
+  display: grid;
+  grid-template-columns: auto auto auto minmax(0, 26em);
+  justify-content: center;
+  align-items: center;
+  gap: 6px 8px;
   margin-top: 8px;
+}
+
+.goTo form {
+  display: contents;
+}
+
+.goTo label {
+  text-align: right;
+}
+
+.goTo input {
+  justify-self: start;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .bar button,
@@ -249,6 +269,32 @@
 
   .track {
     height: 38px;
+  }
+}
+
+/* Too narrow for the results to go beside the fields. */
+@media (max-width: 640px) {
+  .goTo {
+    grid-template-columns: auto auto auto;
+  }
+
+  .goTo [aria-live] {
+    grid-column: 1 / -1;
+    min-height: 1.5em;
+    text-align: center;
+  }
+
+  /* Just "Time" and "Incident", to leave room for a whole date. */
+  .extra {
+    display: none;
+  }
+
+  .goTo label::first-letter {
+    text-transform: uppercase;
+  }
+
+  .bar .goTo input {
+    padding: 2px 4px;
   }
 }
 

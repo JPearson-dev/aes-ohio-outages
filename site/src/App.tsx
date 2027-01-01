@@ -62,6 +62,10 @@ function App() {
     [moments, onSelectIndex],
   )
   const onOpenIncident = useCallback((id: number | null) => navigate({ incident: id }), [])
+  const onGoToIncident = useCallback(
+    (id: number, index: number) => navigate({ incident: id, time: timeFor(index) }),
+    [timeFor],
+  )
 
   const lastPage = useRef(page)
   useEffect(() => {
@@ -96,6 +100,7 @@ function App() {
           onChangeRange={onChangeRange}
           openIncidentId={incident}
           onOpenIncident={onOpenIncident}
+          onGoToIncident={onGoToIncident}
           shareHash={formatHash({ ...view, time: keys[selectedIndex] ?? time })}
         />
       )}

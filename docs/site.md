@@ -24,6 +24,13 @@ What's on screen is in the URL (`site/src/lib/viewState.ts`), e.g. `#/explore?t=
 * Changing the time or range replaces the current history entry, so scrubbing doesn't bury the back button. Changing page or incident adds one.
 * This is the app's only shared state so far, and small enough not to need Zustand yet.
 
+### Going to a time or incident
+
+Clicking the time in the time bar opens fields for both (`site/src/components/GoTo.tsx`). Each says what it found before going there.
+
+* **Pasting a time** works even though browsers mostly ignore pasting into date fields: they still tell the page about it, so we read the text ourselves (`site/src/lib/goTo.ts`). It takes times as the site shows them, ISO times, and links to the site. A time without a year gets the closest one. Copying from the field copies the whole time. Tested in Chrome only. Phones open a picker instead, which may leave no way to paste.
+* **An incident** opens at the selected time if it was listed then, or else at its first update, so it's on the map. Only whole IDs match, since part of one would mostly find unrelated incidents.
+
 ### Playing through time
 
 The time bar's play button moves the selected time through the bar's range in 30 seconds, whatever its length, starting from the cursor (`site/src/lib/usePlayback.ts`). It stops at the end, or when anything else changes the time or range. Incidents turn green up to 30 minutes (two updates) before they leave AES's list, playing or not. While playing it's at least a second's worth of playback, so they can be seen on long ranges too. It's known from later data, not predicted, so nothing is green at the latest time, or just before a hole in the data. Leaving the list usually means power is back, but an incident can also be merged into another, so the label doesn't say "restored".

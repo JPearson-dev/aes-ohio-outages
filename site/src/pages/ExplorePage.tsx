@@ -39,6 +39,8 @@ interface ExplorePageProps extends MomentSelection {
   onChangeRange: (range: TimeRange, index?: number) => void
   openIncidentId: number | null
   onOpenIncident: (id: number | null) => void
+  // Opens an incident and selects a moment together.
+  onGoToIncident: (id: number, index: number) => void
   // Link to exactly what's on screen.
   shareHash: string
 }
@@ -50,6 +52,7 @@ export function ExplorePage({
   onChangeRange,
   openIncidentId,
   onOpenIncident,
+  onGoToIncident,
   shareHash,
   ...selection
 }: ExplorePageProps) {
@@ -89,10 +92,15 @@ export function ExplorePage({
       </div>
       {range && extent && (
         <TimeBar
+          dbState={dbState}
           {...selection}
           range={range}
           extent={extent}
           onChangeRange={onChangeRange}
+          onGoToIncident={(id, index) => {
+            setTab('map')
+            onGoToIncident(id, index)
+          }}
           shareHash={shareHash}
           playing={playback.playing}
           onTogglePlay={playback.toggle}

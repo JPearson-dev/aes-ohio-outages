@@ -5,16 +5,17 @@
  * One bar that zooms, rather than a second one for picking the range: that one
  * would need to cover every year we have.
  */
-import { useMemo, useRef, useState, type FormEvent, type KeyboardEvent, type PointerEvent, type RefObject } from 'react'
+import { useMemo, useRef, useState, type KeyboardEvent, type PointerEvent, type RefObject } from 'react'
 import { SHOW_OUTAGE_BANDS } from '../config'
 import { findDataGaps } from '../lib/dataGaps'
-import { formatChartMs } from '../lib/incidentHistory'
-import { formatMinute, formatMoment, nearestMomentIndex, type Moment, type MomentSelection } from '../lib/moments'
+import { formatMoment, nearestMomentIndex, type Moment, type MomentSelection } from '../lib/moments'
 import { findOutages } from '../lib/outages'
 import { SPANS, clampRange, linePaths, peaksInRange, rangeAround, spanOf, timeTicks, type TimePoint, type TimeRange } from '../lib/timeRange'
 import { useHeartbeat } from '../lib/useHeartbeat'
+import type { HistoryDbState } from '../lib/useHistoryDb'
 import { useCompactLayout } from '../lib/useMediaQuery'
 import { CopyLinkButton } from './CopyLinkButton'
+import { GoTo } from './GoTo'
 import styles from './TimeBar.module.css'
 
 const NO_POINTS: TimePoint[] = []
@@ -44,11 +45,14 @@ function tickLabel(ms: number): string {
 }
 
 interface TimeBarProps extends MomentSelection {
+  dbState: HistoryDbState
   range: TimeRange
   // All the time there's data for.
   extent: TimeRange
   // Changes the range, and the selected moment along with it if given.
   onChangeRange: (range: TimeRange, index?: number) => void
+  // Opens an incident, at a moment it can be seen.
+  onGoToIncident: (id: number, index: number) => void
   // Link to exactly what's on screen.
   shareHash: string
   playing: boolean
@@ -58,12 +62,14 @@ interface TimeBarProps extends MomentSelection {
 }
 
 export function TimeBar({
+  dbState,
   moments,
   selectedIndex,
   onSelectIndex,
   range,
   extent,
   onChangeRange,
+  onGoToIncident,
   shareHash,
   playing,
   onTogglePlay,
@@ -163,7 +169,7 @@ export function TimeBar({
         <button
           type="button"
           className={styles.moment}
-          title={compact ? 'More time options' : 'Go to a date and time'}
+          title={compact ? 'More time options' : 'Go to a time or incident'}
           aria-expanded={jumping}
           aria-label={compact ? `${formatMoment(moment)}, more time options` : undefined}
           onClick={() => setJumping(!jumping)}
@@ -204,14 +210,13 @@ export function TimeBar({
         </div>
       )}
       {jumping && (
-        <JumpForm
+        <GoTo
+          dbState={dbState}
           moments={moments}
-          initialMs={moment.chartMs}
-          onJump={(index) => {
-            onSelectIndex(index)
-            setJumping(false)
-          }}
-          onCancel={() => setJumping(false)}
+          selectedIndex={selectedIndex}
+          onSelectIndex={onSelectIndex}
+          onGoToIncident={onGoToIncident}
+          onClose={() => setJumping(false)}
         />
       )}
 
@@ -291,49 +296,5 @@ export function TimeBar({
         ))}
       </div>
     </div>
-  )
-}
-
-interface JumpFormProps {
-  moments: Moment[]
-  initialMs: number
-  onJump: (index: number) => void
-  onCancel: () => void
-}
-
-// Says which update a typed time will really go to before going there.
-function JumpForm({ moments, initialMs, onJump, onCancel }: JumpFormProps) {
-  const [draft, setDraft] = useState(() => formatMinute(initialMs))
-  const ms = new Date(draft).getTime()
-  const index = Number.isNaN(ms) ? null : nearestMomentIndex(moments, ms)
-  const submit = (event: FormEvent) => {
-    event.preventDefault()
-    if (index !== null) onJump(index)
-  }
-  return (
-    <form
-      className={styles.jump}
-      onSubmit={submit}
-      onKeyDown={(event) => {
-        if (event.key === 'Escape') onCancel()
-      }}
-    >
-      <label>
-        Go to (Eastern time){' '}
-        <input
-          type="datetime-local"
-          autoFocus
-          value={draft}
-          min={formatMinute(moments[0].chartMs)}
-          onChange={(event) => setDraft(event.target.value)}
-        />
-      </label>
-      <button type="submit" disabled={index === null}>
-        Go
-      </button>
-      <span aria-live="polite">
-        {index === null ? 'Enter a date and time.' : `Nearest update: ${formatChartMs(moments[index].chartMs)}`}
-      </span>
-    </form>
   )
 }
