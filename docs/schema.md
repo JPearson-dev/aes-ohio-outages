@@ -81,6 +81,11 @@ The raw XML file contains three distinct child elements under the root `<Inciden
     - The site's incident panel says a `T` incident is believed to be a transmission line problem.
     - It isn't only a label for size: a few `T` incidents are as small as 10 customers, and 22 `D` incidents reached 1,000.
 12. **`EstimateTime` Isn't Much of a Prediction**: it's usually 2 to 3 hours after the start, then pushed back each time it expires. See [estimates.md](estimates.md).
+13. **Start Times Are Sometimes Revised**: `OutageTime` changed at least once for 252 of the 5,647 incidents listed in more than one update as of 2026-12-28 (4.5%), all of them `D`. Most changed once.
+    - **Usually earlier, by a few minutes.** From first to last value, 191 moved earlier (median 5 minutes) and 42 later (median 34). The other 19 ended up back where they began. 23 moved by over an hour, up to 31 hours.
+    - **Earlier starts often come with more customers.** Customers rose in the same update for 74 of 207 moves earlier (36%), against under 2% of other updates. That fits an older report being added to the incident, but it's a guess.
+    - **Later starts can pass the time we first saw the incident.** That happened to 11. It may mean that the first customers were restored and the rest went out later, or that the ID now covers a different problem. Durations based on the latest start are too short for these. Example id: `1808826`.
+    - **Four incidents flipped back and forth** between two starts, 4 to 16 times each, in the September 20-22 storm. For example, `1811928` switched between 8:16 PM and 8:17 PM 12 times in 7 hours, and `1812948` between 11:38 PM and 2:55 AM 16 times in 11 hours. Three of them flipped in the same updates as each other with no change in customers, so it looks like a fault in the feed. They're left out of the customer comparison above.
 
 ---
 

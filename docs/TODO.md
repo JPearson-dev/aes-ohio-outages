@@ -38,7 +38,7 @@
   * Mention that many smaller incidents are believed to be handled between our 15 minute snapshots.
   * That we don't know what a "customer" is exactly. A meter? Someone who gets billed? Etc.
 * Exploratory topics (these might go to an "extra analysis" page linked in footer)
-  * Have incident start times ever changed?
+  * [x] Have incident start times ever changed? Yes, for about 1 in 22 of those listed in more than one update, usually by a few minutes (see quirk #13 in [schema.md](schema.md)).
   * Do event start times and their inclusion in the 15 minute frames show increased lag at some times, such as during storms?
   * Do any events appear to be actually outside the boundaries of the service area? (Being careful about anonymization.) Maybe this is the kind of thing that might belong in an audit page for data properties? Probably put it in the footer, not the top of the screen.
   * Does the dashboard have number of customers?
@@ -102,6 +102,7 @@
 * Compare to official AES reliability or related metrics?
 
 ### Revist
+
 * As of 2026-12-28, no UMessage messages have been observed.
   * If they start appearing, they could go on the Explore page or a table page.
 

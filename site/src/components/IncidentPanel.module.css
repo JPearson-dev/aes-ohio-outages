@@ -131,6 +131,26 @@
   vertical-align: top;
 }
 
+.history td {
+  white-space: nowrap;
+}
+
+.history .unchanged {
+  color: color-mix(in srgb, var(--text) 65%, transparent);
+}
+
+/* The row's other values, above its note. */
+.history .noted td:not([rowspan]) {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.history .changeNote {
+  padding-top: 0;
+  font-size: 12px;
+  white-space: normal;
+}
+
 .aside {
   margin: 8px 0 0;
 }

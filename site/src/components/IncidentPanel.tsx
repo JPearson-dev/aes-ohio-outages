@@ -213,7 +213,7 @@ function IncidentDetails({
       </p>
 
       <h3>Changes</h3>
-      <table className={styles.changes}>
+      <table className={`${styles.changes} ${styles.history}`}>
         <thead>
           <tr>
             <th scope="col">Time</th>
@@ -226,34 +226,46 @@ function IncidentDetails({
             const index = indexOf(change.commitId)
             const { report: changed, returned } = change
             const previous = changes.slice(0, i).findLast((earlier) => earlier.report)?.report
-            const startRevised = changed && previous && changed.outageTime !== previous.outageTime
+            const notes = [
+              returned && 'Listed again',
+              changed?.relocated && 'Location changed',
+              changed?.outageTime &&
+                previous &&
+                changed.outageTime !== previous.outageTime &&
+                `Start changed to ${formatChartMs(naiveMs(changed.outageTime))}`,
+            ].filter(Boolean)
+            // Faded where nothing changed, so that what did stands out.
+            const fade = (same: boolean | null | undefined) => (same ? styles.unchanged : undefined)
             return (
-              <tr key={change.commitId}>
-                <td>
-                  <button type="button" onClick={() => onSelectIndex(index)}>
-                    {formatChartMs(moments[index].chartMs)}
-                  </button>
-                </td>
-                {changed ? (
-                  <>
-                    <td>
-                      {numberFormat.format(changed.customersAffected)}
-                      {returned && <span className={styles.note}>Listed again</span>}
+              <Fragment key={change.commitId}>
+                <tr className={notes.length > 0 ? styles.noted : undefined}>
+                  <td rowSpan={notes.length > 0 ? 2 : undefined}>
+                    <button type="button" onClick={() => onSelectIndex(index)}>
+                      {formatChartMs(moments[index].chartMs)}
+                    </button>
+                  </td>
+                  {changed ? (
+                    <>
+                      <td className={fade(previous && changed.customersAffected === previous.customersAffected)}>
+                        {numberFormat.format(changed.customersAffected)}
+                      </td>
+                      <td className={fade(previous && changed.estimateTime === previous.estimateTime)}>
+                        {changed.estimateTime ? formatChartMs(naiveMs(changed.estimateTime)) : '–'}
+                      </td>
+                    </>
+                  ) : (
+                    <td colSpan={2}>Not listed for a while</td>
+                  )}
+                </tr>
+                {/* About the incident as a whole, so under both columns. */}
+                {notes.length > 0 && (
+                  <tr>
+                    <td colSpan={2} className={styles.changeNote}>
+                      {notes.join(' · ')}
                     </td>
-                    <td>
-                      {changed.estimateTime ? formatChartMs(naiveMs(changed.estimateTime)) : '–'}
-                      {changed.relocated && <span className={styles.note}>Location changed</span>}
-                      {startRevised && changed.outageTime && (
-                        <span className={styles.note}>
-                          Start changed to {formatChartMs(naiveMs(changed.outageTime))}
-                        </span>
-                      )}
-                    </td>
-                  </>
-                ) : (
-                  <td colSpan={2}>Not listed for a while</td>
+                  </tr>
                 )}
-              </tr>
+              </Fragment>
             )
           })}
           {goneIndex !== null && (

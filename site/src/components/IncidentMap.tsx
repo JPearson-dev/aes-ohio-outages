@@ -287,6 +287,12 @@ export default function IncidentMap({
     if (!clicked) return
     // Tells IncidentEdgeMarkers not to act on this click too.
     event.preventDefault()
+    if (clicked.id === openIncidentId) {
+      // Not the second half of a double click, which zooms: the first half
+      // may have just opened it.
+      if (event.originalEvent.detail < 2) closePanel()
+      return
+    }
     justClicked.current = { map: event.target, x: clicked.x, y: clicked.y }
     setListOpen(false)
     onOpenIncident(clicked.id)
