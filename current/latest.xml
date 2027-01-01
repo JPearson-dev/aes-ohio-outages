@@ -1,70 +1,70 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.75262072</LAT>
-    <LNG>-84.0693944258016</LNG>
+    <LAT>39.75258512</LAT>
+    <LNG>-84.0694415871751</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1828268</INCIDENTID>
     <IND>D</IND>
     <COUNTY>GREENE</COUNTY>
-    <total>112</total>
+    <total>118</total>
     <OutageTime>01/01/2027 10:53 AM</OutageTime>
-    <EstimateTime>01/01/2027 01:00 PM</EstimateTime>
+    <EstimateTime>01/01/2027 02:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.6334122</LAT>
-    <LNG>-84.3589638935535</LNG>
-    <TOTALCUSTS>6</TOTALCUSTS>
-    <INCIDENTID>1828260</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MONTGOMERY</COUNTY>
-    <total>112</total>
-    <OutageTime>01/01/2027 10:13 AM</OutageTime>
-    <EstimateTime>01/01/2027 12:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.6600403</LAT>
-    <LNG>-84.2456881974736</LNG>
+    <LAT>39.6600047</LAT>
+    <LNG>-84.2457352907228</LNG>
     <TOTALCUSTS>23</TOTALCUSTS>
     <INCIDENTID>1828245</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>112</total>
+    <total>118</total>
     <OutageTime>01/01/2027 07:37 AM</OutageTime>
     <EstimateTime>01/01/2027 02:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>40.26037983</LAT>
-    <LNG>-83.3603425826633</LNG>
-    <TOTALCUSTS>80</TOTALCUSTS>
-    <INCIDENTID>1828278</INCIDENTID>
+    <LAT>39.6333766</LAT>
+    <LNG>-84.3590109672694</LNG>
+    <TOTALCUSTS>6</TOTALCUSTS>
+    <INCIDENTID>1828260</INCIDENTID>
     <IND>D</IND>
-    <COUNTY>UNION</COUNTY>
-    <total>112</total>
-    <OutageTime>01/01/2027 11:54 AM</OutageTime>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>118</total>
+    <OutageTime>01/01/2027 10:13 AM</OutageTime>
+    <EstimateTime>01/01/2027 12:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.8617916</LAT>
+    <LNG>-84.5346687437748</LNG>
+    <TOTALCUSTS>7</TOTALCUSTS>
+    <INCIDENTID>1828280</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>PREBLE</COUNTY>
+    <total>118</total>
+    <OutageTime>01/01/2027 12:23 PM</OutageTime>
     <EstimateTime>01/01/2027 02:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>40.27137342</LAT>
-    <LNG>-83.3653477323119</LNG>
+    <LAT>40.27133782</LAT>
+    <LNG>-83.3653952815373</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1828270</INCIDENTID>
     <IND>D</IND>
     <COUNTY>UNION</COUNTY>
-    <total>112</total>
+    <total>118</total>
     <OutageTime>01/01/2027 11:36 AM</OutageTime>
     <EstimateTime>01/01/2027 01:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.5796195727633</LAT>
-    <LNG>-84.1516707266209</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1828279</INCIDENTID>
+    <LAT>40.26034423</LAT>
+    <LNG>-83.3603901235599</LNG>
+    <TOTALCUSTS>80</TOTALCUSTS>
+    <INCIDENTID>1828278</INCIDENTID>
     <IND>D</IND>
-    <COUNTY>WARREN</COUNTY>
-    <total>112</total>
-    <OutageTime>01/01/2027 12:10 PM</OutageTime>
-    <EstimateTime>null</EstimateTime>
+    <COUNTY>UNION</COUNTY>
+    <total>118</total>
+    <OutageTime>01/01/2027 11:54 AM</OutageTime>
+    <EstimateTime>01/01/2027 02:00 PM</EstimateTime>
   </Markers>
   <Counties>
     <County>AUGLAIZE</County>
@@ -140,7 +140,7 @@
   </Counties>
   <Counties>
     <County>PREBLE</County>
-    <TotOut>0</TotOut>
+    <TotOut>7</TotOut>
   </Counties>
   <Counties>
     <County>ROSS</County>
@@ -160,12 +160,12 @@
   </Counties>
   <Counties>
     <County>WARREN</County>
-    <TotOut>1</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>112</TotalOut>
-    <Outageat>1/1/2027 12:20:36 PM</Outageat>
+    <TotalOut>118</TotalOut>
+    <Outageat>1/1/2027 12:35:33 PM</Outageat>
   </Message>
 </Incidents>
