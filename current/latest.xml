@@ -1,37 +1,48 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.76784997</LAT>
-    <LNG>-84.2063135690973</LNG>
-    <TOTALCUSTS>44</TOTALCUSTS>
-    <INCIDENTID>1828235</INCIDENTID>
+    <LAT>39.75203379</LAT>
+    <LNG>-84.2168563514195</LNG>
+    <TOTALCUSTS>1</TOTALCUSTS>
+    <INCIDENTID>1828239</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>519</total>
-    <OutageTime>01/01/2027 12:01 AM</OutageTime>
-    <EstimateTime>null</EstimateTime>
+    <total>520</total>
+    <OutageTime>01/01/2027 12:19 AM</OutageTime>
+    <EstimateTime>01/01/2027 03:00 AM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.79379947</LAT>
-    <LNG>-84.193576989551</LNG>
+    <LAT>39.79154777</LAT>
+    <LNG>-84.1965617968175</LNG>
     <TOTALCUSTS>448</TOTALCUSTS>
     <INCIDENTID>1828238</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>519</total>
+    <total>520</total>
     <OutageTime>01/01/2027 12:05 AM</OutageTime>
-    <EstimateTime>null</EstimateTime>
+    <EstimateTime>01/01/2027 02:00 AM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.77900663</LAT>
-    <LNG>-84.2421210745378</LNG>
+    <LAT>39.77675493</LAT>
+    <LNG>-84.2451051905029</LNG>
     <TOTALCUSTS>27</TOTALCUSTS>
     <INCIDENTID>1828237</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>519</total>
+    <total>520</total>
     <OutageTime>01/01/2027 12:02 AM</OutageTime>
-    <EstimateTime>null</EstimateTime>
+    <EstimateTime>01/01/2027 02:00 AM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.76559827</LAT>
+    <LNG>-84.2092971640394</LNG>
+    <TOTALCUSTS>44</TOTALCUSTS>
+    <INCIDENTID>1828235</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>520</total>
+    <OutageTime>01/01/2027 12:01 AM</OutageTime>
+    <EstimateTime>01/01/2027 02:00 AM</EstimateTime>
   </Markers>
   <Counties>
     <County>AUGLAIZE</County>
@@ -99,7 +110,7 @@
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
-    <TotOut>519</TotOut>
+    <TotOut>520</TotOut>
   </Counties>
   <Counties>
     <County>PICKAWAY</County>
@@ -132,7 +143,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>519</TotalOut>
-    <Outageat>1/1/2027 12:20:32 AM</Outageat>
+    <TotalOut>520</TotalOut>
+    <Outageat>1/1/2027 12:35:32 AM</Outageat>
   </Message>
 </Incidents>
