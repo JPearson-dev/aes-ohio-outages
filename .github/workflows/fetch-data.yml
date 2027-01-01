@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: write
+  issues: write # For reporting utility messages
 
 # Overlapping runs race to push the data branch ("cannot lock ref ... expected
 # ..."). Queue them instead; the queued run checks out data after the first
@@ -41,6 +42,8 @@ jobs:
       - name: Fetch and process outage data
         id: fetch
         run: |
+          # To tell whether AES's message is new (see the last step).
+          cp data/current/status.json "$RUNNER_TEMP/status-before.json" || true
           rc=0
           python3 code/ingest/scripts/fetch/fetch.py --out-dir data \
             --skip-note "$RUNNER_TEMP/skip-note.txt" || rc=$?
@@ -93,3 +96,13 @@ jobs:
             curl -fsS "https://purge.jsdelivr.net/gh/${{ github.repository }}@data/$f" \
               || echo "::warning::jsDelivr purge failed for $f"
           done
+
+      # Last, so that a problem here can't hold up the data. A failure is
+      # still worth failing the run for: the next run won't see the message as
+      # new, so the failed-run email is the only other notice.
+      - name: Report a new utility message
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 code/ingest/scripts/fetch/report_message.py \
+            "$RUNNER_TEMP/status-before.json" data/current/status.json

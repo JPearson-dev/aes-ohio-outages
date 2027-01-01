@@ -41,6 +41,9 @@
   * Have incident start times ever changed?
   * Do event start times and their inclusion in the 15 minute frames show increased lag at some times, such as during storms?
   * Do any events appear to be actually outside the boundaries of the service area? (Being careful about anonymization.) Maybe this is the kind of thing that might belong in an audit page for data properties? Probably put it in the footer, not the top of the screen.
+  * Does the dashboard have number of customers?
+    * It seems to be static "540,000 customers" in text (TODO verify how the % out is calculated)
+    * The map region is also smoother and missing the kinds of carveouts on our outline. Why?
 
 ## Low Priority
 
@@ -99,7 +102,7 @@
 * Compare to official AES reliability or related metrics?
 
 ### Revist
-* As of 2027-12-01, no UMessage messages have been observed.
+* As of 2026-12-28, no UMessage messages have been observed.
   * If they start appearing, they could go on the Explore page or a table page.
 
 ## Out of Scope
