@@ -1,59 +1,59 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.6622831</LAT>
-    <LNG>-84.2427213227727</LNG>
+    <LAT>39.6343823</LAT>
+    <LNG>-84.3576811347968</LNG>
+    <TOTALCUSTS>5</TOTALCUSTS>
+    <INCIDENTID>1828260</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>64</total>
+    <OutageTime>01/01/2027 10:13 AM</OutageTime>
+    <EstimateTime>null</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.6610104</LAT>
+    <LNG>-84.2444049064323</LNG>
     <TOTALCUSTS>22</TOTALCUSTS>
     <INCIDENTID>1828245</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>48</total>
+    <total>64</total>
     <OutageTime>01/01/2027 07:37 AM</OutageTime>
     <EstimateTime>01/01/2027 11:00 AM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.79448477</LAT>
-    <LNG>-84.1926685699481</LNG>
-    <TOTALCUSTS>20</TOTALCUSTS>
-    <INCIDENTID>1828238</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MONTGOMERY</COUNTY>
-    <total>48</total>
-    <OutageTime>01/01/2027 12:05 AM</OutageTime>
-    <EstimateTime>01/01/2027 10:00 AM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.85899339</LAT>
-    <LNG>-84.3443634537679</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1828256</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MONTGOMERY</COUNTY>
-    <total>48</total>
-    <OutageTime>01/01/2027 09:31 AM</OutageTime>
-    <EstimateTime>01/01/2027 12:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.85307818</LAT>
-    <LNG>-84.2447327789193</LNG>
-    <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1828257</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MONTGOMERY</COUNTY>
-    <total>48</total>
-    <OutageTime>01/01/2027 09:32 AM</OutageTime>
-    <EstimateTime>01/01/2027 11:00 AM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.84221031</LAT>
-    <LNG>-84.1191488481841</LNG>
+    <LAT>39.84093761</LAT>
+    <LNG>-84.1208371758267</LNG>
     <TOTALCUSTS>4</TOTALCUSTS>
     <INCIDENTID>1828246</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>48</total>
+    <total>64</total>
     <OutageTime>01/01/2027 07:40 AM</OutageTime>
     <EstimateTime>01/01/2027 10:00 AM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.83667021</LAT>
+    <LNG>-84.1509558193796</LNG>
+    <TOTALCUSTS>13</TOTALCUSTS>
+    <INCIDENTID>1828258</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>64</total>
+    <OutageTime>01/01/2027 09:58 AM</OutageTime>
+    <EstimateTime>01/01/2027 12:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.79321207</LAT>
+    <LNG>-84.1943556349248</LNG>
+    <TOTALCUSTS>20</TOTALCUSTS>
+    <INCIDENTID>1828238</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>64</total>
+    <OutageTime>01/01/2027 12:05 AM</OutageTime>
+    <EstimateTime>01/01/2027 12:00 PM</EstimateTime>
   </Markers>
   <Counties>
     <County>AUGLAIZE</County>
@@ -121,7 +121,7 @@
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
-    <TotOut>48</TotOut>
+    <TotOut>64</TotOut>
   </Counties>
   <Counties>
     <County>PICKAWAY</County>
@@ -154,7 +154,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>48</TotalOut>
-    <Outageat>1/1/2027 10:05:32 AM</Outageat>
+    <TotalOut>64</TotalOut>
+    <Outageat>1/1/2027 10:20:33 AM</Outageat>
   </Message>
 </Incidents>
