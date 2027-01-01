@@ -6,6 +6,7 @@
  * one finger can move the map.
  */
 import { lazy, Suspense, useState } from 'react'
+import { EstimateChart } from '../components/EstimateChart'
 import { IncidentSizeDistribution } from '../components/IncidentSizeDistribution'
 import { TimeBar } from '../components/TimeBar'
 import { UPDATE_INTERVAL_MS } from '../lib/dataGaps'
@@ -24,11 +25,12 @@ const IncidentMap = lazy(() => import('../components/IncidentMap'))
 // updates.
 const LEAVING_SOON_MS = 2 * UPDATE_INTERVAL_MS
 
-type View = 'map' | 'sizes'
+type View = 'map' | 'sizes' | 'estimates'
 
 const VIEWS: { view: View; label: string }[] = [
   { view: 'map', label: 'Map' },
   { view: 'sizes', label: 'Sizes' },
+  { view: 'estimates', label: 'Estimates' },
 ]
 
 interface ExplorePageProps extends MomentSelection {
@@ -71,7 +73,7 @@ export function ExplorePage({
           ))}
         </div>
       )}
-      {/* The other tab is only hidden, so the map keeps its place. */}
+      {/* The other tabs are only hidden, so the map keeps its place. */}
       <div className={styles.views}>
         <div className={styles.view} hidden={compact && tab !== 'map'}>
           <Suspense fallback={<p className={styles.loading}>Loading map…</p>}>
@@ -88,6 +90,9 @@ export function ExplorePage({
         </div>
         <div className={styles.view} hidden={compact && tab !== 'sizes'}>
           <IncidentSizeDistribution dbState={dbState} moment={moments[selectedIndex]} />
+        </div>
+        <div className={styles.view} hidden={compact && tab !== 'estimates'}>
+          <EstimateChart dbState={dbState} moments={moments} selectedIndex={selectedIndex} playing={playback.playing} />
         </div>
       </div>
       {range && extent && (

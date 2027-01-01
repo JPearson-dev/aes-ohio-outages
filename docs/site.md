@@ -12,7 +12,7 @@ Data access: **jsDelivr GitHub CDN**, purged on write. This is specifically for 
 Each page answers one question. They live in `site/src/pages/` and only arrange components, which take everything through props, so layouts are cheap to change.
 
 * **Overview** (`#/`): how have outages changed over time? The all-time charts. Clicking one picks a time, summarized under the first chart with a link to Explore. It has no current outage map, on purpose: that's the official dashboard's job.
-* **Explore** (`#/explore`): what was happening at one time? The map and size distribution, with a time bar pinned at the bottom. Incidents open in a side panel here rather than on a page of their own. On phones, either way up, it's one screen that doesn't scroll, with Map and Sizes as tabs, so one finger can move the map (`useCompactLayout`).
+* **Explore** (`#/explore`): what was happening at one time? The map, the size distribution and AES's estimates, with a time bar pinned at the bottom. Incidents open in a side panel here rather than on a page of their own. On phones, either way up, it's one screen that doesn't scroll, with Map, Sizes and Estimates as tabs, so one finger can move the map (`useCompactLayout`).
 * **Outages** (`#/outages`): when were the big ones? A list of detected outages, split into major and smaller. Opening one goes to Explore at its peak, with the time bar's range set to it; it gets no other special treatment there.
 
 What's on screen is in the URL (`site/src/lib/viewState.ts`), e.g. `#/explore?t=2026-09-06T18:35&incident=1806185`, so reloading, sharing and the back button work.
@@ -30,6 +30,18 @@ Clicking the time in the time bar opens fields for both (`site/src/components/Go
 
 * **Pasting a time** works even though browsers mostly ignore pasting into date fields: they still tell the page about it, so we read the text ourselves (`site/src/lib/goTo.ts`). It takes times as the site shows them, ISO times, and links to the site. A time without a year gets the closest one. Copying from the field copies the whole time. Tested in Chrome only. Phones open a picker instead, which may leave no way to paste.
 * **An incident** opens at the selected time if it was listed then, or else at its first update, so it's on the map. Only whole IDs match, since part of one would mostly find unrelated incidents.
+
+### Estimated restoration
+
+The chart on Explore compares when AES expected the incidents listed at the selected time to be over with what happened to them (`site/src/lib/estimates.ts`). How the estimates behave is in [estimates.md](estimates.md).
+
+* **Expected (dashed):** what's left if every estimate is right, with the estimates and customer counts as of the selected time.
+* **What happened (solid):** the same incidents from later updates, with their customer counts as of then, so it can rise. New incidents aren't counted. An incident counts until it leaves the list for good, even if it was missing for a while. There's no solid line at the latest time.
+* **Gray bands:** incidents with no estimate, and ones whose estimate had already passed. We can't say when those were expected back, so the dashed line never drops below them.
+* **Past its estimate (orange):** still listed after the estimate they had at the selected time, stacked on the dashed line. The gap between the lines doesn't show this, since others ending early cancel it out: in 57% of the cases with late incidents, the solid line was at or below the dashed one (checked 1, 2 and 4 hours ahead, December 2026). So its top isn't the solid line.
+* **It covers 12 hours,** or 24 if an estimate is further off. 99% of estimates are under 12 hours away, and the furthest seen was about 18.
+* **Only ever expected and actual,** for customers or incidents. Customers is the default, since more of them have estimates (about two thirds, against half of incidents).
+* **Mass changes:** a line above the chart when 10 or more estimates changed in one update, which happened in 39 updates from September to December 2026. While playing it's held for 2 seconds, and covers updates that playback skipped.
 
 ### Playing through time
 

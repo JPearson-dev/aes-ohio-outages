@@ -1,0 +1,151 @@
+.wrap {
+  padding: 16px 0;
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 8px;
+}
+
+.heading h2 {
+  margin: 0;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* InfoTooltip is positioned in the corner of its container. */
+.info {
+  position: relative;
+  width: 16px;
+  height: 16px;
+}
+
+.summary {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.summary p {
+  margin: 0;
+}
+
+/* Keeps its line when there's nothing to say, so the chart holds still. */
+.massChange {
+  min-height: 1.5em;
+}
+
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  margin: 4px 0 8px;
+  padding: 0;
+  color: color-mix(in srgb, var(--text) 75%, transparent);
+  font-size: 13px;
+  list-style: none;
+}
+
+/* There's nothing later than the latest update. */
+.key [data-absent='true'] {
+  opacity: 0.45;
+}
+
+.key li::before {
+  content: '';
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 5px;
+  border: 1px solid var(--border);
+  vertical-align: -2px;
+}
+
+/* The same colors as in the chart. */
+.key [data-mark='late']::before {
+  background: rgb(230 159 0 / 55%);
+}
+
+.key [data-mark='passed']::before {
+  background: rgb(128 128 128 / 55%);
+}
+
+.key [data-mark='none']::before {
+  background: rgb(128 128 128 / 22%);
+}
+
+.key [data-mark='expected']::before,
+.key [data-mark='happened']::before {
+  width: 18px;
+  height: 0;
+  border: 0;
+  border-top: 3px solid #0072b2;
+  vertical-align: 3px;
+}
+
+.key [data-mark='expected']::before {
+  border-top-style: dashed;
+}
+
+.chartWrap {
+  position: relative;
+  height: 324px;
+  padding: 0 0 16px;
+}
+
+.status {
+  padding: 48px 16px;
+  text-align: center;
+  color: var(--text);
+}
+
+/* On phones (see useCompactLayout), the chart fills what's left of the screen. */
+@media (max-width: 640px), (max-height: 500px) {
+  .wrap {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 4px 0 6px;
+  }
+
+  .heading {
+    margin: 0;
+  }
+
+  .heading h2 {
+    font-size: 16px;
+  }
+
+  .summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 16px;
+    font-size: 13px;
+  }
+
+  .key {
+    gap: 0 10px;
+    margin: 2px 0 4px;
+    font-size: 12px;
+  }
+
+  .chartWrap {
+    flex: 1;
+    height: auto;
+    min-height: 0;
+    padding: 0;
+  }
+}
+
+/* Too narrow for both lines of the summary to share one. */
+@media (max-width: 640px) {
+  .summary {
+    display: block;
+  }
+}

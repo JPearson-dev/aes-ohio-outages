@@ -14,11 +14,13 @@
 * [ ] Explore adding additional charts, views, or modes. See [feature-discovery](/docs/feature-discovery/prompt.md)
 * [ ] Visually polish the charts?
 * [ ] Do anything special if an outage appears to be currently ongoing?
-  * Maybe prioritize recent outage activity at the top of the page?
+  * Maybe prioritize recent outage activity at the top of the home page?
   * Metrics about recent outage resolution by size?
     * This relates to the idea of filtering charts like this by time and area
   * Metrics about recent estimate quality?
-  * Show distribution of estimated time for incidents/customers? Including incidents/customers without an estimate. Potentially noting how the estimates change over time for the whole storm, and also moments where many incidents had their estimates changed.
+  * Estimated Restoration chart (see [site.md](site.md)):
+    * Other ways to split the lines: by incident size, or customers and incidents together? Only two lines at a time.
+    * Show how estimates changed over a whole storm? See if playing through it is enough first.
 * [ ] Place caveats and limitations about the data on the front page.
   * Maybe more prominently list AES as the data source
   * Mention that many smaller incidents are believed to be handled between our 15 minute snapshots.

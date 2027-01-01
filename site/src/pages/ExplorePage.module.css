@@ -9,6 +9,12 @@
 @media (min-width: 1200px) {
   .views {
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  /* The map, with the charts beside it. */
+  .view:first-child {
+    grid-row: span 2;
   }
 }
 
@@ -52,6 +58,10 @@
     min-height: 0;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr);
+  }
+
+  .view:first-child {
+    grid-row: auto;
   }
 
   .view {

@@ -1,6 +1,6 @@
 # How AES's expected restoration times behave
 
-Checked 2026-12-30 against `history.db`: 7,264 incidents from September 5 to December 28, 2026. This is about `EstimateTime` in the feed, `estimate_time` in our data and "Expected back" on the site. Nothing here is built into the site.
+Checked 2026-12-30 against `history.db`: 7,264 incidents from September 5 to December 28, 2026. This is about `EstimateTime` in the feed, `estimate_time` in our data and "Expected back" on the site. The site's Estimated Restoration chart shows them as AES gave them (see [site.md](site.md)), without using any of the predictions here.
 
 ## Short answer
 
