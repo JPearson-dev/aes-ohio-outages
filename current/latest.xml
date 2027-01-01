@@ -1,47 +1,35 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.75526402</LAT>
-    <LNG>-84.0658926938182</LNG>
+    <LAT>39.75493472</LAT>
+    <LNG>-84.0663289365232</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1828268</INCIDENTID>
     <IND>D</IND>
     <COUNTY>GREENE</COUNTY>
-    <total>91</total>
+    <total>12</total>
     <OutageTime>01/01/2027 10:53 AM</OutageTime>
     <EstimateTime>01/01/2027 02:00 PM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.8644705</LAT>
-    <LNG>-84.5311137716386</LNG>
-    <TOTALCUSTS>9</TOTALCUSTS>
-    <INCIDENTID>1828280</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>PREBLE</COUNTY>
-    <total>91</total>
-    <OutageTime>01/01/2027 12:23 PM</OutageTime>
-    <EstimateTime>01/01/2027 02:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>40.26302313</LAT>
-    <LNG>-83.3568126710875</LNG>
-    <TOTALCUSTS>80</TOTALCUSTS>
-    <INCIDENTID>1828278</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>UNION</COUNTY>
-    <total>91</total>
-    <OutageTime>01/01/2027 11:54 AM</OutageTime>
-    <EstimateTime>01/01/2027 02:00 PM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>40.27401672</LAT>
-    <LNG>-83.3618172023264</LNG>
+    <LAT>40.46233825</LAT>
+    <LNG>-83.6648551709421</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
-    <INCIDENTID>1828284</INCIDENTID>
+    <INCIDENTID>1828286</INCIDENTID>
     <IND>D</IND>
-    <COUNTY>UNION</COUNTY>
-    <total>91</total>
-    <OutageTime>01/01/2027 01:13 PM</OutageTime>
+    <COUNTY>LOGAN</COUNTY>
+    <total>12</total>
+    <OutageTime>01/01/2027 01:27 PM</OutageTime>
+    <EstimateTime>01/01/2027 04:00 PM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.8039312</LAT>
+    <LNG>-84.2481864588984</LNG>
+    <TOTALCUSTS>10</TOTALCUSTS>
+    <INCIDENTID>1828287</INCIDENTID>
+    <IND>D</IND>
+    <total>12</total>
+    <OutageTime>01/01/2027 12:24 PM</OutageTime>
     <EstimateTime>null</EstimateTime>
   </Markers>
   <Counties>
@@ -94,7 +82,7 @@
   </Counties>
   <Counties>
     <County>LOGAN</County>
-    <TotOut>0</TotOut>
+    <TotOut>1</TotOut>
   </Counties>
   <Counties>
     <County>MADISON</County>
@@ -118,7 +106,7 @@
   </Counties>
   <Counties>
     <County>PREBLE</County>
-    <TotOut>9</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>ROSS</County>
@@ -130,7 +118,7 @@
   </Counties>
   <Counties>
     <County>UNION</County>
-    <TotOut>81</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>VAN WERT</County>
@@ -143,7 +131,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>91</TotalOut>
-    <Outageat>1/1/2027 1:20:32 PM</Outageat>
+    <TotalOut>2</TotalOut>
+    <Outageat>1/1/2027 1:35:32 PM</Outageat>
   </Message>
 </Incidents>
