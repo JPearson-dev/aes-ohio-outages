@@ -88,6 +88,12 @@ The raw XML file contains three distinct child elements under the root `<Inciden
     - **Earlier starts often come with more customers.** Customers rose in the same update for 74 of 207 moves earlier (36%), against under 2% of other updates. That fits an older report being added to the incident, but it's a guess.
     - **Later starts can pass the time we first saw the incident.** That happened to 11. It may mean that the first customers were restored and the rest went out later, or that the ID now covers a different problem. Durations based on the latest start are too short for these. Example id: `1808826`.
     - **Four incidents flipped back and forth** between two starts, 4 to 16 times each, in the September 20-22 storm. For example, `1811928` switched between 8:16 PM and 8:17 PM 12 times in 7 hours, and `1812948` between 11:38 PM and 2:55 AM 16 times in 11 hours. Three of them flipped in the same updates as each other with no change in customers, so it looks like a fault in the feed. They're left out of the customer comparison above.
+14. **New Incidents Show Up 5 to 20 Minutes After They Start, Even in Storms**: measured from the first `OutageTime` reported to the timestamp of the first update with the incident, for 6,554 incidents as of 2026-12-28. Ones already listed when our data starts, or first seen after missing updates, are left out.
+    - **The usual delay is steady.** It's never under 5.5 minutes, and 86% are within 20.6. That's what a fixed delay of about 5 minutes plus waiting for the next 15-minute update would give.
+    - **Storms have more late ones, but mostly not from slow reporting.** With 100 or more incidents listed, 23% appeared over 45 minutes after their start, against 3% with under 25 listed. In 178 of those 205, an older outage seems to have been given a new ID and kept its start time: through a merge, as what a `T` incident left behind, or with about the same start as an earlier incident within 3 km. They often arrive in batches, such as 32 at 1:50 AM on September 21.
+    - **Without those, there's no storm effect.** The median is 12.5 minutes with 100 or more listed and 12.6 with under 25, and about 93% are within 20.6 minutes in both.
+    - **About 2% are late for no reason we can see**, in quiet times and storms alike (133 incidents).
+    - This only shows how quickly AES lists what it knows about. We can't tell how long an outage went unreported before its `OutageTime`, and never see one that ended before it was listed.
 
 ### What AES's Outage Map Page Adds
 

@@ -37,8 +37,6 @@
   * Maybe more prominently list AES as the data source
   * Mention that many smaller incidents are believed to be handled between our 15 minute snapshots.
   * That we don't know what a "customer" is exactly. A meter? Someone who gets billed? Etc.
-* Exploratory topics (these might go to an "extra analysis" page linked in footer)
-  * Do event start times and their inclusion in the 15 minute frames show increased lag at some times, such as during storms?
 
 ## Low Priority
 
@@ -89,6 +87,7 @@
 * [ ] Can we make estimates that we think are better?
 * [ ] Consider using other datasette features, such as SpatiaLite for SQLite and [geospatial plugins](https://datasette.io/for/geospatial)
 * [ ] Better label possible gaps, like short outages? These would impact total customer hours during outages, but might not be significant. Still, avoiding the projection of overconfidence would be good. We also don't know exactly when power was restored.
+* [ ] If we have extra reports, such as UMessage lists (if they start being used), feed ingestion health, or similar, they could live behind an "extra analysis/reports" link in the footer, or just be directly listed there.
 
 ### Additional Data Sources
 
