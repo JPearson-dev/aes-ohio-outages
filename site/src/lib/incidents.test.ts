@@ -137,8 +137,8 @@ describe('countIncidentsDuring', () => {
 describe('partitionByLocation', () => {
   const box = { west: -86.5, south: 37.5, east: -80, north: 42.5 }
   const dayton: IncidentAt = { id: 1, lat: 39.76, lng: -84.19, customersAffected: 5 }
-  // Shape seen in the real feed: lat == lng, a hundredth of a degree off (0, 0).
-  const nearNullIsland: IncidentAt = { id: 2, lat: 0.0119082, lng: 0.0119082, customersAffected: 4 }
+  // Near (0, 0), as in the real feed when there's no location. Made-up values.
+  const nearNullIsland: IncidentAt = { id: 2, lat: 0.001, lng: 0.002, customersAffected: 4 }
   const swapped: IncidentAt = { id: 3, lat: -84.19, lng: 39.76, customersAffected: 1 }
 
   it('keeps incidents inside the box and sets aside the rest, without dropping any', () => {

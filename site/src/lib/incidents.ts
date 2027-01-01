@@ -101,11 +101,9 @@ export interface LngLatBox {
   north: number
 }
 
-// Whether a reported location could be real. The upstream feed has carried incidents whose coordinates
-// are a few hundredths of a degree from (0, 0) - lat and lng equal and
-// jittering between polls, as if a location offset were applied to a
-// missing coordinate. Plotting those would put real outages in the Gulf of
-// Guinea.
+// Whether a reported location could be real. The upstream feed has carried
+// incidents very close to (0, 0), probably ones it had no location for.
+// Plotting those would put real outages in the Gulf of Guinea.
 export function hasUsableLocation({ lat, lng }: { lat: number; lng: number }, box: LngLatBox): boolean {
   return lng >= box.west && lng <= box.east && lat >= box.south && lat <= box.north
 }
