@@ -1,0 +1,1837 @@
+---
+Note: Most charts are transcribed, but not all.
+---
+
+# **Electricity Outage Observatory**
+
+Product discovery report · Product concepts, data affordances, user needs, analytical opportunities, and feature portfolio
+
+## **Executive summary**
+
+The opportunity is substantially broader than building an improved electricity outage map. The accumulated data makes it possible to build an **independent, longitudinal observatory of electricity service interruptions and reported restoration activity** across a utility's service territory.
+
+Most of the value comes from transforming an ephemeral public information source into a persistent, explorable record. A current outage feed answers what is happening now. An archive makes it possible to investigate what happened, how conditions evolved, how unusual an event was, what information was available at the time, and whether patterns recur.
+
+The product has at least six distinct sources of value:
+
+**Situational awareness**
+
+Understand current outages, their distribution, severity, duration, and direction of change.
+
+**Historical memory**
+
+Recover information that disappears from the original provider's feed, including the evolution of individual incidents and major outage periods.
+
+**Reliability intelligence**
+
+Investigate the frequency, magnitude, persistence, geographic distribution, and recurrence of reported outages.
+
+**Restoration intelligence**
+
+Examine how incidents develop, how restoration proceeds, and how useful the provider's estimated restoration times actually are.
+
+**Public accountability**
+
+Provide reproducible evidence for journalism, policy discussions, regulatory inquiries, and public understanding.
+
+**Research infrastructure**
+
+Make a difficult-to-reproduce longitudinal dataset accessible to researchers, students, and independent analysts.
+
+These opportunities are complementary but do not require a single, monolithic application. Three meaningfully different product concepts are justified:
+
+| Product concept            | Organizing principle                                    | Central user question                            |
+| -------------------------- | ------------------------------------------------------- | ------------------------------------------------ |
+| **Outage Monitor**         | Current conditions and evolving incidents               | What is happening, and is it getting better?     |
+| **Outage Atlas & Almanac** | Places, historical periods, and recurring patterns      | What has happened here, and how does it compare? |
+| **Outage Evidence Lab**    | Investigations, measurements, and reproducible analysis | What can the available evidence establish?       |
+
+Each could serve as the application's primary identity, or they could become complementary sections built on a shared analytical foundation.
+
+The most important constraint is epistemic rather than technical: the archive records **what a provider reported through its public feed**, not a complete measurement of physical electricity service. Treating that distinction as a core product principle will make the application more credible, more defensible, and ultimately more useful.
+
+## **1. Interpretation of the opportunity**
+
+### **1.1 From transient information to durable public knowledge**
+
+The original feed is primarily a communication mechanism. It represents the provider's current understanding and presentation of outages, rather than a purpose-built reliability research dataset.
+
+Archiving that feed changes its character.
+
+### **Public outage feed**
+
+Incidents · Customer counts · Locations · Estimates · Messages
+
+### **Longitudinal observation archive**
+
+15-minute snapshots · Persistent IDs · Historical states · Coverage records
+
+**Incident histories**
+
+Individual reported lifecycles
+
+**System histories**
+
+Aggregate conditions over time
+
+**Geographic histories**
+
+Patterns associated with places
+
+**Communication histories**
+
+Estimates and provider messages
+
+**Public knowledge and decision support**
+
+Awareness · Historical context · Investigation · Education · Accountability
+
+The persistence of incident IDs is particularly valuable. Without them, the archive would largely support aggregate time-series analysis. With them, it can also support longitudinal analysis of individual reported incidents, changes in affected-customer counts, estimated restoration times, geographic assignments, and incident classifications.
+
+### **1.2 Four different things the data can describe**
+
+A major discovery is that the dataset supports several related but distinct objects of study.
+
+| Object of study               | Examples                                                                                                |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Electricity interruptions     | Reported magnitude, duration, frequency, persistence                                                    |
+| Utility restoration activity  | Changes in reported customer counts, recovery curves, remaining incidents                               |
+| Utility public communications | Estimate availability, accuracy, revisions, broadcast messages                                          |
+| Utility reporting behavior    | Feed freshness, disappearing and reappearing records, classification changes, reporting inconsistencies |
+
+The last two are easily overlooked. Even when the dataset cannot establish precisely what happened to the electrical system, it can often establish what the provider communicated publicly and when.
+
+That is valuable in its own right.
+
+### **1.3 Current maturity and long-term potential**
+
+Approximately four months of 15-minute snapshots represents roughly 11,500 scheduled observation opportunities before accounting for gaps. This is sufficient to develop a substantial historical exploration product and begin examining incident behavior.
+
+It is not yet sufficient for robust annual reliability comparisons, long-term trends, comprehensive seasonal analysis, or strong claims about rare extreme events.
+
+| Archive maturity           | Opportunities                                                                                                                   |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Current four-month archive | Incident histories, restoration behavior, current-versus-recent comparisons, historical replay, exploratory geographic patterns |
+| Approximately one year     | Annual summaries, observations across seasons, more diverse weather and outage conditions                                       |
+| Multiple years             | Year-over-year comparisons, long-term geographic patterns, changing restoration performance, repeated extreme-event analysis    |
+
+The product should become more useful as the archive ages without requiring a corresponding increase in complexity or maintenance.
+
+### **1.4 Material assumptions and evidence categories**
+
+Throughout this report, the following distinctions apply:
+
+- **Established:** Supported directly by the supplied field semantics, observed behavior, or existing archive.
+- **Inferred:** Reasonably derivable from the data, subject to analytical assumptions and validation.
+- **Opportunity:** Potentially valuable but dependent on additional information, data sources, research, or product decisions.
+
+The report assumes a primarily web-based, public-interest application; continued collection of the existing provider's feed; no privileged access to utility operational systems; no requirement to monetize usage; and preservation of the stated prohibition on deanonymization.
+
+It does not assume that incident coordinates represent affected premises, that a customer corresponds to a person or household, that the provider reports every interruption, or that leaving the feed independently confirms physical restoration.
+
+## **2. Data affordances and analytical foundations**
+
+The data can be organized into several analytical layers. These layers are more consequential to the product's eventual capabilities than the choice of map library, database, or interface technology.
+
+### **2.1 Fundamental units of analysis**
+
+| Unit                 | Definition                                                                        | Principal value                                                 |
+| -------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| Snapshot             | The provider's reported state at a particular observation time                    | Current conditions and historical reconstruction                |
+| Incident             | A persistent incident identifier and its associated observations                  | Individual outage histories                                     |
+| Incident appearance  | A continuous observed presence of an incident in the feed                         | Handling disappearance and reappearance without conflating them |
+| Outage episode       | An analytically defined period of elevated or related outage activity             | Storms, widespread events, and recovery analysis                |
+| Geographic area      | County, service territory, or appropriately generalized spatial region            | Local history and geographic comparison                         |
+| Reporting period     | Hour, day, week, month, season, or custom interval                                | Trends and comparative statistics                               |
+| Estimate observation | A published restoration estimate associated with an incident at a particular time | Restoration communication analysis                              |
+| Provider message     | A broadcast message and its observed publication history                          | Public communication and historical context                     |
+
+These units should coexist rather than be collapsed into a single notion of an outage event.
+
+For example, a severe storm may produce hundreds of incident records, affect thousands of reported customers, and last several days. It is one meaningful historical episode, but not one underlying incident.
+
+Conversely, an incident that briefly disappears and returns may remain one identifier while having two distinct observed appearances.
+
+### **2.2 Incident-level information**
+
+Each incident can be transformed from a series of records into a meaningful lifecycle.
+
+| Information            | Derivation                                       | What it enables                                     |
+| ---------------------- | ------------------------------------------------ | --------------------------------------------------- |
+| First observed         | Earliest archived appearance                     | Detection and ordering                              |
+| Reported start         | `OutageTime` and its revisions                   | Reported outage age                                 |
+| Last observed          | Most recent appearance                           | Duration and endpoint analysis                      |
+| First confirmed absent | Next valid snapshot without the incident         | Estimated disappearance interval                    |
+| Initial magnitude      | Customer count at first observation              | Analysis of newly reported incidents                |
+| Maximum magnitude      | Highest observed customer count                  | Incident severity                                   |
+| Latest magnitude       | Most recent count                                | Current reported impact                             |
+| Magnitude history      | Sequence of reported counts                      | Growth, decline, partial recovery, and fluctuations |
+| Cumulative burden      | Customer counts integrated over observed time    | Combined impact of size and duration                |
+| Estimate history       | Values, additions, revisions, and removals       | Restoration communication analysis                  |
+| Location history       | Generalized, noise-stabilized reported positions | Geographic association and genuine reported changes |
+| County history         | Sequence of reported county assignments          | Geographic classification and reporting changes     |
+| Observation continuity | Missing snapshots and temporary absences         | Confidence in lifecycle interpretation              |
+| Classification         | D or T                                           | Analysis by presumed incident category              |
+
+An incident detail page should make the distinction between the provider's reported start, the first archived observation, the last observation, and the inferred endpoint clear. These are different timestamps with different meanings.
+
+### **2.3 System-level information**
+
+The complete set of snapshots enables aggregate analysis that is often more robust than attempts to reconstruct individual outage relationships.
+
+Useful system-level series include total reported customers without power, active incident count, new incident IDs, disappearing incident IDs, total customers in newly appearing incidents, net change in reported customer counts, active incidents with and without estimates, and the proportion of customers affected by incidents of different sizes or classifications.
+
+Several derived measures are especially valuable:
+
+| Measure                                  | Interpretation                                                 |
+| ---------------------------------------- | -------------------------------------------------------------- |
+| Peak customers without power             | Maximum simultaneous reported impact                           |
+| Customer-hours of reported outage        | Cumulative interruption burden over a period                   |
+| Time above a threshold                   | Persistence of elevated outage conditions                      |
+| Largest interval increase                | Most rapid observed deterioration                              |
+| Largest interval decrease                | Most rapid observed net improvement                            |
+| Typical concurrent incident count        | Background level of reported outage activity                   |
+| Concentration of impact                  | Whether a few large incidents or many small incidents dominate |
+| Recovery milestones                      | Time to return to selected impact levels after a peak          |
+| Time since unusually elevated conditions | Context for current system conditions                          |
+
+System-wide totals should be derived from a reconciled interpretation of the incident records, not from summing the repeated `total` field or assuming `Message.TotalOut` is comprehensive.
+
+In the supplied example, the distinction between 5,498 system-wide customers and 5,495 county-assigned customers illustrates why an explicit **unassigned county** category is necessary.
+
+### **2.4 Customer-hours as a central analytical measure**
+
+The number of customers currently without power is highly understandable but incomplete as a measure of impact.
+
+A large, brief outage and a smaller, persistent outage can have equivalent cumulative burdens.
+
+### **Illustrative comparison of outage burden**
+
+Hypothetical incidents, not observations from the supplied archive.
+
+**Incident A**
+
+1,000 customers × 1 hour
+
+## **1,000**
+
+Customer-hours
+
+**Incident B**
+
+100 customers × 10 hours
+
+## **1,000**
+
+Customer-hours
+
+Both incidents have the same cumulative burden but very different characteristics.
+
+For adjacent valid observations, one possible approximation is:
+
+\\[ B \approx \sum_i \frac{C_i+C\_{i+1}}{2}\Delta t_i \\]
+
+Where \\(C_i\\) is the reported affected-customer count and \\(\Delta t_i\\) is elapsed time in hours.
+
+A step-based calculation may also be appropriate. The important considerations are consistent methodology, transparent treatment of boundaries, and avoiding integration across prolonged periods of missing data.
+
+Customer-hours would be valuable for ranking historical episodes, comparing counties, identifying persistent small outages, and assessing restoration progress. It should not be confused with energy not supplied, which would require information about electricity demand.
+
+### **2.5 Reliability metrics: what can and cannot be established**
+
+Standard electricity reliability statistics include SAIDI, SAIFI, and CAIDI. The U.S. Energy Information Administration publishes these through its annual utility reporting process, with distinctions concerning reporting methodologies and major-event treatment.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://www.eia.gov\&sz=32)
+
+U.S. Energy Information Administration (EIA)+2
+
+
+
+The archive creates opportunities to investigate related phenomena, but not necessarily to reproduce official statistics.
+
+| Metric                                     | Feasibility from current data                                                    |
+| ------------------------------------------ | -------------------------------------------------------------------------------- |
+| Reported outage customer-hours             | Strong, with sampling and coverage qualifications                                |
+| Observed incident duration                 | Strong, with endpoint and reappearance qualifications                            |
+| Reported outage burden per served customer | Possible with an appropriate customer denominator                                |
+| Official-equivalent SAIDI                  | Potential approximation only; definitions and coverage must align                |
+| SAIFI                                      | Not reliably reproducible from incident IDs and changing aggregate counts        |
+| CAIDI                                      | Not reliably reproducible without better interruption and restoration accounting |
+| Momentary interruption frequency           | Not measurable comprehensively at 15-minute resolution                           |
+| Unique customers interrupted over a period | Not measurable                                                                   |
+| Energy not supplied                        | Not measurable without load information                                          |
+| Economic losses                            | Not measurable directly; external modeling would be necessary                    |
+
+An important example is an incident whose count rises from 100 to 200 and subsequently falls to 100. The archive cannot establish whether the final 100 are the same customers as the initial 100.
+
+Similarly, summing the maximum customer counts of all incidents does not establish how many distinct customers experienced an outage. Incident merging, repeated interruptions, and changing membership all undermine that interpretation.
+
+A central product decision should therefore be to use descriptive, archive-specific measures rather than borrowing authoritative industry terminology prematurely.
+
+### **2.6 Temporal information and observation limits**
+
+The 15-minute observation frequency is both a strength and a limitation.
+
+It is frequent enough to show meaningful developments during widespread events, reconstruct many incident trajectories, and evaluate published estimates. It is not a complete event log.
+
+For an ordinary incident appearing at 10:15, persisting through 10:30, and absent at 10:45, the observation record supports the following:
+
+First-to-last observation span
+
+**15 minutes**
+
+Possible continuous feed-presence duration\*
+
+**15–45 minutes**
+
+Feed disappearance window\*
+
+**10:30–10:45**
+
+\*Assuming continuous presence between observations, no hidden disappearance and reappearance, and fresh snapshots.
+
+For single-snapshot incidents, even less is known about feed-presence duration. `OutageTime` may provide additional information about the reported physical outage, but it should not silently be substituted for directly observed presence.
+
+The fact that approximately one-quarter of captured incidents appear only once suggests significant sensitivity to sampling frequency. It does not establish the proportion of all outages that are missed.
+
+Practical analytical safeguards include interval-censored endpoints, explicit treatment of incidents active at archive boundaries, separate handling of collection gaps, and sensitivity analysis for conclusions influenced by very short incidents.
+
+### **2.7 Geographic information**
+
+There are three distinct geographic interpretations available:
+
+| Geographic basis            | Meaning                                                    |
+| --------------------------- | ---------------------------------------------------------- |
+| Provider-reported county    | Official county attribution within the feed                |
+| Generalized incident marker | Approximate location associated with the reported incident |
+| Official service territory  | Overall geographic scope of the provider's service         |
+
+These are not interchangeable.
+
+The supplied coordinate anonymization and stabilization observations make the augmented dataset particularly useful for reducing artificial movement and producing more intelligible historical displays. They do not establish exact incident locations or customer footprints.
+
+The geographic product should distinguish:
+
+- **Incident density:** Where reported incidents tend to be associated.
+- **Impact concentration:** Where the reported burden of those incidents is concentrated.
+- **Duration concentration:** Where associated incidents tend to persist.
+- **Recurring geographic activity:** Areas repeatedly associated with incidents at different times.
+- **Current geographic conditions:** Where current reported outages are approximately concentrated.
+
+A marker associated with 1,000 affected customers does not establish that all 1,000 customers reside near that marker. That limitation becomes increasingly important when producing fine-grained historical maps.
+
+The official service-area outline should be used prominently to distinguish areas covered by the observatory from places for which it has no information. Areas outside the territory should not visually imply an absence of outages.
+
+### **2.8 Reporting-system behavior as a dataset**
+
+An unusually valuable secondary opportunity is to study the feed itself.
+
+The archive can reveal reporting latency, stale snapshots, missing collection intervals, reappearing incidents, timestamp revisions, changes in county or location assignment, estimate removals, differences between aggregate totals, and changing reporting conventions.
+
+These observations have three uses:
+
+1. Improving the validity of all historical analyses.
+2. Helping public users understand why displayed conditions might appear inconsistent.
+3. Documenting changes in the provider's public communication practices.
+
+A lightweight public data-quality section would turn necessary analytical housekeeping into a useful transparency feature.
+
+## **3. User needs and relationships**
+
+Users are more usefully differentiated by their objectives and circumstances than by their professional titles. A journalist during a storm may behave similarly to an ordinary resident, while a journalist preparing an investigative article may behave similarly to a researcher.
+
+### **3.1 User groups and their primary questions**
+
+| User group                                       | Typical objectives                                                                      | Especially valuable capabilities                                       |
+| ------------------------------------------------ | --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| Currently affected residents                     | Understand the scale of an outage, monitor changes, evaluate restoration information    | Live map, incident history, recent changes, estimate context           |
+| Unaffected residents                             | Understand nearby events, check conditions elsewhere, contextualize local reliability   | Area overview, local history, saved places                             |
+| Residents with recurring outages                 | Understand whether their experiences reflect a broader pattern                          | Historical geographic exploration, incident recurrence, exports        |
+| Journalists covering breaking events             | Establish magnitude, geographic distribution, developments, and historical significance | Live statistics, episode tracking, comparison tools, embeddable charts |
+| Investigative journalists                        | Examine persistent problems, restoration practices, and reporting discrepancies         | Historical analysis, estimate audits, reproducible data                |
+| Regulators and policy professionals              | Identify issues warranting investigation, contextualize complaints and utility filings  | Reliability profiles, normalized metrics, longitudinal comparisons     |
+| Legislators and local officials                  | Understand the experiences of areas they represent                                      | Geographic summaries, periodic reports, major-event histories          |
+| Emergency management and community organizations | Understand the scale and persistence of local conditions                                | County-level monitoring, prolonged-outage indicators, weather context  |
+| Researchers                                      | Obtain longitudinal observations, test hypotheses, characterize reporting behavior      | Downloadable datasets, methodology documentation, flexible analysis    |
+| Educators and students                           | Explore real-world data, statistics, geography, weather, and infrastructure             | Guided investigations, historical replay, curated datasets             |
+| Utility personnel                                | Independently examine public-facing information and historical patterns                 | Communication histories, data-quality monitoring, estimate analysis    |
+
+### **3.2 Important differences in user circumstances**
+
+**Users experiencing an outage may have degraded internet access.** Their connection may be cellular, congested, or intermittent. They may be conserving battery power. An information-dense text summary and lightweight charts can be more useful than an elaborate interactive map.
+
+**Many outage users arrive with a specific geographic concern.** They want to know about their town, neighborhood, county, workplace, or family member's area. They do not necessarily care which incident ID is associated with their concern.
+
+**Historical users frequently arrive with a specific question rather than a specific date.** For example, someone investigating recurring service problems may not remember the relevant dates. A date picker alone is insufficient as a historical discovery mechanism.
+
+**Professional users need evidence they can reference later.** A live dashboard that continuously changes is less useful than a permanent record with a stable URL, observation timestamps, methodological context, and exportable data.
+
+**Different users require different levels of methodological transparency.** A resident needs a concise explanation of uncertainty. A researcher may need detailed rules for interval censoring, incident inclusion, and missing-data treatment. Both can be supported without burdening the ordinary user with every technical detail.
+
+### **3.3 Representative workflows**
+
+| Workflow                            | Starting point                          | Desired outcome                                                                    |
+| ----------------------------------- | --------------------------------------- | ---------------------------------------------------------------------------------- |
+| Understand a current outage         | Map, location search, or incident link  | Understand reported magnitude, duration, changes, and estimate status              |
+| Follow a widespread event           | System overview or alert                | Track its progression and determine whether conditions are improving               |
+| Recover a past event                | Approximate date, place, or description | Find the relevant period and reconstruct its progression                           |
+| Investigate recurring local outages | County or approximate geographic area   | Examine associated incident history and cumulative burden                          |
+| Evaluate restoration information    | Incident or estimate-performance page   | Determine how estimates changed and how useful they have historically been         |
+| Compare two areas                   | Geographic exploration                  | Understand meaningful similarities and differences without misleading denominators |
+| Prepare a publication               | Historical episode or analytical query  | Obtain a reproducible statistic, chart, dataset, or citation                       |
+| Conduct independent research        | Data catalog                            | Acquire observations and understand analytical limitations                         |
+| Teach a concept                     | Curated episode or exercise             | Explore a real-world example with understandable data                              |
+
+### **3.4 How user groups complement one another**
+
+There is a potentially valuable relationship between the public-facing and professional-facing parts of the product.
+
+Public users generate interest in particular outages and places. Journalists contextualize those events. Researchers establish more rigorous methods for interpretation. Educators make the resulting knowledge more accessible. Regulators and policymakers may use findings to identify issues that warrant further investigation.
+
+The product does not need a social network or direct collaboration mechanism to support this relationship. Stable links, shared historical records, transparent methods, downloadable observations, and embeddable visualizations are sufficient to allow different groups to build on the same underlying information.
+
+## **4. Alternative product concepts**
+
+These concepts are deliberately differentiated by how users discover information and what the product treats as its central object.
+
+## **Concept A — Outage Monitor**
+
+## **A real-time situation room**
+
+Illustrative information architecture and synthetic display values
+
+Customers out
+
+# **2,840**
+
+↓ 18% in one hour
+
+Active incidents
+
+# **47**
+
+Oldest report
+
+# **9h 20m**
+
+System conditions · Last 24 hours
+
+02,0004,0006,0008,00000:0002:0004:0006:0008:0010:0012:0014:0015:00
+
+**Areas**
+
+Current · Recent change · Duration
+
+**Active incidents**
+
+Magnitude · Age · Estimate
+
+**Recent developments**
+
+New reports · Net changes
+
+### **Product proposition**
+
+Provide a more informative and historically aware alternative to a conventional utility outage map.
+
+A conventional map shows markers and customer counts. The Outage Monitor explains their context and how the situation is developing.
+
+Its primary users would be residents, journalists covering current events, local officials, and others monitoring significant outages.
+
+### **Primary interaction model**
+
+The user begins with current conditions and moves between a system overview, geographic area, individual reported incident, and recent history. Each level answers what is happening and how it has changed.
+
+| Component              | Distinctive value                                                                            |
+| ---------------------- | -------------------------------------------------------------------------------------------- |
+| Current system summary | Explains overall magnitude, trend, freshness, and historical context                         |
+| Geographic overview    | Displays approximate distribution without requiring users to inspect every incident          |
+| Recent developments    | Identifies meaningful changes rather than merely replacing old values                        |
+| Incident detail        | Reveals the reported lifecycle of an active incident                                         |
+| Restoration monitoring | Distinguishes initial improvement, continued recovery, stagnation, and renewed deterioration |
+| Local watch            | Allows people to monitor an area even when incident IDs change                               |
+| Historical comparison  | Explains whether current conditions are ordinary or exceptional within the archive           |
+
+### **Differentiation from the provider's map**
+
+Its strongest differentiator is not necessarily better cartography. It is **temporal awareness**.
+
+For example, a static map reporting 2,840 customers without power does not communicate whether that is an improvement from 6,700, a deterioration from 220, or a typical background condition.
+
+The archive allows these distinctions to be made immediately.
+
+### **Strengths and weaknesses**
+
+This concept offers immediate, understandable public value and is feasible with the existing data. However, demand will likely be episodic, the product will be most visible during periods of potentially heavy traffic, and users may confuse an independent observation service with an official restoration or emergency communication channel.
+
+Its historical capabilities must be visible enough that the product is not perceived as merely a duplicate outage map.
+
+## **Concept B — Outage Atlas & Almanac**
+
+## **A geographic and historical reference**
+
+Illustrative structure for an area profile
+
+### **County profile**
+
+**History**
+
+Daily and monthly activity
+
+**Burden**
+
+Magnitude and persistence
+
+**Comparison**
+
+Other places and periods
+
+**Explore outage history**
+
+[chart with labelled months in a wide grid. It appears to be vertical days (7 tall) in a week with no other distinction between months. The squares in the grid use color to show intensity.]
+[Labels on legend with 5 square colors from light gray to dark slate blue]Lower daily burdenHigher daily burden
+
+**Notable historical periods**
+
+Major episodes · Prolonged outages · Recurring activity · Local comparisons
+
+### **Product proposition**
+
+Create a durable reference work about electricity interruptions within the provider's service territory.
+
+The primary objects are places, periods, and notable outage episodes, rather than whatever incidents happen to be active now.
+
+This concept serves residents concerned about reliability, educators, journalists, local officials, and people interested in regional history.
+
+### **Primary interaction model**
+
+A user can begin with a place or a period. From there, they explore a structured profile, discover important events, compare conditions, and inspect underlying incidents.
+
+Possible navigational objects include county profiles, daily archives, monthly summaries, major-outage episode pages, generalized geographic activity maps, and annual reports.
+
+### **Distinctive features**
+
+A county profile would not simply show the county's current customer count. It would accumulate a history containing:
+
+- Typical reported outage activity and cumulative burden.
+- The largest and longest recorded incidents.
+- The most significant outage episodes affecting the county.
+- Temporal and geographic concentrations of activity.
+- Restoration estimate availability and observed performance.
+- Comparisons with other periods or areas, where defensible.
+
+A daily archive would similarly describe what characterized a particular date, including maximum reported impact, total burden, significant changes, notable incidents, and observation coverage.
+
+### **Strengths and weaknesses**
+
+This concept creates durable value that compounds as the archive grows. Its pages can become useful reference destinations for searches, articles, and public discussions long after specific outages end.
+
+Its main limitation is that four months of history constrains broad generalizations. There is also a danger of producing thousands of mechanically generated pages with little meaningful differentiation.
+
+The Atlas should emphasize discovery and interpretation rather than treating every possible date and geographic subdivision as equally important.
+
+## **Concept C — Outage Evidence Lab**
+
+## **An independent analytical workbench**
+
+Illustrative analysis workflow
+
+Investigation
+
+**How useful are published restoration estimates?**
+
+Population
+
+Incidents with estimates
+
+Outcome
+
+Observed feed disappearance
+
+Benchmark
+
+Fixed remaining-duration guess
+
+Provider estimate
+
+# **92 min**
+
+Median absolute error
+
+67-minute benchmark
+
+# **45 min**
+
+Median absolute error
+
+Values are from the exploratory findings supplied with the domain description, not an independently validated benchmark.
+
+Define comparison groups
+
+Examine results and distributions
+
+Review methodology and export evidence
+
+### **Product proposition**
+
+Provide a specialized tool for investigating the behavior of reported outages and the utility's public communication practices.
+
+The primary objects are questions, metrics, populations, comparisons, and evidence.
+
+Potential users include researchers, investigative journalists, regulators, policy professionals, advanced students, and technically interested members of the public.
+
+### **Primary interaction model**
+
+Users begin with an analytical question, select or discover an appropriate investigation, define a population and time period, examine results, and retrieve the underlying evidence.
+
+Two distinct approaches are possible within this concept:
+
+| Approach                    | Description                                                                                           |
+| --------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Curated investigations      | Carefully defined analytical reports with established methodologies and limited interactive options   |
+| General-purpose exploration | A query-oriented interface permitting arbitrary combinations of filters, groups, periods, and metrics |
+
+Curated investigations can provide substantial value without the cost and complexity of constructing a full analytical platform. General-purpose exploration becomes more valuable when recurring researcher needs have been established.
+
+### **Example investigations**
+
+- Do larger reported incidents typically persist longer?
+- During widespread outages, does the duration distribution shift relative to ordinary conditions?
+- How often are restoration estimates revised, removed, or exceeded?
+- Do incidents with estimates differ systematically from incidents without estimates?
+- How concentrated is cumulative outage burden in the largest episodes?
+- Are geographic concentrations persistent across different time periods?
+- Do apparent patterns survive alternative rules for handling missing observations and temporary disappearance?
+
+### **Strengths and weaknesses**
+
+This concept exploits the archive most deeply and offers the clearest differentiation from conventional utility maps. Its users may be relatively few but produce disproportionately valuable downstream work.
+
+The principal risk is analytical sophistication outpacing data validity. A powerful filtering interface can make it easy to produce precise-looking but methodologically indefensible conclusions.
+
+### **4.4 How the concepts fit together**
+
+The three concepts do not require three separate applications.
+
+**Monitor**
+
+Now
+
+**Atlas**
+
+Places & history
+
+**Evidence Lab**
+
+Questions & analysis
+
+**Shared analytical foundation**
+
+Incidents · Episodes · Areas · Observations · Metrics · Methodology
+
+**Persistent observation archive**
+
+A person following a current outage can eventually visit its historical record. A journalist reading that historical record can investigate how it compares with other episodes. A researcher discovering an interesting pattern can link to the relevant incidents and areas.
+
+This creates a coherent product without requiring every user to encounter every capability.
+
+An important unresolved design choice is which concept should dominate the application's public identity. A live-first product maximizes immediate relevance; a history-first product emphasizes durable differentiation; a research-first product emphasizes analytical depth.
+
+The underlying feature portfolio need not be settled by that choice.
+
+## **5. Reusable feature portfolio**
+
+The following features are intended as independently assessable product components. They can be combined under any of the preceding concepts.
+
+### **5.1 Current conditions and situational awareness**
+
+**F01 — Context-aware system status**
+
+Display current reported customers without power, active incidents, recent changes, estimate availability, and observation freshness.
+
+In addition to absolute counts, provide comparative context such as current conditions relative to the archive's typical values, recent peaks, or observed percentile distribution.
+
+The status should distinguish a valid report of zero outages from an unavailable or stale feed.
+
+Value: helps ordinary users understand whether an apparently large number actually represents exceptional conditions.
+
+Dependency: reliable aggregate reconciliation and a historical comparison methodology.
+
+**F02 — Time-aware outage map**
+
+Allow the map to represent current magnitude, reported age, recent change, or estimate status rather than relying exclusively on marker size.
+
+For example, a modest incident persisting for ten hours may deserve attention even when surrounded by larger, more recent incidents.
+
+County aggregation and generalized markers should coexist. The map should not imply that a marker's size represents the physical extent of an outage.
+
+Value: supports different monitoring objectives without requiring multiple unrelated maps.
+
+**F03 — Recent developments feed**
+
+Transform differences between observations into a concise account of meaningful developments.
+
+Examples include significant new reports, increases in reported customers, substantial net reductions, changing restoration estimates, and prolonged incidents remaining active.
+
+This is not a confirmed log of physical restoration actions. A decrease in affected customers is reported net improvement, not necessarily the exact number restored.
+
+Value: allows returning users and journalists to catch up without interpreting dozens of snapshots.
+
+**F04 — Recovery status and momentum**
+
+Present the direction and structure of a widespread outage episode.
+
+Useful measures include the observed peak, current count relative to the peak, time since the peak, rolling net change, remaining outage burden, and time spent near an elevated level.
+
+Recovery should not be assumed to be monotonic. New incidents can occur during an ongoing restoration period.
+
+Value: helps users distinguish ongoing deterioration, rapid improvement, and a persistent recovery tail.
+
+**F05 — Long-duration outage visibility**
+
+Provide dedicated visibility for incidents that have remained active unusually long, regardless of their current customer count.
+
+A large-outage map naturally prioritizes magnitude. A long-duration view can reveal smaller groups of customers potentially experiencing substantial hardship after the most visible part of an episode has passed.
+
+Users include affected residents, journalists, community organizations, and policy professionals.
+
+Dependency: defensible duration calculations and adequate treatment of disappearing and reappearing incidents.
+
+### **5.2 Incident exploration**
+
+**F06 — Permanent incident records**
+
+Give each incident a stable, shareable historical page, accessible after it leaves the live feed.
+
+The page could include initial and maximum reported magnitude, chronological customer counts, reported start time and revisions, estimate history, observation coverage, classification, and approximate geographic association.
+
+When an incident disappears, the page changes status but does not cease to exist.
+
+This is a foundational feature because incident records become the evidence behind summaries, episode histories, geographic profiles, and analytical findings.
+
+**F07 — Incident lifecycle visualization**
+
+Visualize the evolution of reported customer counts alongside restoration estimate revisions.
+
+### **Illustrative incident lifecycle**
+
+Synthetic example showing information available from archived snapshots
+[chart with thick blue line that moves in steps. y is reported customers affected in 100's. x is time. Tan vertical dashed lines have labels "Estimate set", "Revised", "Removed". At the right edge, the blue line becomes dashed and goes to zero; this width has a gray background. Below the chart a related "Estimate history" chart, with ETA 14:30 in a light tan bar, between the first two tan lines, then ETA 16:00 between the next two on darker tan, then None with no background.]
+Dashed endpoint indicates an inferred disappearance interval rather than an exact restoration time.
+
+This would reveal situations that cannot be understood from the latest values alone: rapidly expanding incidents, partial recovery, extended periods of unchanged counts, and repeated changes to restoration expectations.
+
+**F08 — Incident discovery and filtering**
+
+Allow users to find incidents based on geography, date range, magnitude, duration, classification, estimate behavior, and disappearance or reappearance history.
+
+This complements permanent incident pages. The latter answer a question once the user knows which incident is relevant; discovery tools help users identify incidents without already knowing their IDs.
+
+**F09 — Potential incident relationships**
+
+Provide limited support for recognizing possibly related records where there is strong temporal and geographic association.
+
+The primary application should be explanatory: a disappearing incident coinciding with a larger nearby appearance may indicate a reporting transition rather than completed restoration followed by an entirely new outage.
+
+Detailed automated lineage reconstruction should remain optional and explicitly probabilistic.
+
+Given the supplied assessment that merge reconstruction is not currently a priority, system-level and episode-level measures should generally be preferred where they avoid dependence on speculative relationships.
+
+### **5.3 Historical discovery and replay**
+
+**F10 — Historical snapshot explorer**
+
+Allow users to navigate to an archived time and reconstruct the provider's reported state at that observation.
+
+This should preserve historical context, not combine a historical map with current estimates or current conditions.
+
+A user could investigate what was publicly reported at a particular time, retrieve totals, inspect active incident records, and access associated messages.
+
+Value: especially strong for journalism, retrospective investigations, and documenting public communication.
+
+**F11 — Historical playback**
+
+Add chronological playback to historical exploration, with coordinated changes in maps, aggregate totals, and active incidents.
+
+Unlike a simple animation, useful playback allows users to pause at meaningful developments, inspect incidents, change playback speed, and jump to the peak or major changes.
+
+Missing observations should produce a visible discontinuity rather than a simulated progression presented as observed fact.
+
+This is a strong communication feature but less fundamental than the underlying snapshot explorer.
+
+**F12 — Calendar and timeline of outage activity**
+
+Provide a calendar or extended timeline colored by selected measures such as daily peak, customer-hours, active incident count, or prolonged-outage activity.
+
+Its primary purpose is discovery. A user who does not remember the date of a storm or outage can identify unusual days and investigate them.
+
+Different selectable metrics are important because days with high peak impact are not necessarily days with high cumulative burden.
+
+**F13 — Major-outage episode detection and catalog**
+
+Create a higher-level record of periods characterized by elevated outage activity.
+
+An episode might be identified by sustained customer counts above an absolute threshold, unusual conditions relative to the observed baseline, a rapid increase, geographically related activity, or an external event such as a documented severe storm.
+
+The product should distinguish automated episode detection from editorial grouping and externally documented causes.
+
+Each episode page could show:
+
+| Episode information                   | Why it matters                                       |
+| ------------------------------------- | ---------------------------------------------------- |
+| Approximate onset and recovery period | Establishes historical context                       |
+| Peak simultaneous impact              | Indicates maximum reported magnitude                 |
+| Cumulative customer-hours             | Captures magnitude and persistence                   |
+| Geographic distribution               | Identifies which areas contributed to the episode    |
+| Recovery milestones                   | Characterizes improvement over time                  |
+| Persistent incident tail              | Highlights conditions remaining after broad recovery |
+| Estimate behavior                     | Documents public restoration communication           |
+| Observation coverage                  | Indicates whether the episode is adequately captured |
+| Weather or external context           | Helps investigate possible explanations              |
+
+An episode need not correspond to a single meteorological or electrical cause.
+
+This is one of the most important derived concepts because it bridges raw incident data and the events people actually remember.
+
+**F14 — Multi-dimensional historical rankings**
+
+Offer several rankings rather than defining a single notion of the worst outage.
+
+Rank incidents or episodes by peak magnitude, cumulative burden, duration, geographic breadth, sustained high-impact conditions, or the persistence of remaining reported outages.
+
+The different rankings expose distinct types of disruption. They also create useful entry points for historical exploration.
+
+Rankings should always state the covered period and data-completeness requirements.
+
+**F15 — Side-by-side episode comparison**
+
+Compare two or more historical episodes using aligned timelines, common metrics, and consistent geographic aggregations.
+
+Potential alignment points include detected onset, observed peak, or an independently documented external event.
+
+This could reveal that two episodes with similar peaks had very different recovery patterns or that a lower-peak event generated a larger cumulative burden.
+
+Users include journalists, emergency managers, researchers, and educators.
+
+### **5.4 Geographic and reliability exploration**
+
+**F16 — County profiles**
+
+Provide permanent pages combining current conditions with historical summaries.
+
+County profiles are particularly attractive because county attribution already exists in the source data. They avoid much of the interpretive uncertainty of assigning incidents to arbitrary small geographic regions using approximate coordinates.
+
+Profiles could include historical peaks, customer-hours, incident characteristics, significant periods, estimate performance, and the county's contribution to system-wide burden.
+
+Without county-level served-customer denominators, comparisons should emphasize absolute burden and within-county changes rather than relative customer risk.
+
+**F17 — Generalized geographic activity atlas**
+
+Allow users to explore historical spatial patterns through generalized grids, aggregated regions, or density surfaces.
+
+Different measures would produce meaningfully different maps:
+
+| Geographic measure      | Reveals                                                    |
+| ----------------------- | ---------------------------------------------------------- |
+| Incident count          | Concentration of reported incident locations               |
+| Maximum magnitude       | Areas associated with large reported events                |
+| Customer-hours          | Areas associated with cumulative reported burden           |
+| Incident duration       | Areas associated with persistent reports                   |
+| Number of affected days | Recurrence across time                                     |
+| Estimate availability   | Geographic differences in reported restoration information |
+
+Aggregation should be sufficiently coarse for the location uncertainty and privacy expectations of the source.
+
+The existing stabilization of reported coordinates improves this feature by preventing artificial movement from exaggerating the spatial dispersion of an incident.
+
+**F18 — Place-based historical lookup**
+
+Allow users to search for a municipality, county, or generalized area and retrieve historical outage activity associated with that place.
+
+The user should not need to identify a relevant incident marker first.
+
+A key distinction is that an approximate local incident history is not an address-level electricity service history. The application should communicate this prominently, particularly if users are evaluating housing or business locations.
+
+**F19 — Recurrence and persistence analysis**
+
+Distinguish areas associated with repeated incidents from areas associated with a single exceptional event.
+
+Possible measures include the number of distinct days or weeks with activity, the number of separated outage episodes, the distribution of incident duration, and the share of burden attributable to the largest episode.
+
+An area with high aggregate burden due to one storm is different from an area with recurring smaller interruptions.
+
+This feature is especially relevant to residents experiencing repeated disruptions and professionals investigating potential reliability issues.
+
+**F20 — Normalized geographic comparison**
+
+If reliable counts of customers served become available, support measures such as reported customers affected per thousand served and customer-hours per served customer.
+
+These metrics would substantially improve comparisons between differently sized service areas.
+
+Without appropriate denominators, population counts, land area, and total county households should not be treated as substitutes for utility customer counts. They may provide contextual information, but answer different questions.
+
+**F21 — Contribution and concentration analysis**
+
+Show how much system-wide burden is attributable to particular counties, incident size ranges, classifications, or historical episodes.
+
+This could identify, for example, whether most cumulative burden comes from a small number of widespread events or is distributed across ordinary days.
+
+A county's share of burden compared with its share of served customers could become especially informative if compatible denominator data is obtained.
+
+### **5.5 Restoration and estimate intelligence**
+
+This is potentially the most distinctive analytical feature family in the product.
+
+The existing findings concerning estimated restoration times suggest that the provider's estimates contain considerably more uncertainty than their precise timestamps communicate.
+
+**F22 — Restoration estimate histories**
+
+Preserve every observed estimate, when it first appeared, when it changed, when it was removed, and whether the incident remained active after the estimated time.
+
+An incident page could distinguish the currently published estimate from previous estimates and show whether the latest estimate has been pushed back.
+
+This would be valuable even without making any judgment about the estimate's accuracy.
+
+**F23 — Restoration estimate performance analysis**
+
+Build a dedicated analysis of how well reported estimates predict observed incident disappearance.
+
+The supplied exploratory results already motivate this feature:
+
+### **Reported estimate versus simple benchmark**
+
+Supplied findings for incidents that ever receive an estimate, evaluated from the first estimate observation.
+
+**Median absolute error**
+
+Provider
+
+**92 min**
+
+67-minute benchmark
+
+**45 min**
+
+**Mean absolute error**
+
+Provider
+
+**119 min**
+
+67-minute benchmark
+
+**81 min**
+
+Lower median error
+
+# **51%**
+
+Lower mean error
+
+# **32%**
+
+The benchmark appears retrospectively optimized. Its prospective performance and generalizability have not been established.
+
+The result is significant enough to justify further investigation but not sufficient to conclude that the utility's estimates are generally worse than a validated alternative.
+
+A complete evaluation should examine:
+
+| Dimension                     | Questions                                                                                                     |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Absolute error                | How far are estimates from observed disappearance?                                                            |
+| Signed error                  | Are estimates generally too optimistic or too pessimistic?                                                    |
+| Deadline performance          | How frequently does an incident remain visible after its estimated time?                                      |
+| Estimate availability         | Which incidents receive estimates, and how long does that take?                                               |
+| Revision behavior             | How frequently and substantially are estimates changed?                                                       |
+| Stability                     | How long does a published estimate remain unchanged?                                                          |
+| Removal                       | Under what observable circumstances are estimates withdrawn?                                                  |
+| Conditional performance       | Does accuracy differ by incident size, age, classification, or system conditions?                             |
+| Customer-weighted performance | Do incidents affecting more customers have different estimate performance?                                    |
+| Incremental information       | Does a provider estimate improve predictions beyond what observable incident characteristics already suggest? |
+
+Evaluation should distinguish the first estimate, the latest estimate at a defined observation point, and subsequent revisions. Assessing only the last estimate before disappearance would introduce hindsight and potentially give a misleading account of the experience of an affected user.
+
+**F24 — Estimate revision and reporting-policy analysis**
+
+The apparent pattern of automated estimate extensions creates a separate opportunity: investigating the process by which estimates are communicated.
+
+Potential findings include the prevalence of revisions shortly after an estimate passes, common extension increments, simultaneous changes across unrelated incidents, and differences in revision behavior between ordinary and widespread outage periods.
+
+This analysis could identify patterns consistent with automated maintenance of estimates without claiming to establish the provider's internal software or decision process.
+
+For journalists and regulators, it would provide a more informative account than simply measuring the average prediction error.
+
+**F25 — Historical restoration expectations**
+
+Use the archive to describe what has happened to incidents with similar observable characteristics.
+
+For an active incident, the application might show the proportion of comparable historical incidents that disappeared within the next hour, several hours, or a day.
+
+Useful comparison characteristics could include current age, initial and current magnitude, classification, changes in count, whether an estimate exists, and overall system conditions.
+
+### **How long do similar incidents remain active?**
+
+Illustrative conditional survival curve — synthetic data, not a forecast.
+[chart with concave line from top left to bottom right. y is share remaining active in feed in %, while x is additional time from current observation in hours.]
+A distribution communicates both the typical outcome and the possibility of a much longer interruption.
+
+This approach has an important advantage over issuing another precise restoration time: it communicates the distribution of historical outcomes.
+
+The comparisons must be conditioned on incidents having already survived to the relevant age. An outage that has already lasted eight hours should not be compared naively with all newly reported outages.
+
+**F26 — Independent probabilistic restoration forecasting**
+
+A more ambitious opportunity is to produce prospective predictions of remaining incident duration.
+
+Possible predictive information includes current incident age, magnitude trajectory, provider estimate, classification, concurrent system burden, time of day, weather conditions, and characteristics of comparable historical observations.
+
+The preferred output would be a probability distribution or calibrated time range, not an unsupported exact prediction.
+
+This feature competes with, rather than necessarily supplements, F25. Historical expectations are easier to explain and validate, while a statistical forecasting model may use more information and deliver better conditional estimates.
+
+Before making forecasts public, evaluation would need to include chronologically held-out incidents, separation of related episodes across evaluation groups, simple baseline comparisons, calibration testing, performance during widespread events, and explicit treatment of unresolved incidents and observation gaps.
+
+Four months of history may support experimentation but does not establish readiness for dependable public forecasting. Predictions should concern reported incident disappearance unless independent restoration outcomes become available.
+
+**F27 — Restoration-tail analysis**
+
+Investigate what happens after most of the observed peak impact has subsided.
+
+An episode that falls from 20,000 to 1,000 reported affected customers has experienced a substantial reduction, but the remaining incidents may persist for many hours.
+
+Useful measures include time to fall below selected fractions of peak impact, cumulative burden after that point, characteristics of remaining incidents, and geographic concentration of the tail.
+
+This feature addresses a genuinely different question from peak impact or overall estimate accuracy. It could help reveal whether the apparent end of a widespread outage obscures a prolonged experience for a smaller group of customers.
+
+### **5.6 Publication, participation, and recurring use**
+
+**F28 — Historical evidence links and exports**
+
+Make incident records, historical snapshots, comparisons, and analytical results shareable through stable links.
+
+Exports should include relevant timestamps, filters, metric definitions, data coverage, and methodology version.
+
+For professional users, distinguish between an export of the underlying observations and an export of derived analytical results. Both are useful, but they serve different reproducibility requirements.
+
+**F29 — Embeddable and publication-ready graphics**
+
+Provide charts and compact summaries suitable for local news articles, public reports, presentations, or educational materials.
+
+Two distinct modes are useful: live embeds that update as observations arrive, and historical embeds frozen to a specified observation or analytical period.
+
+The frozen version prevents a later reader from encountering a chart that no longer supports the surrounding article.
+
+This is a particularly attractive distribution feature for an independent public-interest application because external publications can introduce users to the observatory without requiring a large promotional effort.
+
+**F30 — Periodic outage summaries**
+
+Automatically generate weekly, monthly, and eventually annual summaries of activity, unusual episodes, cumulative burden, geographic contributions, and observation coverage.
+
+Reports could be published as permanent pages, subscribed to through RSS, or distributed through a low-frequency newsletter.
+
+This creates a reason to engage with the product outside active emergencies and provides reusable material for journalists and community organizations.
+
+**F31 — Saved areas and local monitoring**
+
+Allow users to monitor a county or generalized geographic area rather than requiring them to follow a specific incident ID.
+
+Potential notification conditions include significant reported increases, prolonged activity, changes to an associated incident's estimate, or an apparent return to normal conditions.
+
+The product should avoid implying that an individual premise has lost or regained power.
+
+There are two substantially different approaches:
+
+| Approach                                   | Trade-off                                                                                                   |
+| ------------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Saved links and browser-local preferences  | Low maintenance, limited proactive monitoring                                                               |
+| Server-managed email or push notifications | Greater convenience, but continuing delivery, privacy, reliability, and subscription-management obligations |
+
+Given the absence of a revenue model, notification infrastructure should be justified by demonstrated demand. An RSS feed or shareable area-status page may deliver much of the value with fewer ongoing obligations.
+
+**F32 — Data catalog and research access**
+
+Provide downloadable collections organized around snapshots, incident observations, incident summaries, county time series, detected episodes, estimate histories, and data-coverage records.
+
+Release documentation should describe field meanings, uncertainties, transformations, known issues, and changes in analytical conventions.
+
+Publishing carefully selected, privacy-conscious datasets could create considerable research value without requiring the observatory itself to implement every possible analysis.
+
+**F33 — Guided investigations and educational materials**
+
+Develop self-contained examples demonstrating how the archive can be used.
+
+Potential exercises include comparing magnitude with duration, reconstructing an event from sampled observations, evaluating prediction error, measuring cumulative burden, identifying misleading denominators, and examining how geographic aggregation affects conclusions.
+
+The domain is particularly useful for education because it connects statistics and data literacy with familiar real-world experiences.
+
+The exercises could reuse the same historical pages, charts, and downloadable datasets needed by professional users.
+
+**F34 — Personal outage diary and archive comparison**
+
+An optional resident-focused capability would allow people to record their own experienced interruption times and compare those entries with nearby historical reports.
+
+The archive could provide context for complaints, personal records, or discussions with the provider, without claiming that a public incident record independently validates a specific customer's experience.
+
+A browser-local diary would avoid many of the privacy and maintenance obligations of operating a centralized outage-reporting community.
+
+This is distinct from a crowdsourced outage map: its principal purpose is helping an individual interpret and document their own experiences.
+
+### **5.7 Data transparency and product trust**
+
+**F35 — Observation coverage explorer**
+
+Show expected observations, successfully collected observations, known maintenance windows, stale reports, and missing intervals.
+
+Coverage should be visible both globally and within any selected analytical period.
+
+The known interruption exceeding 24 hours is particularly important: interpolation across such a period could substantially distort outage totals, episode detection, or recovery analysis.
+
+**F36 — Methodology and metric dictionary**
+
+Give every significant derived metric a clear, accessible definition, including what is measured, the inclusion criteria, assumptions, and known limitations.
+
+A user examining a county's outage burden should be able to determine whether it is based on county-labelled incidents, spatial assignment, or some combination.
+
+This is not merely documentation. It is a prerequisite for credible analytical comparisons.
+
+**F37 — Public reporting-quality analysis**
+
+Track observable properties of the source, such as estimate availability, location and county completeness, timestamp freshness, incident reappearance, and changes in reporting conventions.
+
+Keep provider reporting problems distinguishable from failures of the independent archival process. Where attribution is uncertain, state that uncertainty.
+
+This could be presented as an occasional analytical report rather than a continuously monitored public scorecard.
+
+**F38 — Historical provider message archive**
+
+If the broadcast-message fields have been retained consistently, preserve their changes alongside contemporaneous outage conditions.
+
+A historical episode could then show not only what the provider reported about outages, but also what public information or notices it communicated during the event.
+
+This opportunity is conditional on the actual prevalence and content of non-null messages, which has not been established in the supplied description.
+
+## **6. Additional data sources and the capabilities they unlock**
+
+The archive is independently valuable. External data should generally be added to unlock a distinct analytical or public benefit, rather than simply to increase the number of available map layers.
+
+### **6.1 High-leverage external sources**
+
+| Additional data                       | Potential applications                                           | Dependency or limitation                                        | Relative leverage     |
+| ------------------------------------- | ---------------------------------------------------------------- | --------------------------------------------------------------- | --------------------- |
+| Provider customer counts              | Normalized system burden, percentage affected                    | Must align with feed's customer definition and reporting period | Very high             |
+| County-level served-customer counts   | Geographic reliability comparisons                               | May be difficult to obtain at the necessary granularity         | Very high             |
+| Historical weather observations       | Weather associations, event context, restoration analysis        | Spatial and temporal representativeness                         | Very high             |
+| Severe-weather event records          | Historical episode identification and contextualization          | Reported events are not comprehensive weather measurements      | High                  |
+| Historical and current weather alerts | Timeline context and situational awareness                       | Historical availability and differing alert geometries          | High                  |
+| Official annual reliability reports   | Independent benchmarks and institutional context                 | Reporting methods differ from the public feed                   | High                  |
+| Census and demographic data           | Community vulnerability and contextual analysis                  | Ecological inference and service-area mismatch                  | High                  |
+| Municipal and district boundaries     | Additional place profiles and policy relevance                   | Approximate incident assignment uncertainty                     | Moderate              |
+| Public regulatory documents           | Context for reliability commitments, investments, and complaints | Inconsistent formats and editorial maintenance                  | Moderate              |
+| Emergency resource information        | Practical assistance during prolonged outages                    | High consequence if stale or inaccurate                         | Conditional           |
+| Other utility outage feeds            | Regional coverage and cross-provider comparisons                 | Substantial semantic and operational differences                | Potentially very high |
+
+### **6.2 Customer denominator data**
+
+This is arguably the single most valuable missing data element.
+
+A count of 3,000 customers affected is interpreted differently if the provider serves 50,000 customers rather than 500,000.
+
+Similarly, two counties may have very different absolute interruption burdens while having similar burden relative to their served-customer populations.
+
+The EIA Form 861 detailed datasets are a candidate source for utility customer counts and reported reliability statistics. They also include service-territory information, although they should not be assumed to contain the required county-by-customer denominators.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://www.eia.gov\&sz=32)
+
+U.S. Energy Information Administration (EIA)+1
+
+
+
+Acquiring compatible denominator data would unlock an entire family of normalized comparisons rather than merely improving one feature.
+
+### **6.3 Weather integration**
+
+Weather information can serve at least four distinct product purposes.
+
+| Purpose                     | Example application                                                                  |
+| --------------------------- | ------------------------------------------------------------------------------------ |
+| Contextual explanation      | Show weather conditions coinciding with a historical increase in outage activity     |
+| Historical discovery        | Identify outage periods associated with documented severe-weather events             |
+| Statistical investigation   | Compare incident magnitude and persistence under different weather conditions        |
+| Prospective risk estimation | Investigate whether forecast conditions predict elevated system-wide outage activity |
+
+Relevant public sources include the [NOAA Local Climatological Data](https://www.ncei.noaa.gov/products/land-based-station/local-climatological-data?utm_source=chatgpt.com) for historical station observations, the [NOAA Storm Events Database](https://www.ncei.noaa.gov/access/storm-events-database/faq?utm_source=chatgpt.com) for documented significant weather events, and the [National Weather Service API](https://www.weather.gov/documentation/services-web-api?utm_source=chatgpt.com) for forecasts, observations, and alerts.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://www.ncei.noaa.gov\&sz=32)
+
+NCEI+2
+
+
+
+An important distinction is that a severe-weather event database is not equivalent to continuous weather observations. It documents reported events, with varying coverage and publication delays. It is better suited to retrospective event context than to comprehensive measurement of exposure.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://www.ncei.noaa.gov\&sz=32)
+
+NCEI
+
+
+
+Weather association should not automatically be presented as outage causation. The archive contains no independently established cause field.
+
+For example, a concentration of incidents coinciding with high winds may provide strong grounds for investigation, but does not establish the cause of every individual outage.
+
+### **6.4 Demographic and community context**
+
+Census-derived information could support investigations into the intersection between reported outage burden and community characteristics.
+
+Potential topics include older populations, household income, housing characteristics, transportation access, and other indicators relevant to the consequences of prolonged outages.
+
+The [American Community Survey data resources](https://cdn.www.census.gov/programs-surveys/acs/data/data-via-api.html?utm_source=chatgpt.com) provide a candidate source. Estimates should be analyzed with their geographic definitions and margins of error.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://cdn.www.census.gov\&sz=32)
+
+Census.gov+1
+
+
+
+This could produce meaningful research and policy applications, but the limitations are consequential:
+
+- The population in an area is not the same as the provider's customers within that area.
+- A reported incident's approximate location does not identify the demographics of affected customers.
+- Geographic association does not establish individual exposure or differential treatment.
+- A disparity in observed burden does not independently establish its cause.
+
+The appropriate initial framing is community-level exposure and vulnerability research, not a definitive measurement of which demographic groups experienced outages.
+
+### **6.5 Regulatory and institutional context**
+
+Annual reliability filings, public utility commission proceedings, utility reliability reports, vegetation-management plans, and public investment commitments could provide context unavailable from outage observations alone.
+
+This creates a possible bridge between the Evidence Lab and formal public accountability.
+
+For example, a historical reliability profile might link to relevant publicly documented commitments and subsequent observed patterns. Such comparisons would need to account for differences in reporting methodology and other plausible explanations for changing conditions.
+
+Because systematic document collection and interpretation can create substantial ongoing editorial obligations, this is better treated initially as an optional research layer or a collection of curated investigations.
+
+## **7. Overlooked and adjacent opportunities**
+
+Several opportunities extend beyond the initially apparent scope of an outage visualization application.
+
+### **7.1 Measuring ordinary reliability separately from exceptional events**
+
+A small number of severe episodes may dominate cumulative outage burden, obscuring the characteristics of ordinary service interruptions.
+
+The observatory could offer different analytical views:
+
+| View                    | Purpose                                               |
+| ----------------------- | ----------------------------------------------------- |
+| All observed conditions | Understand total reported burden                      |
+| Exceptional episodes    | Examine widespread events and recovery                |
+| Ordinary conditions     | Examine recurring, smaller-scale interruptions        |
+| Persistent incidents    | Investigate unusually long individual reports         |
+| Short-lived incidents   | Explore the detectable portion of brief interruptions |
+
+Separating these populations may reveal patterns that disappear when everything is combined.
+
+An archive-specific definition of exceptional conditions can be useful immediately, provided it is not represented as the formal utility-industry definition of a Major Event Day.
+
+### **7.2 Understanding the distribution of outage burden**
+
+Rather than focusing exclusively on averages, investigate whether the reported burden is concentrated among a relatively small number of incidents, dates, counties, or episodes.
+
+Questions worth exploring include how much of the burden comes from the largest 1% of incidents, how much occurs during the most severe days, and how much comes from small but persistent incidents.
+
+### **Illustrative burden concentration**
+
+Hypothetical distribution, not measured archive results
+[Chart titled "Cumulative share of outage burden". x and y have ticks for 0-100%. x is labelled "Incidents, ordered by decreasing burden". The main line is convex from 0%,0% to 100%,100%, nearly flat from 75%,98%, and passing through roughly 25%,65%. A dashed line directly between those endpoints is labelled "Equal contribution".]
+A steep curve would indicate that a small fraction of incidents accounts for a large share of reported customer-hours.
+
+This information could influence which phenomena deserve additional investigation and which features deliver the most practical value.
+
+### **7.3 Observational studies of restoration under system stress**
+
+The simultaneous presence of multiple incidents creates an opportunity to examine whether reported restoration behavior changes as system-wide burden increases.
+
+For example, compare similarly sized incidents that occur under ordinary conditions with those occurring during widespread disruptions.
+
+Possible outcomes include differences in duration, estimate availability, revision frequency, and the progression of reported customer counts.
+
+The archive cannot directly establish crew availability, work prioritization, resource allocation, or dispatch decisions. Nevertheless, it can characterize externally observable outcomes under different levels of system stress.
+
+### **7.4 Historical baselines that give current conditions meaning**
+
+A useful product need not publish sophisticated forecasts to become intelligent.
+
+It could characterize current observations relative to historical distributions:
+
+- Higher or lower than most observations in the available archive.
+- Unusually large for the current time of day.
+- More persistent than comparable periods of elevated activity.
+- Similar in magnitude to a previous notable episode.
+- Characterized by an unusual proportion of long-duration incidents.
+
+As the archive grows, baseline comparisons could account for season, weather, weekday, and other conditions.
+
+Initially, simple archive-wide and recent-period comparisons are more defensible than detailed seasonal expectations based on limited history.
+
+### **7.5 Local resilience and preparedness**
+
+Aggregated historical information might help community organizations understand the kinds of disruptions their areas have experienced.
+
+For example, an organization evaluating its emergency preparedness could investigate how often reported conditions persisted for several hours, which historical episodes generated the largest burdens, and whether recovery frequently included a prolonged tail.
+
+This does not require forecasting exact outage probabilities for individual premises.
+
+Preparedness-oriented summaries may have greater practical value than precise-looking reliability scores.
+
+### **7.6 Property and business location research**
+
+Prospective residents or businesses may be interested in the historical outage characteristics of an area.
+
+This is a plausible organic use of the Atlas, but should be handled cautiously. Approximate incident locations and incomplete short-outage coverage do not support definitive address-level reliability ratings.
+
+A generalized historical area profile is a more credible product than an address score or claim that a particular property has experienced a specified number of interruptions.
+
+### **7.7 Detecting changes in reporting conventions**
+
+Over a multi-year archive, changes in the underlying public feed could be mistaken for changes in electrical reliability.
+
+For example, apparent increases in short incidents could reflect improved reporting, while changes in estimate availability could reflect a new communication policy.
+
+Monitoring distributions of field values, incident duration, classification, reporting frequency, and missing information could identify potential discontinuities.
+
+This capability becomes more valuable as the archive grows and researchers begin comparing periods separated by years.
+
+### **7.8 Preserving evidence before its use is known**
+
+A particularly important discovery principle for this domain is that **future analytical value may depend on observations that do not appear useful today**.
+
+An ephemeral public feed cannot necessarily be reconstructed retroactively.
+
+Fields that currently appear secondary, including provider messages, estimate revisions, timestamps, classifications, and changes in reporting behavior, may become valuable for future investigations.
+
+Continued archival integrity has substantial option value independent of the current product's feature scope.
+
+### **7.9 The observatory as a public data commons**
+
+The product could eventually become primarily a source of reusable regional electricity outage information rather than exclusively a destination website.
+
+Journalists, researchers, educators, community organizations, and other developers could create their own applications from published aggregate data and appropriately protected historical extracts.
+
+This is an alternative model for distributing value. Instead of implementing every specialized feature internally, the observatory can enable others to do so.
+
+It may be particularly suitable given the noncommercial nature of the project.
+
+## **8. Information architecture and interaction models**
+
+### **8.1 Potential organizing structures**
+
+There are several defensible ways to organize access to the same information.
+
+| Organization      | Primary navigation                            | Particularly suitable for                 |
+| ----------------- | --------------------------------------------- | ----------------------------------------- |
+| Status-oriented   | Current, recent, resolved, significant        | Residents and breaking-news users         |
+| Geographic        | Service territory, counties, places           | Residents, officials, geographic research |
+| Temporal          | Now, days, months, episodes, years            | Historical exploration and journalism     |
+| Entity-oriented   | Incidents, episodes, areas, estimates         | Detailed exploration and cross-linking    |
+| Question-oriented | Reliability, restoration, severity, reporting | Analytical and professional users         |
+
+These approaches are not mutually exclusive. A user-facing navigation hierarchy can be different from the organization of the underlying analytical entities.
+
+### **8.2 A coherent combined structure**
+
+One plausible combined information architecture is shown below. It is illustrative rather than a predetermined product scope.
+
+## **Outage Observatory**
+
+**Current**
+
+System status · Live map · Active incidents · Recent developments
+
+**History**
+
+Timeline · Snapshot explorer · Major episodes · Comparisons
+
+**Places**
+
+County profiles · Geographic activity · Local history
+
+**Analysis**
+
+Reliability · Restoration · Estimates · Reporting quality
+
+**Data**
+
+Downloads · Coverage · Definitions · Methodology
+
+The most important architectural principle is that these sections should refer to shared entities rather than maintaining disconnected representations of the same events.
+
+An incident encountered on the current map should have the same permanent identity as the incident encountered through a historical analysis.
+
+### **8.3 Navigation through relationships**
+
+The following relationships offer meaningful exploration paths:
+
+[System state]
+[Geographic area] [outage episode] [historical period]
+[Incident period]
+
+[There are lines from the top and bottom boxes to the middle ones; the top set of lines are labelled Expore, while the bottom set are labelldd Inspect. The middle boxes are connected by dashed lines. For some reason, all the lines are horizontal or vertical, except the one from the node below System state to Geographic area, which is at a slant.]
+
+An area page should link to notable historical episodes. An episode page should link to associated areas and incidents. An incident page should provide access to the relevant historical system conditions.
+
+This allows users to move from broad questions to supporting evidence naturally.
+
+### **8.4 Multiple levels of analytical depth**
+
+The same information can serve different audiences through progressive disclosure.
+
+| Level       | Example                                                      |
+| ----------- | ------------------------------------------------------------ |
+| Summary     | Reported outages have declined substantially since yesterday |
+| Context     | Current impact is 30% of the observed peak                   |
+| Exploration | Time series, county contributions, remaining incidents       |
+| Evidence    | Archived observations, calculation methodology, coverage     |
+| Research    | Downloadable records and alternative analytical assumptions  |
+
+This avoids forcing a choice between accessibility and analytical rigor.
+
+### **8.5 Guided analysis versus unrestricted analysis**
+
+An important product decision is how much freedom to offer users in constructing their own analyses.
+
+A guided investigation such as "Compare restoration estimates by incident size" can enforce consistent definitions and present an interpretable result.
+
+A general query interface can answer many more questions, but increases the possibility of misleading comparisons, particularly when users combine geographic, temporal, and incident-level filters without understanding their implications.
+
+There is also a third approach: publish downloadable data and let advanced users perform their own analyses externally.
+
+These are competing ways to serve research needs. The appropriate combination depends on demand, available maintenance resources, and the level of methodological responsibility the application intends to assume.
+
+## **9. Analytical risks and appropriate product responses**
+
+The data quirks should influence feature design rather than simply being documented as technical exceptions.
+
+| Observed issue                           | Potentially misleading conclusion                              | Product or analytical response                              |
+| ---------------------------------------- | -------------------------------------------------------------- | ----------------------------------------------------------- |
+| Short incidents missed between snapshots | Observed incident frequency represents all outages             | Label as observed frequency; avoid comprehensive claims     |
+| Single-snapshot incidents                | Duration is zero or exactly 15 minutes                         | Use observation intervals and qualified duration measures   |
+| Incident disappearance                   | All associated customers have regained power                   | Describe observed disappearance or inferred resolution      |
+| Temporary disappearance and reappearance | Every disappearance constitutes completed restoration          | Preserve appearances and flag discontinuous histories       |
+| Possible merges                          | Every new ID is a separate physical interruption               | Use aggregate burden and episode measures where possible    |
+| Changing customer counts                 | Every decrease equals customers restored                       | Describe net reported change                                |
+| Approximate coordinates                  | Marker identifies an affected premise or footprint             | Generalize location and avoid address-level claims          |
+| Missing county                           | County totals represent the complete system                    | Preserve an unassigned geographic category                  |
+| Missing location                         | Unmapped incidents do not exist                                | Include them in non-spatial summaries                       |
+| Collection interruption                  | No observations means no outages                               | Treat unavailable intervals as unknown                      |
+| Stale source data                        | Latest collected file represents current conditions            | Display source timestamp and freshness                      |
+| Estimates revised or removed             | Only the final estimate matters                                | Preserve the complete observed communication history        |
+| Unknown customer definition              | Customers equal households or individuals                      | Use the source term without substituting another population |
+| Unconfirmed D/T semantics                | Classifications establish the physical outage cause            | Retain source codes and qualify presumed interpretations    |
+| Changing reporting conventions           | Historical differences necessarily reflect reliability changes | Track potential reporting discontinuities                   |
+
+### **9.1 Different metrics have different robustness**
+
+One valuable strategy is to prefer measures that remain informative despite known uncertainties.
+
+| Measure                                 | Relative sensitivity to incident merges | Relative sensitivity to missing observations |
+| --------------------------------------- | --------------------------------------- | -------------------------------------------- |
+| System-wide simultaneous customer count | Low, assuming no double counting        | Low at a valid observation                   |
+| Observed peak                           | Low                                     | Moderate to high                             |
+| Integrated system-wide burden           | Low                                     | High during prolonged gaps                   |
+| County burden                           | Low to moderate                         | High during prolonged gaps                   |
+| Number of incident IDs                  | High                                    | High                                         |
+| Incident duration distribution          | High                                    | High                                         |
+| Unique affected customers               | Not identifiable                        | Not identifiable                             |
+| Estimate revision frequency             | Moderate                                | High                                         |
+| Historical episode severity             | Generally lower than incident counts    | Depends on episode coverage                  |
+
+This suggests that the aggregate historical product can be useful before the more difficult incident-reconstruction questions are fully resolved.
+
+### **9.2 Missing-data policy as part of the product**
+
+A single global coverage percentage is insufficient. Missing observations during quiet periods have different consequences from missing observations near the peak of a widespread outage.
+
+Useful distinctions include overall observation coverage, longest missing interval, coverage within a selected episode, coverage near an incident's inferred endpoint, and coverage during a particular estimate evaluation.
+
+The application should distinguish observations that are absent because nothing was reported from observations that were never obtained.
+
+For major analytical results, alternative treatments of short missing intervals could be compared. A result that remains similar under multiple reasonable assumptions is more credible than one that depends heavily on a particular interpolation rule.
+
+Prolonged gaps should ordinarily remain unknown rather than being filled with a precise-looking reconstructed trajectory.
+
+## **10. Expansion to additional electricity providers**
+
+The existing single-provider scope is sufficient for a substantial product. Additional providers would create opportunities, but should not be assumed necessary for success.
+
+### **10.1 Three expansion models**
+
+| Model                            | Purpose                                                               | Degree of harmonization required |
+| -------------------------------- | --------------------------------------------------------------------- | -------------------------------- |
+| Separate provider observatories  | Extend geographic coverage while retaining provider-specific analysis | Low                              |
+| Regional situational awareness   | Present concurrent conditions across adjacent providers               | Moderate                         |
+| Comparative reliability platform | Evaluate differences between providers over time                      | High                             |
+
+These models represent very different commitments.
+
+A regional map could potentially combine provider-level totals and service territories without requiring identical incident data. A credible cross-provider comparison of restoration performance would require much deeper validation of reporting semantics.
+
+### **10.2 Capabilities additional providers could unlock**
+
+Regional episode analysis could reveal how the reported impacts of a widespread weather event vary geographically and across provider boundaries.
+
+Provider comparisons could examine estimate availability, reporting frequency, historical outage burden, restoration trajectories, and public communication behavior.
+
+Adjacent providers could also provide a useful comparison population for research, although differences in service territory, customer populations, weather exposure, and reporting conventions would need to be accounted for.
+
+### **10.3 Risks of premature harmonization**
+
+Different providers may use different outage definitions, customer-count conventions, incident grouping, location precision, update frequencies, classification systems, estimated restoration practices, and service-area representations.
+
+A superficially standardized dataset could conceal these differences.
+
+The appropriate conceptual foundation is therefore to preserve provider-specific meaning while allowing comparisons only for measures that have been demonstrated to be compatible.
+
+Multi-provider expansion should be treated as an opportunity to extend the observatory, not a prerequisite that delays extracting value from the existing archive.
+
+## **11. Feature dependencies and complementary combinations**
+
+The features described above vary in their dependence on common analytical capabilities.
+
+### **11.1 Dependency structure**
+
+| Foundational capability          | Features it enables                                                      |
+| -------------------------------- | ------------------------------------------------------------------------ |
+| Reliable snapshot reconstruction | Current status, historical explorer, playback, coverage analysis         |
+| Reconciled aggregate totals      | System trends, county summaries, customer-hours, episode detection       |
+| Incident lifecycle summaries     | Permanent incident pages, search, duration analysis, estimate evaluation |
+| Geographic generalization        | Local exploration, recurrence analysis, spatial visualization            |
+| Temporal aggregation             | Calendar, periodic summaries, historical baselines                       |
+| Episode identification           | Major-event catalog, comparisons, recovery-tail analysis                 |
+| Estimate history reconstruction  | Estimate timelines, revision analysis, performance studies               |
+| Compatible customer denominators | Normalized reliability and geographic comparisons                        |
+| External weather data            | Weather context, association studies, prospective risk research          |
+| Stable analytical definitions    | Reproducible exports, publication tools, research credibility            |
+
+### **High-level feature dependency map**
+
+**Observation archive**
+
+[Incident lifecycles, Aggregate time series, Geographic summaries, Estimate histories]
+->
+[Historical episodes, Area profiles, Comparative metrics, Restoration analysis]
+->
+**Public-facing products**: Monitor · Atlas · Evidence Lab · Data publications
+
+External weather, denominator, demographic, and regulatory data enrich the analytical layers independently.
+
+### **11.2 Particularly complementary feature bundles**
+
+| Bundle                        | Features                                                          | Combined value                                              |
+| ----------------------------- | ----------------------------------------------------------------- | ----------------------------------------------------------- |
+| Historical memory             | Snapshot explorer, incident records, calendar                     | Makes previously transient information retrievable          |
+| Major-event intelligence      | Episode detection, recovery analysis, comparison, weather context | Creates an understandable history of widespread disruptions |
+| Local reliability exploration | County profiles, geographic atlas, recurrence, normalized burden  | Connects regional data to persistent local concerns         |
+| Restoration accountability    | Estimate histories, performance evaluation, revision analysis     | Examines the quality of restoration communication           |
+| Research access               | Data catalog, evidence links, methodology, coverage               | Allows independent findings to be reproduced and extended   |
+| Public communication          | Current status, historical baselines, publication graphics        | Makes complex conditions understandable and shareable       |
+
+Each bundle offers meaningful standalone value. None requires implementing the entire feature portfolio.
+
+### **11.3 Competing approaches worth preserving**
+
+| User need                           | Competing approaches                                                                             |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Understand restoration expectations | Provider estimate history; historical conditional outcomes; independent probabilistic prediction |
+| Find meaningful historical events   | Calendar exploration; automated episode detection; editorial historical catalog                  |
+| Understand local reliability        | County profiles; generalized spatial regions; user-defined geographic queries                    |
+| Serve researchers                   | Curated investigations; interactive query tools; downloadable datasets                           |
+| Monitor ongoing conditions          | Periodic manual visits; RSS; saved places; proactive alerts                                      |
+| Communicate historical findings     | Interactive exploration; fixed reports; embeddable graphics                                      |
+| Expand coverage                     | Provider-specific observatories; unified regional view; cross-provider benchmarking              |
+
+It would be premature to select a single approach for each need without examining actual user behavior and data suitability.
+
+Some approaches can coexist cheaply; others would duplicate substantial effort.
+
+## **12. Comparative assessment of the opportunity portfolio**
+
+The following assessment is qualitative. It reflects the supplied domain information rather than measured demand, development estimates, or a validated competitive analysis.
+
+| Opportunity                            | Potential value       | Distinctiveness | Present data readiness | Continuing burden |
+| -------------------------------------- | --------------------- | --------------- | ---------------------- | ----------------- |
+| Current status with historical context | High                  | Medium          | High                   | Low               |
+| Permanent incident histories           | High                  | High            | High                   | Low               |
+| Historical snapshot exploration        | High                  | High            | High                   | Low               |
+| County profiles                        | High                  | High            | High                   | Low               |
+| Customer-hours analytics               | High                  | High            | High                   | Low               |
+| Historical calendar                    | High                  | High            | High                   | Low               |
+| Major-episode catalog                  | Very high             | High            | Medium–high            | Low–medium        |
+| Estimate performance analysis          | Very high             | Very high       | Medium–high            | Low–medium        |
+| Restoration revision analysis          | High                  | Very high       | High                   | Low               |
+| Historical geographic atlas            | High                  | High            | Medium–high            | Low–medium        |
+| Historical playback                    | Medium–high           | High            | High                   | Low–medium        |
+| Recurrence analysis                    | High                  | High            | Medium                 | Low               |
+| Normalized reliability comparisons     | Very high             | High            | Conditional            | Low               |
+| Weather integration                    | High                  | High            | Conditional            | Medium            |
+| Periodic automated reports             | High                  | Medium–high     | High                   | Low               |
+| Publication graphics                   | High                  | High            | High                   | Low               |
+| Research datasets                      | High                  | Very high       | High                   | Low               |
+| General-purpose analysis tools         | High                  | High            | Medium                 | Medium            |
+| Probabilistic restoration forecasting  | Potentially very high | Very high       | Low–medium             | Medium–high       |
+| Proactive notifications                | Medium–high           | Medium          | High                   | Medium–high       |
+| Community vulnerability research       | Potentially high      | High            | Conditional            | Medium            |
+| Multi-provider expansion               | Potentially very high | High            | Conditional            | High              |
+| Crowdsourced reporting                 | Uncertain             | Medium          | Conditional            | High              |
+
+Three dimensions are especially useful when evaluating this portfolio.
+
+**Compounding value:** Incident histories, geographic profiles, episode catalogs, and longitudinal analyses generally improve as additional observations accumulate.
+
+**Differentiation:** Restoration estimate analysis, historical reconstruction, and reproducible evidence access exploit the archive in ways a conventional live map does not.
+
+**Maintenance proportionality:** Static or automatically generated historical resources may continue delivering value with relatively limited ongoing obligations. Notifications, crowdsourced information, continually maintained external integrations, and public prediction services create greater recurring responsibilities.
+
+## **13. Product sustainability and public-interest considerations**
+
+### **13.1 Design for irregular demand**
+
+Usage will likely be concentrated around significant outages, weather events, and occasional publications or investigations.
+
+This suggests a product with two complementary modes:
+
+- During significant events, emphasize fast, lightweight, current information.
+- Between events, emphasize durable historical resources, local profiles, research, and periodic summaries.
+
+Historical value can sustain relevance even when current outage conditions are unremarkable.
+
+### **13.2 Prefer capabilities with reusable outputs**
+
+A feature that produces a permanent incident record, historical chart, or reusable dataset creates more than one opportunity for value.
+
+It can support direct website users, external publications, future investigations, and subsequent comparisons.
+
+By contrast, a feature that requires continual manual intervention to answer a transient question may be disproportionately expensive for a noncommercial project.
+
+### **13.3 Avoid unnecessary institutional obligations**
+
+Operating an independent outage observatory is meaningfully different from operating an emergency information service, a customer support service, or a utility complaint adjudication platform.
+
+Features such as emergency-resource directories, individualized restoration notifications, crowdsourced hazard reports, and public user submissions create expectations concerning availability, accuracy, moderation, and responsiveness.
+
+They should not be added casually, even when technically feasible.
+
+The product can link users to official outage reporting and emergency information while maintaining its primary role as an independent observational resource.
+
+### **13.4 Privacy-conscious historical publication**
+
+Historical aggregation creates capabilities that are not necessarily present in a transient outage map.
+
+In particular, long-term accumulation of approximate locations associated with small incidents may expose more information than an individual current snapshot.
+
+Given the explicitly stated deanonymization boundary, public geographic analysis should favor appropriately generalized locations and suppress unnecessary fine-grained detail.
+
+The purpose of coordinate stabilization should be to improve analytical consistency, not recover or expose underlying customer locations.
+
+### **13.5 Measure success by informational value**
+
+A conventional commercial product might prioritize daily engagement or conversion. Those measures would be poorly aligned with many of the observatory's intended uses.
+
+More meaningful indicators could include:
+
+| Indicator                                    | What it helps establish                                            |
+| -------------------------------------------- | ------------------------------------------------------------------ |
+| Successful retrieval of historical events    | Whether archival exploration solves a real need                    |
+| Visits to area and incident profiles         | Whether durable records are useful                                 |
+| Repeated use during significant episodes     | Whether the live product provides meaningful situational awareness |
+| Dataset downloads and repeat research access | Whether the archive supports external investigation                |
+| Citations and external publication use       | Whether the product contributes to public knowledge                |
+| Use of methodological explanations           | Whether analytical results are being investigated responsibly      |
+| Coverage and analytical reliability          | Whether the underlying information remains trustworthy             |
+| Resource consumption relative to usage       | Whether the product is sustainable                                 |
+
+A researcher using the archive for one consequential investigation may create more public value than hundreds of casual dashboard visits.
+
+## **14. Open questions that could materially affect the design**
+
+These questions are not prerequisites to continuing product discovery. They identify uncertainties whose resolution could materially change the feature portfolio.
+
+### **14.1 Source semantics**
+
+| Question                                                                | Why it matters                                                        |
+| ----------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| What does the provider mean by a customer?                              | Determines valid denominators and interpretations of impact           |
+| Do D and T officially represent distribution and transmission?          | Determines whether category-specific analytical conclusions are valid |
+| Can D and T incidents ever represent overlapping affected customers?    | Influences classification comparisons and aggregate interpretation    |
+| What operational event causes an incident ID to leave the feed?         | Determines the meaning of resolution and restoration analysis         |
+| Is `OutageTime` revised as incidents develop?                           | Influences duration calculations                                      |
+| How often are snapshots internally stale despite successful collection? | Influences current conditions and historical coverage                 |
+| Are broadcast messages sufficiently frequent and informative?           | Determines the value of a communication archive                       |
+| Does the feed omit outages according to any known reporting threshold?  | Influences observed frequency and reliability measures                |
+
+### **14.2 Statistical suitability**
+
+The actual distributions of duration, magnitude, reappearance, missing observations, and estimate behavior should be characterized more comprehensively.
+
+Particularly important investigations include the association between outage conditions and missing feed availability, sensitivity of cumulative burden to sampling assumptions, the prevalence of changing incident membership, and whether estimate-performance findings persist across different time periods and event populations.
+
+The reported 67-minute benchmark deserves independent temporal validation before being treated as a prospective predictor.
+
+### **14.3 Geographic suitability**
+
+The appropriate geographic resolution depends on the uncertainty of published incident locations and the intended use.
+
+Questions include how closely reported county assignments align with generalized marker locations, whether spatial patterns remain stable under alternative aggregation scales, and whether any credible customer denominators exist below the provider-wide level.
+
+The usefulness of municipality-level or district-level profiles depends on these findings.
+
+### **14.4 User demand**
+
+Different possible audiences may value quite different components.
+
+It would be especially informative to establish whether residents primarily want current status or historical reliability context; whether local journalists need publication-ready visuals or underlying data; whether researchers prefer curated analyses or broad dataset access; and whether local officials have unmet needs for geographically summarized information.
+
+These questions should inform feature depth and public-facing organization, rather than determine whether the underlying historical capabilities are worth preserving.
+
+### **14.5 Data publication and governance**
+
+The terms governing archival redistribution of the provider's feed, publication of derived information, and reuse of map tiles have not been established.
+
+Public research access also raises questions about appropriate location generalization, historical retention, methodological versioning, and how to handle source corrections or analytical errors discovered later.
+
+These are material product-governance decisions even for a noncommercial project.
+
+## **15. Suggested discovery investigations**
+
+Rather than narrowing immediately to a fixed implementation scope, the following investigations would produce information useful across all three product concepts.
+
+| Investigation                           | Information gained                                                                | Product decisions informed                 |
+| --------------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------ |
+| Comprehensive archive profiling         | Actual distributions of incidents, durations, magnitudes, coverage, and estimates | Most analytical features                   |
+| Historical episode extraction           | Whether significant outage periods can be identified consistently                 | Atlas, replay, event pages, comparisons    |
+| Burden concentration analysis           | Whether impact is dominated by rare episodes or recurring smaller events          | Reliability feature emphasis               |
+| Restoration estimate validation         | Whether the supplied performance findings generalize                              | Estimate scorecards and forecasting        |
+| Geographic aggregation sensitivity      | Whether spatial conclusions survive different aggregation scales                  | Geographic atlas and local profiles        |
+| Missing-data sensitivity                | Which metrics remain reliable under plausible observation assumptions             | Methodology and confidence indicators      |
+| Denominator availability research       | Whether credible normalized comparisons are possible                              | County and utility reliability profiles    |
+| Weather association exploration         | Whether external weather data adds substantial explanatory information            | External integrations and episode analysis |
+| Representative user workflow evaluation | Which tasks users actually struggle to accomplish                                 | Navigation and primary product identity    |
+| Data publication review                 | What can be responsibly and sustainably redistributed                             | Public datasets and external reuse         |
+
+These investigations need not all be completed before delivering public value. They are intended to reduce uncertainty around the more ambitious opportunities while leaving the well-supported capabilities available.
+
+## **16. Overall discovery conclusions**
+
+The most valuable asset is not the current feed alone, but the continuity of the observation archive.
+
+That continuity enables several forms of knowledge that are otherwise difficult to recover: individual incident histories, the chronology of significant outage episodes, geographic patterns across time, restoration trajectories, estimate revisions, and the historical information available to the public.
+
+Five feature families appear especially promising.
+
+# **01**
+
+**Permanent historical records**\
+Make incidents, snapshots, areas, and episodes independently discoverable and referenceable.
+
+# **02**
+
+**Magnitude-and-duration analysis**\
+Use customer-hours, peak impact, persistence, and concentration to characterize outages beyond simple counts.
+
+# **03**
+
+**Geographic and temporal exploration**\
+Turn the archive into a reference for places, dates, recurring activity, and historical comparisons.
+
+# **04**
+
+**Restoration communication intelligence**\
+Preserve estimate histories, evaluate their performance, and investigate observable reporting patterns.
+
+# **05**
+
+**Reproducible public evidence**\
+Expose appropriate observations, analytical methods, stable links, coverage information, and reusable outputs.
+
+These feature families provide a strong common foundation without requiring an immediate decision about whether the application is primarily a live monitor, a historical atlas, or a research platform.
+
+The live monitor offers immediate relevance. The atlas creates durable public value. The evidence lab exploits the dataset's distinctive analytical properties. They can reinforce one another, and the underlying archive supports all three.
+
+The restoration estimate findings are particularly worth investigating because they suggest a potentially distinctive public contribution beyond ordinary outage mapping. Equally important is the possibility of constructing a longitudinal regional reliability reference whose value increases with every additional year of observation.
+
+**The central product opportunity is to make electricity outage information persistent, contextual, measurable, and independently explorable—while preserving the distinction between observed public reports and the underlying physical reality.**
+
+## **Appendix A — Consolidated analytical metric inventory**
+
+This inventory provides a reusable reference for subsequent product-design and research work.
+
+| Category              | Candidate metrics                                                                          |
+| --------------------- | ------------------------------------------------------------------------------------------ |
+| Current status        | Customers reported out, active incidents, unassigned customers, data freshness             |
+| Short-term change     | Net customer-count change, new and disappearing IDs, rolling rates of change               |
+| Magnitude             | Initial count, current count, peak count, typical concurrent burden                        |
+| Duration              | Reported age, observed presence span, inferred endpoint interval, duration quantiles       |
+| Cumulative impact     | Customer-hours, daily burden, episode burden, share of period burden                       |
+| Frequency             | Observed incident appearances, new IDs per period, affected days, separated episodes       |
+| Persistence           | Time above thresholds, long-duration incident counts, surviving incident proportions       |
+| Recovery              | Time from peak to lower impact levels, recovery-tail duration and burden                   |
+| Concentration         | Burden shares by incident, county, episode, classification, or size cohort                 |
+| Geography             | Generalized incident density, associated burden, recurrence, duration distribution         |
+| Estimate availability | Share receiving estimates, time to first estimate, coverage by affected-customer weighting |
+| Estimate accuracy     | Absolute error, signed error, median error, mean error, deadline exceedance                |
+| Estimate revisions    | Number of observed revisions, revision magnitude, extension frequency, removal frequency   |
+| Reporting quality     | Coverage, staleness, reporting delay, missing fields, reappearance, timestamp revisions    |
+| Normalized impact     | Percentage of served customers affected, customer-hours per served customer                |
+| Predictive research   | Conditional disappearance probability, forecast calibration, baseline improvement          |
+
+Each metric should eventually have an explicit definition covering its unit of analysis, eligible population, observation period, missing-data treatment, and interpretation.
+
+## **Appendix B — External resources**
+
+The following public resources were identified as relevant starting points for evaluating supplementary data.
+
+[image](https://www.google.com/s2/favicons?domain=https://www.eia.gov\&sz=32)
+
+[**EIA Form 861 detailed data files**](https://www.eia.gov/electricity/data/eia861/?utm_source=chatgpt.com)
+
+Utility customer counts, annual reliability data, and service territory information.
+
+[image](https://www.google.com/s2/favicons?domain=https://www.eia.gov\&sz=32)
+
+[**EIA electricity distribution reliability statistics**](https://www.eia.gov/electricity/annual/table.php?t=epa_11_01.html\&utm_source=chatgpt.com)
+
+Definitions and institutional benchmarks for electricity reliability measures.
+
+[image](https://www.google.com/s2/favicons?domain=https://www.noaa.gov\&sz=32)
+
+[**NOAA Local Climatological Data**](https://www.ncei.noaa.gov/products/land-based-station/local-climatological-data?utm_source=chatgpt.com)
+
+Historical weather station observations suitable for investigating weather associations.
+
+[image](https://www.google.com/s2/favicons?domain=https://www.noaa.gov\&sz=32)
+
+[**NOAA Storm Events Database**](https://www.ncei.noaa.gov/access/storm-events-database/?utm_source=chatgpt.com)
+
+Documented significant historical weather events and associated contextual information.
+
+[image](https://www.google.com/s2/favicons?domain=https://www.weather.gov\&sz=32)
+
+[**National Weather Service API**](https://www.weather.gov/documentation/services-web-api?utm_source=chatgpt.com)
+
+Candidate source for current weather information, alerts, and forecasts.
+
+[image](https://www.google.com/s2/favicons?domain=https://www.census.gov\&sz=32)
+
+[**American Community Survey data access**](https://cdn.www.census.gov/programs-surveys/acs/data/data-via-api.html?utm_source=chatgpt.com)
+
+Demographic, housing, and socioeconomic information for contextual research.
+
+## **Appendix C — Scope and limitations of this discovery report**
+
+This report is based on the supplied domain description, stated empirical findings, sample XML, and selected external reference sources. The underlying four-month archive was not available for independent inspection.
+
+Consequently, feature feasibility assessments are conceptual rather than empirically validated. The illustrative visualizations use synthetic values except where explicitly identified as supplied findings. No prospective restoration prediction model has been tested, no user-demand study has been conducted, and no comprehensive competitor analysis has been undertaken.
+
+The three product concepts, 38 reusable features, qualitative opportunity assessments, and suggested analytical conventions represent discovery proposals, not established requirements or a committed roadmap. Technology selection, detailed interface design, implementation estimates, and infrastructure planning have intentionally been deferred.
+
+The report preserves potentially valuable but uncertain opportunities so that subsequent discovery can evaluate them without prematurely restricting the application's eventual scope.
