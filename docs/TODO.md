@@ -28,12 +28,17 @@
 * [ ] Explore adding additional charts, views, or modes. See [feature-discovery](/docs/feature-discovery/prompt.md)
 * [ ] Visually polish the charts?
 * [ ] Do anything special if an outage appears to be currently ongoing?
+  * Maybe prioritize recent outage activity at the top of the page?
+  * Metrics about recent outage resolution by size?
+    * This relates to the idea of filtering charts like this by time and area
+  * Metrics about recent estimate quality?
+  * Show distribution of estimated time for incidents/customers? Including incidents/customers without an estimate. Potentially noting how the estimates change over time for the whole storm, and also moments where many incidents had their estimates changed.
 * [ ] Place caveats and limitations about the data on the front page.
   * Maybe more prominently list AES as the data source
   * Mention that many smaller incidents are believed to be handled between our 15 minute snapshots.
   * That we don't know what a "customer" is exactly. A meter? Someone who gets billed? Etc.
-* Exploratory topics
-  * Can we show historical messages? Are they useful or not so much?
+* Exploratory topics (these might go to an "extra analysis" page linked in footer)
+  * Have incident start times ever changed?
   * Do event start times and their inclusion in the 15 minute frames show increased lag at some times, such as during storms?
   * Do any events appear to be actually outside the boundaries of the service area? (Being careful about anonymization.) Maybe this is the kind of thing that might belong in an audit page for data properties? Probably put it in the footer, not the top of the screen.
 
@@ -85,11 +90,17 @@
 
 * [ ] Can we make estimates that we think are better?
 * [ ] Consider using other datasette features, such as SpatiaLite for SQLite and [geospatial plugins](https://datasette.io/for/geospatial)
+* [ ] Better label possible gaps, like short outages? These would impact total customer hours during outages, but might not be significant. Still, avoiding the projection of overconfidence would be good. We also don't know exactly when power was restored.
 
 ### Additional Data Sources
 
 * Pull in weather data or accurate day/night info in order to annotate charts?
 * Other electricity providers?
+* Compare to official AES reliability or related metrics?
+
+### Revist
+* As of 2027-12-01, no UMessage messages have been observed.
+  * If they start appearing, they could go on the Explore page or a table page.
 
 ## Out of Scope
 

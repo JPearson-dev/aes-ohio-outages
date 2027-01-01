@@ -49,7 +49,7 @@ The raw XML file contains three distinct child elements under the root `<Inciden
 ```
 
 ### Upstream Quirks & Inferred Fields
-1. **`UMessage` and `UMTime`**: Inferred to represent **Utility Message** (or User Message) and its posting timestamp. During severe storm events or IT maintenance, outage map dashboards display a prominent banner across the top of the map. During normal operations, both elements contain the literal string `"null"`. Note: This expansion is an inference based on outage dashboard conventions, not official AES Ohio API documentation.
+1. **`UMessage` and `UMTime`**: Inferred to represent **Utility Message** (or User Message) and its posting timestamp. During severe storm events or IT maintenance, outage map dashboards display a prominent banner across the top of the map. During normal operations, both elements contain the literal string `"null"`. Note: This expansion is an inference based on outage dashboard conventions, not official AES Ohio API documentation. Both were `null` in all 10,406 updates archived from 2026-09-05 to 2026-12-28, even during the largest outages, so we've never seen a real message or how `UMTime` is formatted.
 2. **Missing County Fields**: In some incidents (e.g. border areas or unassigned circuits), the `<COUNTY>` tag is completely omitted.
 3. **String Literals for Null**: Null values appear as literal `"null"` strings (e.g., `<EstimateTime>null</EstimateTime>`, `<UMessage>null</UMessage>`).
 4. **Two Totals**: Each `<Markers>` entry repeats the same `<total>`, the sum of every incident's customers. `<TotalOut>` in `<Message>` is the sum of the county totals instead, so it can be lower (see quirk #10). In the sample above, three customers are in incidents with no county.
