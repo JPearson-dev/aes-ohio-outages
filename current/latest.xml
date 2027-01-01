@@ -1,47 +1,58 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.76907817</LAT>
-    <LNG>-84.2046861536743</LNG>
-    <TOTALCUSTS>12</TOTALCUSTS>
-    <INCIDENTID>1828235</INCIDENTID>
+    <LAT>39.80748909</LAT>
+    <LNG>-83.9817187457527</LNG>
+    <TOTALCUSTS>5</TOTALCUSTS>
+    <INCIDENTID>1828242</INCIDENTID>
     <IND>D</IND>
-    <COUNTY>MONTGOMERY</COUNTY>
-    <total>62</total>
-    <OutageTime>01/01/2027 12:01 AM</OutageTime>
-    <EstimateTime>01/01/2027 04:00 AM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.79509288</LAT>
-    <LNG>-84.1904497052555</LNG>
-    <TOTALCUSTS>3</TOTALCUSTS>
-    <INCIDENTID>1828240</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MONTGOMERY</COUNTY>
-    <total>62</total>
-    <OutageTime>01/01/2027 12:52 AM</OutageTime>
-    <EstimateTime>01/01/2027 04:00 AM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>39.79502767</LAT>
-    <LNG>-84.1919489128601</LNG>
-    <TOTALCUSTS>20</TOTALCUSTS>
-    <INCIDENTID>1828238</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>MONTGOMERY</COUNTY>
-    <total>62</total>
-    <OutageTime>01/01/2027 12:05 AM</OutageTime>
+    <COUNTY>GREENE</COUNTY>
+    <total>67</total>
+    <OutageTime>01/01/2027 04:25 AM</OutageTime>
     <EstimateTime>01/01/2027 06:00 AM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.78023483</LAT>
-    <LNG>-84.2404933749204</LNG>
+    <LAT>39.77996783</LAT>
+    <LNG>-84.2408472226633</LNG>
     <TOTALCUSTS>27</TOTALCUSTS>
     <INCIDENTID>1828237</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>62</total>
+    <total>67</total>
     <OutageTime>01/01/2027 12:02 AM</OutageTime>
+    <EstimateTime>01/01/2027 06:00 AM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.79482588</LAT>
+    <LNG>-84.1908036353324</LNG>
+    <TOTALCUSTS>3</TOTALCUSTS>
+    <INCIDENTID>1828240</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>67</total>
+    <OutageTime>01/01/2027 12:52 AM</OutageTime>
+    <EstimateTime>01/01/2027 04:00 AM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.76881117</LAT>
+    <LNG>-84.2050399396358</LNG>
+    <TOTALCUSTS>12</TOTALCUSTS>
+    <INCIDENTID>1828235</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>67</total>
+    <OutageTime>01/01/2027 12:01 AM</OutageTime>
+    <EstimateTime>01/01/2027 04:00 AM</EstimateTime>
+  </Markers>
+  <Markers>
+    <LAT>39.79476067</LAT>
+    <LNG>-84.1923028425755</LNG>
+    <TOTALCUSTS>20</TOTALCUSTS>
+    <INCIDENTID>1828238</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>67</total>
+    <OutageTime>01/01/2027 12:05 AM</OutageTime>
     <EstimateTime>01/01/2027 06:00 AM</EstimateTime>
   </Markers>
   <Counties>
@@ -82,7 +93,7 @@
   </Counties>
   <Counties>
     <County>GREENE</County>
-    <TotOut>0</TotOut>
+    <TotOut>5</TotOut>
   </Counties>
   <Counties>
     <County>HARDIN</County>
@@ -143,7 +154,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>62</TotalOut>
-    <Outageat>1/1/2027 4:20:32 AM</Outageat>
+    <TotalOut>67</TotalOut>
+    <Outageat>1/1/2027 4:35:33 AM</Outageat>
   </Message>
 </Incidents>
