@@ -1,8 +1,8 @@
 [
   {
     "id": 1828245,
-    "lat": 39.6600492,
-    "lng": -84.2456764241613,
+    "lat": 39.6607523,
+    "lng": -84.2447463324892,
     "customers_affected": 23,
     "county": "MONTGOMERY",
     "indicator": "D",
@@ -11,8 +11,8 @@
   },
   {
     "id": 1828260,
-    "lat": 39.6334211,
-    "lng": -84.3589521251246,
+    "lat": 39.6341242,
+    "lng": -84.3580224192367,
     "customers_affected": 6,
     "county": "MONTGOMERY",
     "indicator": "D",
@@ -20,19 +20,9 @@
     "estimate_time": "2027-01-01T12:00:00"
   },
   {
-    "id": 1828266,
-    "lat": 39.87112272,
-    "lng": -84.3519723117559,
-    "customers_affected": 3,
-    "county": "MONTGOMERY",
-    "indicator": "D",
-    "outage_time": "2027-01-01T10:40:00",
-    "estimate_time": "2027-01-01T13:00:00"
-  },
-  {
     "id": 1828267,
-    "lat": 39.75584479,
-    "lng": -84.0610251141749,
+    "lat": 39.75654789,
+    "lng": -84.060093630206,
     "customers_affected": 3,
     "county": "GREENE",
     "indicator": "D",
@@ -41,8 +31,8 @@
   },
   {
     "id": 1828268,
-    "lat": 39.75262962,
-    "lng": -84.0693826354582,
+    "lat": 39.75333272,
+    "lng": -84.0684511983314,
     "customers_affected": 1,
     "county": "GREENE",
     "indicator": "D",
@@ -51,12 +41,22 @@
   },
   {
     "id": 1828270,
-    "lat": 40.27138232,
-    "lng": -83.3653358450055,
+    "lat": 40.27208542,
+    "lng": -83.364396747804,
     "customers_affected": 1,
     "county": "UNION",
     "indicator": "D",
     "outage_time": "2027-01-01T11:36:00",
     "estimate_time": "2027-01-01T13:00:00"
+  },
+  {
+    "id": 1828275,
+    "lat": 40.26109183,
+    "lng": -83.3593917647304,
+    "customers_affected": 15,
+    "county": "UNION",
+    "indicator": "D",
+    "outage_time": "2027-01-01T11:54:00",
+    "estimate_time": "2027-01-01T14:00:00"
   }
 ]
