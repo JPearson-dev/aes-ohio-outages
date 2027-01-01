@@ -141,6 +141,16 @@ export function boundsAround(incidents: { lat: number; lng: number }[]): [[numbe
   ]
 }
 
+// How much is out of view, from 0 to 1: the share of incidents or of customers
+// affected, whichever is larger. One big incident can matter as much as many
+// small ones.
+export function shareOutOfView(incidents: IncidentAt[], isInView: (incident: IncidentAt) => boolean): number {
+  const outside = incidents.filter((incident) => !isInView(incident))
+  if (outside.length === 0) return 0
+  const customers = (list: IncidentAt[]) => list.reduce((sum, { customersAffected }) => sum + customersAffected, 0)
+  return Math.max(outside.length / incidents.length, customers(outside) / Math.max(customers(incidents), 1))
+}
+
 export interface IncidentFeatureProperties {
   id: number
   customers: number

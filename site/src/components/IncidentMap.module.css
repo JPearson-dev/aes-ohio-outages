@@ -31,12 +31,42 @@
 .fit {
   flex: none;
   padding: 2px 8px;
-  border: 1px solid var(--border);
+  border: 1px solid color-mix(in srgb, var(--text) 45%, transparent);
   border-radius: 4px;
-  background: none;
+  background: transparent;
   color: var(--text);
   font-size: 14px;
   cursor: pointer;
+  transition-duration: 0.4s;
+  transition-property: color, border-color, background-color;
+}
+
+.fit:hover {
+  background: color-mix(in srgb, var(--text) 10%, transparent);
+}
+
+/* Much is out of view. Slow to show, and only if it lasts, so that it doesn't
+   seem to call for a click whenever something changes during playback. */
+.fit[data-offer='major'] {
+  border-color: var(--action);
+  background: color-mix(in srgb, var(--action) 10%, transparent);
+  color: var(--action);
+  transition-delay: 0.6s;
+  transition-duration: 1.2s;
+}
+
+.fit[data-offer='major']:hover {
+  background: color-mix(in srgb, var(--action) 20%, transparent);
+  transition-delay: 0s;
+  transition-duration: 0.2s;
+}
+
+/* The map is already about there. */
+.fit[data-offer='none'] {
+  border-color: var(--border);
+  background: transparent;
+  color: color-mix(in srgb, var(--text) 55%, transparent);
+  cursor: default;
 }
 
 .summary {

@@ -70,6 +70,18 @@ export function nearestMomentIndex(moments: Moment[], chartMs: number): number {
   return lo
 }
 
+// Index of the last moment at or before chartMs, or the first if none is.
+export function lastMomentIndexBy(moments: Moment[], chartMs: number): number {
+  let lo = 0
+  let hi = moments.length - 1
+  while (lo < hi) {
+    const mid = (lo + hi + 1) >> 1
+    if (moments[mid].chartMs <= chartMs) lo = mid
+    else hi = mid - 1
+  }
+  return lo
+}
+
 // The props for anything that shows and changes the page's selected moment.
 export interface MomentSelection {
   moments: Moment[]

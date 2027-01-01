@@ -17,7 +17,7 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Layer, Map, Marker, Source, type LayerProps, type MapLayerMouseEvent, type MapRef } from '@vis.gl/react-maplibre'
-import { LngLat, setWorkerUrl, type ExpressionSpecification, type TransformConstrainFunction } from 'maplibre-gl'
+import { LngLat, setWorkerUrl, type ExpressionSpecification, type LngLatBoundsLike, type TransformConstrainFunction } from 'maplibre-gl'
 import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import type { FeatureCollection } from 'geojson'
@@ -41,6 +41,7 @@ import {
   partitionByLocation,
   queryIncidentsAt,
   queryLeavingIds,
+  shareOutOfView,
 } from '../lib/incidents'
 import { clampCenter } from '../lib/mapLimits'
 import { queryProbableMerges } from '../lib/merges'
@@ -159,6 +160,34 @@ const constrainToArea: TransformConstrainFunction = (center, zoom) => ({
   zoom: Math.min(Math.max(zoom, MAP_MIN_ZOOM), MAX_ZOOM),
 })
 
+// Differences too small to be worth a click.
+const FITTED_SLACK_PX = 30
+const FITTED_SLACK_ZOOM = 0.2
+// How much has to be out of view for the zoom button to stand out.
+const MUCH_OUT_OF_VIEW = 0.25
+
+// What the zoom button has to offer: nothing, a better view of what's mostly
+// in view already, or much that isn't in view.
+type ZoomOffer = 'none' | 'minor' | 'major'
+
+// Whether fitting the map to these bounds would leave it about where it is.
+function isFitted(map: MapRef, bounds: LngLatBoundsLike): boolean {
+  const { clientWidth, clientHeight } = map.getContainer()
+  // In a hidden tab there's nothing to fit. Resizing checks again.
+  if (clientWidth === 0 || clientHeight === 0) return true
+  const camera = map.cameraForBounds(bounds, FIT_OPTIONS)
+  if (!camera?.center || camera.zoom === undefined) return true
+  // Where it would really end up, within the map's limits.
+  const { center, zoom } = constrainToArea(LngLat.convert(camera.center), camera.zoom)
+  const there = map.project(center)
+  const here = map.project(map.getCenter())
+  return (
+    Math.abs(zoom - map.getZoom()) < FITTED_SLACK_ZOOM &&
+    Math.hypot(there.x - here.x, there.y - here.y) < FITTED_SLACK_PX &&
+    Math.abs(map.getBearing()) < 1
+  )
+}
+
 const EMPTY: FeatureCollection = { type: 'FeatureCollection', features: [] }
 
 // Outlines are committed static files that may not have been built yet (see
@@ -210,6 +239,8 @@ interface IncidentMapProps extends MomentSelection {
   // The incident whose history is in the side panel.
   openIncidentId: number | null
   onOpenIncident: (id: number | null) => void
+  // Whether time is playing. The zoom button's label holds still meanwhile.
+  playing: boolean
   // Marks incidents that will leave the list within this much time. This is
   // known from later data, not predicted, so there are none at the latest
   // moment or just before a hole in the data.
@@ -223,6 +254,7 @@ export default function IncidentMap({
   onSelectIndex,
   openIncidentId,
   onOpenIncident,
+  playing,
   markLeavingWithinMs,
 }: IncidentMapProps) {
   const dark = useMediaQuery('(prefers-color-scheme: dark)')
@@ -339,6 +371,17 @@ export default function IncidentMap({
     return queryLeavingIds(dbState.db, moment.commitId, moments[Math.max(by, selectedIndex)].commitId)
   }, [dbState, moments, moment, selectedIndex, markLeavingWithinMs])
   const features = useMemo(() => incidentFeatures(located, leaving), [located, leaving])
+  const [zoomOffer, setZoomOffer] = useState<ZoomOffer>('none')
+  // With no incidents, that's the whole area, but only offered while paused.
+  const fitTarget = useMemo(() => boundsAround(located) ?? (playing ? null : MAP_AREA), [located, playing])
+  const updateZoomOffer = useCallback(() => {
+    const map = mapRef.current
+    if (!map) return
+    const view = map.getBounds()
+    const outOfView = shareOutOfView(located, ({ lng, lat }) => view.contains([lng, lat]))
+    setZoomOffer(!fitTarget || isFitted(map, fitTarget) ? 'none' : outOfView >= MUCH_OUT_OF_VIEW ? 'major' : 'minor')
+  }, [located, fitTarget])
+  useEffect(updateZoomOffer, [updateZoomOffer])
   const customersTotal = incidents.reduce((sum, incident) => sum + incident.customersAffected, 0)
 
   if (dbState.status === 'loading') {
@@ -450,9 +493,14 @@ export default function IncidentMap({
         <button
           type="button"
           className={styles.fit}
-          onClick={() => mapRef.current?.fitBounds(boundsAround(located) ?? MAP_AREA, FIT_OPTIONS)}
+          // Not really disabled, which would drop keyboard focus after each use.
+          aria-disabled={zoomOffer === 'none'}
+          data-offer={zoomOffer}
+          onClick={() => {
+            if (fitTarget && zoomOffer !== 'none') mapRef.current?.fitBounds(fitTarget, FIT_OPTIONS)
+          }}
         >
-          {located.length === 0 ? 'Show whole area' : compact ? 'Zoom to fit' : 'Zoom to incidents'}
+          {located.length === 0 && !playing ? 'Show whole area' : compact ? 'Zoom to fit' : 'Zoom to incidents'}
         </button>
       </div>
 
@@ -468,7 +516,10 @@ export default function IncidentMap({
           onLoad={({ target: map }) => {
             const open = absent ?? located.find((incident) => incident.id === openIncidentId)
             if (open) uncover(map, map.project([open.lng, open.lat]))
+            updateZoomOffer()
           }}
+          onMove={updateZoomOffer}
+          onResize={updateZoomOffer}
           mapStyle={dark ? BASEMAP_STYLE_URL.dark : BASEMAP_STYLE_URL.light}
           minZoom={MAP_MIN_ZOOM}
           maxZoom={MAX_ZOOM}

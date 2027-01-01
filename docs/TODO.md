@@ -4,8 +4,6 @@
 
 ### Map
 * [ ] Support copying & pasting a time? browsers don't generally allow that in their date and time fields.
-* [ ] "Zoom to incidents" button could be styled to better indicate whether it would do anything when clicked (ie disabled). It could also receive a modest highlight such as color or *maybe* (or maybe not) a subtle glow of color moving around its border.
-* [ ] The frame and constant motion ticks should align after a jump. The jump shouldn't go ahead of the continuous one.
 
 ### Incidents
 
@@ -66,6 +64,10 @@
 * [ ] Distinguish outages in different regions? An outage period might be localized just on its own, or it could be localized to distinguish multiple simultaneous outages with distinct starting and ending times and other stats.
 * [ ] Combined timeline with outages of multiple sizes?
 * [ ] Additional Stats? Something about how fast the incidents came in and then how fast they were resolved.
+
+### Follow the Action During Playback
+
+* [ ] Smoothly move the map to keep incidents in view while playing? It could look ahead at upcoming events, so it isn't dragged all over the place, and limit how fast it pans and zooms. It should stop as soon as the viewer moves the map (see "Playing through time" in [site.md](site.md)).
 
 ### Improve Indicators for Off-map Incidents
 

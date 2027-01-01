@@ -45,8 +45,17 @@
 }
 
 .controls .moment {
-  min-width: 14.5em;
   font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Takes up width but no height. */
+.sizer {
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  white-space: pre;
 }
 
 .timeline {
@@ -135,7 +144,8 @@
   pointer-events: none;
 }
 
-/* Where playback has reached. The cursor stays at the last update we have. */
+/* Where playback has reached. The cursor stays at the last update we have.
+   Hidden while they're about together (see usePlayback). */
 .playhead {
   position: absolute;
   top: 0;
@@ -146,6 +156,11 @@
   background: #cc79a7;
   opacity: 0.55;
   pointer-events: none;
+  transition: opacity 0.15s;
+}
+
+.playhead[data-near] {
+  opacity: 0;
 }
 
 /* A grip, to look draggable. */
@@ -153,7 +168,8 @@
   content: '';
   position: absolute;
   top: -4px;
-  left: -5px;
+  /* Centered on the line, counting the border. */
+  left: -7px;
   width: 12px;
   height: 12px;
   border: 2px solid var(--bg);
@@ -210,12 +226,7 @@
   }
 
   .controls .moment {
-    min-width: 0;
     padding: 2px 6px;
-  }
-
-  .moment::after {
-    content: ' ▾';
   }
 
   .zoom span {

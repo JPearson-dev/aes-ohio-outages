@@ -27,6 +27,13 @@ const STEPS = 500
 // Links hold times to the minute, so lengths don't quite match.
 const SPAN_TOLERANCE_MS = 5 * 60_000
 
+// Every month, morning and afternoon, with as many digits as there can be: the
+// time's button is as wide as the widest, so it holds still as time passes.
+const TIME_SIZES = Array.from({ length: 24 }, (_, i) => {
+  const date = new Date(2026, i >> 1, 28, i % 2 === 0 ? 0 : 12, 58)
+  return { commitId: 0, fetchedAt: date, chartMs: date.getTime() }
+})
+
 const numberFormat = new Intl.NumberFormat('en-US')
 const dayFormat = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' })
 const hourFormat = new Intl.DateTimeFormat('en-US', { hour: 'numeric' })
@@ -85,6 +92,8 @@ export function TimeBar({
   const gaps = allGaps.filter((gap) => gap.end > start && gap.start < end)
 
   const moment = moments[selectedIndex]
+  // Always Eastern; the zone is left off where space is short.
+  const timeText = (at: Moment) => (compact ? `${formatMoment(at).replace(/ \w+$/, '')} ▾` : formatMoment(at))
   const latestIndex = moments.length - 1
 
   const selectAt = (event: PointerEvent) => {
@@ -159,8 +168,10 @@ export function TimeBar({
           aria-label={compact ? `${formatMoment(moment)}, more time options` : undefined}
           onClick={() => setJumping(!jumping)}
         >
-          {/* Always Eastern; the zone is left off where space is short. */}
-          {compact ? formatMoment(moment).replace(/ \w+$/, '') : formatMoment(moment)}
+          <span className={styles.sizer} aria-hidden="true">
+            {TIME_SIZES.map(timeText).join('\n')}
+          </span>
+          {timeText(moment)}
         </button>
         <button
           type="button"

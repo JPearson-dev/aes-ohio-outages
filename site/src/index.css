@@ -2,6 +2,8 @@
   --text: #24292f;
   --bg: #ffffff;
   --border: #d7dae0;
+  /* Controls worth noticing. */
+  --action: #0072b2;
 
   /* Outages on the timelines. */
   --band-major-solid: #d55e00;
@@ -20,6 +22,7 @@
     --text: #c9d1d9;
     --bg: #0d1117;
     --border: #30363d;
+    --action: #58a6e0;
   }
 }
 

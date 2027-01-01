@@ -28,6 +28,7 @@ What's on screen is in the URL (`site/src/lib/viewState.ts`), e.g. `#/explore?t=
 
 The time bar's play button moves the selected time through the bar's range in 30 seconds, whatever its length, starting from the cursor (`site/src/lib/usePlayback.ts`). It stops at the end, or when anything else changes the time or range. Incidents turn green up to 30 minutes (two updates) before they leave AES's list, playing or not. While playing it's at least a second's worth of playback, so they can be seen on long ranges too. It's known from later data, not predicted, so nothing is green at the latest time, or just before a hole in the data. Leaving the list usually means power is back, but an incident can also be merged into another, so the label doesn't say "restored".
 
+* Each step is the last update the steady line has reached, so the cursor lands on that line and is never ahead of it. On ranges over two days the line only shows where data is missing, since otherwise the two are nearly together.
 * Each update is a step, including the ones with no incidents, so quiet stretches play like any other. Where data is missing, the cursor waits at the last update we have while a fainter line keeps moving.
 * **The map belongs to the viewer.** Playing never moves it, and it can be panned and zoomed meanwhile. If playback ever follows the action by itself, it should stop following as soon as the viewer moves the map.
 * Things that come and go while playing mustn't move the map on the page, so they have space set aside or sit on top of it.

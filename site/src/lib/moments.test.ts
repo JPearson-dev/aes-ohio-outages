@@ -4,6 +4,7 @@ import {
   easternWallClockMs,
   formatMoment,
   momentKeys,
+  lastMomentIndexBy,
   nearestMomentIndex,
   queryMoments,
   resolveMomentKey,
@@ -54,6 +55,21 @@ describe('nearestMomentIndex', () => {
 
   it('handles a single moment', () => {
     expect(nearestMomentIndex([moment(1, 100)], 999)).toBe(0)
+  })
+})
+
+describe('lastMomentIndexBy', () => {
+  const moments = [moment(1, 100), moment(2, 200), moment(3, 400)]
+
+  it('never picks a moment that is still to come, however close', () => {
+    expect(lastMomentIndexBy(moments, 199)).toBe(0)
+    expect(lastMomentIndexBy(moments, 200)).toBe(1)
+    expect(lastMomentIndexBy(moments, 399)).toBe(1)
+  })
+
+  it('clamps to the ends', () => {
+    expect(lastMomentIndexBy(moments, -5000)).toBe(0)
+    expect(lastMomentIndexBy(moments, 5000)).toBe(2)
   })
 })
 

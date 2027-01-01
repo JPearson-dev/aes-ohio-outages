@@ -1,6 +1,6 @@
 import initSqlJs, { type Database } from 'sql.js'
 import { beforeAll, describe, expect, it } from 'vitest'
-import { boundsAround, countIncidentsDuring, incidentFeatures, partitionByLocation, queryIncidentsAt, queryLeavingIds, type IncidentAt } from './incidents'
+import { boundsAround, countIncidentsDuring, incidentFeatures, partitionByLocation, queryIncidentsAt, queryLeavingIds, shareOutOfView, type IncidentAt } from './incidents'
 import { querySizeBuckets } from './sizeBuckets'
 import { queryCustomersAffectedAt } from './sizeDistribution'
 
@@ -151,6 +151,21 @@ describe('partitionByLocation', () => {
   it('treats the box edges as inside', () => {
     const corner: IncidentAt = { id: 4, lat: 37.5, lng: -80, customersAffected: 1 }
     expect(partitionByLocation([corner], box).located).toEqual([corner])
+  })
+})
+
+describe('shareOutOfView', () => {
+  const at = (id: number, customersAffected: number): IncidentAt => ({ id, lat: 39, lng: -84, customersAffected })
+
+  it('goes by incidents or customers, whichever is larger', () => {
+    const incidents = [at(1, 10), at(2, 10), at(3, 10), at(4, 70)]
+    expect(shareOutOfView(incidents, ({ id }) => id !== 4)).toBe(0.7)
+    expect(shareOutOfView(incidents, ({ id }) => id !== 1)).toBe(0.25)
+  })
+
+  it('is zero when everything is in view, or there is nothing', () => {
+    expect(shareOutOfView([at(1, 10)], () => true)).toBe(0)
+    expect(shareOutOfView([], () => false)).toBe(0)
   })
 })
 

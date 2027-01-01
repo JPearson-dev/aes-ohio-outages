@@ -76,6 +76,7 @@ export function ExplorePage({
               dbState={dbState}
               openIncidentId={openIncidentId}
               onOpenIncident={onOpenIncident}
+              playing={playback.playing}
               // While playing, long enough to be seen: at least a second.
               markLeavingWithinMs={Math.max(LEAVING_SOON_MS, playback.playing ? playback.msPerSecond : 0)}
               {...selection}

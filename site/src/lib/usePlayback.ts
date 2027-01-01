@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react'
-import { nearestMomentIndex, type MomentSelection } from './moments'
+import { lastMomentIndexBy, type MomentSelection } from './moments'
 import { spanOf, type TimeRange } from './timeRange'
 
 // However long the range is.
@@ -10,6 +10,11 @@ const MIN_STEP_MS = 100
 // After a pause between frames, such as from switching tabs, carry on from
 // where it was instead of jumping ahead.
 const MAX_FRAME_MS = 250
+// Updates are far enough apart to see the playhead move between them on ranges
+// up to this long. On longer ones it's only shown when it's this far from the
+// cursor, which is where data is missing.
+const SHORT_RANGE_MS = 2 * 24 * 60 * 60_000
+const APART_PX = 10
 
 export interface Playback {
   playing: boolean
@@ -53,11 +58,15 @@ export function usePlayback({ moments, selectedIndex, onSelectIndex }: MomentSel
   useEffect(() => {
     if (!playing) return
     const all = latest.current.moments
-    // The nearest moment to the end can be just past it.
-    let lastIndex = nearestMomentIndex(all, end)
-    if (all[lastIndex].chartMs > end && lastIndex > 0) lastIndex--
+    const lastIndex = lastMomentIndexBy(all, end)
+    // The first in the range, which can begin between two.
+    let firstIndex = lastMomentIndexBy(all, start)
+    if (all[firstIndex].chartMs < start && firstIndex < lastIndex) firstIndex++
     const clock = {
-      position: playbackStart(all[latest.current.selectedIndex].chartMs, all[lastIndex].chartMs, { start, end }),
+      position: Math.max(
+        playbackStart(all[latest.current.selectedIndex].chartMs, all[lastIndex].chartMs, { start, end }),
+        all[firstIndex].chartMs,
+      ),
       previousFrame: performance.now(),
       previousStep: -Infinity,
       frame: 0,
@@ -69,21 +78,29 @@ export function usePlayback({ moments, selectedIndex, onSelectIndex }: MomentSel
       onSelectIndex(index)
     }
     const onFrame = (now: number) => {
-      clock.position += (Math.min(now - clock.previousFrame, MAX_FRAME_MS) / PLAY_MS) * (end - start)
+      // The first frame's time can be from just before playback started. Going
+      // back even slightly would select the update before.
+      const elapsed = Math.min(Math.max(now - clock.previousFrame, 0), MAX_FRAME_MS)
+      clock.position += (elapsed / PLAY_MS) * (end - start)
       clock.previousFrame = now
       if (playhead.current) {
         const fraction = Math.min((clock.position - start) / (end - start), 1)
         playhead.current.style.left = `${fraction * 100}%`
+        const ahead = (clock.position - all[chosen.current].chartMs) / (end - start)
+        const apart = ahead * (playhead.current.parentElement?.clientWidth ?? 0) >= APART_PX
+        playhead.current.toggleAttribute('data-near', end - start > SHORT_RANGE_MS && !apart)
       }
       if (clock.position >= all[lastIndex].chartMs) {
         select(lastIndex)
         setPlayingRange(null)
         return
       }
-      if (now - clock.previousStep >= MIN_STEP_MS) {
+      // The latest one reached, as soon as it is, so that the cursor lands on
+      // the playhead and is never ahead of it.
+      const index = lastMomentIndexBy(all, clock.position)
+      if (index !== chosen.current && now - clock.previousStep >= MIN_STEP_MS) {
         clock.previousStep = now
-        const index = nearestMomentIndex(all, clock.position)
-        select(all[index].chartMs < start && index < lastIndex ? index + 1 : index)
+        select(index)
       }
       clock.frame = requestAnimationFrame(onFrame)
     }
