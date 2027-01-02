@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef } from 'react'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
 import { formatMinute, momentKeys, nearestMomentIndex, queryMoments, resolveMomentKey } from './lib/moments'
-import { rangeForOutage } from './lib/outages'
+import { rangeForOutage, type Outage } from './lib/outages'
 import { rangeShowing, type TimeRange } from './lib/timeRange'
 import { useHistoryDb } from './lib/useHistoryDb'
 import { formatHash, navigate, useViewState, type Page } from './lib/viewState'
@@ -14,6 +14,14 @@ import styles from './App.module.css'
 const TITLES: Record<Page, string> = { overview: '', outages: 'Outages · ', explore: 'Explore · ' }
 
 const linkRange = ({ start, end }: TimeRange) => ({ from: formatMinute(start), to: formatMinute(end) })
+
+const outageHref = (outage: Outage) =>
+  formatHash({
+    page: 'explore',
+    time: formatMinute(outage.peakMs),
+    range: linkRange(rangeForOutage(outage)),
+    incident: null,
+  })
 
 // Turns the view in the URL into props for its page. Pages and components
 // don't read the URL themselves, so they can be rearranged freely.
@@ -79,18 +87,7 @@ function App() {
     <main className={styles.app} data-page={page}>
       <Header view={view} />
       {page === 'outages' && (
-        <OutagesPage
-          dbState={dbState}
-          moments={moments}
-          hrefFor={(outage) =>
-            formatHash({
-              page: 'explore',
-              time: formatMinute(outage.peakMs),
-              range: linkRange(rangeForOutage(outage)),
-              incident: null,
-            })
-          }
-        />
+        <OutagesPage dbState={dbState} moments={moments} hrefFor={outageHref} />
       )}
       {page === 'explore' && (
         <ExplorePage
@@ -105,7 +102,12 @@ function App() {
         />
       )}
       {page === 'overview' && (
-        <OverviewPage {...shared} onSelectMs={onSelectMs} exploreHref={formatHash({ ...view, page: 'explore' })} />
+        <OverviewPage
+          {...shared}
+          onSelectMs={onSelectMs}
+          exploreHref={formatHash({ ...view, page: 'explore' })}
+          outageHrefFor={outageHref}
+        />
       )}
       <Footer />
     </main>

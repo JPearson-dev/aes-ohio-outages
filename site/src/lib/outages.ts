@@ -17,6 +17,8 @@ export interface Outage extends TimeRange {
   // started earlier or ended later than this.
   startKnown: boolean
   endKnown: boolean
+  // Whether it lasts to the end of the data, so it isn't known to be over.
+  ongoing: boolean
 }
 
 // Finds outages in customers affected over time. One lasts while the total is
@@ -82,6 +84,7 @@ function describe(points: TimePoint[], first: number, last: number): Outage {
     kind: customerHours >= OUTAGE_RULES.majorCustomerHours ? 'major' : 'smaller',
     startKnown: adjoins(first - 1, first),
     endKnown: adjoins(last, last + 1),
+    ongoing: last === points.length - 1,
   }
 }
 

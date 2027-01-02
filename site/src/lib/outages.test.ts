@@ -39,6 +39,13 @@ describe('findOutages', () => {
     expect(kinds(0, 15_000, 15_000, 15_000, 15_000, 0)).toEqual(['major'])
   })
 
+  it('tells the one still going on from the rest', () => {
+    const ongoing = (...values: number[]) => findOutages(points(...values)).map((outage) => outage.ongoing)
+    expect(ongoing(0, 3000, 0, 3000, 500)).toEqual([false, true])
+    expect(ongoing(0, 5000, 1000, 4000)).toEqual([false, true])
+    expect(ongoing(0, 3000, 199)).toEqual([false])
+  })
+
   it('says when missing data hides the start or end', () => {
     const [cutOff] = findOutages(points(3000, 2000))
     expect(cutOff).toMatchObject({ startKnown: false, endKnown: false })

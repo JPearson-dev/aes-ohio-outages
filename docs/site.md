@@ -74,6 +74,8 @@ The time bar's play button moves the selected time through the bar's range in 30
 * It's major if it adds up to 10,000 customer-hours (customers out, multiplied by how long), or else smaller. As of December 2026 there's a wide gap there: the major ones have 32,000 or more, and the rest 7,300 or less. Length alone misleads, since a few hundred customers can stay out for hours around a short spike.
 * Links use an outage's times, not a number for it, so changing the rules doesn't break them.
 * Only the total is used, so separate outages in different places at the same time count as one.
+* **One that's still going on** at the latest update is at the top of Overview and Outages (`site/src/components/CurrentOutage.tsx`), under "Happening Now". It moves into the major or smaller list when it ends. If the latest update is over an hour old, the heading is "Ongoing at the Last Update", since it may be over.
+  * Its numbers come from the heartbeat, which is current. Explore's db is rebuilt about daily, so an outage that started since then has no link, rather than one that opens at some time before it.
 * Outages color the background of the heartbeat chart and time bar, to show what's detected. Set `SHOW_OUTAGE_BANDS` to false to turn that off.
 
 ## Decisions
