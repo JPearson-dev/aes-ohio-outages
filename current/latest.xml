@@ -1,24 +1,24 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.8958262</LAT>
-    <LNG>-84.1799007786128</LNG>
-    <TOTALCUSTS>18</TOTALCUSTS>
-    <INCIDENTID>1828309</INCIDENTID>
+    <LAT>39.85532849</LAT>
+    <LNG>-84.5010537635277</LNG>
+    <TOTALCUSTS>2</TOTALCUSTS>
+    <INCIDENTID>1828313</INCIDENTID>
     <IND>D</IND>
-    <COUNTY>MONTGOMERY</COUNTY>
-    <total>20</total>
-    <OutageTime>01/01/2027 11:35 PM</OutageTime>
-    <EstimateTime>01/02/2027 11:00 AM</EstimateTime>
+    <COUNTY>PREBLE</COUNTY>
+    <total>4</total>
+    <OutageTime>01/02/2027 07:55 AM</OutageTime>
+    <EstimateTime>01/02/2027 10:00 AM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>40.4522365</LAT>
-    <LNG>-84.2473799585273</LNG>
+    <LAT>40.4498958</LAT>
+    <LNG>-84.2505152367054</LNG>
     <TOTALCUSTS>2</TOTALCUSTS>
     <INCIDENTID>1828312</INCIDENTID>
     <IND>D</IND>
     <COUNTY>SHELBY</COUNTY>
-    <total>20</total>
+    <total>4</total>
     <OutageTime>01/02/2027 06:36 AM</OutageTime>
     <EstimateTime>01/02/2027 09:00 AM</EstimateTime>
   </Markers>
@@ -88,7 +88,7 @@
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
-    <TotOut>18</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>PICKAWAY</County>
@@ -96,7 +96,7 @@
   </Counties>
   <Counties>
     <County>PREBLE</County>
-    <TotOut>0</TotOut>
+    <TotOut>2</TotOut>
   </Counties>
   <Counties>
     <County>ROSS</County>
@@ -121,7 +121,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>20</TotalOut>
-    <Outageat>1/2/2027 8:05:37 AM</Outageat>
+    <TotalOut>4</TotalOut>
+    <Outageat>1/2/2027 8:20:43 AM</Outageat>
   </Message>
 </Incidents>
