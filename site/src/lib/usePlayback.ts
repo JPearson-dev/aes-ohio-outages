@@ -24,6 +24,8 @@ export interface Playback {
   // For an element to move smoothly along the bar while playing, by its left
   // style. The selected moment moves in steps, and stops where data is missing.
   playhead: RefObject<HTMLDivElement | null>
+  // Where that is, as a chart x value. Null when not playing.
+  position: RefObject<number | null>
 }
 
 // Where to start: from the cursor, or over again if it's at the end.
@@ -39,6 +41,7 @@ export function usePlayback({ moments, selectedIndex, onSelectIndex }: MomentSel
   // The index playback last chose, to tell its changes from the viewer's.
   const chosen = useRef(selectedIndex)
   const playhead = useRef<HTMLDivElement>(null)
+  const position = useRef<number | null>(null)
   const start = range?.start ?? 0
   const end = range?.end ?? 0
   const rangeKey = `${start}-${end}`
@@ -72,6 +75,8 @@ export function usePlayback({ moments, selectedIndex, onSelectIndex }: MomentSel
       frame: 0,
     }
 
+    position.current = clock.position
+
     const select = (index: number) => {
       if (index === chosen.current) return
       chosen.current = index
@@ -83,6 +88,7 @@ export function usePlayback({ moments, selectedIndex, onSelectIndex }: MomentSel
       const elapsed = Math.min(Math.max(now - clock.previousFrame, 0), MAX_FRAME_MS)
       clock.position += (elapsed / PLAY_MS) * (end - start)
       clock.previousFrame = now
+      position.current = clock.position
       if (playhead.current) {
         const fraction = Math.min((clock.position - start) / (end - start), 1)
         playhead.current.style.left = `${fraction * 100}%`
@@ -105,9 +111,12 @@ export function usePlayback({ moments, selectedIndex, onSelectIndex }: MomentSel
       clock.frame = requestAnimationFrame(onFrame)
     }
     clock.frame = requestAnimationFrame(onFrame)
-    return () => cancelAnimationFrame(clock.frame)
+    return () => {
+      cancelAnimationFrame(clock.frame)
+      position.current = null
+    }
   }, [playing, start, end, onSelectIndex])
 
   const toggle = useCallback(() => setPlayingRange((was) => (was === rangeKey ? null : rangeKey)), [rangeKey])
-  return { playing, toggle, msPerSecond: range ? (spanOf(range) / PLAY_MS) * 1000 : 0, playhead }
+  return { playing, toggle, msPerSecond: range ? (spanOf(range) / PLAY_MS) * 1000 : 0, playhead, position }
 }

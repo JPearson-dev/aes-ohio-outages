@@ -1,6 +1,6 @@
 import type { Database } from 'sql.js'
 import { queryIncidentsAt } from './incidents'
-import { axisEnd } from './steadyAxis'
+import { roundStep } from './steadyAxis'
 
 export interface SizeDistributionBucket {
   start: number
@@ -19,11 +19,13 @@ export function queryCustomersAffectedAt(db: Database, commitId: number): number
 // Most of these fit across the chart.
 const MAX_BUCKETS = 50
 
-// Equal-width buckets for sizes from 1 to an axis end (see axisEnd) that's at
-// least the largest. Their width is a round number too, so they only change
-// when the axis does.
-export function linearBuckets(values: number[], end: number): SizeDistributionBucket[] {
-  const width = axisEnd(Math.ceil(end / MAX_BUCKETS), 1)
+// A round number, so that it changes as rarely as it can.
+export function linearBucketWidth(end: number): number {
+  return roundStep(Math.ceil(end / MAX_BUCKETS))
+}
+
+// Equal-width buckets for sizes from 1 to an end that's at least the largest.
+export function linearBuckets(values: number[], end: number, width = linearBucketWidth(end)): SizeDistributionBucket[] {
   const buckets: SizeDistributionBucket[] = []
   for (let start = 1; start <= end; start += width) {
     buckets.push({ start, end: start + width - 1, count: 0, customersTotal: 0 })

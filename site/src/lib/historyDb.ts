@@ -1,6 +1,7 @@
 import initSqlJs, { type Database } from 'sql.js'
 import sqlWasmUrl from 'sql.js/dist/sql-wasm.wasm?url'
 import { SITE_ROOT } from '../config'
+import { warnAboutSlowQueries } from './slowQueries'
 
 // Each site build publishes history.db under its own immutable name plus a
 // pointer naming the current one - see docs/site.md's "version-swap" section
@@ -40,7 +41,8 @@ export function loadHistoryDb(): Promise<Database> {
         throw new Error(`Failed to fetch ${pointer.file}: ${response.status} ${response.statusText}`)
       }
       const bytes = new Uint8Array(await response.arrayBuffer())
-      return new SQL.Database(bytes)
+      const db = new SQL.Database(bytes)
+      return import.meta.env.DEV ? warnAboutSlowQueries(db) : db
     })()
   }
   return dbPromise

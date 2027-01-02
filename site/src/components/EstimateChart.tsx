@@ -25,7 +25,9 @@ import { estimateOutlook, findChanges, queryEstimatesAt, type Amount, type Estim
 import { hoverLine } from '../lib/hoverLine'
 import { formatChartMs, formatDuration } from '../lib/incidentHistory'
 import type { Moment } from '../lib/moments'
-import { axisEnd, highestIn, momentsAround, type ListedSizes } from '../lib/steadyAxis'
+import { HEADROOM } from '../lib/sizeAxes'
+import { axisEnd, smoothCeiling, type ListedSizes, type Played } from '../lib/steadyAxis'
+import { movingAxis, useMovingAxes, type AxisEnd } from '../lib/useMovingAxes'
 import type { HistoryDbState } from '../lib/useHistoryDb'
 import { ChangeTable } from './ChangeTable'
 import { InfoTooltip } from './InfoTooltip'
@@ -77,11 +79,11 @@ interface OutlookChartProps {
   outlook: Outlook
   metric: Metric
   showLater: boolean
-  // The y axis covers at least this.
-  atLeast: number
+  // Where the y axis ends while playing. Null otherwise.
+  movingEnd: AxisEnd | null
 }
 
-function OutlookChart({ outlook, metric, showLater, atLeast }: OutlookChartProps) {
+function OutlookChart({ outlook, metric, showLater, movingEnd }: OutlookChartProps) {
   const gaps = useDataGaps()
   const { points, noEstimate, alreadyPassed, endMs } = outlook
   const startMs = points[0].ms
@@ -103,6 +105,8 @@ function OutlookChart({ outlook, metric, showLater, atLeast }: OutlookChartProps
       Math.max(expected[metric], showLater && later ? Math.max(expected[metric] + later.late[metric], later.remaining[metric]) : 0),
     ),
   )
+  const yEnd = () => (movingEnd ? Math.max(movingEnd(), highest) : axisEnd(highest, MIN_Y_MAX))
+  const chart = useMovingAxes<'line', { x: number; y: number | null }[]>(movingEnd !== null, [yEnd])
   const passedTop = noEstimate[metric] + alreadyPassed[metric]
   // Bands fill down to the dataset before them, so the order matters.
   const datasets = [
@@ -122,6 +126,7 @@ function OutlookChart({ outlook, metric, showLater, atLeast }: OutlookChartProps
 
   return (
     <Line
+      ref={chart}
       plugins={PLUGINS}
       data={{ datasets }}
       options={{
@@ -169,7 +174,7 @@ function OutlookChart({ outlook, metric, showLater, atLeast }: OutlookChartProps
           y: {
             type: 'linear',
             beginAtZero: true,
-            max: axisEnd(Math.max(highest, atLeast), MIN_Y_MAX),
+            ...movingAxis(yEnd),
             title: { display: true, text: metric === 'incidents' ? 'Incidents still out' : 'Customers still out' },
             ticks: { precision: 0 },
           },
@@ -188,8 +193,8 @@ interface EstimateChartProps {
   reports: EstimateReports | null
   // For each moment.
   listed: ListedSizes[] | null
-  // How far around the selected moment the y axis should cover, or 0.
-  holdMs: number
+  // Null when not playing.
+  played: Played | null
   // Whether a tab outside already shows the title.
   titleInTab: boolean
 }
@@ -201,7 +206,7 @@ export function EstimateChart({
   playing,
   reports,
   listed,
-  holdMs,
+  played,
   titleInTab,
 }: EstimateChartProps) {
   const [metric, setMetric] = useState<Metric>('customers')
@@ -220,6 +225,14 @@ export function EstimateChart({
     [dbState, reports, moments],
   )
 
+  // For the whole range at once, until it or the settings change.
+  const ceiling = useMemo(() => {
+    if (!played || !listed) return null
+    const totalAt = (index: number) => (metric === 'incidents' ? listed[index].sizes.length : listed[index].customers)
+    return smoothCeiling(moments, played, (index) => totalAt(index) * HEADROOM, MIN_Y_MAX)
+  }, [played, listed, metric, moments])
+  const movingEnd = ceiling && played && moment ? () => ceiling(played.position.current ?? moment.chartMs) : null
+
   if (dbState.status === 'loading') {
     return <p className={styles.status}>Loading estimates…</p>
   }
@@ -233,11 +246,6 @@ export function EstimateChart({
   }
 
   const { total, noEstimate, points } = outlook
-  const highestAround = listed
-    ? highestIn(momentsAround(moments, selectedIndex, holdMs), (index) =>
-        metric === 'incidents' ? listed[index].sizes.length : listed[index].customers,
-      )
-    : 0
   const noun = total[metric] === 1 ? metric.slice(0, -1) : metric
   return (
     <div className={styles.wrap}>
@@ -298,7 +306,7 @@ export function EstimateChart({
       </ul>
 
       <div className={styles.chartWrap}>
-        <OutlookChart outlook={outlook} metric={metric} showLater={showLater} atLeast={highestAround} />
+        <OutlookChart outlook={outlook} metric={metric} showLater={showLater} movingEnd={movingEnd} />
       </div>
     </div>
   )

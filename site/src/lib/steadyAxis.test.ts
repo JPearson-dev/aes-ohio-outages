@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { queryEstimateReports } from './estimates'
 import { queryIncidentsAt } from './incidents'
 import type { Moment } from './moments'
-import { axisEnd, highestIn, listedSizes, momentsAround } from './steadyAxis'
+import { axisEnd, listedSizes, roundStep, smoothCeiling } from './steadyAxis'
 
 const moments: Moment[] = [0, 15, 30, 45, 60].map((minute, i) => ({ commitId: i + 1, chartMs: minute * 60_000, fetchedAt: new Date(0) }))
 
@@ -11,12 +11,13 @@ describe('axisEnd', () => {
   it.each([
     [0, 10],
     [10, 10],
-    [11, 20],
+    [11, 12],
     [20, 20],
-    [21, 50],
-    [51, 100],
+    [21, 30],
+    [51, 70],
     [100, 100],
-    [101, 200],
+    [101, 120],
+    [201, 300],
     [16_019, 20_000],
   ])('rounds %i up to %i', (value, end) => {
     expect(axisEnd(value, 10)).toBe(end)
@@ -28,21 +29,45 @@ describe('axisEnd', () => {
   })
 })
 
-describe('momentsAround', () => {
-  it('is just the one without a hold', () => {
-    expect(momentsAround(moments, 2, 0)).toEqual({ from: 2, to: 2 })
+describe('roundStep', () => {
+  it.each([[1, 1], [3, 5], [5, 5], [11, 20], [40, 50], [51, 100]])('rounds %i up to %i', (value, step) => {
+    expect(roundStep(value)).toBe(step)
+  })
+})
+
+describe('smoothCeiling', () => {
+  const MINUTE = 60_000
+  // An update every 15 minutes for 10 hours: quiet, with two spikes and a dip
+  // between them.
+  const values = Array.from({ length: 41 }, (_, i) => (i === 20 || i === 23 ? 1000 : i === 21 ? 400 : 5))
+  const updates: Moment[] = values.map((_, i) => ({ commitId: i, chartMs: i * 15 * MINUTE, fetchedAt: new Date(0) }))
+  const range = { start: 0, end: 600 * MINUTE }
+  const curve = (easeMinutes: number) => smoothCeiling(updates, { ...range, easeMs: easeMinutes * MINUTE }, (i) => values[i], 20)
+  const times = Array.from({ length: 601 }, (_, i) => i * MINUTE)
+
+  it.each([1, 10, 40, 200])('never goes below the value in effect, easing over %i minutes', (ease) => {
+    const at = curve(ease)
+    for (const ms of times) expect(at(ms)).toBeGreaterThanOrEqual(Math.max(values[Math.floor(ms / (15 * MINUTE))], 20))
   })
 
-  it('reaches both ways, as far as the data goes', () => {
-    expect(momentsAround(moments, 2, 15 * 60_000)).toEqual({ from: 1, to: 3 })
-    expect(momentsAround(moments, 0, 30 * 60_000)).toEqual({ from: 0, to: 2 })
-    expect(momentsAround(moments, 4, 30 * 60_000)).toEqual({ from: 2, to: 4 })
+  it('rises just before a spike and falls after it, without going past it', () => {
+    const at = curve(40)
+    expect(at(240 * MINUTE)).toBeCloseTo(20)
+    expect(at(280 * MINUTE)).toBeGreaterThan(50)
+    expect(at(300 * MINUTE)).toBeCloseTo(1000)
+    expect(at(420 * MINUTE)).toBeCloseTo(20)
+    expect(Math.max(...times.map(at))).toBeLessThan(1000.01)
   })
 
-  it('sees a spike coming, and rides over a dip', () => {
-    const values = [5, 400, 3, 300, 2]
-    const around = (index: number) => highestIn(momentsAround(moments, index, 15 * 60_000), (i) => values[i])
-    expect([0, 1, 2, 3, 4].map(around)).toEqual([400, 400, 400, 300, 300])
+  it('moves a little at a time', () => {
+    const at = curve(40)
+    // From 20 to 1,000 is 50 times as much, over 40 minutes.
+    for (const ms of times.slice(1)) expect(Math.abs(Math.log(at(ms) / at(ms - MINUTE)))).toBeLessThan(0.25)
+  })
+
+  it('rides over a short dip', () => {
+    const at = curve(60)
+    for (let minute = 300; minute <= 345; minute += 5) expect(at(minute * MINUTE)).toBeGreaterThan(900)
   })
 })
 

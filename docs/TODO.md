@@ -10,7 +10,7 @@
     * What it would show: What rule would even be used for defining the size of incidents correctly? And they might duplicate customers affected if a new incident is a subset of an older, larger one.
     * How to select it: Two endpoints (probably last two moments clicked) or dragging a range.
   * [ ] Do anything more to make it usable over moments in time? Maybe do something to preview what happened before or after that time? And are those previews only on hover of the arrows, or always visible? And how far ahead/back does it look?
-  * [ ] The axes are held steady over 2 seconds of playback either way (`AXIS_HOLD_SECONDS`, see [site.md](site.md)). Is that right for long ranges, or should they move more there?
+  * [ ] The axes take 3 seconds of playback to grow or shrink (`AXIS_EASE_SECONDS`, see [site.md](site.md)), whatever the range's length. Is that right for long ranges, or should they move more there?
 * [ ] Ability to apply regional and time filters to charts and queries. Settings should be reusable as components across different charts or able to control multiple charts.
 * [ ] Explore adding additional charts, views, or modes. See [feature-discovery](/docs/feature-discovery/prompt.md)
 * [ ] Do anything special if an outage appears to be currently ongoing?

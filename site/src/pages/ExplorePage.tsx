@@ -10,11 +10,11 @@ import { lazy, Suspense, useMemo, useState } from 'react'
 import { EstimateChart } from '../components/EstimateChart'
 import { IncidentSizeDistribution } from '../components/IncidentSizeDistribution'
 import { TimeBar } from '../components/TimeBar'
-import { AXIS_HOLD_SECONDS } from '../config'
+import { AXIS_EASE_SECONDS } from '../config'
 import { UPDATE_INTERVAL_MS } from '../lib/dataGaps'
 import { queryEstimateReports } from '../lib/estimates'
 import type { MomentSelection } from '../lib/moments'
-import { listedSizes } from '../lib/steadyAxis'
+import { listedSizes, type Played } from '../lib/steadyAxis'
 import type { TimeRange } from '../lib/timeRange'
 import type { HistoryDbState } from '../lib/useHistoryDb'
 import { usePlayback } from '../lib/usePlayback'
@@ -76,8 +76,16 @@ export function ExplorePage({
     () => (dbState.status === 'ready' && reports ? listedSizes(dbState.db, reports, moments) : null),
     [dbState, reports, moments],
   )
-  // Only while playing: one moment at a time, they'd fit it best.
-  const holdMs = playback.playing ? playback.msPerSecond * AXIS_HOLD_SECONDS : 0
+  // By its times, since the range is a new object at each step.
+  const { playing, msPerSecond, position } = playback
+  const [start, end] = [range?.start, range?.end]
+  const played = useMemo<Played | null>(
+    () =>
+      playing && start !== undefined && end !== undefined
+        ? { start, end, easeMs: msPerSecond * AXIS_EASE_SECONDS, position }
+        : null,
+    [playing, start, end, msPerSecond, position],
+  )
   // Estimates first: they change the most while playing.
   const [chart, setChart] = useState<ChartView>('estimates')
   // On phones, where the map shares its space with the charts.
@@ -131,7 +139,7 @@ export function ExplorePage({
               playing={playback.playing}
               reports={reports}
               listed={listed}
-              holdMs={holdMs}
+              played={played}
               titleInTab={!compact}
             />
           </div>
@@ -141,7 +149,7 @@ export function ExplorePage({
               moments={moments}
               selectedIndex={selectedIndex}
               listed={listed}
-              holdMs={holdMs}
+              played={played}
               titleInTab={!compact}
             />
           </div>

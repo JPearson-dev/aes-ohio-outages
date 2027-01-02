@@ -79,7 +79,7 @@ export const SHOW_OUTAGE_BANDS = true
 export const MIN_Y_MAX = 20
 export const MIN_SIZE_MAX = 10
 
-// While playing, the axes cover everything within this many seconds of
-// playback, before and after. Longer is steadier, but leaves more empty space
-// around the spikes. See lib/steadyAxis.ts.
-export const AXIS_HOLD_SECONDS = 1
+// While playing, the axes take this many seconds to grow before a spike, and to
+// shrink after it. Longer is steadier, but leaves more empty space around the
+// spikes. See lib/steadyAxis.ts.
+export const AXIS_EASE_SECONDS = 3

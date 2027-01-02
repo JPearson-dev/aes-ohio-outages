@@ -13,7 +13,6 @@ import { useMemo, useState } from 'react'
 import {
   Chart as ChartJS,
   BarElement,
-  CategoryScale,
   LinearScale,
   LineElement,
   LogarithmicScale,
@@ -27,18 +26,21 @@ import type { HistoryDbState } from '../lib/useHistoryDb'
 import {
   cumulativePoints,
   linearBuckets,
+  linearBucketWidth,
   logBuckets,
   queryCustomersAffectedAt,
   tallestBucket,
   type CumulativePoint,
   type SizeDistributionBucket,
 } from '../lib/sizeDistribution'
-import { axisEnd, highestIn, momentsAround, type ListedSizes } from '../lib/steadyAxis'
+import { bucketsFor, sizeAxes } from '../lib/sizeAxes'
+import { axisEnd, roundStep, type ListedSizes, type Played } from '../lib/steadyAxis'
+import { evenTicks, movingAxis, useMovingAxes, type AxisEnd } from '../lib/useMovingAxes'
 import { InfoTooltip } from './InfoTooltip'
 import { DistributionSettings, type DistributionMetric, type DistributionOptions } from './DistributionSettings'
 import styles from './IncidentSizeDistribution.module.css'
 
-ChartJS.register(BarElement, CategoryScale, LinearScale, LineElement, LogarithmicScale, PointElement, Tooltip)
+ChartJS.register(BarElement, LinearScale, LineElement, LogarithmicScale, PointElement, Tooltip)
 
 const COLOR = '#0072B2'
 
@@ -62,11 +64,11 @@ function yAxisTitle(metric: DistributionMetric): string {
   return metric === 'incidents' ? 'Incident count' : 'Total customers affected'
 }
 
-const yAxis = (metric: DistributionMetric, max: number) =>
+const yAxis = (metric: DistributionMetric, end: AxisEnd) =>
   ({
     type: 'linear',
     beginAtZero: true,
-    max,
+    ...movingAxis(end),
     title: { display: true, text: yAxisTitle(metric) },
     // Both metrics are always whole numbers - without this, Chart.js's "nice
     // round number" tick algorithm can land on fractional ticks (0.5, 1.5,
@@ -88,18 +90,32 @@ function logTickLabel(value: number): string {
   return [1, 2, 3, 5].some((digit) => Math.abs(leading - digit) < 1e-6) ? numberFormat.format(value) : ''
 }
 
+// Room for a label like "1751–1800", in pixels.
+const BUCKET_LABEL_WIDTH = 70
+
+interface BarDistributionProps {
+  buckets: SizeDistributionBucket[]
+  metric: DistributionMetric
+  playing: boolean
+  // In buckets, and can be part of the way through one.
+  xEnd: AxisEnd
+  yEnd: AxisEnd
+}
+
 // For the bar chart, a log x axis means log-width buckets (see logBuckets) shown as
-// equal-width bars on a category axis, not a numeric log scale - bars on a
-// numeric log axis would just be very thin at the large end.
-function BarDistribution({ buckets, metric, yMax }: { buckets: SizeDistributionBucket[]; metric: DistributionMetric; yMax: number }) {
+// equal-width bars, not a numeric log scale - bars on a numeric log axis would
+// just be very thin at the large end. The axis counts buckets, rather than
+// being a category axis, so that it can end partway through one as it moves.
+function BarDistribution({ buckets, metric, playing, xEnd, yEnd }: BarDistributionProps) {
+  const chart = useMovingAxes<'bar', { x: number; y: number }[]>(playing, [xEnd, yEnd])
   return (
     <Bar
+      ref={chart}
       data={{
-        labels: buckets.map(bucketLabel),
         datasets: [
           {
             label: metric === 'incidents' ? 'Incidents' : 'Customers affected',
-            data: buckets.map((b) => (metric === 'incidents' ? b.count : b.customersTotal)),
+            data: buckets.map((b, x) => ({ x, y: metric === 'incidents' ? b.count : b.customersTotal })),
             backgroundColor: COLOR,
           },
         ],
@@ -124,8 +140,23 @@ function BarDistribution({ buckets, metric, yMax }: { buckets: SizeDistributionB
           },
         },
         scales: {
-          x: { title: X_AXIS_TITLE, ticks: FLAT_TICKS },
-          y: yAxis(metric, yMax),
+          x: {
+            type: 'linear',
+            offset: false,
+            title: X_AXIS_TITLE,
+            grid: { display: false },
+            min: -0.5,
+            ...movingAxis(() => xEnd() - 0.5),
+            // Always counted from the first, so they stay with their bars.
+            afterBuildTicks: (axis) => {
+              const count = axis.max + 0.5
+              const every = roundStep(Math.ceil((count * BUCKET_LABEL_WIDTH) / axis.chart.width))
+              axis.ticks = []
+              for (let value = 0; value < Math.min(count, buckets.length); value += every) axis.ticks.push({ value })
+            },
+            ticks: { ...FLAT_TICKS, autoSkip: false, callback: (value) => bucketLabel(buckets[Number(value)]) },
+          },
+          y: yAxis(metric, yEnd),
         },
       }}
     />
@@ -136,15 +167,21 @@ function CumulativeDistribution({
   points,
   metric,
   logX,
-  xMax,
-  yMax,
+  lastSize,
+  playing,
+  xEnd,
+  yEnd,
 }: {
   points: CumulativePoint[]
   metric: DistributionMetric
   logX: boolean
-  xMax: number
-  yMax: number
+  // At least where the x axis ends.
+  lastSize: number
+  playing: boolean
+  xEnd: AxisEnd
+  yEnd: AxisEnd
 }) {
+  const chart = useMovingAxes<'line', { x: number; y: number }[]>(playing, [xEnd, yEnd])
   const last = points.at(-1)
   const total = last?.[metric === 'incidents' ? 'count' : 'customersTotal'] ?? 0
   // Carries the line on to both ends of the axis.
@@ -152,12 +189,13 @@ function CumulativeDistribution({
     ? [
         ...(points[0].value > 1 ? [{ value: 1, count: 0, customersTotal: 0 }] : []),
         ...points,
-        ...(last.value < xMax ? [{ ...last, value: xMax }] : []),
+        ...(last.value < lastSize ? [{ ...last, value: lastSize }] : []),
       ]
     : []
 
   return (
     <Line
+      ref={chart}
       data={{
         datasets: [
           {
@@ -202,15 +240,16 @@ function CumulativeDistribution({
           x: {
             type: logX ? 'logarithmic' : 'linear',
             title: X_AXIS_TITLE,
+            min: 1,
+            ...movingAxis(xEnd),
             // There's no such thing as part of a customer.
             afterBuildTicks: (axis) => {
-              axis.ticks = axis.ticks.filter(({ value }) => Number.isInteger(value))
+              const whole = axis.ticks.filter(({ value }) => Number.isInteger(value) && value <= axis.max)
+              axis.ticks = logX ? whole : evenTicks(whole, axis.max)
             },
             ticks: logX ? { ...FLAT_TICKS, callback: (value) => logTickLabel(Number(value)) } : FLAT_TICKS,
-            min: 1,
-            max: xMax,
           },
-          y: yAxis(metric, yMax),
+          y: yAxis(metric, yEnd),
         },
       }}
     />
@@ -223,8 +262,8 @@ interface IncidentSizeDistributionProps {
   selectedIndex: number
   // For each moment. Null until the db has loaded.
   listed: ListedSizes[] | null
-  // How far around the selected moment the axes should cover, or 0.
-  holdMs: number
+  // Null when not playing.
+  played: Played | null
   // Whether a tab outside already shows the title.
   titleInTab: boolean
 }
@@ -234,7 +273,7 @@ export function IncidentSizeDistribution({
   moments,
   selectedIndex,
   listed,
-  holdMs,
+  played,
   titleInTab,
 }: IncidentSizeDistributionProps) {
   const moment = moments[selectedIndex] as Moment | undefined
@@ -248,10 +287,9 @@ export function IncidentSizeDistribution({
     () => (dbState.status === 'ready' && moment ? queryCustomersAffectedAt(dbState.db, moment.commitId) : []),
     [dbState, moment],
   )
-  const around = moment ? momentsAround(moments, selectedIndex, holdMs) : { from: 0, to: -1 }
-  const xMax = axisEnd(listed ? highestIn(around, (index) => listed[index].largest) : 0, MIN_SIZE_MAX)
-  const buckets = options.xScale === 'log' ? logBuckets(values, xMax) : linearBuckets(values, xMax)
   const points = useMemo(() => cumulativePoints(values), [values])
+  // For the whole range at once, until it or the settings change.
+  const moving = useMemo(() => (played && listed ? sizeAxes(listed, moments, played, options) : null), [played, listed, moments, options])
 
   if (dbState.status === 'loading') {
     return <p className={styles.status}>Loading incident size data…</p>
@@ -265,11 +303,26 @@ export function IncidentSizeDistribution({
     return <p className={styles.status}>No incident size data yet.</p>
   }
 
-  const heightAt = ({ sizes, customers }: ListedSizes) => {
-    if (options.aggregation === 'bucketed') return tallestBucket(buckets, sizes, options.metric)
-    return options.metric === 'incidents' ? sizes.length : customers
+  const isLog = options.xScale === 'log'
+  const isBucketed = options.aggregation === 'bucketed'
+  const largest = Math.max(0, ...values)
+  const lastSize = moving?.lastSize ?? axisEnd(largest, MIN_SIZE_MAX)
+  const bucketWidth = moving ? moving.bucketWidth(moment.chartMs) : linearBucketWidth(lastSize)
+  const buckets = isLog ? logBuckets(values, lastSize) : linearBuckets(values, lastSize, bucketWidth)
+
+  let xEnd: AxisEnd
+  let yEnd: AxisEnd
+  if (moving && played) {
+    const now = () => played.position.current ?? moment.chartMs
+    const perBucket = isBucketed && !isLog ? bucketWidth : 1
+    xEnd = () => moving.x(now()) / perBucket
+    yEnd = () => moving.y(now())
+  } else {
+    const total = options.metric === 'incidents' ? values.length : values.reduce((sum, value) => sum + value, 0)
+    const highest = isBucketed ? tallestBucket(buckets, values, options.metric) : total
+    xEnd = () => (isBucketed ? bucketsFor(buckets, lastSize) : lastSize)
+    yEnd = () => axisEnd(highest, MIN_Y_MAX)
   }
-  const yMax = axisEnd(listed ? highestIn(around, (index) => heightAt(listed[index])) : 0, MIN_Y_MAX)
 
   return (
     <div className={styles.wrap}>
@@ -284,10 +337,18 @@ export function IncidentSizeDistribution({
       </div>
 
       <div className={styles.chartWrap}>
-        {options.aggregation === 'bucketed' ? (
-          <BarDistribution buckets={buckets} metric={options.metric} yMax={yMax} />
+        {isBucketed ? (
+          <BarDistribution buckets={buckets} metric={options.metric} playing={moving !== null} xEnd={xEnd} yEnd={yEnd} />
         ) : (
-          <CumulativeDistribution points={points} metric={options.metric} logX={options.xScale === 'log'} xMax={xMax} yMax={yMax} />
+          <CumulativeDistribution
+            points={points}
+            metric={options.metric}
+            logX={isLog}
+            lastSize={lastSize}
+            playing={moving !== null}
+            xEnd={xEnd}
+            yEnd={yEnd}
+          />
         )}
       </div>
     </div>

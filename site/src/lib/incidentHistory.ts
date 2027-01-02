@@ -42,7 +42,6 @@ export function queryIncidentHistory(db: Database, id: number): IncidentHistory 
     SELECT v._commit, v.customers_affected, v.outage_time, v.estimate_time,
       ${pinned ? 'p.lat, p.lng, p.relocated AND p._commit = v._commit' : 'v.lat, v.lng, 0'}
     FROM item_version v
-    JOIN item i ON i._id = v._item
     ${
       pinned
         ? `JOIN pinned_location p ON p._item = v._item AND p._commit = (
@@ -50,7 +49,8 @@ export function queryIncidentHistory(db: Database, id: number): IncidentHistory 
     )`
         : ''
     }
-    WHERE i.id = :id
+    -- Not a join with item: SQLite would read every version in the db first.
+    WHERE v._item = (SELECT _id FROM item WHERE id = :id)
     ORDER BY v._commit
   `,
     { ':id': id },
