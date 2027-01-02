@@ -11,22 +11,44 @@
   line-height: 1.5;
 }
 
+.page h2 {
+  font-size: 22px;
+  font-weight: 600;
+}
+
 .page h3 {
   margin: 24px 0 4px;
   font-size: 18px;
 }
 
+/* Like the headings on the Outages page. */
+.page > h3 {
+  margin-top: 32px;
+  padding-left: 10px;
+  border-left: 6px solid var(--customers);
+}
+
 /* Stands out from the rest, which is about the site. */
 .notice {
   margin: 20px 0;
-  padding: 12px 16px 8px;
-  border: 2px solid #e69f00;
-  border-radius: 12px;
-  background: color-mix(in srgb, #e69f00 15%, transparent);
+  padding: 16px 20px 12px;
+  border: 2px solid var(--customers);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--customers) 8%, var(--bg));
 }
 
 .notice h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin-top: 0;
+}
+
+.noticeIcon {
+  flex: none;
+  width: 21px;
+  height: 21px;
+  color: light-dark(#a36f00, #e3ac37);
 }
 
 .page p {

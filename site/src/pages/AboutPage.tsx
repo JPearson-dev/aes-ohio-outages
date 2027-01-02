@@ -16,7 +16,13 @@ export function AboutPage() {
         <p>It's a community project, not affiliated with AES Ohio or any other electric company. All of the outage data comes from AES Ohio's public map.</p>
 
         <section className={styles.notice}>
-          <h3>If your power is out</h3>
+          <h3>
+            <svg className={styles.noticeIcon} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.8" />
+              <path d="M12 10.5v5.5M12 7.5h.01" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            </svg>
+            If your power is out
+          </h3>
           <ul>
             <li><ExternalLink href={AES_REPORT_URL}>Report it to AES Ohio online</ExternalLink>, or call them at <a href={AES_OUTAGE_PHONE.href}>{AES_OUTAGE_PHONE.label}</a>.</li>
             <li>See the <ExternalLink href={AES_OUTAGE_MAP_URL}>official outage map</ExternalLink> for the latest information.</li>

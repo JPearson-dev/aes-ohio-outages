@@ -3,7 +3,14 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 12px;
-  margin-bottom: 16px;
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Leaves more of the height for the map. */
+.header[data-page='explore'] {
+  margin-bottom: 12px;
 }
 
 .header h1 {
@@ -30,14 +37,17 @@
   width: auto;
 }
 
+/* Tabs that sit on the header's line, past its padding. */
 .nav {
   display: flex;
+  align-self: flex-end;
   gap: 4px;
+  margin-bottom: -13px;
   margin-left: auto;
 }
 
 .nav a {
-  padding: 4px 12px;
+  padding: 4px 12px 8px;
   border-bottom: 2px solid transparent;
   color: var(--text);
   text-decoration: none;
@@ -58,6 +68,8 @@
   .header[data-page='explore'] {
     flex-wrap: nowrap;
     margin-bottom: 6px;
+    padding-bottom: 0;
+    border-bottom: 0;
   }
 
   .header[data-page='explore'] h1 {
@@ -72,7 +84,14 @@
     height: 28px;
   }
 
+  /* No line to sit on. */
   .header[data-page='explore'] .nav {
+    align-self: center;
     width: auto;
+    margin-bottom: 0;
+  }
+
+  .header[data-page='explore'] .nav a {
+    padding-bottom: 4px;
   }
 }
