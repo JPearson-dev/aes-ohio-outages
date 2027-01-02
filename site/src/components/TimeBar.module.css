@@ -96,7 +96,7 @@
   align-items: center;
   justify-content: center;
   border-color: transparent;
-  background: #0072b2;
+  background: var(--button);
   color: #fff;
 }
 
@@ -119,13 +119,13 @@
 }
 
 .area {
-  fill: #e69f00;
+  fill: var(--customers);
   fill-opacity: 0.2;
 }
 
 .line {
   fill: none;
-  stroke: #e69f00;
+  stroke: var(--customers);
   stroke-width: 1.5;
   vector-effect: non-scaling-stroke;
 }

@@ -1,0 +1,57 @@
+.column {
+  display: none;
+}
+
+/* Wide enough to fit beside the text. */
+@media (min-width: 960px) {
+  .column {
+    position: relative;
+    display: block;
+    flex: none;
+    width: 208px;
+    /* The plug's empty corners stick out, since it's turned. */
+    overflow-x: clip;
+  }
+}
+
+/* Turned about its center, which is at 100, 110. */
+.plug {
+  position: absolute;
+  top: -13px;
+  left: -23px;
+  width: 246px;
+  height: 246px;
+  transform: rotate(-30deg);
+}
+
+/* Not part of the column's height, which it's drawn to match. */
+.cord {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* The logo's colors. */
+.line {
+  fill: none;
+  stroke: #fabd2f;
+}
+
+.dark {
+  fill: #967024;
+}
+
+/* Outlined in a darker version of the same brown, with half of the line hidden
+   behind. */
+.ridges {
+  fill: #967024;
+  stroke: #5e4719;
+  stroke-width: 16px;
+  paint-order: stroke;
+}
+
+.darkest {
+  fill: #0f1522;
+}

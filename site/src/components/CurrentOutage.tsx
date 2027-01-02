@@ -10,6 +10,7 @@ import { findOutages, type Outage } from '../lib/outages'
 import { useHeartbeat } from '../lib/useHeartbeat'
 import type { HistoryDbState } from '../lib/useHistoryDb'
 import styles from './CurrentOutage.module.css'
+import { ExternalLink } from './ExternalLink'
 import { OutageCard } from './OutageCard'
 
 // Without an update for this long, it may well be over.
@@ -31,7 +32,7 @@ export function CurrentOutage({ dbState, moments, hrefFor }: CurrentOutageProps)
     <section>
       <h2>{heartbeat.loadedMs - outage.end > STALE_MS ? 'Ongoing at the Last Update' : 'Happening Now'}</h2>
       <p className={styles.report}>
-        Is your power out? This site can't take reports: <a href={AES_REPORT_URL}>tell AES Ohio</a> or call{' '}
+        Is your power out? This site can't take reports: <ExternalLink href={AES_REPORT_URL}>tell AES Ohio</ExternalLink> or call{' '}
         <a href={AES_OUTAGE_PHONE.href}>{AES_OUTAGE_PHONE.label}</a>.
       </p>
       <OutageCard

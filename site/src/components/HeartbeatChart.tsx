@@ -14,11 +14,13 @@ import 'chartjs-adapter-date-fns'
 import { Line } from 'react-chartjs-2'
 import { fetchHeartbeat, type HeartbeatRow } from '../api/heartbeat'
 import { SHOW_OUTAGE_BANDS } from '../config'
+import { HEARTBEAT_COLORS } from '../lib/chartTheme'
 import { dataGapBands } from '../lib/dataGapBands'
 import { findDataGaps, heartbeatMs } from '../lib/dataGaps'
 import { momentMarker } from '../lib/momentMarker'
 import { findOutages, type Outage } from '../lib/outages'
 import { toggleLegendItem } from '../lib/legend'
+import { useTheme } from '../lib/theme'
 import { ChartLegend, type ChartLegendItem } from './ChartLegend'
 import { InfoTooltip } from './InfoTooltip'
 import { OutageKey } from './OutageKey'
@@ -26,10 +28,10 @@ import styles from './HeartbeatChart.module.css'
 
 ChartJS.register(TimeScale, LinearScale, PointElement, LineElement, Tooltip, Legend)
 
-const SERIES: (ChartLegendItem & { yAxisID: string })[] = [
-  { key: 'customers', label: 'Customers affected', color: '#E69F00', dash: 'solid', yAxisID: 'y' },
-  { key: 'incidents', label: 'Incident count', color: '#0072B2', dash: 'dashed', yAxisID: 'y1' },
-  { key: 'avg', label: 'Avg customers/incident', color: '#009E73', dash: 'dotted', yAxisID: 'y2' },
+const SERIES: (Omit<ChartLegendItem, 'color'> & { key: keyof typeof HEARTBEAT_COLORS.light; yAxisID: string })[] = [
+  { key: 'customers', label: 'Customers affected', dash: 'solid', yAxisID: 'y' },
+  { key: 'incidents', label: 'Incident count', dash: 'dashed', yAxisID: 'y1' },
+  { key: 'avg', label: 'Avg customers/incident', dash: 'dotted', yAxisID: 'y2' },
 ]
 
 interface HeartbeatChartProps {
@@ -77,6 +79,7 @@ type LoadState =
   | { status: 'ready'; rows: HeartbeatRow[] }
 
 export function HeartbeatChart({ selectedMs, onSelect }: HeartbeatChartProps) {
+  const colors = HEARTBEAT_COLORS[useTheme()]
   const [state, setState] = useState<LoadState>({ status: 'loading' })
   const [hidden, setHidden] = useState<ReadonlySet<string>>(new Set(['avg']))
 
@@ -113,8 +116,8 @@ export function HeartbeatChart({ selectedMs, onSelect }: HeartbeatChartProps) {
         {
           label: 'Customers affected',
           data: rows.map((row) => ({ x: row.ms, y: row.totalCustomersAffected })),
-          borderColor: '#E69F00',
-          backgroundColor: '#E69F00',
+          borderColor: colors.customers.line,
+          backgroundColor: colors.customers.line,
           yAxisID: 'y',
           pointRadius: 0,
           tension: 0.15,
@@ -123,8 +126,8 @@ export function HeartbeatChart({ selectedMs, onSelect }: HeartbeatChartProps) {
         {
           label: 'Incident count',
           data: rows.map((row) => ({ x: row.ms, y: row.incidentCount })),
-          borderColor: '#0072B2',
-          backgroundColor: '#0072B2',
+          borderColor: colors.incidents.line,
+          backgroundColor: colors.incidents.line,
           borderDash: [6, 3],
           yAxisID: 'y1',
           pointRadius: 0,
@@ -137,8 +140,8 @@ export function HeartbeatChart({ selectedMs, onSelect }: HeartbeatChartProps) {
             x: row.ms,
             y: row.incidentCount === 0 ? null : row.totalCustomersAffected / row.incidentCount,
           })),
-          borderColor: '#009E73',
-          backgroundColor: '#009E73',
+          borderColor: colors.avg.line,
+          backgroundColor: colors.avg.line,
           borderDash: [2, 2],
           yAxisID: 'y2',
           pointRadius: 0,
@@ -147,7 +150,7 @@ export function HeartbeatChart({ selectedMs, onSelect }: HeartbeatChartProps) {
         },
       ],
     }
-  }, [state, hidden])
+  }, [state, hidden, colors])
 
   const gaps = useMemo(() => (state.status === 'ready' ? findDataGaps(state.rows.map(heartbeatMs)) : []), [state])
 
@@ -175,7 +178,7 @@ export function HeartbeatChart({ selectedMs, onSelect }: HeartbeatChartProps) {
     <div className={styles.chartWrap}>
       <InfoTooltip text="Shows roughly up-to-date data (expected staleness less than 20 min). Faint gray bands are times we have no data for. Customers affected is AES Ohio's own total, which leaves out incidents it gives no county for." />
 
-      <ChartLegend label="Lines" items={SERIES} hidden={hidden} onToggle={toggleSeries} />
+      <ChartLegend label="Lines" items={SERIES.map((series) => ({ ...series, color: colors[series.key].line }))} hidden={hidden} onToggle={toggleSeries} />
       {SHOW_OUTAGE_BANDS && <OutageKey />}
 
       <div className={styles.canvas}>
@@ -206,16 +209,16 @@ export function HeartbeatChart({ selectedMs, onSelect }: HeartbeatChartProps) {
                 position: 'left',
                 beginAtZero: true,
                 display: !hidden.has('customers'),
-                title: { display: true, text: 'Customers affected', color: '#ce9c2d' },
-                ticks: { color: '#ce9c2d' },
+                title: { display: true, text: 'Customers affected', color: colors.customers.text },
+                ticks: { color: colors.customers.text },
               },
               y1: {
                 type: 'linear',
                 position: 'right',
                 beginAtZero: true,
                 display: !hidden.has('incidents'),
-                title: { display: true, text: 'Incident count', color: '#2d7daa' },
-                ticks: { color: '#2d7daa' },
+                title: { display: true, text: 'Incident count', color: colors.incidents.text },
+                ticks: { color: colors.incidents.text },
                 grid: { drawOnChartArea: false },
               },
               y2: {
@@ -223,8 +226,8 @@ export function HeartbeatChart({ selectedMs, onSelect }: HeartbeatChartProps) {
                 position: 'right',
                 beginAtZero: true,
                 display: !hidden.has('avg'),
-                title: { display: true, text: 'Avg customers/incident', color: '#00785a' },
-                ticks: { color: '#00785a' },
+                title: { display: true, text: 'Avg customers/incident', color: colors.avg.text },
+                ticks: { color: colors.avg.text },
                 grid: { drawOnChartArea: false },
               },
             },

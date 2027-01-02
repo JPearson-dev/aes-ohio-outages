@@ -46,13 +46,13 @@ a.card:hover strong {
 }
 
 .area {
-  fill: #e69f00;
+  fill: var(--customers);
   fill-opacity: 0.2;
 }
 
 .line {
   fill: none;
-  stroke: #e69f00;
+  stroke: var(--customers);
   stroke-width: 1.5;
   vector-effect: non-scaling-stroke;
 }

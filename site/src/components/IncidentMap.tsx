@@ -47,7 +47,8 @@ import { clampCenter } from '../lib/mapLimits'
 import { queryProbableMerges } from '../lib/merges'
 import { nearestMomentIndex, type Moment, type MomentSelection } from '../lib/moments'
 import type { HistoryDbState } from '../lib/useHistoryDb'
-import { useCompactLayout, useMediaQuery } from '../lib/useMediaQuery'
+import { useTheme } from '../lib/theme'
+import { useCompactLayout } from '../lib/useMediaQuery'
 import { CollapsibleCredits } from './CollapsibleCredits'
 import { IncidentEdgeMarkers } from './IncidentEdgeMarkers'
 import { IncidentPanel } from './IncidentPanel'
@@ -257,7 +258,7 @@ export default function IncidentMap({
   playing,
   markLeavingWithinMs,
 }: IncidentMapProps) {
-  const dark = useMediaQuery('(prefers-color-scheme: dark)')
+  const dark = useTheme() === 'dark'
   const palette = dark ? PALETTE.dark : PALETTE.light
   // Whether the list of incidents that can't be on the map is open. An
   // incident opened from it covers it, and goes back to it.

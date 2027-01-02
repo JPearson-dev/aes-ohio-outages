@@ -15,30 +15,17 @@ import 'chartjs-adapter-date-fns'
 import type { Database } from 'sql.js'
 import { Line } from 'react-chartjs-2'
 import { loadHistoryDb } from '../lib/historyDb'
+import { BUCKET_COLORS } from '../lib/chartTheme'
 import { momentMarker } from '../lib/momentMarker'
 import { querySizeBuckets, DEFAULT_BREAKPOINTS, bucketNamesFor } from '../lib/sizeBuckets'
 import { toggleLegendItem } from '../lib/legend'
+import { useTheme } from '../lib/theme'
 import { ChartLegend } from './ChartLegend'
 import { InfoTooltip } from './InfoTooltip'
 import { BreakpointsSettings } from './BreakpointsSettings'
 import styles from './SizeBucketCharts.module.css'
 
 ChartJS.register(TimeScale, LinearScale, PointElement, LineElement, Tooltip, Legend)
-
-// Okabe-Ito colorblind-safe palette, ordered cool -> warm so bigger buckets
-// read as more severe. Cycles (via modulo below) if a custom breakpoint list
-// produces more than 8 buckets - an edge case rare enough not to warrant a
-// larger palette, just a repeated color.
-const BUCKET_COLORS = [
-  '#56B4E9',
-  '#0072B2',
-  '#009E73',
-  '#F0E442',
-  '#E69F00',
-  '#D55E00',
-  '#CC79A7',
-  '#000000',
-]
 
 type LoadState = { status: 'loading' } | { status: 'error'; message: string } | { status: 'ready'; db: Database }
 
@@ -58,6 +45,8 @@ interface SizeBucketChartsProps {
 export const SizeBucketCharts = memo(function SizeBucketCharts({ selectedMs, onSelect }: SizeBucketChartsProps) {
   const [state, setState] = useState<LoadState>({ status: 'loading' })
   const [breakpoints, setBreakpoints] = useState<number[]>(DEFAULT_BREAKPOINTS)
+  // Repeats if a custom breakpoint list has more than 8 buckets, which is rare.
+  const colors = BUCKET_COLORS[useTheme()]
   const [hidden, setHidden] = useState<ReadonlySet<string>>(new Set())
 
   useEffect(() => {
@@ -99,14 +88,14 @@ export const SizeBucketCharts = memo(function SizeBucketCharts({ selectedMs, onS
         datasets: bucketNames.map((name, i) => ({
           label: bucketLabels[i],
           data: rows.map((row) => ({ x: row.chartMs, y: row[field][name] })),
-          borderColor: BUCKET_COLORS[i % BUCKET_COLORS.length],
-          backgroundColor: BUCKET_COLORS[i % BUCKET_COLORS.length],
+          borderColor: colors[i % colors.length],
+          backgroundColor: colors[i % colors.length],
           pointRadius: 0,
           tension: 0.15,
           hidden: hidden.has(name),
         })),
       })),
-    [rows, bucketNames, bucketLabels, hidden],
+    [rows, bucketNames, bucketLabels, hidden, colors],
   )
 
   if (state.status === 'loading') {
@@ -164,7 +153,7 @@ export const SizeBucketCharts = memo(function SizeBucketCharts({ selectedMs, onS
         items={bucketNames.map((name, i) => ({
           key: name,
           label: bucketLabels[i],
-          color: BUCKET_COLORS[i % BUCKET_COLORS.length],
+          color: colors[i % colors.length],
         }))}
         hidden={hidden}
         onToggle={toggleBucket}

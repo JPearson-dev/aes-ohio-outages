@@ -1,12 +1,17 @@
 :root {
-  --text: #24292f;
-  --bg: #ffffff;
-  --border: #d7dae0;
+  --text: light-dark(#24292f, #c9d1d9);
+  --bg: light-dark(#ffffff, #0d1117);
+  --border: light-dark(#d7dae0, #30363d);
   /* Controls worth noticing. */
-  --action: #0072b2;
+  --action: light-dark(#0072b2, #58a6e0);
+  /* Filled buttons, under white text. */
+  --button: light-dark(#0072b2, #00629a);
+  --button-hover: light-dark(#005a8e, #0072b2);
+  /* Customers affected, in small charts of its own. */
+  --customers: light-dark(#e69f00, #cc8800);
   /* Numbers that are a turn for the worse or better. */
-  --worse: #b04a00;
-  --better: #00785a;
+  --worse: light-dark(#b04a00, #f0a35e);
+  --better: light-dark(#00785a, #3fbf95);
 
   /* Outages on the timelines. */
   --band-major-solid: #d55e00;
@@ -20,15 +25,13 @@
   background: var(--bg);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #c9d1d9;
-    --bg: #0d1117;
-    --border: #30363d;
-    --action: #58a6e0;
-    --worse: #f0a35e;
-    --better: #3fbf95;
-  }
+/* The viewer's pick, when it isn't the system's (see lib/theme.ts). */
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
 }
 
 * {

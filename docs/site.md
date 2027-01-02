@@ -15,9 +15,11 @@ Each page answers one question. They live in `site/src/pages/` and only arrange 
 * **Explore** (`#/explore`): what was happening at one time? The map, the size distribution and AES's estimates, with a time bar pinned at the bottom. The two charts are tabs in one space as tall as the map, so the page isn't lopsided. Both shrink to fit a window down to about 690px tall, and after that the page scrolls; the estimates come first, since they change the most while playing. Incidents open in a side panel here rather than on a page of their own. On phones, either way up, it's one screen that doesn't scroll, with Map, Sizes and Estimates as tabs, so one finger can move the map (`useCompactLayout`).
 * **Outages** (`#/outages`): when were the big ones? A list of detected outages, split into major and smaller. Opening one goes to Explore at its peak, with the time bar's range set to it; it gets no other special treatment there.
 
-* **About** (`#/about`): what is this, and how far can the data be trusted? It's linked from the footer, not the header, whose tabs are all views of the data. Caveats about one chart still belong in its (i).
+* **About** (`#/about`): what is this, and how far can the data be trusted? It's linked from the footer, not the header, whose tabs are all views of the data. Caveats about one chart still belong in its (i). The plug beside the text is the logo without its square (`site/src/assets/plug.svg`), and only shows on windows at least 960px wide. Its cord is drawn to reach the footer (`site/src/lib/cord.ts`).
 
 The footer says on every page that the site isn't affiliated with AES Ohio, and links to the official map (phones hide it on Explore). "Happening Now" says where to report an outage, since someone whose power is out may look for that here.
+
+The site is light or dark to match the system. The button in the footer switches it, and is remembered in that browser (`site/src/lib/theme.ts`). Switching back to what the system uses goes back to following it. Colors that differ use `light-dark()` in `site/src/index.css`, or `site/src/lib/chartTheme.ts` for charts. On dark pages the brightest chart colors are dimmed, since they glare there. They were checked for contrast and for color blindness.
 
 What's on screen is in the URL (`site/src/lib/viewState.ts`), e.g. `#/explore?t=2026-09-06T18:35&incident=1806185`, so reloading, sharing and the back button work.
 

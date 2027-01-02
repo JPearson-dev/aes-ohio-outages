@@ -10,7 +10,7 @@
 * Required attribution: `© OpenMapTiles © OpenStreetMap contributors` (must stay visible on the map in the eventual site build).
 * **Usage terms** (checked 2026-12-28): nothing is required beyond that attribution. Don't bulk-download or pre-fetch tiles. Sponsoring is optional.
 * **Implemented** in `site/src/components/IncidentMap.tsx`, style URLs in `site/src/config.ts` (`BASEMAP_STYLE_URL`). The attribution comes from the style's own source metadata, so MapLibre's attribution control shows it without the site repeating it.
-* **Dark mode:** when the page is dark (`prefers-color-scheme`), the map uses OpenFreeMap's `dark` style (forked from OpenMapTiles' Dark Matter, the same family as Positron) instead of Positron, so the map doesn't sit as a bright rectangle in a dark page. Same provider, same attribution, no extra decision surface.
+* **Dark mode:** when the page is dark (the system's setting, or the button in the footer), the map uses OpenFreeMap's `dark` style (forked from OpenMapTiles' Dark Matter, the same family as Positron) instead of Positron, so the map doesn't sit as a bright rectangle in a dark page. Same provider, same attribution, no extra decision surface.
 
 Rejected:
 

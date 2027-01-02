@@ -33,12 +33,12 @@ div.summary p {
 .summary a {
   padding: 4px 12px;
   border-radius: 4px;
-  background: #0072b2;
+  background: var(--button);
   color: #fff;
   font-weight: 600;
   text-decoration: none;
 }
 
 .summary a:hover {
-  background: #005a8e;
+  background: var(--button-hover);
 }

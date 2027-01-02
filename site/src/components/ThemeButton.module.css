@@ -1,0 +1,31 @@
+.button {
+  margin-left: 8px;
+  padding: 4px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--text);
+  line-height: 0;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+.button:hover svg {
+  opacity: 1;
+}
+
+.button svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  /* Like the footer's text. Its color is see-through, which would show where
+     lines overlap. */
+  opacity: 0.65;
+}
+
+.button .dark {
+  fill: currentColor;
+}
