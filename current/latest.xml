@@ -1,48 +1,37 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
   <Markers>
-    <LAT>39.80859828</LAT>
-    <LNG>-84.016732843742</LNG>
+    <LAT>39.80865168</LAT>
+    <LNG>-84.0166620394496</LNG>
     <TOTALCUSTS>7</TOTALCUSTS>
     <INCIDENTID>1828315</INCIDENTID>
     <IND>D</IND>
     <COUNTY>GREENE</COUNTY>
-    <total>12</total>
+    <total>10</total>
     <OutageTime>01/02/2027 08:14 AM</OutageTime>
     <EstimateTime>01/02/2027 11:00 AM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.87334818</LAT>
-    <LNG>-84.2317274751706</LNG>
+    <LAT>39.87340158</LAT>
+    <LNG>-84.2316565989071</LNG>
     <TOTALCUSTS>1</TOTALCUSTS>
     <INCIDENTID>1828314</INCIDENTID>
     <IND>D</IND>
     <COUNTY>MONTGOMERY</COUNTY>
-    <total>12</total>
+    <total>10</total>
     <OutageTime>01/02/2027 08:16 AM</OutageTime>
     <EstimateTime>01/02/2027 10:00 AM</EstimateTime>
   </Markers>
   <Markers>
-    <LAT>39.85474109</LAT>
-    <LNG>-84.5018331746486</LNG>
+    <LAT>39.85479449</LAT>
+    <LNG>-84.5017623190921</LNG>
     <TOTALCUSTS>2</TOTALCUSTS>
     <INCIDENTID>1828313</INCIDENTID>
     <IND>D</IND>
     <COUNTY>PREBLE</COUNTY>
-    <total>12</total>
+    <total>10</total>
     <OutageTime>01/02/2027 07:55 AM</OutageTime>
-    <EstimateTime>01/02/2027 10:00 AM</EstimateTime>
-  </Markers>
-  <Markers>
-    <LAT>40.4493084</LAT>
-    <LNG>-84.2513020365524</LNG>
-    <TOTALCUSTS>2</TOTALCUSTS>
-    <INCIDENTID>1828312</INCIDENTID>
-    <IND>D</IND>
-    <COUNTY>SHELBY</COUNTY>
-    <total>12</total>
-    <OutageTime>01/02/2027 06:36 AM</OutageTime>
-    <EstimateTime>01/02/2027 09:00 AM</EstimateTime>
+    <EstimateTime>null</EstimateTime>
   </Markers>
   <Counties>
     <County>AUGLAIZE</County>
@@ -126,7 +115,7 @@
   </Counties>
   <Counties>
     <County>SHELBY</County>
-    <TotOut>2</TotOut>
+    <TotOut>0</TotOut>
   </Counties>
   <Counties>
     <County>UNION</County>
@@ -143,7 +132,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>12</TotalOut>
-    <Outageat>1/2/2027 8:35:34 AM</Outageat>
+    <TotalOut>10</TotalOut>
+    <Outageat>1/2/2027 8:50:35 AM</Outageat>
   </Message>
 </Incidents>
