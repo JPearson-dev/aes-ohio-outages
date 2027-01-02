@@ -4,18 +4,8 @@
 
 ### Other
 
-* [ ] Incidents by Size chart
-  * [ ] Support selecting a time range?
-    * What it would show: What rule would even be used for defining the size of incidents correctly? And they might duplicate customers affected if a new incident is a subset of an older, larger one.
-    * How to select it: Two endpoints (probably last two moments clicked) or dragging a range.
-  * [ ] Do anything more to make it usable over moments in time? Maybe do something to preview what happened before or after that time? And are those previews only on hover of the arrows, or always visible? And how far ahead/back does it look?
 * [ ] Ability to apply regional and time filters to charts and queries. Settings should be reusable as components across different charts or able to control multiple charts.
 * [ ] Explore adding additional charts, views, or modes. See [feature-discovery](/docs/feature-discovery/prompt.md)
-* [ ] Place caveats and limitations about the data on the front page? Or maybe some of this goes on an about page, which can also be very clear that we aren't affiliated with AES. Something like: "This is a community-use project and is not affiliated with AES or any other electric service provider."
-  * Maybe more prominently list AES as the data source
-  * Add direct link to official map or to report an outage
-  * Mention that many smaller incidents are believed to be handled between our 15 minute snapshots.
-  * That we don't know what a "customer" is exactly. A meter? Someone who gets billed? Etc.
 
 ## Low Priority
 
@@ -77,6 +67,11 @@
 * [ ] Consider using other datasette features, such as SpatiaLite for SQLite and [geospatial plugins](https://datasette.io/for/geospatial)
 * [ ] Better label possible gaps, like short outages? These would impact total customer hours during outages, but might not be significant. Still, avoiding the projection of overconfidence would be good. We also don't know exactly when power was restored.
 * [ ] If we have extra reports, such as UMessage lists (if they start being used), feed ingestion health, or similar, they could live behind an "extra analysis/reports" link in the footer, or just be directly listed there.
+* [ ] Incidents by Size chart (on Overview page)
+  * [ ] Support selecting a time range?
+    * What it would show: What rule would even be used for defining the size of incidents correctly? And they might duplicate customers affected if a new incident is a subset of an older, larger one.
+    * How to select it: Two endpoints (probably last two moments clicked) or dragging a range.
+  * [ ] Do anything more to make it usable over moments in time? Maybe do something to preview what happened before or after that time? And are those previews only on hover of the arrows, or always visible? And how far ahead/back does it look?
 
 ### Incidents
 

@@ -6,6 +6,11 @@ const DATA_BRANCH = 'data'
 export const DATA_BASE_URL = `https://cdn.jsdelivr.net/gh/${GITHUB_OWNER}/${GITHUB_REPO}@${DATA_BRANCH}`
 export const GITHUB_URL = `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}`
 
+// AES Ohio's own pages, for what this site can't do.
+export const AES_OUTAGE_MAP_URL = 'https://myprofile.aes-ohio.com/Outages/Outages.html'
+export const AES_REPORT_URL = 'https://www.aes-ohio.com/report-your-outage'
+export const AES_OUTAGE_PHONE = { label: '877-4OUTAGE', href: 'tel:+18774688243' }
+
 // Root-relative base path the site is actually served from: nothing in dev,
 // `/aes-ohio-outages` on GitHub Pages project sites. A fork on a custom
 // domain (served from its own root) should override this to ''.

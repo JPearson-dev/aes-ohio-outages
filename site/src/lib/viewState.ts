@@ -8,7 +8,7 @@
  */
 import { useSyncExternalStore } from 'react'
 
-const PATHS = { overview: '/', outages: '/outages', explore: '/explore' }
+const PATHS = { overview: '/', outages: '/outages', explore: '/explore', about: '/about' }
 
 export type Page = keyof typeof PATHS
 

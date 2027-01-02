@@ -15,6 +15,10 @@ Each page answers one question. They live in `site/src/pages/` and only arrange 
 * **Explore** (`#/explore`): what was happening at one time? The map, the size distribution and AES's estimates, with a time bar pinned at the bottom. The two charts are tabs in one space as tall as the map, so the page isn't lopsided. Both shrink to fit a window down to about 690px tall, and after that the page scrolls; the estimates come first, since they change the most while playing. Incidents open in a side panel here rather than on a page of their own. On phones, either way up, it's one screen that doesn't scroll, with Map, Sizes and Estimates as tabs, so one finger can move the map (`useCompactLayout`).
 * **Outages** (`#/outages`): when were the big ones? A list of detected outages, split into major and smaller. Opening one goes to Explore at its peak, with the time bar's range set to it; it gets no other special treatment there.
 
+* **About** (`#/about`): what is this, and how far can the data be trusted? It's linked from the footer, not the header, whose tabs are all views of the data. Caveats about one chart still belong in its (i).
+
+The footer says on every page that the site isn't affiliated with AES Ohio, and links to the official map (phones hide it on Explore). "Happening Now" says where to report an outage, since someone whose power is out may look for that here.
+
 What's on screen is in the URL (`site/src/lib/viewState.ts`), e.g. `#/explore?t=2026-09-06T18:35&incident=1806185`, so reloading, sharing and the back button work.
 
 * It's after the hash because Pages serves static files, with no way to send other paths to the app.

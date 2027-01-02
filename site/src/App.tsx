@@ -6,12 +6,13 @@ import { rangeForOutage, type Outage } from './lib/outages'
 import { rangeShowing, type TimeRange } from './lib/timeRange'
 import { useHistoryDb } from './lib/useHistoryDb'
 import { formatHash, navigate, useViewState, type Page } from './lib/viewState'
+import { AboutPage } from './pages/AboutPage'
 import { ExplorePage } from './pages/ExplorePage'
 import { OutagesPage } from './pages/OutagesPage'
 import { OverviewPage } from './pages/OverviewPage'
 import styles from './App.module.css'
 
-const TITLES: Record<Page, string> = { overview: '', outages: 'Outages · ', explore: 'Explore · ' }
+const TITLES: Record<Page, string> = { overview: '', outages: 'Outages · ', explore: 'Explore · ', about: 'About · ' }
 
 const linkRange = ({ start, end }: TimeRange) => ({ from: formatMinute(start), to: formatMinute(end) })
 
@@ -109,7 +110,8 @@ function App() {
           outageHrefFor={outageHref}
         />
       )}
-      <Footer />
+      {page === 'about' && <AboutPage />}
+      <Footer view={view} />
     </main>
   )
 }

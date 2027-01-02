@@ -1,0 +1,12 @@
+.report {
+  margin: 4px 0 8px;
+  font-size: 14px;
+}
+
+.report a {
+  color: inherit;
+}
+
+.report a[href^='tel:'] {
+  white-space: nowrap;
+}
