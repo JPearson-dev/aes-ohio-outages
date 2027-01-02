@@ -1,5 +1,16 @@
 <?xml version="1.0" standalone="yes"?>
 <Incidents>
+  <Markers>
+    <LAT>39.8944022</LAT>
+    <LNG>-84.181791393051</LNG>
+    <TOTALCUSTS>23</TOTALCUSTS>
+    <INCIDENTID>1828309</INCIDENTID>
+    <IND>D</IND>
+    <COUNTY>MONTGOMERY</COUNTY>
+    <total>23</total>
+    <OutageTime>01/01/2027 11:35 PM</OutageTime>
+    <EstimateTime>01/02/2027 02:00 AM</EstimateTime>
+  </Markers>
   <Counties>
     <County>AUGLAIZE</County>
     <TotOut>0</TotOut>
@@ -66,7 +77,7 @@
   </Counties>
   <Counties>
     <County>MONTGOMERY</County>
-    <TotOut>0</TotOut>
+    <TotOut>23</TotOut>
   </Counties>
   <Counties>
     <County>PICKAWAY</County>
@@ -99,7 +110,7 @@
   <Message>
     <UMTime>null</UMTime>
     <UMessage>null</UMessage>
-    <TotalOut>0</TotalOut>
-    <Outageat>1/1/2027 11:35:33 PM</Outageat>
+    <TotalOut>23</TotalOut>
+    <Outageat>1/1/2027 11:50:32 PM</Outageat>
   </Message>
 </Incidents>
