@@ -9,6 +9,7 @@ import {
   Legend,
   type ActiveElement,
   type ChartEvent,
+  type Scale,
 } from 'chart.js'
 import 'chartjs-adapter-date-fns'
 import type { Database } from 'sql.js'
@@ -42,6 +43,10 @@ const BUCKET_COLORS = [
 type LoadState = { status: 'loading' } | { status: 'error'; message: string } | { status: 'ready'; db: Database }
 
 const PLUGINS = [momentMarker]
+
+// Room for labels up to "999,999", in pixels. The same for both charts, whatever
+// their labels, so that their times line up.
+const Y_AXIS_WIDTH = 58
 
 interface SizeBucketChartsProps {
   // x value (see Moment.chartMs) to draw the selected-moment marker at.
@@ -137,7 +142,13 @@ export const SizeBucketCharts = memo(function SizeBucketCharts({ selectedMs, onS
     plugins: { legend: { display: false }, momentMarker: { at: selectedMs } },
     scales: {
       x: { type: 'time' as const, time: { unit: 'day' as const } },
-      y: { type: 'linear' as const, beginAtZero: true },
+      y: {
+        type: 'linear' as const,
+        beginAtZero: true,
+        afterFit: (axis: Scale) => {
+          axis.width = Math.max(axis.width, Y_AXIS_WIDTH)
+        },
+      },
     },
   }
 

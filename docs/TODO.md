@@ -4,25 +4,18 @@
 
 ### Other
 
-* [ ] Incidents by Size chart: Add a zoom capability?
-* [ ] Incident-size distribution chart
+* [ ] Incidents by Size chart
   * [ ] Support selecting a time range?
     * What it would show: What rule would even be used for defining the size of incidents correctly? And they might duplicate customers affected if a new incident is a subset of an older, larger one.
     * How to select it: Two endpoints (probably last two moments clicked) or dragging a range.
   * [ ] Do anything more to make it usable over moments in time? Maybe do something to preview what happened before or after that time? And are those previews only on hover of the arrows, or always visible? And how far ahead/back does it look?
 * [ ] Ability to apply regional and time filters to charts and queries. Settings should be reusable as components across different charts or able to control multiple charts.
 * [ ] Explore adding additional charts, views, or modes. See [feature-discovery](/docs/feature-discovery/prompt.md)
-* [ ] Do anything more if an outage appears to be currently ongoing? It's already at the top of the home and Outages pages.
-  * Metrics about recent outage resolution by size?
-    * This relates to the idea of filtering charts like this by time and area
-  * Metrics about recent estimate quality?
-  * Estimated Restoration chart (see [site.md](site.md)):
-    * Other ways to split the lines: by incident size, or customers and incidents together? Only two lines at a time.
 * [ ] Place caveats and limitations about the data on the front page? Or maybe some of this goes on an about page, which can also be very clear that we aren't affiliated with AES. Something like: "This is a community-use project and is not affiliated with AES or any other electric service provider."
   * Maybe more prominently list AES as the data source
+  * Add direct link to official map or to report an outage
   * Mention that many smaller incidents are believed to be handled between our 15 minute snapshots.
   * That we don't know what a "customer" is exactly. A meter? Someone who gets billed? Etc.
-  * Add direct link to official map or to report an outage?
 
 ## Low Priority
 
@@ -52,6 +45,12 @@
 * [ ] Distinguish outages in different regions? An outage period might be localized just on its own, or it could be localized to distinguish multiple simultaneous outages with distinct starting and ending times and other stats.
 * [ ] Combined timeline with outages of multiple sizes?
 * [ ] Additional Stats? Something about how fast the incidents came in and then how fast they were resolved.
+* [ ] Do anything more if an outage appears to be currently ongoing? It's already at the top of the home and Outages pages.
+  * Metrics about recent outage resolution by size?
+    * This relates to the idea of filtering charts like this by time and area
+  * Metrics about recent estimate quality?
+  * Estimated Restoration chart (see [site.md](site.md)):
+    * Other ways to split the lines: by incident size, or customers and incidents together? Only two lines at a time.
 
 ### Follow the Action During Playback
 
