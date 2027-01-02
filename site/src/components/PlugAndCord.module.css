@@ -22,6 +22,8 @@
   width: 246px;
   height: 246px;
   transform: rotate(-30deg);
+  /* Smooth the small projection where Ohio meets the added cord sleeve. */
+  clip-path: polygon(0 0, 100% 0, 100% 68.8%, 59.4% 68.8%, 56.2% 72.7%, 54.1% 78.7%, 54.1% 100%, 0 100%);
 }
 
 /* Not part of the column's height, which it's drawn to match. */
@@ -41,15 +43,6 @@
 
 .dark {
   fill: #967024;
-}
-
-/* Outlined in a darker version of the same brown, with half of the line hidden
-   behind. */
-.ridges {
-  fill: #967024;
-  stroke: #5e4719;
-  stroke-width: 16px;
-  paint-order: stroke;
 }
 
 .darkest {
