@@ -9,10 +9,10 @@
   * [ ] Support selecting a time range?
     * What it would show: What rule would even be used for defining the size of incidents correctly? And they might duplicate customers affected if a new incident is a subset of an older, larger one.
     * How to select it: Two endpoints (probably last two moments clicked) or dragging a range.
-  * [ ] Do anything to make it more usable over moments in time? Specifically, do something to keep buckets more stable across adjacent times? Or do something to preview what happened before or after that time? And are those previews only on hover of the arrows, or always visible? And how far ahead/back does it look?
+  * [ ] Do anything more to make it usable over moments in time? Maybe do something to preview what happened before or after that time? And are those previews only on hover of the arrows, or always visible? And how far ahead/back does it look?
+  * [ ] The axes are held steady over 2 seconds of playback either way (`AXIS_HOLD_SECONDS`, see [site.md](site.md)). Is that right for long ranges, or should they move more there?
 * [ ] Ability to apply regional and time filters to charts and queries. Settings should be reusable as components across different charts or able to control multiple charts.
 * [ ] Explore adding additional charts, views, or modes. See [feature-discovery](/docs/feature-discovery/prompt.md)
-* [ ] Visually polish the charts?
 * [ ] Do anything special if an outage appears to be currently ongoing?
   * Maybe prioritize recent outage activity at the top of the home page?
   * Metrics about recent outage resolution by size?
@@ -83,8 +83,8 @@
 
 ### Incidents
 
-* Consider: In what ways can a specific event be accessed in the UI? Solely through the map or also elsewhere?
-  * A known ID can be entered from the time bar. To find an unknown one without the map: a sortable list of the incidents at the selected time?
+* Consider: In what ways can a specific event be accessed in the UI? Currently possible via map, timeline input box, and urlbar/shared-link.
+  * Finding an unknown one without the map: a sortable list of the incidents at the selected time?
 * [ ] Say how much to trust "Expected back"? It doesn't predict when an incident ends (see [estimates.md](estimates.md)).
 * [ ] Show the smaller `D` incidents that a `T` incident left behind when it ended? These splits can be found reliably so far, but only 10 `T` incidents have had any (see [incident-links.md](incident-links.md)).
   * Splits of ordinary `D` incidents were checked too, and are too rare and uncertain to track.

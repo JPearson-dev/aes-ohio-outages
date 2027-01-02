@@ -21,18 +21,19 @@ import {
   Tooltip,
 } from 'chart.js'
 import { Bar, Line } from 'react-chartjs-2'
-import { MIN_Y_MAX } from '../config'
+import { MIN_SIZE_MAX, MIN_Y_MAX } from '../config'
 import type { Moment } from '../lib/moments'
 import type { HistoryDbState } from '../lib/useHistoryDb'
 import {
   cumulativePoints,
-  sizeRange,
   linearBuckets,
   logBuckets,
   queryCustomersAffectedAt,
+  tallestBucket,
   type CumulativePoint,
   type SizeDistributionBucket,
 } from '../lib/sizeDistribution'
+import { axisEnd, highestIn, momentsAround, type ListedSizes } from '../lib/steadyAxis'
 import { InfoTooltip } from './InfoTooltip'
 import { DistributionSettings, type DistributionMetric, type DistributionOptions } from './DistributionSettings'
 import styles from './IncidentSizeDistribution.module.css'
@@ -61,11 +62,11 @@ function yAxisTitle(metric: DistributionMetric): string {
   return metric === 'incidents' ? 'Incident count' : 'Total customers affected'
 }
 
-const yAxis = (metric: DistributionMetric) =>
+const yAxis = (metric: DistributionMetric, max: number) =>
   ({
     type: 'linear',
     beginAtZero: true,
-    suggestedMax: MIN_Y_MAX,
+    max,
     title: { display: true, text: yAxisTitle(metric) },
     // Both metrics are always whole numbers - without this, Chart.js's "nice
     // round number" tick algorithm can land on fractional ticks (0.5, 1.5,
@@ -90,7 +91,7 @@ function logTickLabel(value: number): string {
 // For the bar chart, a log x axis means log-width buckets (see logBuckets) shown as
 // equal-width bars on a category axis, not a numeric log scale - bars on a
 // numeric log axis would just be very thin at the large end.
-function BarDistribution({ buckets, metric }: { buckets: SizeDistributionBucket[]; metric: DistributionMetric }) {
+function BarDistribution({ buckets, metric, yMax }: { buckets: SizeDistributionBucket[]; metric: DistributionMetric; yMax: number }) {
   return (
     <Bar
       data={{
@@ -124,7 +125,7 @@ function BarDistribution({ buckets, metric }: { buckets: SizeDistributionBucket[
         },
         scales: {
           x: { title: X_AXIS_TITLE, ticks: FLAT_TICKS },
-          y: yAxis(metric),
+          y: yAxis(metric, yMax),
         },
       }}
     />
@@ -135,20 +136,23 @@ function CumulativeDistribution({
   points,
   metric,
   logX,
+  xMax,
+  yMax,
 }: {
   points: CumulativePoint[]
   metric: DistributionMetric
   logX: boolean
+  xMax: number
+  yMax: number
 }) {
   const last = points.at(-1)
   const total = last?.[metric === 'incidents' ? 'count' : 'customersTotal'] ?? 0
-  const { min, max } = sizeRange(points.map(({ value }) => value))
   // Carries the line on to both ends of the axis.
   const shown = last
     ? [
-        ...(points[0].value > min ? [{ value: min, count: 0, customersTotal: 0 }] : []),
+        ...(points[0].value > 1 ? [{ value: 1, count: 0, customersTotal: 0 }] : []),
         ...points,
-        ...(last.value < max ? [{ ...last, value: max }] : []),
+        ...(last.value < xMax ? [{ ...last, value: xMax }] : []),
       ]
     : []
 
@@ -203,12 +207,10 @@ function CumulativeDistribution({
               axis.ticks = axis.ticks.filter(({ value }) => Number.isInteger(value))
             },
             ticks: logX ? { ...FLAT_TICKS, callback: (value) => logTickLabel(Number(value)) } : FLAT_TICKS,
-            // Without bounds Chart.js pads out to the next "nice" tick
-            // (e.g. 0 or 10,000), leaving empty space past the data.
-            min,
-            max,
+            min: 1,
+            max: xMax,
           },
-          y: yAxis(metric),
+          y: yAxis(metric, yMax),
         },
       }}
     />
@@ -217,12 +219,25 @@ function CumulativeDistribution({
 
 interface IncidentSizeDistributionProps {
   dbState: HistoryDbState
-  moment: Moment | undefined
+  moments: Moment[]
+  selectedIndex: number
+  // For each moment. Null until the db has loaded.
+  listed: ListedSizes[] | null
+  // How far around the selected moment the axes should cover, or 0.
+  holdMs: number
   // Whether a tab outside already shows the title.
   titleInTab: boolean
 }
 
-export function IncidentSizeDistribution({ dbState, moment, titleInTab }: IncidentSizeDistributionProps) {
+export function IncidentSizeDistribution({
+  dbState,
+  moments,
+  selectedIndex,
+  listed,
+  holdMs,
+  titleInTab,
+}: IncidentSizeDistributionProps) {
+  const moment = moments[selectedIndex] as Moment | undefined
   const [options, setOptions] = useState<DistributionOptions>({
     metric: 'incidents',
     aggregation: 'bucketed',
@@ -233,10 +248,9 @@ export function IncidentSizeDistribution({ dbState, moment, titleInTab }: Incide
     () => (dbState.status === 'ready' && moment ? queryCustomersAffectedAt(dbState.db, moment.commitId) : []),
     [dbState, moment],
   )
-  const buckets = useMemo(
-    () => (options.xScale === 'log' ? logBuckets(values) : linearBuckets(values)),
-    [values, options.xScale],
-  )
+  const around = moment ? momentsAround(moments, selectedIndex, holdMs) : { from: 0, to: -1 }
+  const xMax = axisEnd(listed ? highestIn(around, (index) => listed[index].largest) : 0, MIN_SIZE_MAX)
+  const buckets = options.xScale === 'log' ? logBuckets(values, xMax) : linearBuckets(values, xMax)
   const points = useMemo(() => cumulativePoints(values), [values])
 
   if (dbState.status === 'loading') {
@@ -250,6 +264,12 @@ export function IncidentSizeDistribution({ dbState, moment, titleInTab }: Incide
   if (!moment) {
     return <p className={styles.status}>No incident size data yet.</p>
   }
+
+  const heightAt = ({ sizes, customers }: ListedSizes) => {
+    if (options.aggregation === 'bucketed') return tallestBucket(buckets, sizes, options.metric)
+    return options.metric === 'incidents' ? sizes.length : customers
+  }
+  const yMax = axisEnd(listed ? highestIn(around, (index) => heightAt(listed[index])) : 0, MIN_Y_MAX)
 
   return (
     <div className={styles.wrap}>
@@ -265,9 +285,9 @@ export function IncidentSizeDistribution({ dbState, moment, titleInTab }: Incide
 
       <div className={styles.chartWrap}>
         {options.aggregation === 'bucketed' ? (
-          <BarDistribution buckets={buckets} metric={options.metric} />
+          <BarDistribution buckets={buckets} metric={options.metric} yMax={yMax} />
         ) : (
-          <CumulativeDistribution points={points} metric={options.metric} logX={options.xScale === 'log'} />
+          <CumulativeDistribution points={points} metric={options.metric} logX={options.xScale === 'log'} xMax={xMax} yMax={yMax} />
         )}
       </div>
     </div>

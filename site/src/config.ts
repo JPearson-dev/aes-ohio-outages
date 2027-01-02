@@ -74,6 +74,12 @@ export const OUTAGE_RULES = {
 // detected. Maybe not permanent.
 export const SHOW_OUTAGE_BANDS = true
 
-// The least the top of the y axis can be on Explore's charts, so that one or
-// two incidents don't fill the whole chart, or jump around as time passes.
+// The least the axes of Explore's charts can go up to, so that one or two
+// incidents don't fill the whole chart.
 export const MIN_Y_MAX = 20
+export const MIN_SIZE_MAX = 10
+
+// While playing, the axes cover everything within this many seconds of
+// playback, before and after. Longer is steadier, but leaves more empty space
+// around the spikes. See lib/steadyAxis.ts.
+export const AXIS_HOLD_SECONDS = 1

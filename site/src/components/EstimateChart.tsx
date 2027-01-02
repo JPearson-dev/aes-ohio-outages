@@ -21,10 +21,11 @@ import { Line } from 'react-chartjs-2'
 import { MIN_Y_MAX } from '../config'
 import { dataGapBands } from '../lib/dataGapBands'
 import { useDataGaps } from '../lib/dataGaps'
-import { estimateOutlook, findChanges, queryEstimateReports, queryEstimatesAt, type Amount, type Outlook } from '../lib/estimates'
+import { estimateOutlook, findChanges, queryEstimatesAt, type Amount, type EstimateReports, type Outlook } from '../lib/estimates'
 import { hoverLine } from '../lib/hoverLine'
 import { formatChartMs, formatDuration } from '../lib/incidentHistory'
 import type { Moment } from '../lib/moments'
+import { axisEnd, highestIn, momentsAround, type ListedSizes } from '../lib/steadyAxis'
 import type { HistoryDbState } from '../lib/useHistoryDb'
 import { ChangeTable } from './ChangeTable'
 import { InfoTooltip } from './InfoTooltip'
@@ -72,7 +73,15 @@ const INFO = [
 
 type Metric = keyof Amount
 
-function OutlookChart({ outlook, metric, showLater }: { outlook: Outlook; metric: Metric; showLater: boolean }) {
+interface OutlookChartProps {
+  outlook: Outlook
+  metric: Metric
+  showLater: boolean
+  // The y axis covers at least this.
+  atLeast: number
+}
+
+function OutlookChart({ outlook, metric, showLater, atLeast }: OutlookChartProps) {
   const gaps = useDataGaps()
   const { points, noEstimate, alreadyPassed, endMs } = outlook
   const startMs = points[0].ms
@@ -88,6 +97,12 @@ function OutlookChart({ outlook, metric, showLater }: { outlook: Outlook; metric
     borderWidth: 0,
     ...(style as object),
   })
+  // What happened can go above where it started, if an incident grows.
+  const highest = Math.max(
+    ...points.map(({ expected, later }) =>
+      Math.max(expected[metric], showLater && later ? Math.max(expected[metric] + later.late[metric], later.remaining[metric]) : 0),
+    ),
+  )
   const passedTop = noEstimate[metric] + alreadyPassed[metric]
   // Bands fill down to the dataset before them, so the order matters.
   const datasets = [
@@ -154,7 +169,7 @@ function OutlookChart({ outlook, metric, showLater }: { outlook: Outlook; metric
           y: {
             type: 'linear',
             beginAtZero: true,
-            suggestedMax: MIN_Y_MAX,
+            max: axisEnd(Math.max(highest, atLeast), MIN_Y_MAX),
             title: { display: true, text: metric === 'incidents' ? 'Incidents still out' : 'Customers still out' },
             ticks: { precision: 0 },
           },
@@ -169,16 +184,30 @@ interface EstimateChartProps {
   moments: Moment[]
   selectedIndex: number
   playing: boolean
+  // Null until the db has loaded.
+  reports: EstimateReports | null
+  // For each moment.
+  listed: ListedSizes[] | null
+  // How far around the selected moment the y axis should cover, or 0.
+  holdMs: number
   // Whether a tab outside already shows the title.
   titleInTab: boolean
 }
 
-export function EstimateChart({ dbState, moments, selectedIndex, playing, titleInTab }: EstimateChartProps) {
+export function EstimateChart({
+  dbState,
+  moments,
+  selectedIndex,
+  playing,
+  reports,
+  listed,
+  holdMs,
+  titleInTab,
+}: EstimateChartProps) {
   const [metric, setMetric] = useState<Metric>('customers')
   const [showLater, setShowLater] = useState(true)
 
   const moment = moments[selectedIndex] as Moment | undefined
-  const reports = useMemo(() => (dbState.status === 'ready' ? queryEstimateReports(dbState.db) : null), [dbState])
   const outlook = useMemo(
     () =>
       dbState.status === 'ready' && reports && moment
@@ -204,6 +233,11 @@ export function EstimateChart({ dbState, moments, selectedIndex, playing, titleI
   }
 
   const { total, noEstimate, points } = outlook
+  const highestAround = listed
+    ? highestIn(momentsAround(moments, selectedIndex, holdMs), (index) =>
+        metric === 'incidents' ? listed[index].sizes.length : listed[index].customers,
+      )
+    : 0
   const noun = total[metric] === 1 ? metric.slice(0, -1) : metric
   return (
     <div className={styles.wrap}>
@@ -264,7 +298,7 @@ export function EstimateChart({ dbState, moments, selectedIndex, playing, titleI
       </ul>
 
       <div className={styles.chartWrap}>
-        <OutlookChart outlook={outlook} metric={metric} showLater={showLater} />
+        <OutlookChart outlook={outlook} metric={metric} showLater={showLater} atLeast={highestAround} />
       </div>
     </div>
   )

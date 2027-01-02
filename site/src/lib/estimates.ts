@@ -2,11 +2,11 @@
 // incidents listed at one moment, and what did. How they behave is in
 // docs/estimates.md.
 import type { Database } from 'sql.js'
-import { hasAbsences } from './absences'
+import { queryAbsences } from './absences'
 import { UPDATE_INTERVAL_MS } from './dataGaps'
 import { naiveMs } from './incidentHistory'
 import { queryIncidentsAt } from './incidents'
-import type { Moment } from './moments'
+import { firstMomentFrom, type Moment } from './moments'
 
 const HOUR_MS = 60 * 60_000
 // Nearly all estimates are within 12 hours, and all so far within 18. Two
@@ -186,14 +186,7 @@ function noChanges(): Changes {
 // The changes at each moment that had any, by index. An incident that leaves
 // the list and comes back is gone, then new.
 export function findChanges(db: Database, all: EstimateReports, moments: Moment[]): Map<number, Changes> {
-  const absences = new Map<number, { from: number; to: number }[]>()
-  if (hasAbsences(db)) {
-    const result = db.exec('SELECT i.id, a._from_commit, a._to_commit FROM absence a JOIN item i ON i._id = a._item')[0]
-    for (const [id, from, to] of result?.values ?? []) {
-      absences.set(id as number, [...(absences.get(id as number) ?? []), { from: from as number, to: to as number }])
-    }
-  }
-
+  const absences = queryAbsences(db)
   const byIndex = new Map<number, Changes>()
   const add = (commitId: number, kind: ChangeKind, customers: number) => {
     // Moments can share a commit, but it only changed at the first. There's
@@ -232,19 +225,6 @@ export function findChanges(db: Database, all: EstimateReports, moments: Moment[
     }
   }
   return byIndex
-}
-
-// Index of the first moment with at least this commit, or the number of
-// moments if there's none.
-function firstMomentFrom(moments: Moment[], commitId: number): number {
-  let lo = 0
-  let hi = moments.length
-  while (lo < hi) {
-    const mid = (lo + hi) >> 1
-    if (moments[mid].commitId < commitId) lo = mid + 1
-    else hi = mid
-  }
-  return lo
 }
 
 // Everything that changed after one moment, up to and including another.

@@ -82,6 +82,19 @@ export function lastMomentIndexBy(moments: Moment[], chartMs: number): number {
   return lo
 }
 
+// Index of the first moment with at least this commit, or the number of
+// moments if there's none.
+export function firstMomentFrom(moments: Moment[], commitId: number): number {
+  let lo = 0
+  let hi = moments.length
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1
+    if (moments[mid].commitId < commitId) lo = mid + 1
+    else hi = mid
+  }
+  return lo
+}
+
 // The props for anything that shows and changes the page's selected moment.
 export interface MomentSelection {
   moments: Moment[]

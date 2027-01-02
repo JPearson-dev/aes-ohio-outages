@@ -6,12 +6,15 @@
  * screen that doesn't scroll, with a tab for each view, so one finger can move
  * the map.
  */
-import { lazy, Suspense, useState } from 'react'
+import { lazy, Suspense, useMemo, useState } from 'react'
 import { EstimateChart } from '../components/EstimateChart'
 import { IncidentSizeDistribution } from '../components/IncidentSizeDistribution'
 import { TimeBar } from '../components/TimeBar'
+import { AXIS_HOLD_SECONDS } from '../config'
 import { UPDATE_INTERVAL_MS } from '../lib/dataGaps'
+import { queryEstimateReports } from '../lib/estimates'
 import type { MomentSelection } from '../lib/moments'
+import { listedSizes } from '../lib/steadyAxis'
 import type { TimeRange } from '../lib/timeRange'
 import type { HistoryDbState } from '../lib/useHistoryDb'
 import { usePlayback } from '../lib/usePlayback'
@@ -68,6 +71,13 @@ export function ExplorePage({
   const { moments, selectedIndex } = selection
   const compact = useCompactLayout()
   const playback = usePlayback(selection, range)
+  const reports = useMemo(() => (dbState.status === 'ready' ? queryEstimateReports(dbState.db) : null), [dbState])
+  const listed = useMemo(
+    () => (dbState.status === 'ready' && reports ? listedSizes(dbState.db, reports, moments) : null),
+    [dbState, reports, moments],
+  )
+  // Only while playing: one moment at a time, they'd fit it best.
+  const holdMs = playback.playing ? playback.msPerSecond * AXIS_HOLD_SECONDS : 0
   // Estimates first: they change the most while playing.
   const [chart, setChart] = useState<ChartView>('estimates')
   // On phones, where the map shares its space with the charts.
@@ -119,11 +129,21 @@ export function ExplorePage({
               moments={moments}
               selectedIndex={selectedIndex}
               playing={playback.playing}
+              reports={reports}
+              listed={listed}
+              holdMs={holdMs}
               titleInTab={!compact}
             />
           </div>
           <div className={styles.chart} hidden={chart !== 'sizes'}>
-            <IncidentSizeDistribution dbState={dbState} moment={moments[selectedIndex]} titleInTab={!compact} />
+            <IncidentSizeDistribution
+              dbState={dbState}
+              moments={moments}
+              selectedIndex={selectedIndex}
+              listed={listed}
+              holdMs={holdMs}
+              titleInTab={!compact}
+            />
           </div>
         </div>
       </div>
