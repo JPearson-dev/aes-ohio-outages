@@ -2,6 +2,7 @@
 // incidents listed at one moment, and what did. How they behave is in
 // docs/estimates.md.
 import type { Database } from 'sql.js'
+import { hasAbsences } from './absences'
 import { UPDATE_INTERVAL_MS } from './dataGaps'
 import { naiveMs } from './incidentHistory'
 import { queryIncidentsAt } from './incidents'
@@ -87,6 +88,8 @@ export interface OutlookPoint {
   expected: Amount
   // From later updates. Null past the end of the data.
   later: {
+    // When the update it's from was, which can be well before in a data gap.
+    updateMs: number
     // Still listed.
     remaining: Amount
     // The part of those whose estimate passed after the selected moment. Not
@@ -134,8 +137,12 @@ export function estimateOutlook(incidents: EstimatedIncident[], moments: Moment[
   for (const { estimateMs } of incidents) {
     if (estimateMs !== null && estimateMs > nowMs && estimateMs <= endMs) times.add(estimateMs)
   }
-  // So there's somewhere to point at past the end of the data.
-  for (let ms = updates[updates.length - 1].chartMs + UPDATE_INTERVAL_MS; ms < endMs; ms += UPDATE_INTERVAL_MS) times.add(ms)
+  // So there's somewhere to point at where there are no updates: in data gaps,
+  // and past the end of the data.
+  updates.forEach(({ chartMs }, i) => {
+    const nextMs = updates[i + 1]?.chartMs ?? endMs
+    for (let ms = chartMs + UPDATE_INTERVAL_MS; ms < nextMs - UPDATE_INTERVAL_MS / 2; ms += UPDATE_INTERVAL_MS) times.add(ms)
+  })
 
   let update = 0
   const points = [...times]
@@ -144,12 +151,12 @@ export function estimateOutlook(incidents: EstimatedIncident[], moments: Moment[
       while (update < updates.length - 1 && updates[update + 1].chartMs <= ms) update++
       const expected = addUp(incidents.filter((incident) => !isAhead(incident) || incident.estimateMs! > ms))
       if (ms > knownUntilMs) return { ms, expected, later: null }
-      const { commitId } = updates[update]
+      const { commitId, chartMs: updateMs } = updates[update]
       const customersThen = ({ customersAffected, laterReports }: EstimatedIncident) =>
         laterReports.findLast((report) => report.commitId <= commitId)?.customersAffected ?? customersAffected
       const remaining = incidents.filter(({ lastCommit }) => lastCommit >= commitId)
       const late = remaining.filter((incident) => isAhead(incident) && incident.estimateMs! <= ms)
-      return { ms, expected, later: { remaining: addUp(remaining, customersThen), late: addUp(late, customersThen) } }
+      return { ms, expected, later: { updateMs, remaining: addUp(remaining, customersThen), late: addUp(late, customersThen) } }
     })
 
   return {
@@ -161,68 +168,95 @@ export function estimateOutlook(incidents: EstimatedIncident[], moments: Moment[
   }
 }
 
-// Fewer than this at once is routine.
-const MASS_CHANGE_MIN = 10
+const CHANGE_KINDS = ['new', 'gone', 'grew', 'shrank', 'added', 'removed', 'later', 'earlier'] as const
 
-interface ChangeCounts {
-  added: number
-  removed: number
-  later: number
-  earlier: number
+// What changed from one update to the next. New, gone, grew and shrank are
+// about incidents, and add up to the change in total customers. The rest are
+// about the estimates of incidents that were listed both times.
+export type ChangeKind = (typeof CHANGE_KINDS)[number]
+
+// How many incidents, and how many customers: everyone in them, or just the
+// difference for those that grew or shrank.
+export type Changes = Record<ChangeKind, Amount>
+
+function noChanges(): Changes {
+  return Object.fromEntries(CHANGE_KINDS.map((kind) => [kind, { incidents: 0, customers: 0 }])) as Changes
 }
 
-// An update where many incidents' estimates changed.
-export interface MassChange extends ChangeCounts {
-  // Index into moments.
-  index: number
-}
-
-export function massChangeSize({ added, removed, later, earlier }: ChangeCounts): number {
-  return added + removed + later + earlier
-}
-
-// All of them, in order. A new incident's first estimate isn't a change.
-export function findMassChanges(all: EstimateReports, moments: Moment[]): MassChange[] {
-  const byCommit = new Map<number, ChangeCounts>()
-  for (const { reports } of all.values()) {
-    for (let i = 1; i < reports.length; i++) {
-      const [before, after] = [reports[i - 1].estimateMs, reports[i].estimateMs]
-      if (before === after) continue
-      const { commitId } = reports[i]
-      let change = byCommit.get(commitId)
-      if (!change) byCommit.set(commitId, (change = { added: 0, removed: 0, later: 0, earlier: 0 }))
-      if (before === null) change.added++
-      else if (after === null) change.removed++
-      else if (after > before) change.later++
-      else change.earlier++
+// The changes at each moment that had any, by index. An incident that leaves
+// the list and comes back is gone, then new.
+export function findChanges(db: Database, all: EstimateReports, moments: Moment[]): Map<number, Changes> {
+  const absences = new Map<number, { from: number; to: number }[]>()
+  if (hasAbsences(db)) {
+    const result = db.exec('SELECT i.id, a._from_commit, a._to_commit FROM absence a JOIN item i ON i._id = a._item')[0]
+    for (const [id, from, to] of result?.values ?? []) {
+      absences.set(id as number, [...(absences.get(id as number) ?? []), { from: from as number, to: to as number }])
     }
   }
-  return [...byCommit]
-    .filter(([, change]) => massChangeSize(change) >= MASS_CHANGE_MIN)
-    .map(([commitId, change]) => ({
-      // Moments can share a commit, but it only changed at the first.
-      index: moments.findIndex((moment) => moment.commitId === commitId),
-      ...change,
-    }))
-    .filter(({ index }) => index !== -1)
-    .sort((a, b) => a.index - b.index)
+
+  const byIndex = new Map<number, Changes>()
+  const add = (commitId: number, kind: ChangeKind, customers: number) => {
+    // Moments can share a commit, but it only changed at the first. There's
+    // nothing before the first moment to have changed from.
+    const index = firstMomentFrom(moments, commitId)
+    if (index === 0 || index === moments.length) return
+    let changes = byIndex.get(index)
+    if (!changes) byIndex.set(index, (changes = noChanges()))
+    changes[kind].incidents++
+    changes[kind].customers += customers
+  }
+
+  for (const [id, { lastCommit, reports }] of all) {
+    const away = absences.get(id) ?? []
+    const commits = new Set([
+      ...reports.map(({ commitId }) => commitId),
+      ...away.flatMap(({ from, to }) => [from, to + 1]),
+      lastCommit + 1,
+    ])
+    let before: EstimateReport | null = null
+    for (const commitId of [...commits].sort((a, b) => a - b)) {
+      const isListed = commitId <= lastCommit && !away.some(({ from, to }) => commitId >= from && commitId <= to)
+      const after = isListed ? (reports.findLast((report) => report.commitId <= commitId) ?? null) : null
+      if (!before && after) add(commitId, 'new', after.customersAffected)
+      if (before && !after) add(commitId, 'gone', before.customersAffected)
+      if (before && after) {
+        const growth = after.customersAffected - before.customersAffected
+        if (growth !== 0) add(commitId, growth > 0 ? 'grew' : 'shrank', Math.abs(growth))
+        const [was, is] = [before.estimateMs, after.estimateMs]
+        if (was !== is) {
+          const kind = was === null ? 'added' : is === null ? 'removed' : is > was ? 'later' : 'earlier'
+          add(commitId, kind, after.customersAffected)
+        }
+      }
+      before = after
+    }
+  }
+  return byIndex
 }
 
-// The biggest one after one moment, up to and including another.
-export function biggestMassChange(changes: MassChange[], afterIndex: number, upToIndex: number): MassChange | null {
-  return changes
-    .filter(({ index }) => index > afterIndex && index <= upToIndex)
-    .reduce<MassChange | null>((biggest, each) => (biggest && massChangeSize(biggest) >= massChangeSize(each) ? biggest : each), null)
+// Index of the first moment with at least this commit, or the number of
+// moments if there's none.
+function firstMomentFrom(moments: Moment[], commitId: number): number {
+  let lo = 0
+  let hi = moments.length
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1
+    if (moments[mid].commitId < commitId) lo = mid + 1
+    else hi = mid
+  }
+  return lo
 }
 
-// e.g. "+35 · −4 · 12 later · 3 earlier"
-export function massChangeText({ added, removed, later, earlier }: MassChange): string {
-  return [
-    added > 0 && `+${added}`,
-    removed > 0 && `−${removed}`,
-    later > 0 && `${later} later`,
-    earlier > 0 && `${earlier} earlier`,
-  ]
-    .filter(Boolean)
-    .join(' · ')
+// Everything that changed after one moment, up to and including another.
+export function changesBetween(byIndex: Map<number, Changes>, afterIndex: number, upToIndex: number): Changes {
+  const sum = noChanges()
+  for (let index = afterIndex + 1; index <= upToIndex; index++) {
+    const changes = byIndex.get(index)
+    if (!changes) continue
+    for (const kind of CHANGE_KINDS) {
+      sum[kind].incidents += changes[kind].incidents
+      sum[kind].customers += changes[kind].customers
+    }
+  }
+  return sum
 }

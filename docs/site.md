@@ -12,7 +12,7 @@ Data access: **jsDelivr GitHub CDN**, purged on write. This is specifically for 
 Each page answers one question. They live in `site/src/pages/` and only arrange components, which take everything through props, so layouts are cheap to change.
 
 * **Overview** (`#/`): how have outages changed over time? The all-time charts. Clicking one picks a time, summarized under the first chart with a link to Explore. It has no current outage map, on purpose: that's the official dashboard's job.
-* **Explore** (`#/explore`): what was happening at one time? The map, the size distribution and AES's estimates, with a time bar pinned at the bottom. Incidents open in a side panel here rather than on a page of their own. On phones, either way up, it's one screen that doesn't scroll, with Map, Sizes and Estimates as tabs, so one finger can move the map (`useCompactLayout`).
+* **Explore** (`#/explore`): what was happening at one time? The map, the size distribution and AES's estimates, with a time bar pinned at the bottom. The two charts are tabs in one space as tall as the map, so the page isn't lopsided. Both shrink to fit a window down to about 690px tall, and after that the page scrolls; the estimates come first, since they change the most while playing. Their y axes go to at least 20 (`MIN_Y_MAX`), so quiet times look quiet, and the size chart's x axis always runs from 1 to at least 10. Incidents open in a side panel here rather than on a page of their own. On phones, either way up, it's one screen that doesn't scroll, with Map, Sizes and Estimates as tabs, so one finger can move the map (`useCompactLayout`).
 * **Outages** (`#/outages`): when were the big ones? A list of detected outages, split into major and smaller. Opening one goes to Explore at its peak, with the time bar's range set to it; it gets no other special treatment there.
 
 What's on screen is in the URL (`site/src/lib/viewState.ts`), e.g. `#/explore?t=2026-09-06T18:35&incident=1806185`, so reloading, sharing and the back button work.
@@ -41,7 +41,9 @@ The chart on Explore compares when AES expected the incidents listed at the sele
 * **Past its estimate (orange):** still listed after the estimate they had at the selected time, stacked on the dashed line. The gap between the lines doesn't show this, since others ending early cancel it out: in 57% of the cases with late incidents, the solid line was at or below the dashed one (checked 1, 2 and 4 hours ahead, December 2026). So its top isn't the solid line.
 * **It covers 12 hours,** or 24 if an estimate is further off. 99% of estimates are under 12 hours away, and the furthest seen was about 18.
 * **Only ever expected and actual,** for customers or incidents. Customers is the default, since more of them have estimates (about two thirds, against half of incidents).
-* **Mass changes:** a line above the chart when 10 or more estimates changed in one update, which happened in 39 updates from September to December 2026. While playing it's held for 2 seconds, and covers updates that playback skipped.
+* **Missing updates** are vertical gray stripes. The tooltip leaves out what happened there, since that's only carried over from the last update.
+* **Changes since the update before** are in a small table above the chart: incidents that are new, gone, grew or shrank, and estimates added, removed, or moved later or earlier. They count customers or incidents to match the chart. In customers, the first row adds up to the change in the total. It says "gone" rather than "resolved" because some are merged into others. One that leaves the list and comes back is gone, then new (18 times so far).
+  * Every number is always there, faded when it's zero, so nothing moves. They change along with the chart while playing, and add up any updates that playback skipped.
 
 ### Playing through time
 

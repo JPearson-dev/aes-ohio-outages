@@ -73,3 +73,7 @@ export const OUTAGE_RULES = {
 // Colors the background of timelines during outages, to show what's being
 // detected. Maybe not permanent.
 export const SHOW_OUTAGE_BANDS = true
+
+// The least the top of the y axis can be on Explore's charts, so that one or
+// two incidents don't fill the whole chart, or jump around as time passes.
+export const MIN_Y_MAX = 20

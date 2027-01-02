@@ -1,15 +1,14 @@
 import initSqlJs, { type Database } from 'sql.js'
 import { beforeAll, describe, expect, it } from 'vitest'
 import {
-  biggestMassChange,
+  changesBetween,
   estimateOutlook,
-  findMassChanges,
-  massChangeText,
+  findChanges,
   queryEstimateReports,
   queryEstimatesAt,
   type EstimatedIncident,
-  type MassChange,
 } from './estimates'
+import { queryIncidentsAt } from './incidents'
 import type { Moment } from './moments'
 
 const at = (time: string) => new Date(`2026-09-20T${time}`).getTime()
@@ -57,7 +56,7 @@ describe('estimateOutlook', () => {
     const incidents = [incident(10, '02:30', 5, [[3, 12]]), incident(10, '09:00', 2)]
     const point = pointAt(incidents, '03:00')
     expect(point?.expected.customers).toBe(10)
-    expect(point?.later).toEqual({ remaining: { incidents: 1, customers: 12 }, late: { incidents: 1, customers: 12 } })
+    expect(point?.later).toEqual({ updateMs: at('03:00'), remaining: { incidents: 1, customers: 12 }, late: { incidents: 1, customers: 12 } })
   })
 
   it('knows nothing past the end of the data, or at the latest moment', () => {
@@ -65,6 +64,11 @@ describe('estimateOutlook', () => {
     expect(pointAt(incidents, '05:00')?.later).not.toBeNull()
     expect(pointAt(incidents, '05:15')?.later).toBeNull()
     expect(estimateOutlook(incidents, moments, 4).points.every(({ later }) => later === null)).toBe(true)
+  })
+
+  it('has points between updates that are far apart, from the one before', () => {
+    const incidents = [incident(10, null, 2), incident(5, null, 5)]
+    expect(pointAt(incidents, '02:45')?.later).toMatchObject({ updateMs: at('02:00'), remaining: { customers: 15 } })
   })
 
   it('goes right to the end when there is data past it', () => {
@@ -81,7 +85,7 @@ describe('estimateOutlook', () => {
   })
 
   it('stays in order when the feed steps backward', () => {
-    const repeated = [1, 2, 1.5, 3].map((hour, i) => moment(i + 1, at('00:00') + hour * 3_600_000))
+    const repeated = [1, 2, 1.6, 3].map((hour, i) => moment(i + 1, at('00:00') + hour * 3_600_000))
     const times = estimateOutlook([incident(1, '02:30', 4)], repeated, 0).points.map(({ ms }) => ms)
     expect(times).toEqual([...new Set(times)].sort((a, b) => a - b))
     expect(times).not.toContain(repeated[2].chartMs)
@@ -112,45 +116,40 @@ describe('with a database', () => {
     ])
   })
 
-  it('finds updates where many changed, by kind, without counting new incidents', () => {
-    // 12 incidents: at commit 2, 4 are added, 3 removed, 2 later, 1 earlier
-    // and 2 stay. Commit 3 only changes one, and 20 new ones appear at 4.
-    const [A, B, C] = ["'2026-09-20T05:00:00'", "'2026-09-20T06:00:00'", "'2026-09-20T07:00:00'"]
-    const changes = [
-      ...Array.from({ length: 4 }, () => ['NULL', B]),
-      ...Array.from({ length: 3 }, () => [B, 'NULL']),
-      ...Array.from({ length: 2 }, () => [B, C]),
-      [B, A],
-      [B, B],
-      ['NULL', 'NULL'],
-    ]
-    db.run('DELETE FROM item_version')
-    db.run('DELETE FROM item')
-    for (let i = 1; i < 70; i++) db.run('INSERT INTO item VALUES (?, ?, 1, 4)', [i, i * 100])
-    changes.forEach(([before, after], i) => {
-      db.run(`INSERT INTO item_version (_item, _commit, estimate_time) VALUES (${i + 1}, 1, ${before}), (${i + 1}, 2, ${after})`)
-    })
-    db.run(`INSERT INTO item_version (_item, _commit, estimate_time) VALUES (1, 3, ${C})`)
-    for (let i = 50; i < 70; i++) db.run(`INSERT INTO item_version (_item, _commit, estimate_time) VALUES (${i}, 4, ${A})`)
-    // Two moments share the commit; it only changed at the first.
+  it('counts what changed at each moment', () => {
+    db.run(`
+      DELETE FROM item;
+      DELETE FROM item_version;
+      CREATE TABLE absence (_item INTEGER, _from_commit INTEGER, _to_commit INTEGER);
+      INSERT INTO item VALUES (1, 100, 1, 5), (2, 200, 1, 2), (3, 300, 3, 5), (4, 400, 1, 5);
+      INSERT INTO item_version (_item, _commit, customers_affected, estimate_time) VALUES
+        (1, 1, 10, NULL), (1, 2, 30, '2026-09-20T05:00:00'), (1, 3, 25, '2026-09-20T07:00:00'),
+        (1, 4, 25, '2026-09-20T06:00:00'), (1, 5, 25, NULL),
+        (2, 1, 5, NULL),
+        (3, 3, 50, '2026-09-20T05:00:00'),
+        (4, 1, 7, NULL), (4, 4, 9, '2026-09-20T05:00:00');
+      INSERT INTO absence VALUES (4, 2, 3);
+    `)
+    // Two moments share commit 2; it only changed at the first.
     const shared = [moments[0], moments[1], moment(2, at('02:15')), ...moments.slice(2)]
-    expect(findMassChanges(queryEstimateReports(db), shared)).toEqual([{ index: 1, added: 4, removed: 3, later: 2, earlier: 1 }])
-  })
-})
+    const changes = findChanges(db, queryEstimateReports(db), shared)
+    const changesAt = (index: number) =>
+      Object.fromEntries(
+        Object.entries(changesBetween(changes, index - 1, index))
+          .filter(([, { incidents }]) => incidents > 0)
+          .map(([kind, { incidents, customers }]) => [kind, [incidents, customers]]),
+      )
+    expect(changesAt(0)).toEqual({})
+    expect(changesAt(1)).toEqual({ grew: [1, 20], added: [1, 30], gone: [1, 7] })
+    expect(changesAt(2)).toEqual({})
+    expect(changesAt(3)).toEqual({ new: [1, 50], gone: [1, 5], shrank: [1, 5], later: [1, 25] })
+    // Came back with an estimate, which isn't a change to one.
+    expect(changesAt(4)).toEqual({ new: [1, 9], earlier: [1, 25] })
+    expect(changesAt(5)).toEqual({ removed: [1, 25] })
 
-describe('mass changes', () => {
-  const change = (index: number, added: number): MassChange => ({ index, added, removed: 0, later: 0, earlier: 0 })
-
-  it('finds the biggest in the updates that went by', () => {
-    const changes = [change(2, 50), change(4, 12), change(6, 30), change(9, 40)]
-    expect(biggestMassChange(changes, 2, 6)?.index).toBe(6)
-    expect(biggestMassChange(changes, 6, 8)).toBeNull()
-    // Going back.
-    expect(biggestMassChange(changes, 8, 3)).toBeNull()
-  })
-
-  it('leaves out zeros', () => {
-    expect(massChangeText({ index: 0, added: 35, removed: 4, later: 12, earlier: 3 })).toBe('+35 · −4 · 12 later · 3 earlier')
-    expect(massChangeText({ index: 0, added: 0, removed: 40, later: 1, earlier: 0 })).toBe('−40 · 1 later')
+    // Incident changes add up to the change in the total.
+    const total = (commitId: number) => queryIncidentsAt(db, commitId).reduce((sum, { customersAffected }) => sum + customersAffected, 0)
+    const all = changesBetween(changes, 0, 5)
+    expect(all.new.customers - all.gone.customers + all.grew.customers - all.shrank.customers).toBe(total(5) - total(1))
   })
 })

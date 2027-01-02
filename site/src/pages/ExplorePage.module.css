@@ -4,18 +4,70 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 0 32px;
+  /* Shrinks to fit the map, its key and the time bar in a shorter window, down
+     to a size that's still useful. The rest is what's above and below it. */
+  --map-height: clamp(320px, 100dvh - 370px, 480px);
 }
 
 @media (min-width: 1200px) {
   .views {
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-    grid-template-rows: auto 1fr;
   }
+}
 
-  /* The map, with the charts beside it. */
-  .view:first-child {
-    grid-row: span 2;
+/* Under the map, a height of its own, so changing charts doesn't move the page.
+   Up to what the time bar leaves. */
+.charts {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(440px, 100dvh - 130px, 560px);
+}
+
+.charts[hidden] {
+  display: none;
+}
+
+/* As tall as the map beside it: the map, its heading and its key. */
+@media (min-width: 1200px) {
+  .charts {
+    min-height: calc(var(--map-height) + 174px);
   }
+}
+
+.chart {
+  flex: 1;
+  min-height: 0;
+}
+
+/* The charts' titles. Their settings go at the other end of the row. */
+.chartTabs {
+  display: flex;
+  gap: 4px;
+  margin-top: 18px;
+  padding-right: 56px;
+}
+
+.chartTabs button {
+  padding: 4px 8px 6px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: color-mix(in srgb, var(--text) 75%, transparent);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.chartTabs button:hover {
+  border-bottom-color: var(--border);
+}
+
+.chartTabs button[aria-pressed='true'] {
+  border-bottom-color: #0072b2;
+  color: var(--text);
 }
 
 .loading {
@@ -60,11 +112,8 @@
     grid-template-rows: minmax(0, 1fr);
   }
 
-  .view:first-child {
-    grid-row: auto;
-  }
-
-  .view {
+  .view,
+  .charts {
     min-height: 0;
   }
 }

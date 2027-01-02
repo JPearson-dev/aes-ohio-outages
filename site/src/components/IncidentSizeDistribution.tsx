@@ -21,10 +21,12 @@ import {
   Tooltip,
 } from 'chart.js'
 import { Bar, Line } from 'react-chartjs-2'
+import { MIN_Y_MAX } from '../config'
 import type { Moment } from '../lib/moments'
 import type { HistoryDbState } from '../lib/useHistoryDb'
 import {
   cumulativePoints,
+  sizeRange,
   linearBuckets,
   logBuckets,
   queryCustomersAffectedAt,
@@ -38,6 +40,8 @@ import styles from './IncidentSizeDistribution.module.css'
 ChartJS.register(BarElement, CategoryScale, LinearScale, LineElement, LogarithmicScale, PointElement, Tooltip)
 
 const COLOR = '#0072B2'
+
+const numberFormat = new Intl.NumberFormat('en-US')
 
 function bucketLabel(bucket: SizeDistributionBucket): string {
   return bucket.start === bucket.end ? `${bucket.start}` : `${bucket.start}–${bucket.end}`
@@ -61,6 +65,7 @@ const yAxis = (metric: DistributionMetric) =>
   ({
     type: 'linear',
     beginAtZero: true,
+    suggestedMax: MIN_Y_MAX,
     title: { display: true, text: yAxisTitle(metric) },
     // Both metrics are always whole numbers - without this, Chart.js's "nice
     // round number" tick algorithm can land on fractional ticks (0.5, 1.5,
@@ -75,6 +80,12 @@ const X_AXIS_TITLE = { display: true, text: 'Customers affected per incident' }
 // default) once they no longer fit horizontally, rather than ever slanting
 // them.
 const FLAT_TICKS = { maxRotation: 0, minRotation: 0 }
+
+// A log axis crowds toward each power of ten, so only some get a label.
+function logTickLabel(value: number): string {
+  const leading = value / 10 ** Math.floor(Math.log10(value) + 1e-9)
+  return [1, 2, 3, 5].some((digit) => Math.abs(leading - digit) < 1e-6) ? numberFormat.format(value) : ''
+}
 
 // For the bar chart, a log x axis means log-width buckets (see logBuckets) shown as
 // equal-width bars on a category axis, not a numeric log scale - bars on a
@@ -129,7 +140,17 @@ function CumulativeDistribution({
   metric: DistributionMetric
   logX: boolean
 }) {
-  const total = points.at(-1)?.[metric === 'incidents' ? 'count' : 'customersTotal'] ?? 0
+  const last = points.at(-1)
+  const total = last?.[metric === 'incidents' ? 'count' : 'customersTotal'] ?? 0
+  const { min, max } = sizeRange(points.map(({ value }) => value))
+  // Carries the line on to both ends of the axis.
+  const shown = last
+    ? [
+        ...(points[0].value > min ? [{ value: min, count: 0, customersTotal: 0 }] : []),
+        ...points,
+        ...(last.value < max ? [{ ...last, value: max }] : []),
+      ]
+    : []
 
   return (
     <Line
@@ -137,7 +158,7 @@ function CumulativeDistribution({
         datasets: [
           {
             label: metric === 'incidents' ? 'Incidents' : 'Customers affected',
-            data: points.map((p) => ({ x: p.value, y: metric === 'incidents' ? p.count : p.customersTotal })),
+            data: shown.map((p) => ({ x: p.value, y: metric === 'incidents' ? p.count : p.customersTotal })),
             borderColor: COLOR,
             backgroundColor: COLOR,
             // Each point's y holds until the next distinct value, then
@@ -177,11 +198,15 @@ function CumulativeDistribution({
           x: {
             type: logX ? 'logarithmic' : 'linear',
             title: X_AXIS_TITLE,
-            ticks: FLAT_TICKS,
+            // There's no such thing as part of a customer.
+            afterBuildTicks: (axis) => {
+              axis.ticks = axis.ticks.filter(({ value }) => Number.isInteger(value))
+            },
+            ticks: logX ? { ...FLAT_TICKS, callback: (value) => logTickLabel(Number(value)) } : FLAT_TICKS,
             // Without bounds Chart.js pads out to the next "nice" tick
             // (e.g. 0 or 10,000), leaving empty space past the data.
-            min: points[0]?.value,
-            max: points.at(-1)?.value,
+            min,
+            max,
           },
           y: yAxis(metric),
         },
@@ -193,9 +218,11 @@ function CumulativeDistribution({
 interface IncidentSizeDistributionProps {
   dbState: HistoryDbState
   moment: Moment | undefined
+  // Whether a tab outside already shows the title.
+  titleInTab: boolean
 }
 
-export function IncidentSizeDistribution({ dbState, moment }: IncidentSizeDistributionProps) {
+export function IncidentSizeDistribution({ dbState, moment, titleInTab }: IncidentSizeDistributionProps) {
   const [options, setOptions] = useState<DistributionOptions>({
     metric: 'incidents',
     aggregation: 'bucketed',
@@ -226,7 +253,7 @@ export function IncidentSizeDistribution({ dbState, moment }: IncidentSizeDistri
 
   return (
     <div className={styles.wrap}>
-      <div className={styles.heading}>
+      <div className={styles.heading} data-title-in-tab={titleInTab}>
         <h2>Incident Size Distribution</h2>
         <div className={styles.controls}>
           <DistributionSettings options={options} onChange={setOptions} />

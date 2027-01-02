@@ -15,20 +15,28 @@ export function queryCustomersAffectedAt(db: Database, commitId: number): number
   return queryIncidentsAt(db, commitId).map((incident) => incident.customersAffected)
 }
 
-// Splits [min(values), max(values)] into equal-width integer ranges and
+// The sizes the x axis covers. It always starts at 1, so that it holds still at
+// that end as time passes, and goes to at least 10, so that one bar doesn't
+// fill the chart when every incident is small.
+export function sizeRange(values: number[]): { min: number; max: number } {
+  // Below 1 is only a guard: customers_affected is always at least 1 in
+  // practice.
+  return { min: Math.min(1, ...values), max: Math.max(10, ...values) }
+}
+
+// Splits sizeRange into equal-width integer ranges and
 // counts how many values fall in each - the linear-width counterpart to
 // logBuckets.
 //
 // Bucket width is rounded up to a whole number (values are integers, so a
 // fractional width would just be a linear width that under-covers the
 // range), and the bucket count is capped at both maxBuckets and the number
-// of distinct integers in range - a range of 3 values should make 3
-// buckets, not maxBuckets worth of mostly-empty ones.
+// of integers in range - a range of 12 should make 12 buckets, not
+// maxBuckets worth of mostly-empty ones.
 export function linearBuckets(values: number[], maxBuckets = 50): SizeDistributionBucket[] {
   if (values.length === 0) return []
 
-  const min = Math.min(...values)
-  const max = Math.max(...values)
+  const { min, max } = sizeRange(values)
   const range = max - min + 1
   const bucketCount = Math.min(maxBuckets, range)
   const width = Math.ceil(range / bucketCount)
@@ -47,7 +55,7 @@ export function linearBuckets(values: number[], maxBuckets = 50): SizeDistributi
   return buckets
 }
 
-// Splits [min(values), max(values)] into geometrically growing integer
+// Splits sizeRange into geometrically growing integer
 // ranges - narrow at the small end, where most incidents are, and wide at
 // the large end - so a log-scale x axis still shows equal-width bars.
 //
@@ -61,11 +69,9 @@ export function linearBuckets(values: number[], maxBuckets = 50): SizeDistributi
 export function logBuckets(values: number[], maxBuckets = 50): SizeDistributionBucket[] {
   if (values.length === 0) return []
 
-  const min = Math.min(...values)
-  const max = Math.max(...values)
+  const { min, max } = sizeRange(values)
   const range = max - min + 1
-  // A geometric series can't start from 0 or below. customers_affected is
-  // always at least 1 in practice, so this is only a guard.
+  // A geometric series can't start from 0 or below.
   if (min < 1 || range <= maxBuckets) return linearBuckets(values, maxBuckets)
 
   let ranges = geometricRanges(min, max, maxBuckets)

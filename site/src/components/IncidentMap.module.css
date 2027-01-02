@@ -101,7 +101,8 @@
 
 .mapWrap {
   position: relative;
-  height: 480px;
+  /* Set by the page, to fit the window. */
+  height: var(--map-height, 480px);
   border: 1px solid var(--border);
   border-radius: 4px;
   overflow: hidden;

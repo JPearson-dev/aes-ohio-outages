@@ -2,8 +2,9 @@
  * What was happening at one moment: where the incidents were and how big, with
  * the controls for changing the moment always in reach.
  *
- * On phones it's one screen that doesn't scroll, with a tab for each view, so
- * one finger can move the map.
+ * The charts share the space beside the map, one at a time. On phones it's one
+ * screen that doesn't scroll, with a tab for each view, so one finger can move
+ * the map.
  */
 import { lazy, Suspense, useState } from 'react'
 import { EstimateChart } from '../components/EstimateChart'
@@ -25,12 +26,18 @@ const IncidentMap = lazy(() => import('../components/IncidentMap'))
 // updates.
 const LEAVING_SOON_MS = 2 * UPDATE_INTERVAL_MS
 
-type View = 'map' | 'sizes' | 'estimates'
+type ChartView = 'sizes' | 'estimates'
+type View = 'map' | ChartView
 
 const VIEWS: { view: View; label: string }[] = [
   { view: 'map', label: 'Map' },
   { view: 'sizes', label: 'Sizes' },
   { view: 'estimates', label: 'Estimates' },
+]
+
+const CHARTS: { view: ChartView; label: string }[] = [
+  { view: 'estimates', label: 'Estimated Restoration' },
+  { view: 'sizes', label: 'Incident Sizes' },
 ]
 
 interface ExplorePageProps extends MomentSelection {
@@ -61,13 +68,21 @@ export function ExplorePage({
   const { moments, selectedIndex } = selection
   const compact = useCompactLayout()
   const playback = usePlayback(selection, range)
-  const [tab, setTab] = useState<View>('map')
+  // Estimates first: they change the most while playing.
+  const [chart, setChart] = useState<ChartView>('estimates')
+  // On phones, where the map shares its space with the charts.
+  const [onMap, setOnMap] = useState(true)
+  const tab: View = onMap ? 'map' : chart
+  const openTab = (view: View) => {
+    setOnMap(view === 'map')
+    if (view !== 'map') setChart(view)
+  }
   return (
     <>
       {compact && (
         <div className={styles.tabs} role="group" aria-label="View">
           {VIEWS.map(({ view, label }) => (
-            <button key={view} type="button" aria-pressed={tab === view} onClick={() => setTab(view)}>
+            <button key={view} type="button" aria-pressed={tab === view} onClick={() => openTab(view)}>
               {label}
             </button>
           ))}
@@ -88,11 +103,28 @@ export function ExplorePage({
             />
           </Suspense>
         </div>
-        <div className={styles.view} hidden={compact && tab !== 'sizes'}>
-          <IncidentSizeDistribution dbState={dbState} moment={moments[selectedIndex]} />
-        </div>
-        <div className={styles.view} hidden={compact && tab !== 'estimates'}>
-          <EstimateChart dbState={dbState} moments={moments} selectedIndex={selectedIndex} playing={playback.playing} />
+        <div className={styles.charts} hidden={compact && onMap}>
+          {!compact && (
+            <div className={styles.chartTabs} role="group" aria-label="Chart">
+              {CHARTS.map(({ view, label }) => (
+                <button key={view} type="button" aria-pressed={chart === view} onClick={() => setChart(view)}>
+                  {label}
+                </button>
+              ))}
+            </div>
+          )}
+          <div className={styles.chart} hidden={chart !== 'estimates'}>
+            <EstimateChart
+              dbState={dbState}
+              moments={moments}
+              selectedIndex={selectedIndex}
+              playing={playback.playing}
+              titleInTab={!compact}
+            />
+          </div>
+          <div className={styles.chart} hidden={chart !== 'sizes'}>
+            <IncidentSizeDistribution dbState={dbState} moment={moments[selectedIndex]} titleInTab={!compact} />
+          </div>
         </div>
       </div>
       {range && extent && (
@@ -103,7 +135,7 @@ export function ExplorePage({
           extent={extent}
           onChangeRange={onChangeRange}
           onGoToIncident={(id, index) => {
-            setTab('map')
+            openTab('map')
             onGoToIncident(id, index)
           }}
           shareHash={shareHash}

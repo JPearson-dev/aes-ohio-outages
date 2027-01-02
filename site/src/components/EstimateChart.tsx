@@ -18,13 +18,15 @@ import {
 } from 'chart.js'
 import 'chartjs-adapter-date-fns'
 import { Line } from 'react-chartjs-2'
+import { MIN_Y_MAX } from '../config'
 import { dataGapBands } from '../lib/dataGapBands'
 import { useDataGaps } from '../lib/dataGaps'
-import { estimateOutlook, findMassChanges, massChangeText, queryEstimateReports, queryEstimatesAt, type Amount, type Outlook } from '../lib/estimates'
+import { estimateOutlook, findChanges, queryEstimateReports, queryEstimatesAt, type Amount, type Outlook } from '../lib/estimates'
+import { hoverLine } from '../lib/hoverLine'
 import { formatChartMs, formatDuration } from '../lib/incidentHistory'
 import type { Moment } from '../lib/moments'
 import type { HistoryDbState } from '../lib/useHistoryDb'
-import { useMassChange } from '../lib/useMassChange'
+import { ChangeTable } from './ChangeTable'
 import { InfoTooltip } from './InfoTooltip'
 import { RadioGroup, SettingsPopover } from './SettingsPopover'
 import styles from './EstimateChart.module.css'
@@ -37,10 +39,9 @@ const LATE_COLOR = 'rgb(230 159 0 / 55%)'
 const PASSED_COLOR = 'rgb(128 128 128 / 55%)'
 const NO_ESTIMATE_COLOR = 'rgb(128 128 128 / 22%)'
 
-const PLUGINS = [dataGapBands]
+const PLUGINS = [dataGapBands, hoverLine]
 
 const numberFormat = new Intl.NumberFormat('en-US')
-const timeFormat = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit' })
 
 const INFO = [
   {
@@ -49,11 +50,19 @@ const INFO = [
   },
   {
     label: 'What happened',
-    text: 'how many of the same incidents were still listed, from later updates. New incidents aren\'t counted. Leaving the list usually means power is back, but it can also mean being merged into another incident. Gray stripes from top to bottom are updates we\'re missing.',
+    text: 'how many of the same incidents were still listed, from later updates. New incidents aren\'t counted. Leaving the list usually means power is back, but it can also mean being merged into another incident.',
   },
   {
     label: 'Past its estimate',
     text: 'still out after the estimate they had at the selected time. It sits on top of the expected line, so its top is higher than what happened when others ended early.',
+  },
+  {
+    label: 'Vertical gray stripe',
+    text: 'updates we\'re missing. What happened stays as it was in the last update before.',
+  },
+  {
+    label: 'Changes',
+    text: 'since the update before, as customers or incidents to match the chart. For grew and shrank, customers are the difference.',
   },
   {
     label: 'Accuracy',
@@ -67,6 +76,8 @@ function OutlookChart({ outlook, metric, showLater }: { outlook: Outlook; metric
   const gaps = useDataGaps()
   const { points, noEstimate, alreadyPassed, endMs } = outlook
   const startMs = points[0].ms
+  // What happened is only carried over from the last update there.
+  const isMissing = (ms: number) => showLater && gaps.some((gap) => ms > gap.start && ms < gap.end)
 
   const line = (values: (number | null)[], style: Partial<ChartDataset<'line'>>): ChartDataset<'line', { x: number; y: number | null }[]> => ({
     data: values.map((y, i) => ({ x: points[i].ms, y })),
@@ -115,15 +126,16 @@ function OutlookChart({ outlook, metric, showLater }: { outlook: Outlook; metric
             filter: (item) => item.datasetIndex === 2,
             callbacks: {
               title: (items) => {
-                const { ms } = points[items[0].dataIndex]
-                return ms === startMs ? formatChartMs(ms) : `${formatChartMs(ms)} (${formatDuration(ms - startMs)} later)`
+                const { ms, later } = points[items[0].dataIndex]
+                const time = ms === startMs ? formatChartMs(ms) : `${formatChartMs(ms)} (${formatDuration(ms - startMs)} later)`
+                return later && isMissing(ms) ? [time, `Missing data since ${formatChartMs(later.updateMs)}`] : time
               },
               label: (item) => {
-                const { expected, later } = points[item.dataIndex]
+                const { ms, expected, later } = points[item.dataIndex]
                 const count = (amount: Amount) => numberFormat.format(amount[metric])
                 return [
                   `Expected: ${count(expected)}`,
-                  ...(showLater && later ? [`What happened: ${count(later.remaining)}`, `Past its estimate: ${count(later.late)}`] : []),
+                  ...(showLater && later && !isMissing(ms) ? [`What happened: ${count(later.remaining)}`, `Past its estimate: ${count(later.late)}`] : []),
                   `Estimate already passed: ${count(alreadyPassed)}`,
                   `No estimate: ${count(noEstimate)}`,
                 ]
@@ -142,7 +154,7 @@ function OutlookChart({ outlook, metric, showLater }: { outlook: Outlook; metric
           y: {
             type: 'linear',
             beginAtZero: true,
-            suggestedMax: 1,
+            suggestedMax: MIN_Y_MAX,
             title: { display: true, text: metric === 'incidents' ? 'Incidents still out' : 'Customers still out' },
             ticks: { precision: 0 },
           },
@@ -157,9 +169,11 @@ interface EstimateChartProps {
   moments: Moment[]
   selectedIndex: number
   playing: boolean
+  // Whether a tab outside already shows the title.
+  titleInTab: boolean
 }
 
-export function EstimateChart({ dbState, moments, selectedIndex, playing }: EstimateChartProps) {
+export function EstimateChart({ dbState, moments, selectedIndex, playing, titleInTab }: EstimateChartProps) {
   const [metric, setMetric] = useState<Metric>('customers')
   const [showLater, setShowLater] = useState(true)
 
@@ -172,8 +186,10 @@ export function EstimateChart({ dbState, moments, selectedIndex, playing }: Esti
         : null,
     [dbState, reports, moment, moments, selectedIndex],
   )
-  const massChanges = useMemo(() => (reports ? findMassChanges(reports, moments) : []), [reports, moments])
-  const massChange = useMassChange(massChanges, selectedIndex, playing)
+  const changes = useMemo(
+    () => (dbState.status === 'ready' && reports ? findChanges(dbState.db, reports, moments) : new Map()),
+    [dbState, reports, moments],
+  )
 
   if (dbState.status === 'loading') {
     return <p className={styles.status}>Loading estimates…</p>
@@ -191,7 +207,7 @@ export function EstimateChart({ dbState, moments, selectedIndex, playing }: Esti
   const noun = total[metric] === 1 ? metric.slice(0, -1) : metric
   return (
     <div className={styles.wrap}>
-      <div className={styles.heading}>
+      <div className={styles.heading} data-title-in-tab={titleInTab}>
         <h2>Estimated Restoration</h2>
         <div className={styles.controls}>
           <SettingsPopover>
@@ -228,9 +244,7 @@ export function EstimateChart({ dbState, moments, selectedIndex, playing }: Esti
             ? 'No incidents listed.'
             : `${numberFormat.format(noEstimate[metric])} of ${numberFormat.format(total[metric])} ${noun} without an estimate`}
         </p>
-        <p className={styles.massChange}>
-          {massChange && `Estimates at ${timeFormat.format(moments[massChange.index].chartMs)}: ${massChangeText(massChange)}`}
-        </p>
+        <ChangeTable changes={changes} selectedIndex={selectedIndex} playing={playing} metric={metric} />
       </div>
 
       <ul className={styles.key}>

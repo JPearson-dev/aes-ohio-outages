@@ -1,5 +1,9 @@
+/* Fills the height it's given. */
 .wrap {
-  padding: 16px 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 10px 0 16px;
 }
 
 .heading {
@@ -12,6 +16,23 @@
 
 .heading h2 {
   margin: 0;
+}
+
+/* With the tabs instead, in the corner of what holds them both. The title
+   stays for screen readers. */
+.heading[data-title-in-tab='true'] {
+  position: absolute;
+  top: 22px;
+  right: 0;
+  margin: 0;
+}
+
+.heading[data-title-in-tab='true'] h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 .controls {
@@ -29,8 +50,13 @@
 
 .chartWrap {
   position: relative;
-  height: 324px;
-  padding: 0 0 16px;
+  flex: 1;
+  min-height: 0;
+}
+
+/* Out of the layout, or its size would stop the space for it from shrinking. */
+.chartWrap canvas {
+  position: absolute;
 }
 
 .status {
@@ -42,9 +68,6 @@
 /* On phones (see useCompactLayout), the chart fills what's left of the screen. */
 @media (max-width: 640px), (max-height: 500px) {
   .wrap {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
     padding: 4px 0 6px;
   }
 
@@ -57,10 +80,6 @@
   }
 
   .chartWrap {
-    flex: 1;
-    height: auto;
-    min-height: 0;
     margin-top: 10px;
-    padding: 0;
   }
 }

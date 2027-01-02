@@ -4,6 +4,9 @@
   --border: #d7dae0;
   /* Controls worth noticing. */
   --action: #0072b2;
+  /* Numbers that are a turn for the worse or better. */
+  --worse: #b04a00;
+  --better: #00785a;
 
   /* Outages on the timelines. */
   --band-major-solid: #d55e00;
@@ -23,6 +26,8 @@
     --bg: #0d1117;
     --border: #30363d;
     --action: #58a6e0;
+    --worse: #f0a35e;
+    --better: #3fbf95;
   }
 }
 

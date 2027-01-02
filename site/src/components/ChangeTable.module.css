@@ -1,0 +1,58 @@
+.changes {
+  /* The same widths whatever the numbers. */
+  table-layout: fixed;
+  width: 100%;
+  max-width: 480px;
+  margin: 2px 0 6px;
+  border-collapse: collapse;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+
+.changes th {
+  width: 76px;
+  padding: 0;
+  color: color-mix(in srgb, var(--text) 75%, transparent);
+  font-weight: normal;
+  text-align: left;
+}
+
+.changes td {
+  padding: 0;
+  white-space: nowrap;
+}
+
+.changes b {
+  font-weight: 600;
+}
+
+.changes [data-tone='worse'] {
+  color: var(--worse);
+}
+
+.changes [data-tone='better'] {
+  color: var(--better);
+}
+
+.changes [data-tone='none'] {
+  opacity: 0.4;
+}
+
+/* Too narrow for the largest numbers beside their words. */
+@media (max-width: 640px) {
+  .changes th {
+    width: 78px;
+    vertical-align: top;
+  }
+
+  .changes td {
+    padding-bottom: 2px;
+    line-height: 1.2;
+  }
+
+  .changes span {
+    display: block;
+    font-size: 12px;
+  }
+}

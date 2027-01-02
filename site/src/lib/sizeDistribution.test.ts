@@ -1,27 +1,29 @@
 import { describe, expect, it } from 'vitest'
-import { cumulativePoints, linearBuckets, logBuckets } from './sizeDistribution'
+import { cumulativePoints, linearBuckets, logBuckets, sizeRange } from './sizeDistribution'
 
 describe('linearBuckets', () => {
   it('returns nothing for no values', () => {
     expect(linearBuckets([])).toEqual([])
   })
 
-  it('puts a single repeated value into one bucket', () => {
-    expect(linearBuckets([5, 5, 5])).toEqual([{ start: 5, end: 5, count: 3, customersTotal: 15 }])
+  it('covers 1 to at least 10, whatever the sizes', () => {
+    const buckets = linearBuckets([5, 5, 5])
+    expect(buckets.map(({ start, end }) => [start, end])).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((size) => [size, size]))
+    expect(buckets.map(({ count }) => count)).toEqual([0, 0, 0, 0, 3, 0, 0, 0, 0, 0])
+    expect(sizeRange([300, 400])).toEqual({ min: 1, max: 400 })
+    expect(logBuckets([300, 400])[0].start).toBe(1)
   })
 
   it('buckets a small range at width 1, one bucket per integer', () => {
-    expect(linearBuckets([1, 1, 2, 3, 3, 3])).toEqual([
+    expect(linearBuckets([1, 1, 2, 3, 3, 3]).slice(0, 3)).toEqual([
       { start: 1, end: 1, count: 2, customersTotal: 2 },
       { start: 2, end: 2, count: 1, customersTotal: 2 },
       { start: 3, end: 3, count: 3, customersTotal: 9 },
     ])
   })
 
-  it('never produces more buckets than distinct integers in range, even under maxBuckets', () => {
-    // range is 1..3 (3 integers) but maxBuckets allows up to 50 - should
-    // still cap at 3 buckets rather than padding with guaranteed-empty ones.
-    expect(linearBuckets([1, 2, 3], 50)).toHaveLength(3)
+  it('never produces more buckets than integers in range, even under maxBuckets', () => {
+    expect(linearBuckets([1, 2, 12], 50)).toHaveLength(12)
   })
 
   it('caps bucket count at maxBuckets for a wide range', () => {
